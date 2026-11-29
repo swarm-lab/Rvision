@@ -32,7 +32,7 @@ min.Rcpp_Image <- function(x, ...) {
     stop("This is not an Image object.")
   }
 
-  mins <- t(sapply(split(x), `_min`))
+  mins <- t(sapply(splitChannels(x), `_min`))
   rownames(mins) <- "min"
   mins
 }
@@ -45,7 +45,7 @@ max.Rcpp_Image <- function(x, ...) {
     stop("This is not an Image object.")
   }
 
-  maxs <- t(sapply(split(x), `_max`))
+  maxs <- t(sapply(splitChannels(x), `_max`))
   rownames(maxs) <- "max"
   maxs
 }
@@ -279,7 +279,7 @@ minMaxLoc <- function(x, mask = NULL) {
   if (x$nchan() == 1) {
     `_minMaxLoc`(x, mask)
   } else {
-    lapply(split(x), `_minMaxLoc`, mask = mask)
+    lapply(splitChannels(x), `_minMaxLoc`, mask = mask)
   }
 }
 

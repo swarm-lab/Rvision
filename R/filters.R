@@ -30,8 +30,9 @@
 #'
 #' @note For color images, the same kernel is applied to each channel of the
 #'  image. If you want to apply different kernels to each channel, first split
-#'  the image into separate channels with the \code{\link{split}} and process
-#'  them individually before merging them using the \code{\link{merge}} function.
+#'  the image into separate channels with the \code{\link{splitChannels}}
+#'  function and process them individually before merging them using the
+#'  \code{\link{mergeChannels}} function.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -112,8 +113,9 @@ filter2D <- function(image, kernel, target = "new", in_place = NULL) {
 #'
 #' @note For color images, the same kernel is applied to each channel of the
 #'  image. If you want to apply different kernels to each channel, first split
-#'  the image into separate channels with the \code{\link{split}} and process
-#'  them individually before merging them using the \code{\link{merge}} function.
+#'  the image into separate channels with the \code{\link{splitChannels}}
+#'  function and process them individually before merging them using the
+#'  \code{\link{mergeChannels}} function.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'

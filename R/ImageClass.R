@@ -462,8 +462,9 @@ cloneImage <- function(x, target = "new") {
 
 #' @title Split an Image into Separate Channels
 #'
-#' @description \code{split} returns a list of grayscale images corresponding to
-#'  each of the channels (blue, green, red, or alpha) of an image.
+#' @description \code{splitChannels} returns a list of grayscale images
+#'  corresponding to each of the channels (blue, green, red, or alpha) of an
+#'  image.
 #'
 #' @param x An \code{\link{Image}} object.
 #'
@@ -474,14 +475,14 @@ cloneImage <- function(x, target = "new") {
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
-#' @seealso \code{\link{merge}}, \code{\link{Image}}
+#' @seealso \code{\link{mergeChannels}}, \code{\link{Image}}
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_chan <- split(balloon)
+#' balloon_chan <- splitChannels(balloon)
 #'
 #' @export
-split <- function(x) {
+splitChannels <- function(x) {
   if (!isImage(x)) {
     stop("This is not an Image object.")
   }
@@ -501,10 +502,13 @@ split <- function(x) {
 
 #' @title Merge Separate Channels into an Image
 #'
-#' @description \code{merge} returns an image from the combination of grayscale
-#'  images corresponding to single channels (green, blue, red, or alpha).
+#' @description \code{mergeChannels} returns an image from the combination of
+#'  grayscale images corresponding to single channels (blue, green, red, or
+#'  alpha).
 #'
 #' @param x A list of single channel (grayscale) \code{\link{Image}} objects.
+#'  It can be the output of \code{\link{splitChannels}}, after each channel has
+#'  been processed.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -527,15 +531,15 @@ split <- function(x) {
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
-#' @seealso \code{\link{split}}, \code{\link{Image}}
+#' @seealso \code{\link{splitChannels}}, \code{\link{Image}}
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_chan <- split(balloon)
-#' balloon_merged <- merge(balloon_chan)
+#' balloon_chan <- splitChannels(balloon)
+#' balloon_merged <- mergeChannels(balloon_chan)
 #'
 #' @export
-merge <- function(x, target = "new") {
+mergeChannels <- function(x, target = "new") {
   if (!is.list(x)) {
     stop("This is not a list of grayscale images.")
   }
@@ -593,7 +597,8 @@ merge <- function(x, target = "new") {
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
-#' @seealso \code{\link{Image}}, \code{\link{split}}, \code{\link{merge}}
+#' @seealso \code{\link{Image}}, \code{\link{splitChannels}},
+#'  \code{\link{mergeChannels}}
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
@@ -646,7 +651,8 @@ extractChannel <- function(image, channel, target = "new") {
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
-#' @seealso \code{\link{Image}}, \code{\link{split}}, \code{\link{merge}}
+#' @seealso \code{\link{Image}}, \code{\link{splitChannels}},
+#'  \code{\link{mergeChannels}}
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))

@@ -85,3 +85,45 @@ test_that("readHIS() reports a file that does not exist", {
 
   expect_snapshot(readHIS(file), error = TRUE)
 })
+
+test_that("Rvision does not mask base merge() and split()", {
+  expect_equal(merge(data.frame(a = 1), data.frame(a = 1)), data.frame(a = 1))
+  expect_equal(split(1:4, c(1, 1, 2, 2)), list(`1` = 1:2, `2` = 3:4))
+})
+
+test_that("splitChannels() returns named single-channel images", {
+  img <- zeros(4, 5, 3, "8U", "BGR")
+  channels <- splitChannels(img)
+
+  expect_named(channels, c("B", "G", "R"))
+  expect_equal(unname(vapply(channels, nchan, numeric(1))), c(1, 1, 1))
+})
+
+test_that("mergeChannels() undoes splitChannels()", {
+  img <- zeros(2, 2, 3, "8U", "BGR")
+  pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))
+  pset(img, 2, 2, matrix(c(40, 50, 60), nrow = 3))
+
+  expect_equal(
+    as.array(mergeChannels(splitChannels(img))),
+    as.array(img)
+  )
+})
+
+test_that("mergeChannels() accepts a plain list of images", {
+  img <- zeros(2, 2, 3, "8U", "BGR")
+  pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))
+
+  processed <- lapply(splitChannels(img), identity)
+
+  expect_equal(as.array(mergeChannels(processed)), as.array(img))
+})
+
+test_that("mergeChannels() follows the order of the list", {
+  img <- zeros(2, 2, 3, "8U", "BGR")
+  pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))
+
+  swapped <- mergeChannels(splitChannels(img)[c(3, 2, 1)])
+
+  expect_equal(as.numeric(pget(swapped, 1, 1)), c(30, 20, 10))
+})

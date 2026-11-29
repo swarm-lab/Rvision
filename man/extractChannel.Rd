@@ -40,7 +40,8 @@ extractChannel(balloon, 2)
 
 }
 \seealso{
-\code{\link{Image}}, \code{\link{split}}, \code{\link{merge}}
+\code{\link{Image}}, \code{\link{splitChannels}},
+ \code{\link{mergeChannels}}
 }
 \author{
 Simon Garnier, \email{garnier@njit.edu}
