@@ -32,7 +32,7 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 }
 \note{
 Color images are usually represented by 3 channels (possibly 4) in the
- following order: green (1), blue (2), red (3), and possibly alpha (4).
+ following order: blue (1), green (2), red (3), and possibly alpha (4).
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))

@@ -306,11 +306,16 @@ nchan <- function(x) {
 #'
 #' @param x An \code{\link{Image}} object.
 #'
-#' @return A character string indicating the bit depth of the image. For now, it
-#'  can only be one of the following:
+#' @return A character string indicating the bit depth of the image. It is one
+#'  of the following:
 #'  \describe{
 #'   \item{8U:}{an image with a bit depth of 8 unsigned bits.}
+#'   \item{8S:}{an image with a bit depth of 8 signed bits.}
 #'   \item{16U:}{an image with a bit depth of 16 unsigned bits.}
+#'   \item{16S:}{an image with a bit depth of 16 signed bits.}
+#'   \item{32S:}{an image with a bit depth of 32 signed bits.}
+#'   \item{32F:}{an image with a bit depth of 32 floating point bits.}
+#'   \item{64F:}{an image with a bit depth of 64 floating point bits.}
 #'  }
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
@@ -342,7 +347,7 @@ bitdepth <- function(x) {
 #'  it can only be one of the following:
 #'  \describe{
 #'   \item{BGR:}{an image with 3 channels, Blue, Green, and Red.}
-#'   \item{BGRA:}{an image with 3 channels, Blue, Green, Red, and Alpha
+#'   \item{BGRA:}{an image with 4 channels, Blue, Green, Red, and Alpha
 #'               (transparency).}
 #'   \item{GRAY:}{a grayscale image (1 channel only).}
 #'  }
@@ -518,7 +523,7 @@ split <- function(x) {
 #'  returns nothing and modifies that \code{\link{Image}} object in place.
 #'
 #' @note Color images are usually represented by 3 channels (possibly 4) in the
-#'  following order: green (1), blue (2), red (3), and possibly alpha (4).
+#'  following order: blue (1), green (2), red (3), and possibly alpha (4).
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -664,7 +669,7 @@ insertChannel <- function(image, channel, insert) {
     }
 
     if (insert$depth() != image$depth()) {
-      stop("target must have the same bitdepth as image.")
+      stop("insert must have the same bitdepth as image.")
     }
 
     `_insertChannel`(image, channel - 1L, insert)
@@ -1376,14 +1381,14 @@ randu <- function(image, low = 0, high = 256) {
 #'  the image. If it has less elements than the number of channels, it is
 #'  recycled to match the number of channels. If it has more elements than the
 #'  number of channels, the extra elements are ignored without warning (default:
-#'  0).
+#'  127).
 #'
 #' @param sd A vector indicating the standard deviation  of the generated
 #'  random numbers. It can have as many elements as the number of channels in
 #'  the image. If it has less elements than the number of channels, it is
 #'  recycled to match the number of channels. If it has more elements than the
 #'  number of channels, the extra elements are ignored without warning (default:
-#'  256).
+#'  1).
 #'
 #' @return This function returns nothing and modifies image in place.
 #'

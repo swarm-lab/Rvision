@@ -14,7 +14,7 @@ A character string indicating the color space of the image. For now,
  it can only be one of the following:
  \describe{
   \item{BGR:}{an image with 3 channels, Blue, Green, and Red.}
-  \item{BGRA:}{an image with 3 channels, Blue, Green, Red, and Alpha
+  \item{BGRA:}{an image with 4 channels, Blue, Green, Red, and Alpha
               (transparency).}
   \item{GRAY:}{a grayscale image (1 channel only).}
  }

@@ -10,11 +10,16 @@ bitdepth(x)
 \item{x}{An \code{\link{Image}} object.}
 }
 \value{
-A character string indicating the bit depth of the image. For now, it
- can only be one of the following:
+A character string indicating the bit depth of the image. It is one
+ of the following:
  \describe{
   \item{8U:}{an image with a bit depth of 8 unsigned bits.}
+  \item{8S:}{an image with a bit depth of 8 signed bits.}
   \item{16U:}{an image with a bit depth of 16 unsigned bits.}
+  \item{16S:}{an image with a bit depth of 16 signed bits.}
+  \item{32S:}{an image with a bit depth of 32 signed bits.}
+  \item{32F:}{an image with a bit depth of 32 floating point bits.}
+  \item{64F:}{an image with a bit depth of 64 floating point bits.}
  }
 }
 \description{

@@ -14,14 +14,14 @@ random numbers. It can have as many elements as the number of channels in
 the image. If it has less elements than the number of channels, it is
 recycled to match the number of channels. If it has more elements than the
 number of channels, the extra elements are ignored without warning (default:
-0).}
+127).}
 
 \item{sd}{A vector indicating the standard deviation  of the generated
 random numbers. It can have as many elements as the number of channels in
 the image. If it has less elements than the number of channels, it is
 recycled to match the number of channels. If it has more elements than the
 number of channels, the extra elements are ignored without warning (default:
-256).}
+1).}
 }
 \value{
 This function returns nothing and modifies image in place.
