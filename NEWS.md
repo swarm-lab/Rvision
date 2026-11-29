@@ -11,7 +11,10 @@
 
 ## Minor improvements and fixes
 
+* plot: the graphical margins are restored when drawing an Image fails.
+* readMulti: the colorspace argument is no longer ignored.
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
+* tile: the output image keeps the colorspace of the input image.
 
 ---
 

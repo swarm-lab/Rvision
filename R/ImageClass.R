@@ -140,6 +140,7 @@ plot.Rcpp_Image <- function(x, ...) {
   }
 
   op <- par(mar = rep(0, 4))
+  on.exit(par(op))
   plot(
     NA,
     xlim = xlim + c(-0.5, 0.5),
@@ -161,7 +162,6 @@ plot.Rcpp_Image <- function(x, ...) {
     ytop = min(nrow(x), ylim[2]) + 0.5,
     ...
   )
-  par(op)
 }
 
 
@@ -698,7 +698,7 @@ readMulti <- function(x, colorspace = "BGR") {
     stop("File not found.")
   }
 
-  `_readMulti`(x, colorspace = "BGR")
+  `_readMulti`(x, colorspace = colorspace)
 }
 
 
@@ -1308,7 +1308,8 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
       image$nrow() * ny,
       image$ncol() * nx,
       image$nchan(),
-      image$depth()
+      image$depth(),
+      image$space
     )
     `_repeat`(image, ny, nx, out)
     out
