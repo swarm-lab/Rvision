@@ -42,8 +42,7 @@
 #' @param ... When created from an image file, \code{image} takes one argument
 #'  that is a character string indicating the path to the image file. When
 #'  created from an array (e.g. a matrix), it takes this array as its single
-#'  argument. An \code{Image} object can also be created without any argument,
-#'  in which case it is empty and can be populated with an image later.
+#'  argument.
 #'
 #' @param colorspace A string indicating the desired color space for the image.
 #'
