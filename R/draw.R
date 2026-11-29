@@ -38,19 +38,33 @@
 #' drawRectangle(balloon, 290, 170, 440, 325, thickness = 3)
 #'
 #' @export
-drawRectangle <- function(image, pt1_x, pt1_y, pt2_x, pt2_y, color = "red", thickness = 1) {
-  if (!isImage(image))
+drawRectangle <- function(
+  image,
+  pt1_x,
+  pt1_y,
+  pt2_x,
+  pt2_y,
+  color = "red",
+  thickness = 1
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   l <- lengths(list(pt1_x, pt1_y, pt2_x, pt2_y))
-  if (length(unique(l)) != 1)
+  if (length(unique(l)) != 1) {
     stop("pt1_x, pt1_y, pt2_x and pt2_y must have the same length.")
+  }
 
-  `_drawRectangles`(image,
-                    pt1_x - 1, -pt1_y + nrow(image),
-                    pt2_x - 1, -pt2_y + nrow(image),
-                    as.matrix(col2bgr(rep_len(color, l[1]))),
-                    rep_len(thickness, l[1]))
+  `_drawRectangles`(
+    image,
+    pt1_x - 1,
+    -pt1_y + nrow(image),
+    pt2_x - 1,
+    -pt2_y + nrow(image),
+    as.matrix(col2bgr(rep_len(color, l[1]))),
+    rep_len(thickness, l[1])
+  )
 }
 
 
@@ -97,21 +111,35 @@ drawRectangle <- function(image, pt1_x, pt1_y, pt2_x, pt2_y, color = "red", thic
 #' drawRotatedRectangle(balloon, 290, 170, 440, 325, 60, thickness = 3)
 #'
 #' @export
-drawRotatedRectangle <- function(image, x, y, axis1, axis2, angle, color = "red",
-                                 thickness = 1) {
-  if (!isImage(image))
+drawRotatedRectangle <- function(
+  image,
+  x,
+  y,
+  axis1,
+  axis2,
+  angle,
+  color = "red",
+  thickness = 1
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   l <- lengths(list(x, y))
-  if (length(unique(l)) != 1)
+  if (length(unique(l)) != 1) {
     stop("x and y must have the same length.")
+  }
 
-  `_drawRotatedRectangles`(image, x - 1, -y + nrow(image),
-                           rep_len(axis1, l[1]),
-                           rep_len(axis2, l[1]),
-                           rep_len(-angle, l[1]),
-                           as.matrix(col2bgr(rep_len(color, l[1]))),
-                           rep_len(thickness, l[1]))
+  `_drawRotatedRectangles`(
+    image,
+    x - 1,
+    -y + nrow(image),
+    rep_len(axis1, l[1]),
+    rep_len(axis2, l[1]),
+    rep_len(-angle, l[1]),
+    as.matrix(col2bgr(rep_len(color, l[1]))),
+    rep_len(thickness, l[1])
+  )
 }
 
 
@@ -152,17 +180,23 @@ drawRotatedRectangle <- function(image, x, y, axis1, axis2, angle, color = "red"
 #'
 #' @export
 drawCircle <- function(image, x, y, radius, color = "red", thickness = 1) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   l <- lengths(list(x, y))
-  if (length(unique(l)) != 1)
+  if (length(unique(l)) != 1) {
     stop("x and y must have the same length.")
+  }
 
-  `_drawCircles`(image, x - 1, -y + nrow(image),
-                 rep_len(radius, l[1]),
-                 as.matrix(col2bgr(rep_len(color, l[1]))),
-                 rep_len(thickness, l[1]))
+  `_drawCircles`(
+    image,
+    x - 1,
+    -y + nrow(image),
+    rep_len(radius, l[1]),
+    as.matrix(col2bgr(rep_len(color, l[1]))),
+    rep_len(thickness, l[1])
+  )
 }
 
 
@@ -215,23 +249,39 @@ drawCircle <- function(image, x, y, radius, color = "red", thickness = 1) {
 #' drawEllipse(balloon, 365, 245, 120, 90, angle = 45, thickness = 3)
 #'
 #' @export
-drawEllipse <- function(image, x, y, axis1, axis2, angle, start_angle = 0,
-                        end_angle = 360, color = "red", thickness = 1) {
-  if (!isImage(image))
+drawEllipse <- function(
+  image,
+  x,
+  y,
+  axis1,
+  axis2,
+  angle,
+  start_angle = 0,
+  end_angle = 360,
+  color = "red",
+  thickness = 1
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   l <- lengths(list(x, y))
-  if (length(unique(l)) != 1)
+  if (length(unique(l)) != 1) {
     stop("x and y must have the same length.")
+  }
 
-  `_drawEllipses`(image, x - 1, -y + nrow(image),
-                  rep_len(axis1, l[1]),
-                  rep_len(axis2, l[1]),
-                  rep_len(-angle, l[1]),
-                  rep_len(start_angle, l[1]),
-                  rep_len(end_angle, l[1]),
-                  as.matrix(col2bgr(rep_len(color, l[1]))),
-                  rep_len(thickness, l[1]))
+  `_drawEllipses`(
+    image,
+    x - 1,
+    -y + nrow(image),
+    rep_len(axis1, l[1]),
+    rep_len(axis2, l[1]),
+    rep_len(-angle, l[1]),
+    rep_len(start_angle, l[1]),
+    rep_len(end_angle, l[1]),
+    as.matrix(col2bgr(rep_len(color, l[1]))),
+    rep_len(thickness, l[1])
+  )
 }
 
 
@@ -274,19 +324,33 @@ drawEllipse <- function(image, x, y, axis1, axis2, angle, start_angle = 0,
 #' drawLine(balloon, 1, 1, ncol(balloon), nrow(balloon), thickness = 3)
 #'
 #' @export
-drawLine <- function(image, pt1_x, pt1_y, pt2_x, pt2_y, color = "red", thickness = 1) {
-  if (!isImage(image))
+drawLine <- function(
+  image,
+  pt1_x,
+  pt1_y,
+  pt2_x,
+  pt2_y,
+  color = "red",
+  thickness = 1
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   l <- lengths(list(pt1_x, pt1_y, pt2_x, pt2_y))
-  if (length(unique(l)) != 1)
+  if (length(unique(l)) != 1) {
     stop("pt1_x, pt1_y, pt2_x and pt2_y must have the same length.")
+  }
 
-  `_drawLines`(image,
-               pt1_x - 1, -pt1_y + nrow(image),
-               pt2_x - 1, -pt2_y + nrow(image),
-               as.matrix(col2bgr(rep_len(color, l[1]))),
-               rep_len(thickness, l[1]))
+  `_drawLines`(
+    image,
+    pt1_x - 1,
+    -pt1_y + nrow(image),
+    pt2_x - 1,
+    -pt2_y + nrow(image),
+    as.matrix(col2bgr(rep_len(color, l[1]))),
+    rep_len(thickness, l[1])
+  )
 }
 
 
@@ -332,21 +396,35 @@ drawLine <- function(image, pt1_x, pt1_y, pt2_x, pt2_y, color = "red", thickness
 #' drawArrow(balloon, 1, 1, ncol(balloon) / 2, nrow(balloon) / 2, thickness = 3)
 #'
 #' @export
-drawArrow <- function(image, pt1_x, pt1_y, pt2_x, pt2_y, tip_length = 0.1,
-                      color = "red", thickness = 1) {
-  if (!isImage(image))
+drawArrow <- function(
+  image,
+  pt1_x,
+  pt1_y,
+  pt2_x,
+  pt2_y,
+  tip_length = 0.1,
+  color = "red",
+  thickness = 1
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   l <- lengths(list(pt1_x, pt1_y, pt2_x, pt2_y))
-  if (length(unique(l)) != 1)
+  if (length(unique(l)) != 1) {
     stop("pt1_x, pt1_y, pt2_x and pt2_y must have the same length.")
+  }
 
-  `_drawArrows`(image,
-                pt1_x - 1, -pt1_y + nrow(image),
-                pt2_x - 1, -pt2_y + nrow(image),
-                rep_len(tip_length, l[1]),
-                as.matrix(col2bgr(rep_len(color, l[1]))),
-                rep_len(thickness, l[1]))
+  `_drawArrows`(
+    image,
+    pt1_x - 1,
+    -pt1_y + nrow(image),
+    pt2_x - 1,
+    -pt2_y + nrow(image),
+    rep_len(tip_length, l[1]),
+    as.matrix(col2bgr(rep_len(color, l[1]))),
+    rep_len(thickness, l[1])
+  )
 }
 
 
@@ -397,32 +475,72 @@ drawArrow <- function(image, pt1_x, pt1_y, pt2_x, pt2_y, tip_length = 0.1,
 #' drawText(balloon, "I'm a balloon", 50, 50, thickness = 3)
 #'
 #' @export
-drawText <- function(image, text, x, y, font_face = "simplex", font_scale = 1,
-                     italic = FALSE, color = "red", thickness = 1, bl_orig = TRUE) {
-  if (!isImage(image))
+drawText <- function(
+  image,
+  text,
+  x,
+  y,
+  font_face = "simplex",
+  font_scale = 1,
+  italic = FALSE,
+  color = "red",
+  thickness = 1,
+  bl_orig = TRUE
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
-  font_test <- font_face %in% c("simplex", "plain", "duplex", "complex", "triplex",
-                                "complex_small", "script_simplex", "script_complex")
-  if (any(!font_test))
-    stop(paste0("Unsupported font types were detected (",
-                paste0(font_face[!font_test], collapse = ", "), ")."))
+  font_test <- font_face %in%
+    c(
+      "simplex",
+      "plain",
+      "duplex",
+      "complex",
+      "triplex",
+      "complex_small",
+      "script_simplex",
+      "script_complex"
+    )
+  if (any(!font_test)) {
+    stop(paste0(
+      "Unsupported font types were detected (",
+      paste0(font_face[!font_test], collapse = ", "),
+      ")."
+    ))
+  }
 
   l <- lengths(list(text, x, y))
-  if (length(unique(l)) != 1)
+  if (length(unique(l)) != 1) {
     stop("text, x and y must have the same length.")
+  }
 
   y <- -y + nrow(image)
-  `_drawTexts`(image, text,
-               x - 1, y,
-               match(rep_len(font_face, l[1]),
-                     c("simplex", "plain", "duplex", "complex", "triplex",
-                       "complex_small", "script_simplex", "script_complex")
-               ) - 1 + rep_len(italic, l[1]) * 16,
-               rep_len(font_scale, l[1]),
-               as.matrix(col2bgr(rep_len(color, l[1]))),
-               rep_len(thickness, l[1]),
-               rep_len(!bl_orig, l[1]))
+  `_drawTexts`(
+    image,
+    text,
+    x - 1,
+    y,
+    match(
+      rep_len(font_face, l[1]),
+      c(
+        "simplex",
+        "plain",
+        "duplex",
+        "complex",
+        "triplex",
+        "complex_small",
+        "script_simplex",
+        "script_complex"
+      )
+    ) -
+      1 +
+      rep_len(italic, l[1]) * 16,
+    rep_len(font_scale, l[1]),
+    as.matrix(col2bgr(rep_len(color, l[1]))),
+    rep_len(thickness, l[1]),
+    rep_len(!bl_orig, l[1])
+  )
 }
 
 
@@ -456,13 +574,33 @@ drawText <- function(image, text, x, y, font_face = "simplex", font_scale = 1,
 #' getTextSize("I'm a balloon")
 #'
 #' @export
-getTextSize <- function(text, font_face = "simplex", font_scale = 1,
-                        italic = FALSE, thickness = 1) {
-  `_getTextSize`(text, match(
-    font_face,
-    c("simplex", "plain", "duplex", "complex", "triplex",
-      "complex_small", "script_simplex", "script_complex")
-  ) - 1 + italic * 16, font_scale, thickness)
+getTextSize <- function(
+  text,
+  font_face = "simplex",
+  font_scale = 1,
+  italic = FALSE,
+  thickness = 1
+) {
+  `_getTextSize`(
+    text,
+    match(
+      font_face,
+      c(
+        "simplex",
+        "plain",
+        "duplex",
+        "complex",
+        "triplex",
+        "complex_small",
+        "script_simplex",
+        "script_complex"
+      )
+    ) -
+      1 +
+      italic * 16,
+    font_scale,
+    thickness
+  )
 }
 
 
@@ -503,20 +641,31 @@ getTextSize <- function(text, font_face = "simplex", font_scale = 1,
 #' drawPolyline(balloon, poly, closed = FALSE, color = "red", thickness = 3)
 #'
 #' @export
-drawPolyline <- function(image, line, closed = FALSE, color = "red", thickness = 1) {
-  if (!isImage(image))
+drawPolyline <- function(
+  image,
+  line,
+  closed = FALSE,
+  color = "red",
+  thickness = 1
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   if (!is.list(line) | is.data.frame(line)) {
     line <- list(line)
   }
 
   line <- lapply(line, function(l) {
-    if (!is.matrix(l))
+    if (!is.matrix(l)) {
       l <- as.matrix(l)
+    }
 
-    if (ncol(l) != 2)
-      stop("line must either be a 2-column matrix or a list of 2-column matrices.")
+    if (ncol(l) != 2) {
+      stop(
+        "line must either be a 2-column matrix or a list of 2-column matrices."
+      )
+    }
 
     l[, 1] <- l[, 1] - 1
     l[, 2] <- -l[, 2] + nrow(image)
@@ -557,19 +706,24 @@ drawPolyline <- function(image, line, closed = FALSE, color = "red", thickness =
 #'
 #' @export
 fillPoly <- function(image, polygon, color = "white") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   if (!is.list(polygon) | is.data.frame(polygon)) {
     polygon <- list(polygon)
   }
 
   polygon <- lapply(polygon, function(l) {
-    if (!is.matrix(l))
+    if (!is.matrix(l)) {
       l <- as.matrix(l)
+    }
 
-    if (ncol(l) != 2)
-      stop("line must either be a 2-column matrix or a list of 2-column matrices.")
+    if (ncol(l) != 2) {
+      stop(
+        "line must either be a 2-column matrix or a list of 2-column matrices."
+      )
+    }
 
     l[, 1] <- l[, 1] - 1
     l[, 2] <- -l[, 2] + nrow(image)
@@ -613,14 +767,17 @@ fillPoly <- function(image, polygon, color = "white") {
 #'
 #' @export
 fillConvexPoly <- function(image, polygon, color = "white") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
-  if (!is.matrix(polygon))
+  if (!is.matrix(polygon)) {
     polygon <- as.matrix(polygon)
+  }
 
-  if (ncol(polygon) != 2)
+  if (ncol(polygon) != 2) {
     stop("polygon must be a 2-column matrix.")
+  }
 
   polygon[, 1] <- polygon[, 1] - 1
   polygon[, 2] <- -polygon[, 2] + nrow(image)
@@ -689,7 +846,14 @@ fillConvexPoly <- function(image, polygon, color = "white") {
 #' balloon_inpait <- inpaint(balloon, mask)
 #'
 #' @export
-inpaint <- function(image, mask, radius = 5, method = "NS", target = "new", in_place = NULL) {
+inpaint <- function(
+  image,
+  mask,
+  radius = 5,
+  method = "NS",
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -700,17 +864,24 @@ inpaint <- function(image, mask, radius = 5, method = "NS", target = "new", in_p
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
-  if (!isImage(mask))
+  if (!isImage(mask)) {
     stop("mask is not an 'Image' object.")
+  }
 
-  if (bitdepth(mask) != "8U")
+  if (bitdepth(mask) != "8U") {
     stop("mask is not an 8-bit single-channel (8U).")
+  }
 
-  meth <- switch(method, "NS" = 0, "Telea" = 1,
-                 stop("This is not a valid method."))
+  meth <- switch(
+    method,
+    "NS" = 0,
+    "Telea" = 1,
+    stop("This is not a valid method.")
+  )
 
   if (isImage(target)) {
     `_inpaint`(image, mask, radius, meth, target)
@@ -779,19 +950,22 @@ setTo <- function(image, mask, color = "red", target = "new", in_place = NULL) {
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   if (missing(mask)) {
     mask <- ones(nrow(image), ncol(image), 1)
     mask %i*% 255
   }
 
-  if (!isImage(mask))
+  if (!isImage(mask)) {
     stop("mask is not an 'Image' object.")
+  }
 
-  if (mask$depth() != "8U" | mask$nchan() != 1)
+  if (mask$depth() != "8U" | mask$nchan() != 1) {
     stop("mask is not an 8U single-channel 'Image' object")
+  }
 
   if (target == "self") {
     `_setTo`(image, mask, col2bgr(color))

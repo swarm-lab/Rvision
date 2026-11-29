@@ -32,8 +32,6 @@
 #'
 #' @seealso \code{\link{video}}, \code{\link{queue}}
 
-
-
 #' @title Create an Object of Class \code{Video}
 #'
 #' @description Function for creating \code{\link{Video}} objects from video
@@ -106,7 +104,8 @@ video <- function(filename, api = "ANY") {
 #'
 #' @export
 isVideo <- function(object) {
-  inherits(object, "Rcpp_Video") & tryCatch(object$isOpened(), error = function(e) FALSE)
+  inherits(object, "Rcpp_Video") &
+    tryCatch(object$isOpened(), error = function(e) FALSE)
 }
 
 
@@ -172,8 +171,9 @@ ncol.Rcpp_Video <- function(x) {
 #' @export
 #' @rdname video_dimensions
 nframes.Rcpp_Video <- function(x) {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   x$nframes()
 }
@@ -182,8 +182,9 @@ nframes.Rcpp_Video <- function(x) {
 #' @export
 #' @rdname frame
 frame.Rcpp_Video <- function(x) {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   x$frame()
 }
@@ -200,8 +201,9 @@ frame.Rcpp_Video <- function(x) {
 #' @export
 #' @rdname fps
 fps.Rcpp_Video <- function(x) {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   x$fps()
 }
@@ -210,8 +212,9 @@ fps.Rcpp_Video <- function(x) {
 #' @export
 #' @rdname codec
 codec.Rcpp_Video <- function(x) {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   x$codec()
 }
@@ -220,8 +223,9 @@ codec.Rcpp_Video <- function(x) {
 #' @export
 #' @rdname release
 release.Rcpp_Video <- function(x) {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   x$release()
 
@@ -238,8 +242,9 @@ release.Rcpp_Video <- function(x) {
 #' @export
 #' @rdname readFrame
 readFrame.Rcpp_Video <- function(x, pos, target = "new") {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   if (isImage(target)) {
     x$readFrame(pos, target)
@@ -256,8 +261,9 @@ readFrame.Rcpp_Video <- function(x, pos, target = "new") {
 #' @export
 #' @rdname readNext
 readNext.Rcpp_Video <- function(x, target = "new") {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   if (isImage(target)) {
     x$readNext(target)
@@ -274,19 +280,26 @@ readNext.Rcpp_Video <- function(x, target = "new") {
 #' @rdname setProp
 #' @export
 setProp.Rcpp_Video <- function(x, property, value) {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
-  tryCatch({x$set(property, value); TRUE}, finally = FALSE)
+  tryCatch(
+    {
+      x$set(property, value)
+      TRUE
+    },
+    finally = FALSE
+  )
 }
 
 
 #' @export
 #' @rdname setProp
 getProp.Rcpp_Video <- function(x, property) {
-  if (!isVideo(x))
+  if (!isVideo(x)) {
     stop("This is not a Video object.")
+  }
 
   x$get(property)
 }
-

@@ -18,7 +18,8 @@
 #' @seealso \code{\link{Video}}
 #'
 #' @export
-setClass("VideoStack",
+setClass(
+  "VideoStack",
   contains = "list",
   slots = c(nframes = "numeric"),
   prototype = structure(
@@ -98,14 +99,23 @@ videoStack <- function(..., api = "ANY") {
   # if (length(unique(lapply(stack, fps))) > 1)
   #   stop("All videos should have the same frame rate.")
 
-  if (length(unique(lapply(stack, nrow))) > 1)
+  if (length(unique(lapply(stack, nrow))) > 1) {
     stop("All videos should have the dimensions.")
+  }
 
-  if (length(unique(lapply(stack, col))) > 1)
+  if (length(unique(lapply(stack, col))) > 1) {
     stop("All videos should have the dimensions.")
+  }
 
-  new("VideoStack", stack,
-      nframes = if (length(stack) > 0) sapply(stack, function(x) x$nframes()) else 0)
+  new(
+    "VideoStack",
+    stack,
+    nframes = if (length(stack) > 0) {
+      sapply(stack, function(x) x$nframes())
+    } else {
+      0
+    }
+  )
 }
 
 
@@ -150,14 +160,17 @@ videoStack <- function(..., api = "ANY") {
 #' @method [[<- VideoStack
 #' @export
 `[[<-.VideoStack` <- function(x, i, value) {
-  if (!isVideo(value) & !is.null(value))
+  if (!isVideo(value) & !is.null(value)) {
     stop("This is not a Video or a null object.")
+  }
 
-  if (missing(i))
+  if (missing(i)) {
     stop("[[ ]] with missing subscript.")
+  }
 
-  if (any(i > (length(x) + 1)))
+  if (any(i > (length(x) + 1))) {
     stop("Subscript out of bound.")
+  }
 
   if (length(x@.Data) > 0) {
     pos <- frame(x) - 1
@@ -170,11 +183,13 @@ videoStack <- function(..., api = "ANY") {
   # if (length(unique(lapply(x, fps))) > 1)
   #   stop("All videos should have the same frame rate.")
 
-  if (length(unique(lapply(x, nrow))) > 1)
+  if (length(unique(lapply(x, nrow))) > 1) {
     stop("All videos should have the dimensions.")
+  }
 
-  if (length(unique(lapply(x, col))) > 1)
+  if (length(unique(lapply(x, col))) > 1) {
     stop("All videos should have the dimensions.")
+  }
 
   nf <- sapply(x, function(x) x$nframes())
 
@@ -208,8 +223,9 @@ videoStack <- function(..., api = "ANY") {
 #' @method [<- VideoStack
 #' @export
 `[<-.VideoStack` <- function(x, i, value) {
-  if (!all(sapply(c(vid, vid), isVideo)) & !is.null(value))
+  if (!all(sapply(c(vid, vid), isVideo)) & !is.null(value)) {
     stop("This is not a Video or a null object.")
+  }
 
   value <- c(value)
 
@@ -224,11 +240,13 @@ videoStack <- function(..., api = "ANY") {
   } else if (is.null(value)) {
     x@.Data[i] <- value
   } else {
-    if (is.logical(i))
+    if (is.logical(i)) {
       i <- which(i)
+    }
 
-    if (any(i > (length(x) + 1)))
+    if (any(i > (length(x) + 1))) {
       stop("Subscript out of bound.")
+    }
 
     for (j in 1:length(i)) {
       x@.Data[[i[j]]] <- value[[((j - 1) %% length(value)) + 1]]
@@ -238,11 +256,13 @@ videoStack <- function(..., api = "ANY") {
   # if (length(unique(lapply(x, fps))) > 1)
   #   stop("All videos should have the same frame rate.")
 
-  if (length(unique(lapply(x, nrow))) > 1)
+  if (length(unique(lapply(x, nrow))) > 1) {
     stop("All videos should have the dimensions.")
+  }
 
-  if (length(unique(lapply(x, col))) > 1)
+  if (length(unique(lapply(x, col))) > 1) {
     stop("All videos should have the dimensions.")
+  }
 
   nf <- sapply(x, function(x) x$nframes())
 
@@ -395,8 +415,9 @@ codec.VideoStack <- function(x) {
 #' @export
 #' @rdname release
 release.VideoStack <- function(x) {
-  if (!isVideoStack(x))
+  if (!isVideoStack(x)) {
     stop("This is not a VideoStack object.")
+  }
 
   lapply(x, function(x) x$release())
 
@@ -413,11 +434,13 @@ release.VideoStack <- function(x) {
 #' @export
 #' @rdname readFrame
 readFrame.VideoStack <- function(x, pos, target = "new") {
-  if (!isVideoStack(x))
+  if (!isVideoStack(x)) {
     stop("This is not a VideoStack object.")
+  }
 
-  if (pos > sum(x@nframes))
+  if (pos > sum(x@nframes)) {
     stop("No more frames available.")
+  }
 
   test <- which(pos <= cumsum(x@nframes))
   vid <- test[1]
@@ -442,14 +465,16 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
 #' @export
 #' @rdname readNext
 readNext.VideoStack <- function(x, target = "new") {
-  if (!isVideoStack(x))
+  if (!isVideoStack(x)) {
     stop("This is not a VideoStack object.")
+  }
 
   pos <- sapply(x, function(x) x$frame())
   test <- which(pos <= x@nframes)
 
-  if (length(test) == 0)
+  if (length(test) == 0) {
     stop("No more frames available.")
+  }
 
   vid <- test[1]
   after <- which(1:length(x) > vid)

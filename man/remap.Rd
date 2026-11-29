@@ -18,12 +18,12 @@ remap(
 \item{image}{An \code{\link{Image}} object.}
 
 \item{map1, map2}{\code{\link{Image}} objects representing a joint
-undistortion and rectification transformation as computed by 
+undistortion and rectification transformation as computed by
 \code{\link{initUndistortRectifyMap}}.}
 
 \item{interpolation}{A character string representing the type of interpolation
 to use during transformation (default: "linear"). See notes for all accepted
-interpolation methods. It can be any of the following: 
+interpolation methods. It can be any of the following:
 \describe{
  \item{"nearest": }{nearest neighbor interpolation.}
  \item{"linear": }{bilinear interpolation.}
@@ -55,12 +55,12 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. Note that \code{target} must have the same 
-  dimensions, bit depth and number of channels as \code{image} but that it 
+  content of \code{target}. Note that \code{target} must have the same
+  dimensions, bit depth and number of channels as \code{image} but that it
   cannot be \code{image} itself or an error will be thrown.}
 }}
 }
 \description{
-\code{remap} transforms the source image using the specified 
+\code{remap} transforms the source image using the specified
  maps and interpolation methods.
 }

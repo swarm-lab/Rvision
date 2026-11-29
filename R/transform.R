@@ -44,8 +44,16 @@
 #' findHomography(src, dst, c(10, 10))
 #'
 #' @export
-findHomography <- function(from, to, from_dim, to_dim = from_dim, method = "RANSAC",
-                           ransac_reproj_th = 3, max_it = 2000, conf = 0.95) {
+findHomography <- function(
+  from,
+  to,
+  from_dim,
+  to_dim = from_dim,
+  method = "RANSAC",
+  ransac_reproj_th = 3,
+  max_it = 2000,
+  conf = 0.95
+) {
   if (!all(dim(from) == dim(to))) {
     stop("'from' and 'to' must have the same dimensions.")
   }
@@ -63,16 +71,22 @@ findHomography <- function(from, to, from_dim, to_dim = from_dim, method = "RANS
   dim(to) <- c(nrow(to), 1, 2)
 
   `_findHomography`(
-    from, to,
-    switch(method,
+    from,
+    to,
+    switch(
+      method,
       "LS" = 0,
       "RANSAC" = 4,
       "LMEDS" = 8,
       "RHO" = 16,
-      stop("This is not a valid method. 'homography_method'
-                                  must be one of 'LS', 'RANSAC', 'LMEDS', or 'RHO'.")
+      stop(
+        "This is not a valid method. 'homography_method'
+                                  must be one of 'LS', 'RANSAC', 'LMEDS', or 'RHO'."
+      )
     ),
-    ransac_reproj_th, max_it, conf
+    ransac_reproj_th,
+    max_it,
+    conf
   )
 }
 
@@ -190,8 +204,16 @@ computeECC <- function(template, image, mask = NULL) {
 #' findTransformECC(balloon1, balloon2)
 #'
 #' @export
-findTransformECC <- function(template, image, warp_matrix = NULL, warp_mode = "affine",
-                             max_it = 200, epsilon = 1e-3, mask = NULL, filt_size = 0) {
+findTransformECC <- function(
+  template,
+  image,
+  warp_matrix = NULL,
+  warp_mode = "affine",
+  max_it = 200,
+  epsilon = 1e-3,
+  mask = NULL,
+  filt_size = 0
+) {
   if (!isImage(template)) {
     stop("'template' is not an Image object.")
   }
@@ -231,15 +253,23 @@ findTransformECC <- function(template, image, warp_matrix = NULL, warp_mode = "a
   }
 
   `_findTransformECC`(
-    template, image, warp_matrix,
-    switch(warp_mode,
+    template,
+    image,
+    warp_matrix,
+    switch(
+      warp_mode,
       "translation" = 0,
       "euclidean" = 1,
       "affine" = 2,
       "homography" = 3,
-      stop("This is not a valid transformation. 'warp_mode' must be one of 'translation', 'euclidean', 'affine', or 'homography'.")
+      stop(
+        "This is not a valid transformation. 'warp_mode' must be one of 'translation', 'euclidean', 'affine', or 'homography'."
+      )
     ),
-    max_it, epsilon, mask, filt_size
+    max_it,
+    epsilon,
+    mask,
+    filt_size
   )
 }
 
@@ -295,9 +325,15 @@ findTransformECC <- function(template, image, warp_matrix = NULL, warp_mode = "a
 #' findTransformORB(balloon1, balloon2)
 #'
 #' @export
-findTransformORB <- function(template, image, warp_mode = "affine", max_features = 500,
-                             descriptor_matcher = "BruteForce-Hamming",
-                             match_frac = 0.15, homography_method = "RANSAC") {
+findTransformORB <- function(
+  template,
+  image,
+  warp_mode = "affine",
+  max_features = 500,
+  descriptor_matcher = "BruteForce-Hamming",
+  match_frac = 0.15,
+  homography_method = "RANSAC"
+) {
   if (!isImage(template)) {
     stop("'template' is not an Image object.")
   }
@@ -311,32 +347,48 @@ findTransformORB <- function(template, image, warp_mode = "affine", max_features
   }
 
   if (warp_mode == "affine" & !(homography_method %in% c("RANSAC", "LSMEDS"))) {
-    stop("When warp_mode='affine', homography_method can only be one of 'RANSAC' or 'LSMEDS'.")
+    stop(
+      "When warp_mode='affine', homography_method can only be one of 'RANSAC' or 'LSMEDS'."
+    )
   }
 
-  if (!(descriptor_matcher %in% c(
-    "BruteForce", "BruteForce-L1", "BruteForce-Hamming",
-    "BruteForce-Hamming(2)", "FlannBased"
-  ))) {
+  if (
+    !(descriptor_matcher %in%
+      c(
+        "BruteForce",
+        "BruteForce-L1",
+        "BruteForce-Hamming",
+        "BruteForce-Hamming(2)",
+        "FlannBased"
+      ))
+  ) {
     stop("Invalid descriptor matcher.")
   }
 
-
   `_findTransformORB`(
-    template, image,
-    switch(warp_mode,
+    template,
+    image,
+    switch(
+      warp_mode,
       "affine" = 2,
       "homography" = 3,
-      stop("This is not a valid transformation. 'warp_mode' must be one of 'affine' or 'homography'.")
+      stop(
+        "This is not a valid transformation. 'warp_mode' must be one of 'affine' or 'homography'."
+      )
     ),
-    max_features, descriptor_matcher,
-    match_frac, switch(homography_method,
+    max_features,
+    descriptor_matcher,
+    match_frac,
+    switch(
+      homography_method,
       "LS" = 0,
       "RANSAC" = 4,
       "LMEDS" = 8,
       "RHO" = 16,
-      stop("This is not a valid method. 'homography_method'
-                                  must be one of 'LS', 'RANSAC', 'LMEDS', or 'RHO'.")
+      stop(
+        "This is not a valid method. 'homography_method'
+                                  must be one of 'LS', 'RANSAC', 'LMEDS', or 'RHO'."
+      )
     )
   )
 }
@@ -349,9 +401,9 @@ findTransformORB <- function(template, image, warp_mode = "affine", max_features
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param center A 2-elements vector indicating the location (row, column) of
-#'  the center of the rotation in the source image. It defaults to the center of
-#'  the image.
+#' @param center A 2-elements vector indicating the location (x, y) of the
+#'  center of the rotation in the source image, where x is the column and y is
+#'  the row. It defaults to the center of the image.
 #'
 #' @param angle A numeric value indicating the rotation angle in degrees
 #'  (default: 90).
@@ -371,7 +423,13 @@ findTransformORB <- function(template, image, warp_mode = "affine", max_features
 #' img_rotated <- rotateScale(img, c(50, 50), 45, 1)
 #'
 #' @export
-rotateScale <- function(image, center = (dim(image)[2:1] - 1) / 2, angle = 90, scale = 1, ...) {
+rotateScale <- function(
+  image,
+  center = (dim(image)[2:1] + 1) / 2,
+  angle = 90,
+  scale = 1,
+  ...
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -432,12 +490,15 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  code <- switch(rotation,
+  code <- switch(
+    rotation,
     "CLOCKWISE" = 0,
     "COUNTER" = 2,
     "180" = 1,
-    stop("This is not a valid rotation. 'rotation' must be one of
-                      'CLOCKWISE', 'COUNTER', or '180'.")
+    stop(
+      "This is not a valid rotation. 'rotation' must be one of
+                      'CLOCKWISE', 'COUNTER', or '180'."
+    )
   )
 
   if (isImage(target)) {
@@ -452,9 +513,21 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
     `_rotate`(image, code, target)
   } else if (target == "new") {
     if (code %in% c(0, 2)) {
-      out <- zeros(image$ncol(), image$nrow(), image$nchan(), image$depth(), image$space)
+      out <- zeros(
+        image$ncol(),
+        image$nrow(),
+        image$nchan(),
+        image$depth(),
+        image$space
+      )
     } else {
-      out <- zeros(image$nrow(), image$ncol(), image$nchan(), image$depth(), image$space)
+      out <- zeros(
+        image$nrow(),
+        image$ncol(),
+        image$nchan(),
+        image$depth(),
+        image$space
+      )
     }
 
     `_rotate`(image, code, out)
@@ -549,9 +622,16 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #' balloon2_transformed <- warpAffine(balloon2, ecc)
 #'
 #' @export
-warpAffine <- function(image, warp_matrix, interp_mode = "linear", inverse_map = TRUE,
-                       border_type = "constant", border_color = "black",
-                       target = "new", output_size = dim(image)[1:2]) {
+warpAffine <- function(
+  image,
+  warp_matrix,
+  interp_mode = "linear",
+  inverse_map = TRUE,
+  border_type = "constant",
+  border_color = "black",
+  target = "new",
+  output_size = dim(image)[1:2]
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -564,13 +644,29 @@ warpAffine <- function(image, warp_matrix, interp_mode = "linear", inverse_map =
     stop("'output_size' should be a numeric vector of length 2.")
   }
 
-  interp_modes <- c("nearest", "linear", "cubic", "area", "lanczos4", "linear_exact", "nearest_exact", "fill_outliers")
+  interp_modes <- c(
+    "nearest",
+    "linear",
+    "cubic",
+    "area",
+    "lanczos4",
+    "linear_exact",
+    "nearest_exact",
+    "fill_outliers"
+  )
   interp_vals <- c(0:6, 8)
   if (!all(interp_mode %in% interp_modes)) {
     stop("This is not a valid combination of interpolation modes.")
   }
 
-  border_types <- c("constant", "replicate", "reflect", "wrap", "reflect_101", "transparent")
+  border_types <- c(
+    "constant",
+    "replicate",
+    "reflect",
+    "wrap",
+    "reflect_101",
+    "transparent"
+  )
   border_vals <- 0:5
   if (!(border_type %in% border_types)) {
     stop("This is not a valid border type.")
@@ -582,20 +678,36 @@ warpAffine <- function(image, warp_matrix, interp_mode = "linear", inverse_map =
 
   if (isImage(target)) {
     `_warpAffine`(
-      image, warp_matrix, interp_vals[interp_modes == interp_mode] + inverse_map * 16,
-      border_vals[border_type == border_types], col2bgr(border_color), target
+      image,
+      warp_matrix,
+      interp_vals[interp_modes == interp_mode] + inverse_map * 16,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
+      target
     )
   } else if (target == "self") {
     `_warpAffine`(
-      image, warp_matrix, interp_vals[interp_modes == interp_mode] + inverse_map * 16,
-      border_vals[border_type == border_types], col2bgr(border_color),
+      image,
+      warp_matrix,
+      interp_vals[interp_modes == interp_mode] + inverse_map * 16,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
       image
     )
   } else if (target == "new") {
-    out <- zeros(output_size[1], output_size[2], image$nchan(), image$depth(), image$space)
+    out <- zeros(
+      output_size[1],
+      output_size[2],
+      image$nchan(),
+      image$depth(),
+      image$space
+    )
     `_warpAffine`(
-      image, warp_matrix, interp_vals[interp_modes == interp_mode] + inverse_map * 16,
-      border_vals[border_type == border_types], col2bgr(border_color),
+      image,
+      warp_matrix,
+      interp_vals[interp_modes == interp_mode] + inverse_map * 16,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
       out
     )
     out
@@ -783,9 +895,16 @@ getAffineTransform <- function(from, to, from_dim, to_dim = from_dim) {
 #' balloon2_transformed <- warpPerspective(balloon2, ecc)
 #'
 #' @export
-warpPerspective <- function(image, warp_matrix, interp_mode = "linear", inverse_map = TRUE,
-                            border_type = "constant", border_color = "black",
-                            target = "new", output_size = dim(image)[1:2]) {
+warpPerspective <- function(
+  image,
+  warp_matrix,
+  interp_mode = "linear",
+  inverse_map = TRUE,
+  border_type = "constant",
+  border_color = "black",
+  target = "new",
+  output_size = dim(image)[1:2]
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -794,13 +913,29 @@ warpPerspective <- function(image, warp_matrix, interp_mode = "linear", inverse_
     stop("'warp_matrix' should have exactly 3 rows and 3 columns.")
   }
 
-  interp_modes <- c("nearest", "linear", "cubic", "area", "lanczos4", "linear_exact", "nearest_exact", "fill_outliers")
+  interp_modes <- c(
+    "nearest",
+    "linear",
+    "cubic",
+    "area",
+    "lanczos4",
+    "linear_exact",
+    "nearest_exact",
+    "fill_outliers"
+  )
   interp_vals <- c(0:6, 8)
   if (!all(interp_mode %in% interp_modes)) {
     stop("This is not a valid combination of interpolation modes.")
   }
 
-  border_types <- c("constant", "replicate", "reflect", "wrap", "reflect_101", "transparent")
+  border_types <- c(
+    "constant",
+    "replicate",
+    "reflect",
+    "wrap",
+    "reflect_101",
+    "transparent"
+  )
   border_vals <- 0:5
   if (!(border_type %in% border_types)) {
     stop("This is not a valid border type.")
@@ -812,19 +947,37 @@ warpPerspective <- function(image, warp_matrix, interp_mode = "linear", inverse_
 
   if (isImage(target)) {
     `_warpPerspective`(
-      image, warp_matrix, interp_vals[interp_modes == interp_mode] + inverse_map * 16,
-      border_vals[border_type == border_types], col2bgr(border_color), target
+      image,
+      warp_matrix,
+      interp_vals[interp_modes == interp_mode] + inverse_map * 16,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
+      target
     )
   } else if (target == "self") {
     `_warpPerspective`(
-      image, warp_matrix, interp_vals[interp_modes == interp_mode] + inverse_map * 16,
-      border_vals[border_type == border_types], col2bgr(border_color), image
+      image,
+      warp_matrix,
+      interp_vals[interp_modes == interp_mode] + inverse_map * 16,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
+      image
     )
   } else if (target == "new") {
-    out <- zeros(output_size[1], output_size[2], image$nchan(), image$depth(), image$space)
+    out <- zeros(
+      output_size[1],
+      output_size[2],
+      image$nchan(),
+      image$depth(),
+      image$space
+    )
     `_warpPerspective`(
-      image, warp_matrix, interp_vals[interp_modes == interp_mode] + inverse_map * 16,
-      border_vals[border_type == border_types], col2bgr(border_color), out
+      image,
+      warp_matrix,
+      interp_vals[interp_modes == interp_mode] + inverse_map * 16,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
+      out
     )
     out
   } else {
@@ -833,15 +986,26 @@ warpPerspective <- function(image, warp_matrix, interp_mode = "linear", inverse_
 }
 
 
-#' @title Linear-Polar Transformation
+#' @title Polar Transformation
 #'
-#' @description \code{linearPolar} remaps an image to polar coordinates space.
+#' @description \code{warpPolar} remaps an image to polar or semilog-polar
+#'  coordinates space.
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param center description
+#' @param center A numeric vector of length 2 giving the x (column) and y (row)
+#'  coordinates of the center of the transformation. The default is the center
+#'  of the image.
 #'
-#' @param max_radius description
+#' @param max_radius A number. The radius of the bounding circle to transform.
+#'
+#' @param mode A character string indicating the type of polar mapping. It can
+#'  be
+#'  any of the following:
+#'  \describe{
+#'   \item{"linear" (the default):}{linear polar mapping.}
+#'   \item{"log":}{semilog-polar mapping.}
+#'  }
 #'
 #' @param interp_mode A character string indicating the interpolation method to
 #'  be used. It can be
@@ -862,20 +1026,22 @@ warpPerspective <- function(image, warp_matrix, interp_mode = "linear", inverse_
 #'    of them correspond to outliers in the source image, they are set to zero.}
 #'  }
 #'
-#' @param inverse_map A logical. TRUE if \code{image} is a semilog-polar 
-#'  transformed image and you want to inverse that transformation. If FALSE, 
-#'  then the image will be semilog-polar transformed (the default). 
+#' @param inverse_map A logical. TRUE if \code{image} is a polar or semilog-polar
+#'  transformed image and you want to inverse that transformation. If FALSE,
+#'  then the image will be transformed (the default).
 #'
-#' @param target The location where the results should be stored. It can take 3
+#' @param target The location where the results should be stored. It can take 2
 #'  values:
 #'  \describe{
 #'   \item{"new":}{a new \code{\link{Image}} object is created and the results
-#'    are stored inside (the default).}
+#'    are stored inside (the default). It has the same dimensions as
+#'    \code{image}.}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
 #'    \code{target} must have the same bit depth and number of channels as
-#'    \code{image} but can have different dimensions.}
+#'    \code{image} but can have different dimensions. The dimensions of
+#'    \code{target} set the size of the transformed image.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -884,22 +1050,41 @@ warpPerspective <- function(image, warp_matrix, interp_mode = "linear", inverse_
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
-#' @seealso \code{\link{linearPolar}}
-#'
 #' @examples
-#' file <- system.file("sample_img/dots.png", package = "Rvision")
-#' balloon <- changeColorSpace(image(file), "GRAY")
+#' file <- system.file("sample_img/dots.jpg", package = "Rvision")
+#' dots <- changeColorSpace(image(file), "GRAY")
+#' dots_polar <- warpPolar(dots)
+#' dots_log_polar <- warpPolar(dots, mode = "log")
 #'
 #' @export
-linearPolar <- function(
-    image, center = dim(image)[1:2] / 2, max_radius = min(dim(image)[1:2]) / 2,
-    interp_mode = "linear", inverse_map = FALSE,
-    target = "new") {
+warpPolar <- function(
+  image,
+  center = (dim(image)[2:1] + 1) / 2,
+  max_radius = min(dim(image)[1:2]) / 2,
+  mode = "linear",
+  interp_mode = "linear",
+  inverse_map = FALSE,
+  target = "new"
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
 
-  interp_modes <- c("nearest", "linear", "cubic", "area", "lanczos4", "linear_exact", "nearest_exact", "fill_outliers")
+  modes <- c("linear", "log")
+  if (!(is.character(mode) && length(mode) == 1 && mode %in% modes)) {
+    stop("mode must be 'linear' or 'log'.")
+  }
+
+  interp_modes <- c(
+    "nearest",
+    "linear",
+    "cubic",
+    "area",
+    "lanczos4",
+    "linear_exact",
+    "nearest_exact",
+    "fill_outliers"
+  )
   interp_vals <- c(0:6, 8)
   if (!all(interp_mode %in% interp_modes)) {
     stop("This is not a valid combination of interpolation modes.")
@@ -909,108 +1094,21 @@ linearPolar <- function(
     stop("inverse_map must be a logical.")
   }
 
-  if (isImage(target)) {
-    `_linearPolar`(
-      image, center, max_radius, interp_vals[interp_modes == interp_mode] + inverse_map * 16, target
-    )
-  } else if (target == "new") {
-    out <- zeros(image$nrow(), image$ncol(), image$nchan(), image$depth(), image$space)
-    `_linearPolar`(
-      image, center, max_radius, interp_vals[interp_modes == interp_mode] + inverse_map * 16, out
-    )
-    out
-  } else {
-    stop("Invalid target.")
-  }
-}
-
-
-#' @title Semilog-Polar Transformation
-#'
-#' @description \code{logPolar} remaps an image to semilog-polar coordinates
-#'  space.
-#'
-#' @param image An \code{\link{Image}} object.
-#'
-#' @param center description
-#'
-#' @param max_radius description
-#'
-#' @param interp_mode A character string indicating the interpolation method to
-#'  be used. It can be
-#'  any of the following:
-#'  \describe{
-#'   \item{"nearest":}{nearest neighbor interpolation.}
-#'   \item{"linear" (the default):}{bilinear interpolation.}
-#'   \item{"cubic":}{bicubic interpolation.}
-#'   \item{"area":}{resampling using pixel area relation. It may be a preferred
-#'    method for image decimation, as it gives moiré-free results, but when the
-#'    image is zoomed, it is similar to the nearest neighbor method.}
-#'   \item{"lanczos4":}{Lanczos interpolation over 8x8 neighborhood.}
-#'   \item{"linear_exact":}{bit exact bilinear interpolation.}
-#'   \item{"nearest_exact":}{Bit exact nearest neighbor interpolation. This will
-#'    produce same results as the nearest neighbor method in PIL, scikit-image
-#'    or Matlab.}
-#'   \item{"fill_outliers":}{fills all of the destination image pixels. If some
-#'    of them correspond to outliers in the source image, they are set to zero.}
-#'  }
-#'
-#' @param inverse_map A logical. TRUE if \code{image} is a semilog-polar 
-#'  transformed image and you want to inverse that transformation. If FALSE, 
-#'  then the image will be semilog-polar transformed (the default). 
-#'
-#' @param target The location where the results should be stored. It can take 3
-#'  values:
-#'  \describe{
-#'   \item{"new":}{a new \code{\link{Image}} object is created and the results
-#'    are stored inside (the default).}
-#'   \item{An \code{\link{Image}} object:}{the results are stored in another
-#'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    \code{target} must have the same bit depth and number of channels as
-#'    \code{image} but can have different dimensions.}
-#'  }
-#'
-#' @return If \code{target="new"}, the function returns an \code{\link{Image}}
-#'  object. If \code{target} is an \code{\link{Image}} object, the function
-#'  returns nothing and modifies that \code{\link{Image}} object in place.
-#'
-#' @author Simon Garnier, \email{garnier@@njit.edu}
-#'
-#' @seealso \code{\link{linearPolar}}
-#'
-#' @examples
-#' file <- system.file("sample_img/dots.png", package = "Rvision")
-#' balloon <- changeColorSpace(image(file), "GRAY")
-#'
-#' @export
-logPolar <- function(
-    image, center = dim(image)[1:2] / 2, max_radius = min(dim(image)[1:2]) / 2,
-    interp_mode = "linear", inverse_map = FALSE,
-    target = "new") {
-  if (!isImage(image)) {
-    stop("'image' is not an Image object.")
-  }
-
-  interp_modes <- c("nearest", "linear", "cubic", "area", "lanczos4", "linear_exact", "nearest_exact", "fill_outliers")
-  interp_vals <- c(0:6, 8)
-  if (!all(interp_mode %in% interp_modes)) {
-    stop("This is not a valid combination of interpolation modes.")
-  }
-
-  if (!is.logical(inverse_map)) {
-    stop("inverse_map must be a logical.")
-  }
+  flags <- interp_vals[interp_modes == interp_mode] +
+    inverse_map * 16 +
+    (mode == "log") * 256
 
   if (isImage(target)) {
-    `_logPolar`(
-      image, center, max_radius, interp_vals[interp_modes == interp_mode] + inverse_map * 16, target
-    )
+    `_warpPolar`(image, center, max_radius, flags, target)
   } else if (target == "new") {
-    out <- zeros(image$nrow(), image$ncol(), image$nchan(), image$depth(), image$space)
-    `_logPolar`(
-      image, center, max_radius, interp_vals[interp_modes == interp_mode] + inverse_map * 16, out
+    out <- zeros(
+      image$nrow(),
+      image$ncol(),
+      image$nchan(),
+      image$depth(),
+      image$space
     )
+    `_warpPolar`(image, center, max_radius, flags, out)
     out
   } else {
     stop("Invalid target.")
@@ -1077,8 +1175,12 @@ logPolar <- function(
 #' dst <- distanceTransform(bin)
 #'
 #' @export
-distanceTransform <- function(image, distance_type = "L1", mask_size = 3,
-                              target = "new") {
+distanceTransform <- function(
+  image,
+  distance_type = "L1",
+  mask_size = 3,
+  target = "new"
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -1092,10 +1194,13 @@ distanceTransform <- function(image, distance_type = "L1", mask_size = 3,
   }
 
   if (!(mask_size %in% c(0, 3, 5))) {
-    stop("This is not a valid mask size. 'mask_size' must be one of 0, 3, or 5.")
+    stop(
+      "This is not a valid mask size. 'mask_size' must be one of 0, 3, or 5."
+    )
   }
 
-  dt <- switch(distance_type,
+  dt <- switch(
+    distance_type,
     "L1" = 1,
     "L2" = 2,
     "C" = 3,
@@ -1103,7 +1208,9 @@ distanceTransform <- function(image, distance_type = "L1", mask_size = 3,
     "FAIR" = 5,
     "WELSCH" = 6,
     "HUBER" = 7,
-    stop("This is not a valid distance type. 'distance_type' must be one of 'L1', 'L2', 'C', 'L12', 'FAIR', 'WELSCH', or 'HUBER'.")
+    stop(
+      "This is not a valid distance type. 'distance_type' must be one of 'L1', 'L2', 'C', 'L12', 'FAIR', 'WELSCH', or 'HUBER'."
+    )
   )
 
   if (isImage(target)) {
@@ -1194,8 +1301,14 @@ distanceTransform <- function(image, distance_type = "L1", mask_size = 3,
 #' floodFill(dots, color = "green")
 #'
 #' @export
-floodFill <- function(image, seed = c(1, 1), color = "white", lo_diff = 0,
-                      up_diff = 0, connectivity = 4) {
+floodFill <- function(
+  image,
+  seed = c(1, 1),
+  color = "white",
+  lo_diff = 0,
+  up_diff = 0,
+  connectivity = 4
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -1209,7 +1322,9 @@ floodFill <- function(image, seed = c(1, 1), color = "white", lo_diff = 0,
   }
 
   `_floodFill`(
-    image, c(seed[1] - 1, -seed[2] + nrow(image)), col2bgr(color, alpha = TRUE),
+    image,
+    c(seed[1] - 1, -seed[2] + nrow(image)),
+    col2bgr(color, alpha = TRUE),
     rep(lo_diff, length.out = image$nchan()),
     rep(up_diff, length.out = image$nchan()),
     connectivity
@@ -1282,7 +1397,9 @@ LUT <- function(image, lut, target = "new") {
     }
 
     if (ncol(lut) != image$nchan()) {
-      stop("'lut' should have the same number of columns as the number of channels in 'image'.")
+      stop(
+        "'lut' should have the same number of columns as the number of channels in 'image'."
+      )
     }
 
     im_lut <- image(array(lut, dim = c(1, 256, image$nchan())))
@@ -1364,12 +1481,25 @@ histmatch <- function(image, reference, target = "new") {
     stop("'image' and 'reference' must have the same bit depth.")
   }
 
-  cdf_target <- apply(imhist(reference)[, 1:reference$nchan() + 1, drop = FALSE], 2, cumsum)[1:256, ]
-  cdf_image <- apply(imhist(image)[, 1:image$nchan() + 1, drop = FALSE], 2, cumsum)[1:256, ]
+  cdf_target <- apply(
+    imhist(reference)[, 1:reference$nchan() + 1, drop = FALSE],
+    2,
+    cumsum
+  )[1:256, ]
+  cdf_image <- apply(
+    imhist(image)[, 1:image$nchan() + 1, drop = FALSE],
+    2,
+    cumsum
+  )[1:256, ]
 
   map <- matrix(0, nrow = nrow(cdf_target), ncol = image$nchan())
   for (j in 1:reference$nchan()) {
-    map[, j] <- apply(abs(outer(cdf_image[, j], cdf_target[, j], "-")), 1, which.min) - 1
+    map[, j] <- apply(
+      abs(outer(cdf_image[, j], cdf_target[, j], "-")),
+      1,
+      which.min
+    ) -
+      1
   }
 
   LUT(image, map, target)
@@ -1520,10 +1650,21 @@ histEq <- function(image, target = "new") {
 #' grabCut(balloon, mask, c(290, 170, 160, 160), bgdModel, fgdModel, iter = 5, mode = "RECT")
 #'
 #' @export
-grabCut <- function(image, mask, rect = rep(1, 4), bgdModel, fgdModel, iter = 1,
-                    mode = "EVAL") {
-  if (!isImage(image) | !isImage(mask) | !isImage(bgdModel) | !isImage(fgdModel)) {
-    stop("'image', 'mask', 'bgdModel', and 'fgdModel' should all be Image objects.")
+grabCut <- function(
+  image,
+  mask,
+  rect = rep(1, 4),
+  bgdModel,
+  fgdModel,
+  iter = 1,
+  mode = "EVAL"
+) {
+  if (
+    !isImage(image) | !isImage(mask) | !isImage(bgdModel) | !isImage(fgdModel)
+  ) {
+    stop(
+      "'image', 'mask', 'bgdModel', and 'fgdModel' should all be Image objects."
+    )
   }
 
   if (image$depth() != "8U" | mask$depth() != "8U") {
@@ -1543,8 +1684,14 @@ grabCut <- function(image, mask, rect = rep(1, 4), bgdModel, fgdModel, iter = 1,
   }
 
   `_grabCut`(
-    image, mask, rect, bgdModel, fgdModel, iter,
-    switch(mode,
+    image,
+    mask,
+    rect,
+    bgdModel,
+    fgdModel,
+    iter,
+    switch(
+      mode,
       RECT = 0,
       MASK = 1,
       EVAL = 2,
@@ -1595,7 +1742,12 @@ grabCut <- function(image, mask, rect = rep(1, 4), bgdModel, fgdModel, iter = 1,
 #' two_balloons <- concatenate(balloon, balloon)
 #'
 #' @export
-concatenate <- function(image1, image2, direction = "vertical", target = "new") {
+concatenate <- function(
+  image1,
+  image2,
+  direction = "vertical",
+  target = "new"
+) {
   if (!isImage(image1)) {
     stop("'image1' is not an Image object.")
   }
@@ -1623,7 +1775,9 @@ concatenate <- function(image1, image2, direction = "vertical", target = "new") 
       }
 
       if (target$nchan() != image1$nchan()) {
-        stop("'target' must have the same number of channels as 'image1' and 'image2'.")
+        stop(
+          "'target' must have the same number of channels as 'image1' and 'image2'."
+        )
       }
 
       if (target$ncol() != image1$ncol()) {
@@ -1631,12 +1785,19 @@ concatenate <- function(image1, image2, direction = "vertical", target = "new") 
       }
 
       if (target$nrow() != (image1$nrow() + image2$nrow())) {
-        stop("The height of 'target' must be the sum of the heights of 'image1' and 'image2'.")
+        stop(
+          "The height of 'target' must be the sum of the heights of 'image1' and 'image2'."
+        )
       }
 
       `_vconcat`(image1, image2, target)
     } else if (target == "new") {
-      out <- zeros(image1$nrow() + image2$nrow(), image1$ncol(), image1$nchan(), image1$depth())
+      out <- zeros(
+        image1$nrow() + image2$nrow(),
+        image1$ncol(),
+        image1$nchan(),
+        image1$depth()
+      )
       `_vconcat`(image1, image2, out)
       out
     } else {
@@ -1653,7 +1814,9 @@ concatenate <- function(image1, image2, direction = "vertical", target = "new") 
       }
 
       if (target$nchan() != image1$nchan()) {
-        stop("'target' must have the same number of channels as 'image1' and 'image2'.")
+        stop(
+          "'target' must have the same number of channels as 'image1' and 'image2'."
+        )
       }
 
       if (target$nrow() != image1$nrow()) {
@@ -1661,12 +1824,19 @@ concatenate <- function(image1, image2, direction = "vertical", target = "new") 
       }
 
       if (target$ncol() != (image1$ncol() + image2$ncol())) {
-        stop("The width of 'target' must be the sum of the widths of 'image1' and 'image2'.")
+        stop(
+          "The width of 'target' must be the sum of the widths of 'image1' and 'image2'."
+        )
       }
 
       `_hconcat`(image1, image2, target)
     } else if (target == "new") {
-      out <- zeros(image1$nrow(), image1$ncol() + image2$ncol(), image1$nchan(), image1$depth())
+      out <- zeros(
+        image1$nrow(),
+        image1$ncol() + image2$ncol(),
+        image1$nchan(),
+        image1$depth()
+      )
       `_hconcat`(image1, image2, out)
       out
     } else {
@@ -1743,7 +1913,8 @@ reduce <- function(image, dim, fun = "sum", target = "new") {
 
   dim <- abs(2 - dim)
 
-  rtype <- switch(fun,
+  rtype <- switch(
+    fun,
     "sum" = 0,
     "mean" = 1,
     "max" = 2,

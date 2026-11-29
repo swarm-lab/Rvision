@@ -43,23 +43,33 @@ NULL
 
 #' @rdname imageArithmetic
 #' @export
-setGeneric("add", function(e1, e2, target) { standardGeneric("add") })
+setGeneric("add", function(e1, e2, target) {
+  standardGeneric("add")
+})
 
 #' @rdname imageArithmetic
 #' @export
-setGeneric("subtract", function(e1, e2, target) { standardGeneric("subtract") })
+setGeneric("subtract", function(e1, e2, target) {
+  standardGeneric("subtract")
+})
 
 #' @rdname imageArithmetic
 #' @export
-setGeneric("multiply", function(e1, e2, target) { standardGeneric("multiply") })
+setGeneric("multiply", function(e1, e2, target) {
+  standardGeneric("multiply")
+})
 
 #' @rdname imageArithmetic
 #' @export
-setGeneric("divide", function(e1, e2, target) { standardGeneric("divide") })
+setGeneric("divide", function(e1, e2, target) {
+  standardGeneric("divide")
+})
 
 #' @rdname imageArithmetic
 #' @export
-setGeneric("absdiff", function(e1, e2, target) { standardGeneric("absdiff") })
+setGeneric("absdiff", function(e1, e2, target) {
+  standardGeneric("absdiff")
+})
 
 
 #' @title In Place Arithmetic Operators for Images
@@ -88,23 +98,33 @@ NULL
 
 #' @rdname inPlaceArithmetic
 #' @export
-setGeneric("%i+%", function(e1, e2) { standardGeneric("%i+%") })
+setGeneric("%i+%", function(e1, e2) {
+  standardGeneric("%i+%")
+})
 
 #' @rdname inPlaceArithmetic
 #' @export
-setGeneric("%i-%", function(e1, e2) { standardGeneric("%i-%") })
+setGeneric("%i-%", function(e1, e2) {
+  standardGeneric("%i-%")
+})
 
 #' @rdname inPlaceArithmetic
 #' @export
-setGeneric("%i*%", function(e1, e2) { standardGeneric("%i*%") })
+setGeneric("%i*%", function(e1, e2) {
+  standardGeneric("%i*%")
+})
 
 #' @rdname inPlaceArithmetic
 #' @export
-setGeneric("%i/%", function(e1, e2) { standardGeneric("%i/%") })
+setGeneric("%i/%", function(e1, e2) {
+  standardGeneric("%i/%")
+})
 
 #' @rdname inPlaceArithmetic
 #' @export
-setGeneric("%i^%", function(e1, e2) { standardGeneric("%i^%") })
+setGeneric("%i^%", function(e1, e2) {
+  standardGeneric("%i^%")
+})
 
 
 #' @title Weighted Sum of Two Images
@@ -151,11 +171,13 @@ setGeneric("%i^%", function(e1, e2) { standardGeneric("%i^%") })
 #'
 #' @export
 addWeighted <- function(e1, e2, weight = c(0.5, 0.5), target = "new") {
-  if (!isImage(e1) | !isImage(e2))
+  if (!isImage(e1) | !isImage(e2)) {
     stop("Both e1 and e2 must be Image objects.")
+  }
 
-  if (length(weight) != 2)
+  if (length(weight) != 2) {
     stop("Exactly two weigths must be supplied.")
+  }
 
   if (isImage(target)) {
     `_addWeighted`(e1, weight[1], e2, weight[2], target)
@@ -224,26 +246,49 @@ addWeighted <- function(e1, e2, weight = c(0.5, 0.5), target = "new") {
 #' field_converted <- cartToPolar(field$dx, field$dy)
 #'
 #' @export
-cartToPolar <- function(x, y, magnitude = "new", angle = "new", degree = FALSE) {
-  if (!isImage(x) | !isImage(y))
+cartToPolar <- function(
+  x,
+  y,
+  magnitude = "new",
+  angle = "new",
+  degree = FALSE
+) {
+  if (!isImage(x) | !isImage(y)) {
     stop("x and y must be Image objects.")
+  }
 
-  if (x$depth() != "32F" & x$depth() != "64F")
+  if (x$depth() != "32F" & x$depth() != "64F") {
     stop("x must be a 32F or 64F image object.")
+  }
 
-  if (y$depth() != "32F" & y$depth() != "64F")
+  if (y$depth() != "32F" & y$depth() != "64F") {
     stop("y must be a 32F or 64F image object.")
+  }
 
   if (isImage(magnitude)) {
-    if (magnitude$nchan() != x$nchan() | magnitude$depth() != x$depth() |
-        magnitude$nrow() != x$nrow() | magnitude$ncol() != x$ncol())
-      stop("magnitude should have the same depth, number of channels, and dimensions as x.")
+    if (
+      magnitude$nchan() != x$nchan() |
+        magnitude$depth() != x$depth() |
+        magnitude$nrow() != x$nrow() |
+        magnitude$ncol() != x$ncol()
+    ) {
+      stop(
+        "magnitude should have the same depth, number of channels, and dimensions as x."
+      )
+    }
   }
 
   if (isImage(angle)) {
-    if (angle$nchan() != x$nchan() | angle$depth() != x$depth() |
-        angle$nrow() != x$nrow() | angle$ncol() != x$ncol())
-      stop("angle should have the same depth, number of channels, and dimensions as x.")
+    if (
+      angle$nchan() != x$nchan() |
+        angle$depth() != x$depth() |
+        angle$nrow() != x$nrow() |
+        angle$ncol() != x$ncol()
+    ) {
+      stop(
+        "angle should have the same depth, number of channels, and dimensions as x."
+      )
+    }
   }
 
   if (isImage(magnitude)) {
@@ -321,26 +366,49 @@ cartToPolar <- function(x, y, magnitude = "new", angle = "new", degree = FALSE) 
 #' field_deconverted <- polarToCart(field_converted$magnitude, field_converted$angle)
 #'
 #' @export
-polarToCart <- function(magnitude, angle, x = "new", y = "new", degree = FALSE) {
-  if (!isImage(magnitude) | !isImage(angle))
+polarToCart <- function(
+  magnitude,
+  angle,
+  x = "new",
+  y = "new",
+  degree = FALSE
+) {
+  if (!isImage(magnitude) | !isImage(angle)) {
     stop("magnitude and angle must be Image objects.")
+  }
 
-  if (magnitude$depth() != "32F" & magnitude$depth() != "64F")
+  if (magnitude$depth() != "32F" & magnitude$depth() != "64F") {
     stop("magnitude must be a 32F or 64F image object.")
+  }
 
-  if (angle$depth() != "32F" & angle$depth() != "64F")
+  if (angle$depth() != "32F" & angle$depth() != "64F") {
     stop("angle must be a 32F or 64F image object.")
+  }
 
   if (isImage(x)) {
-    if (magnitude$nchan() != x$nchan() | magnitude$depth() != x$depth() |
-        magnitude$nrow() != x$nrow() | magnitude$ncol() != x$ncol())
-      stop("x should have the same depth, number of channels, and dimensions as magnitude.")
+    if (
+      magnitude$nchan() != x$nchan() |
+        magnitude$depth() != x$depth() |
+        magnitude$nrow() != x$nrow() |
+        magnitude$ncol() != x$ncol()
+    ) {
+      stop(
+        "x should have the same depth, number of channels, and dimensions as magnitude."
+      )
+    }
   }
 
   if (isImage(y)) {
-    if (magnitude$nchan() != y$nchan() | magnitude$depth() != y$depth() |
-        magnitude$nrow() != y$nrow() | magnitude$ncol() != y$ncol())
-      stop("y should have the same depth, number of channels, and dimensions as magnitude.")
+    if (
+      magnitude$nchan() != y$nchan() |
+        magnitude$depth() != y$depth() |
+        magnitude$nrow() != y$nrow() |
+        magnitude$ncol() != y$ncol()
+    ) {
+      stop(
+        "y should have the same depth, number of channels, and dimensions as magnitude."
+      )
+    }
   }
 
   if (isImage(x)) {
@@ -407,15 +475,18 @@ polarToCart <- function(magnitude, angle, x = "new", y = "new", degree = FALSE) 
 #'
 #' @export
 pow <- function(x, y = 2, target = "new") {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("x must be an Image object.")
+  }
 
-  if (x$depth() != "32F" & x$depth() != "64F")
+  if (x$depth() != "32F" & x$depth() != "64F") {
     stop("x must be a 32F or 64F image object.")
+  }
 
   if (isImage(target)) {
-    if (target$depth() != "32F" & target$depth() != "64F")
+    if (target$depth() != "32F" & target$depth() != "64F") {
       stop("target must be a 32F or 64F image object.")
+    }
 
     `_pow`(x, y, target)
   } else if (target == "self") {
@@ -428,7 +499,6 @@ pow <- function(x, y = 2, target = "new") {
     stop("Invalid target.")
   }
 }
-
 
 ### Define generic arithmetic methods ###
 

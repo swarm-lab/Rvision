@@ -105,28 +105,55 @@
 #'                             filter_by_color = FALSE)
 #'
 #' @export
-simpleBlobDetector <- function(image, min_threshold = 50, max_threshold = 220,
-                               threshold_step = 10, min_repeatability = 2,
-                               min_dist_between_blobs = 10, filter_by_area = TRUE,
-                               min_area = 25, max_area = 5000, filter_by_color = TRUE,
-                               blob_color = 0, filter_by_circularity = FALSE,
-                               min_circularity = 0.8, max_circularity = Inf,
-                               filter_by_convexity = TRUE, min_convexity = 0.95,
-                               max_convexity = Inf, filter_by_inertia = TRUE,
-                               min_inertia_ratio = 0.1, max_inertia_ratio = Inf) {
+simpleBlobDetector <- function(
+  image,
+  min_threshold = 50,
+  max_threshold = 220,
+  threshold_step = 10,
+  min_repeatability = 2,
+  min_dist_between_blobs = 10,
+  filter_by_area = TRUE,
+  min_area = 25,
+  max_area = 5000,
+  filter_by_color = TRUE,
+  blob_color = 0,
+  filter_by_circularity = FALSE,
+  min_circularity = 0.8,
+  max_circularity = Inf,
+  filter_by_convexity = TRUE,
+  min_convexity = 0.95,
+  max_convexity = Inf,
+  filter_by_inertia = TRUE,
+  min_inertia_ratio = 0.1,
+  max_inertia_ratio = Inf
+) {
   if (colorspace(image) == "BGRA") {
     message("The alpha channel was removed before processing.")
     image <- changeColorSpace(image, "BGR")
   }
 
-  blobs <- `_simpleBlobDetector`(image, min_threshold, max_threshold,
-                        threshold_step, min_repeatability,
-                        min_dist_between_blobs,
-                        filter_by_area, min_area, max_area,
-                        filter_by_color, blob_color,
-                        filter_by_circularity, min_circularity, max_circularity,
-                        filter_by_convexity, min_convexity, max_convexity,
-                        filter_by_inertia, min_inertia_ratio, max_inertia_ratio)
+  blobs <- `_simpleBlobDetector`(
+    image,
+    min_threshold,
+    max_threshold,
+    threshold_step,
+    min_repeatability,
+    min_dist_between_blobs,
+    filter_by_area,
+    min_area,
+    max_area,
+    filter_by_color,
+    blob_color,
+    filter_by_circularity,
+    min_circularity,
+    max_circularity,
+    filter_by_convexity,
+    min_convexity,
+    max_convexity,
+    filter_by_inertia,
+    min_inertia_ratio,
+    max_inertia_ratio
+  )
   class(blobs) <- append("blob", class(blobs))
   blobs
 }
@@ -183,8 +210,9 @@ isBlob <- function(object) {
 #'
 #' @export
 plot.blob <- function(x, col = "red", asp = 1, ...) {
-  if (!isBlob(x))
+  if (!isBlob(x)) {
     stop("x must be of class 'blob'.")
+  }
 
   if (is(tryCatch(par(new = TRUE), warning = function(w) w), "warning")) {
     plot(y ~ x, data = x, col = col, asp = asp, ...)

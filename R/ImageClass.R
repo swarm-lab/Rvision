@@ -34,7 +34,6 @@
 #'
 #' @seealso \code{\link{image}}
 
-
 #' @title Create an Object of Class \code{Image}
 #'
 #' @description Function for creating \code{\link{Image}} objects from arrays
@@ -89,8 +88,9 @@ image <- function(..., colorspace = "BGR") {
 #'
 #' @export
 plot.Rcpp_Image <- function(x, ...) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   args <- list(...)
   xlim <- args$xlim
@@ -106,19 +106,25 @@ plot.Rcpp_Image <- function(x, ...) {
   if (x$GPU) {
     y <- cloneImage(x)
     y$fromGPU()
-    img <- y[min(nrow(y), ylim[2]):max(1, ylim[1]),
-             max(1, xlim[1]):min(ncol(y), xlim[2]),,
-             drop = FALSE]
+    img <- y[
+      min(nrow(y), ylim[2]):max(1, ylim[1]),
+      max(1, xlim[1]):min(ncol(y), xlim[2]),
+      ,
+      drop = FALSE
+    ]
   } else {
-    img <- x[min(nrow(x), ylim[2]):max(1, ylim[1]),
-             max(1, xlim[1]):min(ncol(x), xlim[2]),,
-             drop = FALSE]
+    img <- x[
+      min(nrow(x), ylim[2]):max(1, ylim[1]),
+      max(1, xlim[1]):min(ncol(x), xlim[2]),
+      ,
+      drop = FALSE
+    ]
   }
 
   if (dim(img)[3] == 3) {
-    img <- img[, , 3:1]
+    img <- img[,, 3:1]
   } else if (dim(img)[3] == 4) {
-    img <- img[, , c(3:1, 4)]
+    img <- img[,, c(3:1, 4)]
   } else {
     img <- array(img, dim = c(nrow(img), ncol(img), 3))
   }
@@ -134,12 +140,27 @@ plot.Rcpp_Image <- function(x, ...) {
   }
 
   op <- par(mar = rep(0, 4))
-  plot(NA, xlim = xlim + c(-0.5, 0.5), ylim = ylim + c(-0.5, 0.5), asp = 1,
-       xaxt = "n", yaxt = "n", ann = FALSE, bty = "n", xaxs = "i", yaxs = "i")
+  plot(
+    NA,
+    xlim = xlim + c(-0.5, 0.5),
+    ylim = ylim + c(-0.5, 0.5),
+    asp = 1,
+    xaxt = "n",
+    yaxt = "n",
+    ann = FALSE,
+    bty = "n",
+    xaxs = "i",
+    yaxs = "i"
+  )
 
   rasterImage(
-    img / 255, xleft = max(1, xlim[1]) - 0.5, xright = min(ncol(x), xlim[2]) + 0.5,
-    ybottom = max(1, ylim[1]) - 0.5, ytop = min(nrow(x), ylim[2]) + 0.5, ...)
+    img / 255,
+    xleft = max(1, xlim[1]) - 0.5,
+    xright = min(ncol(x), xlim[2]) + 0.5,
+    ybottom = max(1, ylim[1]) - 0.5,
+    ytop = min(nrow(x), ylim[2]) + 0.5,
+    ...
+  )
   par(op)
 }
 
@@ -163,7 +184,8 @@ plot.Rcpp_Image <- function(x, ...) {
 #'
 #' @export
 isImage <- function(object) {
-  inherits(object, "Rcpp_Image") & (tryCatch(object$ncol(), error = function(e) 0) > 0)
+  inherits(object, "Rcpp_Image") &
+    (tryCatch(object$ncol(), error = function(e) 0) > 0)
 }
 
 
@@ -195,11 +217,13 @@ isImage <- function(object) {
 #'
 #' @export
 write.Image <- function(x, file, overwrite = FALSE) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
-  if (file.exists(file) & !overwrite)
+  if (file.exists(file) & !overwrite) {
     stop("A file with the same name already exists at that location.")
+  }
 
   if (x$write(file)) {
     message("Image saved successfully.")
@@ -299,8 +323,9 @@ nchan <- function(x) {
 #'
 #' @export
 bitdepth <- function(x) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   x$depth()
 }
@@ -332,8 +357,9 @@ bitdepth <- function(x) {
 #'
 #' @export
 colorspace <- function(x) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   x$space
 }
@@ -408,13 +434,19 @@ as.matrix.Rcpp_Image <- function(x, ...) {
 #'
 #' @export
 cloneImage <- function(x, target = "new") {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_cloneImage`(x, target)
   } else if (target == "new") {
-    out <- `_zeros`(x$nrow(), x$ncol(), paste0(x$depth(), "C", x$nchan()), x$space)
+    out <- `_zeros`(
+      x$nrow(),
+      x$ncol(),
+      paste0(x$depth(), "C", x$nchan()),
+      x$space
+    )
     `_cloneImage`(x, out)
     out
   } else {
@@ -445,16 +477,19 @@ cloneImage <- function(x, target = "new") {
 #'
 #' @export
 split <- function(x) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   out <- `_split`(x)
-  names(out) <- switch(x$nchan(),
-                       "I",
-                       c("I1", "I2"),
-                       c("B", "G", "R"),
-                       c("B", "G", "R", "A"),
-                       NULL)
+  names(out) <- switch(
+    x$nchan(),
+    "I",
+    c("I1", "I2"),
+    c("B", "G", "R"),
+    c("B", "G", "R", "A"),
+    NULL
+  )
   out
 }
 
@@ -496,14 +531,21 @@ split <- function(x) {
 #'
 #' @export
 merge <- function(x, target = "new") {
-  if (!is.list(x))
+  if (!is.list(x)) {
     stop("This is not a list of grayscale images.")
+  }
 
-  if (!all(sapply(x, isImage)))
+  if (!all(sapply(x, isImage))) {
     stop("This is not a list of grayscale images.")
+  }
 
-  if (!all(apply(sapply(x, dim), 1, function(x) diff(range(x)) < .Machine$double.eps ^ 0.5)))
+  if (
+    !all(apply(sapply(x, dim), 1, function(x) {
+      diff(range(x)) < .Machine$double.eps^0.5
+    }))
+  ) {
     stop("The grayscale images do not have the same dimensions.")
+  }
 
   if (isImage(target)) {
     `_merge`(x, target)
@@ -554,18 +596,22 @@ merge <- function(x, target = "new") {
 #'
 #' @export
 extractChannel <- function(image, channel, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (!(channel %in% 1:image$nchan()))
+  if (!(channel %in% 1:image$nchan())) {
     stop("Invalid channel number.")
+  }
 
   if (isImage(target)) {
-    if (target$nchan() > 1)
+    if (target$nchan() > 1) {
       stop("target must be a single-channel image.")
+    }
 
-    if (target$depth() != image$depth())
+    if (target$depth() != image$depth()) {
       stop("target must have the same bitdepth as image.")
+    }
 
     `_extractChannel`(image, channel - 1L, target)
   } else if (target == "new") {
@@ -604,18 +650,22 @@ extractChannel <- function(image, channel, target = "new") {
 #'
 #' @export
 insertChannel <- function(image, channel, insert) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (!(channel %in% 1:image$nchan()))
+  if (!(channel %in% 1:image$nchan())) {
     stop("Invalid channel number.")
+  }
 
   if (isImage(insert)) {
-    if (insert$nchan() > 1)
+    if (insert$nchan() > 1) {
       stop("insert must be a single-channel image.")
+    }
 
-    if (insert$depth() != image$depth())
+    if (insert$depth() != image$depth()) {
       stop("target must have the same bitdepth as image.")
+    }
 
     `_insertChannel`(image, channel - 1L, insert)
   } else {
@@ -644,8 +694,9 @@ insertChannel <- function(image, channel, insert) {
 #'
 #' @export
 readMulti <- function(x, colorspace = "BGR") {
-  if (!file.exists(x))
+  if (!file.exists(x)) {
     stop("File not found.")
+  }
 
   `_readMulti`(x, colorspace = "BGR")
 }
@@ -678,11 +729,13 @@ readMulti <- function(x, colorspace = "BGR") {
 #'
 #' @export
 writeMulti <- function(x, img_list, overwrite = FALSE) {
-  if (file.exists(x) & !overwrite)
+  if (file.exists(x) & !overwrite) {
     stop("A file with the same name already exists at that location.")
+  }
 
-  if (!all(sapply(img_list, isImage)))
+  if (!all(sapply(img_list, isImage))) {
     stop("All elements of the list should be images.")
+  }
 
   out <- `_writeMulti`(x, img_list)
 
@@ -718,25 +771,31 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 #'
 #' @export
 pget <- function(image, x, y) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (image$GPU)
+  if (image$GPU) {
     stop("'pget' is not available when 'image' is on the GPU.")
+  }
 
-  if (length(x) != length(y) | !is.vector(x) | !is.vector(y))
+  if (length(x) != length(y) | !is.vector(x) | !is.vector(y)) {
     stop("x and y should be vector of the same length.")
+  }
 
-  if (max(x) > ncol(image) | max(y) > nrow(image) | min(x) < 1 | min(y) < 1)
+  if (max(x) > ncol(image) | max(y) > nrow(image) | min(x) < 1 | min(y) < 1) {
     stop("Index out of bounds.")
+  }
 
   out <- image$pget(x, y)
-  rownames(out) <- switch(image$nchan(),
-                          "I",
-                          c("I1", "I2"),
-                          c("B", "G", "R"),
-                          c("B", "G", "R", "A"),
-                          NA)
+  rownames(out) <- switch(
+    image$nchan(),
+    "I",
+    c("I1", "I2"),
+    c("B", "G", "R"),
+    c("B", "G", "R", "A"),
+    NA
+  )
   out
 }
 
@@ -771,24 +830,34 @@ pget <- function(image, x, y) {
 #' @export
 pset <- function(image, x, y, color) {
   invisible({
-    if (!isImage(image))
+    if (!isImage(image)) {
       stop("This is not an Image object.")
+    }
 
-    if (image$GPU)
+    if (image$GPU) {
       stop("'pset' is not available when 'image' is on the GPU.")
+    }
 
-    if (length(x) != length(y) | !is.vector(x) | !is.vector(y))
+    if (length(x) != length(y) | !is.vector(x) | !is.vector(y)) {
       stop("'x' and 'y' should be vectors of the same length.")
+    }
 
-    if (max(x) > ncol(image) | max(y) > nrow(image) | min(x) < 1 | min(y) < 1)
+    if (max(x) > ncol(image) | max(y) > nrow(image) | min(x) < 1 | min(y) < 1) {
       stop("Index out of bounds.")
+    }
 
     if (is.matrix(color)) {
-      if (ncol(color) != length(x))
-        stop("The number of columns of 'color' should be equal to the length of 'x'.")
+      if (ncol(color) != length(x)) {
+        stop(
+          "The number of columns of 'color' should be equal to the length of 'x'."
+        )
+      }
 
-      if (nrow(color) != image$nchan())
-        stop("The number of rows of 'color' should be equal to the number of channels of 'image'.")
+      if (nrow(color) != image$nchan()) {
+        stop(
+          "The number of rows of 'color' should be equal to the number of channels of 'image'."
+        )
+      }
     } else {
       color <- col2bgr(rep_len(color, length(x)), alpha = image$nchan() == 4)
     }
@@ -842,8 +911,9 @@ pset <- function(image, x, y, color) {
 #' @method [<- Rcpp_Image
 #' @export
 `[<-.Rcpp_Image` <- function(x, i = NULL, j = NULL, value) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   if (nargs() == 2) {
     if (missing(i)) {
@@ -851,30 +921,43 @@ pset <- function(image, x, y, color) {
       j <- 1:ncol(x)
       pixel <- expand.grid(row = i, column = j)
     } else {
-      if (is.logical(i))
+      if (is.logical(i)) {
         i <- which(rep_len(i, nrow(x) * ncol(x)))
+      }
 
-      pixel <- data.frame(row = ((i - 1) %% nrow(x)) + 1, column = floor((i - 1) / nrow(x)) + 1)
+      pixel <- data.frame(
+        row = ((i - 1) %% nrow(x)) + 1,
+        column = floor((i - 1) / nrow(x)) + 1
+      )
     }
   } else {
-    if (missing(j))
+    if (missing(j)) {
       j <- 1:ncol(x)
+    }
 
-    if (missing(i))
+    if (missing(i)) {
       i <- 1:nrow(x)
+    }
 
-    if (is.logical(i))
+    if (is.logical(i)) {
       i <- which(rep_len(i, nrow(x)))
+    }
 
-    if (is.logical(j))
+    if (is.logical(j)) {
       j <- which(rep_len(j, ncol(x)))
+    }
 
     pixel <- expand.grid(row = i, column = j)
   }
 
-  if (any(pixel$row < 1) | any(pixel$row > nrow(x)) |
-      any(pixel$column < 1) | any(pixel$column > ncol(x)))
+  if (
+    any(pixel$row < 1) |
+      any(pixel$row > nrow(x)) |
+      any(pixel$column < 1) |
+      any(pixel$column > ncol(x))
+  ) {
     stop("Subscript out of bounds.")
+  }
 
   color <- matrix(value, nrow = x$nchan(), ncol = nrow(pixel))
 
@@ -940,30 +1023,78 @@ pset <- function(image, x, y, color) {
 #' balloon_border <- border(balloon, 10)
 #'
 #' @export
-border <- function(image, top, bottom = top, left = top, right = top,
-                   border_type = "constant", border_color = "black", target = "new") {
-  if (!isImage(image))
+border <- function(
+  image,
+  top,
+  bottom = top,
+  left = top,
+  right = top,
+  border_type = "constant",
+  border_color = "black",
+  target = "new"
+) {
+  if (!isImage(image)) {
     stop("image is not an Image object.")
+  }
 
-  border_types <- c("constant", "replicate", "reflect", "wrap", "reflect_101", "transparent")
+  border_types <- c(
+    "constant",
+    "replicate",
+    "reflect",
+    "wrap",
+    "reflect_101",
+    "transparent"
+  )
   border_vals <- 0:5
-  if (!(border_type %in% border_types))
+  if (!(border_type %in% border_types)) {
     stop("This is not a valid border type.")
+  }
 
   if (isImage(target)) {
-    if (image$nchan() != target$nchan() | image$depth() != target$depth())
-      stop("'target' must have the same number of channels and bit depth as 'image'.")
+    if (image$nchan() != target$nchan() | image$depth() != target$depth()) {
+      stop(
+        "'target' must have the same number of channels and bit depth as 'image'."
+      )
+    }
 
-    `_copyMakeBorder`(image, top, bottom, left, right, border_vals[border_type == border_types],
-                      col2bgr(border_color), target)
+    `_copyMakeBorder`(
+      image,
+      top,
+      bottom,
+      left,
+      right,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
+      target
+    )
   } else if (target == "self") {
-    `_copyMakeBorder`(image, top, bottom, left, right, border_vals[border_type == border_types],
-                      col2bgr(border_color), image)
+    `_copyMakeBorder`(
+      image,
+      top,
+      bottom,
+      left,
+      right,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
+      image
+    )
   } else if (target == "new") {
-    out <- `_zeros`(image$nrow() + top + bottom, image$ncol() + left + right,
-                    paste0(image$depth(), "C", image$nchan()), image$space)
-    `_copyMakeBorder`(image, top, bottom, left, right, border_vals[border_type == border_types],
-                      col2bgr(border_color), out)
+    out <- `_zeros`(
+      image$nrow() + top + bottom,
+      image$ncol() + left + right,
+      paste0(image$depth(), "C", image$nchan()),
+      image$space
+    )
+    `_copyMakeBorder`(
+      image,
+      top,
+      bottom,
+      left,
+      right,
+      border_vals[border_type == border_types],
+      col2bgr(border_color),
+      out
+    )
     out
   } else {
     stop("Invalid target.")
@@ -1013,24 +1144,39 @@ border <- function(image, top, bottom = top, left = top, right = top,
 #'
 #' @export
 subImage <- function(image, x, y, width, height, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     width <- target$ncol()
     height <- target$nrow()
   }
 
-  if ((y < 1) | (x < 1) | (y + height - 1 > image$nrow()) | (x + width - 1 > image$ncol()))
+  if (
+    (y < 1) |
+      (x < 1) |
+      (y + height - 1 > image$nrow()) |
+      (x + width - 1 > image$ncol())
+  ) {
     stop("Subscript out of bound.")
+  }
 
   if (isImage(target)) {
-    if (image$nchan() != target$nchan() | image$depth() != target$depth())
-      stop("'target' must have the same number of channels and bit depth as 'image'.")
+    if (image$nchan() != target$nchan() | image$depth() != target$depth()) {
+      stop(
+        "'target' must have the same number of channels and bit depth as 'image'."
+      )
+    }
 
     `_subimage`(image, x, y, width, height, target)
   } else if (target == "new") {
-    out <- `_zeros`(height, width, paste0(image$depth(), "C", image$nchan()), image$space)
+    out <- `_zeros`(
+      height,
+      width,
+      paste0(image$depth(), "C", image$nchan()),
+      image$space
+    )
     `_subimage`(image, x, y, width, height, out)
     out
   } else {
@@ -1143,19 +1289,27 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U", colorspace = "BGR") {
 #'
 #' @export
 tile <- function(image, ny = 1, nx = 1, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
 
-  if ((ny %% 1) != 0 | (nx %% 1) != 0 | ny < 1 | nx < 1)
+  if ((ny %% 1) != 0 | (nx %% 1) != 0 | ny < 1 | nx < 1) {
     stop("'ny' and 'nx' must strictly positive integer numbers.")
+  }
 
   if (isImage(target)) {
-    if (image$space != target$space)
+    if (image$space != target$space) {
       changeColorSpace(target, image$space, "self")
+    }
 
     `_repeat`(image, ny, nx, target)
   } else if (target == "new") {
-    out <- zeros(image$nrow() * ny, image$ncol() * nx, image$nchan(), image$depth())
+    out <- zeros(
+      image$nrow() * ny,
+      image$ncol() * nx,
+      image$nchan(),
+      image$depth()
+    )
     `_repeat`(image, ny, nx, out)
     out
   } else {
@@ -1197,10 +1351,15 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
 #'
 #' @export
 randu <- function(image, low = 0, high = 256) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  `_randu`(image, rep(low, length.out = image$nchan()), rep(high, length.out = image$nchan()))
+  `_randu`(
+    image,
+    rep(low, length.out = image$nchan()),
+    rep(high, length.out = image$nchan())
+  )
 }
 
 
@@ -1237,10 +1396,15 @@ randu <- function(image, low = 0, high = 256) {
 #'
 #' @export
 randn <- function(image, mean = 127, sd = 1) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  `_randn`(image, rep(mean, length.out = image$nchan()), rep(sd, length.out = image$nchan()))
+  `_randn`(
+    image,
+    rep(mean, length.out = image$nchan()),
+    rep(sd, length.out = image$nchan())
+  )
 }
 
 

@@ -28,8 +28,9 @@
 #'
 #' @export
 min.Rcpp_Image <- function(x, ...) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   mins <- t(sapply(split(x), `_min`))
   rownames(mins) <- "min"
@@ -40,8 +41,9 @@ min.Rcpp_Image <- function(x, ...) {
 #' @rdname min.Rcpp_Image
 #' @export
 max.Rcpp_Image <- function(x, ...) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   maxs <- t(sapply(split(x), `_max`))
   rownames(maxs) <- "max"
@@ -104,12 +106,15 @@ NULL
 
 #' @rdname imageMinMax
 #' @export
-setGeneric("bitMin", function(e1, e2, target) { standardGeneric("bitMin") })
+setGeneric("bitMin", function(e1, e2, target) {
+  standardGeneric("bitMin")
+})
 
 #' @rdname imageMinMax
 #' @export
-setGeneric("bitMax", function(e1, e2, target) { standardGeneric("bitMax") })
-
+setGeneric("bitMax", function(e1, e2, target) {
+  standardGeneric("bitMax")
+})
 
 
 #' @title Mean Value of the Pixels in an Image
@@ -140,27 +145,32 @@ setGeneric("bitMax", function(e1, e2, target) { standardGeneric("bitMax") })
 #'
 #' @export
 mean.Rcpp_Image <- function(x, ..., mask = NA) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(mask)) {
-    if (colorspace(mask) != "GRAY")
+    if (colorspace(mask) != "GRAY") {
       stop("mask is not a grayscale Image object.")
+    }
 
-    if (bitdepth(mask) != "8U")
+    if (bitdepth(mask) != "8U") {
       stop("mask is not a 8U Image object.")
+    }
 
     avg <- `_meanPx`(x, mask)
   } else {
     avg <- `_meanPxNOMASK`(x)
   }
 
-  names(avg) <- switch(x$nchan(),
-                       "I",
-                       c("I1", "I2"),
-                       c("B", "G", "R"),
-                       c("B", "G", "R", "A"),
-                       NULL)
+  names(avg) <- switch(
+    x$nchan(),
+    "I",
+    c("I1", "I2"),
+    c("B", "G", "R"),
+    c("B", "G", "R", "A"),
+    NULL
+  )
   avg
 }
 
@@ -216,7 +226,6 @@ mean.list <- function(x, target = "new", ...) {
     } else {
       stop("Invalid target.")
     }
-
   } else {
     base::mean(x, ...)
   }
@@ -250,19 +259,22 @@ mean.list <- function(x, target = "new", ...) {
 #'
 #' @export
 minMaxLoc <- function(x, mask = NULL) {
-  if (!isImage(x))
+  if (!isImage(x)) {
     stop("This is not an Image object.")
+  }
 
   if (missing(mask)) {
     mask <- ones(nrow(x), ncol(x), 1)
     mask %i*% 255
   }
 
-  if (!isImage(mask))
+  if (!isImage(mask)) {
     stop("mask is not an 'Image' object.")
+  }
 
-  if (mask$depth() != "8U" | mask$nchan() != 1)
+  if (mask$depth() != "8U" | mask$nchan() != 1) {
     stop("mask is not an 8U single-channel 'Image' object")
+  }
 
   if (x$nchan() == 1) {
     `_minMaxLoc`(x, mask)
@@ -292,8 +304,9 @@ minMaxLoc <- function(x, mask = NULL) {
 #'
 #' @export
 countNonZero <- function(image) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   `_countNonZero`(image)
 }
@@ -347,26 +360,47 @@ countNonZero <- function(image) {
 #' imhist(balloon, plot = TRUE)
 #'
 #' @export
-imhist <- function(image, nbins = 257, range = c(0, 256), mask = NULL,
-                   plot = FALSE, col = c("blue", "green", "red", "black"),
-                   xlab = "Pixel value", ylab = "Counts", lty = 1, ...) {
-  if (!isImage(image))
+imhist <- function(
+  image,
+  nbins = 257,
+  range = c(0, 256),
+  mask = NULL,
+  plot = FALSE,
+  col = c("blue", "green", "red", "black"),
+  xlab = "Pixel value",
+  ylab = "Counts",
+  lty = 1,
+  ...
+) {
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (!is.null(mask)) {
-    if (!isImage(mask))
+    if (!isImage(mask)) {
       stop("mask is not an Image object.")
+    }
   } else {
     mask <- 255 * ones(nrow(image), ncol(image), 1)
   }
 
-  h <- cbind(seq(range[1], range[2], length.out = nbins),
-             `_imhist`(image, nbins, range, mask))
+  h <- cbind(
+    seq(range[1], range[2], length.out = nbins),
+    `_imhist`(image, nbins, range, mask)
+  )
   colnames(h) <- c("value", paste0("C", 1:(ncol(h) - 1)))
 
   if (plot) {
-    graphics::matplot(h[, 1], h[, 2:ncol(h)], type = "l", lty = lty, col = col,
-            xlab = xlab, ylab = ylab, ...)
+    graphics::matplot(
+      h[, 1],
+      h[, 2:ncol(h)],
+      type = "l",
+      lty = lty,
+      col = col,
+      xlab = xlab,
+      ylab = ylab,
+      ...
+    )
     invisible(h)
   } else {
     h

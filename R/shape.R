@@ -79,7 +79,12 @@
 #' contours <- findContours(dots_bin)
 #'
 #' @export
-findContours <- function(image, mode = "external", method = "simple", offset = c(0, 0)) {
+findContours <- function(
+  image,
+  mode = "external",
+  method = "simple",
+  offset = c(0, 0)
+) {
   if (!isImage(image)) {
     stop("'image' must be an Image object.")
   }
@@ -100,15 +105,18 @@ findContours <- function(image, mode = "external", method = "simple", offset = c
     stop("'offset' must be a 2-element numerical vector.")
   }
 
-  `_findContours`(image,
-    mode = switch(mode,
+  `_findContours`(
+    image,
+    mode = switch(
+      mode,
       "external" = 0,
       "list" = 1,
       "ccomp" = 2,
       "tree" = 3,
       stop("This is not a valid mode.")
     ),
-    method = switch(method,
+    method = switch(
+      method,
       "none" = 1,
       "simple" = 2,
       "l1" = 3,
@@ -157,7 +165,6 @@ contourArea <- function(x, y, oriented = FALSE) {
 
   `_contourArea`(x, y, oriented)
 }
-
 
 
 #' @title Find Connected Components in a binary Image
@@ -255,8 +262,14 @@ contourArea <- function(x, y, oriented = FALSE) {
 #' cc <- connectedComponents(dots_bin)
 #'
 #' @export
-connectedComponents <- function(image, connectivity = 8, algorithm = "bolelli",
-                                table = TRUE, stats = TRUE, target = "new") {
+connectedComponents <- function(
+  image,
+  connectivity = 8,
+  algorithm = "bolelli",
+  table = TRUE,
+  stats = TRUE,
+  target = "new"
+) {
   if (!isImage(image)) {
     stop("'image' must be an Image object.")
   }
@@ -269,7 +282,8 @@ connectedComponents <- function(image, connectivity = 8, algorithm = "bolelli",
     stop("'connectivity' must be either 4 or 8.")
   }
 
-  algo <- switch(algorithm,
+  algo <- switch(
+    algorithm,
     "wu" = 0,
     "grana" = 1,
     "bolelli" = 2,
@@ -280,7 +294,10 @@ connectedComponents <- function(image, connectivity = 8, algorithm = "bolelli",
   )
 
   if (isImage(target)) {
-    if (!(target$nchan() == 1 && (target$depth() == "32S" || target$depth() == "16U"))) {
+    if (
+      !(target$nchan() == 1 &&
+        (target$depth() == "32S" || target$depth() == "16U"))
+    ) {
       stop("'target' must be a 16U or 32S single-channel (GRAY) Image object.")
     }
 
@@ -308,7 +325,12 @@ connectedComponents <- function(image, connectivity = 8, algorithm = "bolelli",
       }
     } else {
       if (stats) {
-        l <- `_connectedComponentsWithStatsNOTAB`(image, connectivity, algo, out)
+        l <- `_connectedComponentsWithStatsNOTAB`(
+          image,
+          connectivity,
+          algo,
+          out
+        )
       } else {
         l <- `_connectedComponentsNOTAB`(image, connectivity, algo, out)
       }
@@ -432,7 +454,8 @@ fitEllipse <- function(x, y, method = "original") {
     stop("x and y must have the same length.")
   }
 
-  switch(method,
+  switch(
+    method,
     "original" = `_fitEllipse`(cbind(x, y)),
     "ams" = `_fitEllipseAMS`(cbind(x, y)),
     "direct" = `_fitEllipseDirect`(cbind(x, y)),
@@ -505,11 +528,21 @@ boxPoints <- function(rect) {
     stop("rect must be a list as created by minAreaRect and fitEllipse.")
   }
 
-  if (!is.numeric(rect$angle) | !is.numeric(rect$height) | !is.numeric(rect$width) | !is.numeric(rect$center)) {
+  if (
+    !is.numeric(rect$angle) |
+      !is.numeric(rect$height) |
+      !is.numeric(rect$width) |
+      !is.numeric(rect$center)
+  ) {
     stop("rect must be a list as created by minAreaRect and fitEllipse.")
   }
 
-  if (length(rect$angle) != 1 | length(rect$height) != 1 | length(rect$width) != 1 | length(rect$center) != 2) {
+  if (
+    length(rect$angle) != 1 |
+      length(rect$height) != 1 |
+      length(rect$width) != 1 |
+      length(rect$center) != 2
+  ) {
     stop("rect must be a list as created by minAreaRect and fitEllipse.")
   }
 
@@ -674,10 +707,30 @@ moments <- function(x, binary = FALSE) {
     }
     data.frame(
       moment = c(
-        "m00", "m10", "m01", "m20", "m11", "m02", "m30", "m21",
-        "m12", "m03", "mu20", "mu11", "mu02", "mu30", "mu21",
-        "mu12", "mu03", "nu20", "nu11", "nu02", "nu30", "nu21",
-        "nu12", "nu03"
+        "m00",
+        "m10",
+        "m01",
+        "m20",
+        "m11",
+        "m02",
+        "m30",
+        "m21",
+        "m12",
+        "m03",
+        "mu20",
+        "mu11",
+        "mu02",
+        "mu30",
+        "mu21",
+        "mu12",
+        "mu03",
+        "nu20",
+        "nu11",
+        "nu02",
+        "nu30",
+        "nu21",
+        "nu12",
+        "nu03"
       ),
       value = `_momentsIMG`(x, binary)
     )
@@ -688,10 +741,30 @@ moments <- function(x, binary = FALSE) {
 
     data.frame(
       moment = c(
-        "m00", "m10", "m01", "m20", "m11", "m02", "m30", "m21",
-        "m12", "m03", "mu20", "mu11", "mu02", "mu30", "mu21",
-        "mu12", "mu03", "nu20", "nu11", "nu02", "nu30", "nu21",
-        "nu12", "nu03"
+        "m00",
+        "m10",
+        "m01",
+        "m20",
+        "m11",
+        "m02",
+        "m30",
+        "m21",
+        "m12",
+        "m03",
+        "mu20",
+        "mu11",
+        "mu02",
+        "mu30",
+        "mu21",
+        "mu12",
+        "mu03",
+        "nu20",
+        "nu11",
+        "nu02",
+        "nu30",
+        "nu21",
+        "nu12",
+        "nu03"
       ),
       value = `_momentsCT`(x)
     )
@@ -756,21 +829,41 @@ huInvariants <- function(moments) {
     value = c(
       moments$value[18] + moments$value[20],
       (moments$value[18] - moments$value[20])^2 + 4 * moments$value[19]^2,
-      (moments$value[21] - 3 * moments$value[23])^2 + (3 * moments$value[22] - moments$value[24])^2,
-      (moments$value[21] + moments$value[23])^2 + (moments$value[22] + moments$value[24])^2,
-      (moments$value[21] - 3 * moments$value[23]) * (moments$value[21] + moments$value[23]) *
-        ((moments$value[21] + moments$value[23])^2 - 3 * (moments$value[22] + moments$value[24])^2) +
-        (3 * moments$value[22] - moments$value[24]) * (moments$value[22] + moments$value[24]) *
-          (3 * (moments$value[21] + moments$value[23])^2 - (moments$value[22] + moments$value[24])^2),
+      (moments$value[21] - 3 * moments$value[23])^2 +
+        (3 * moments$value[22] - moments$value[24])^2,
+      (moments$value[21] + moments$value[23])^2 +
+        (moments$value[22] + moments$value[24])^2,
+      (moments$value[21] - 3 * moments$value[23]) *
+        (moments$value[21] + moments$value[23]) *
+        ((moments$value[21] + moments$value[23])^2 -
+          3 * (moments$value[22] + moments$value[24])^2) +
+        (3 * moments$value[22] - moments$value[24]) *
+          (moments$value[22] + moments$value[24]) *
+          (3 *
+            (moments$value[21] + moments$value[23])^2 -
+            (moments$value[22] + moments$value[24])^2),
       (moments$value[18] - moments$value[20]) *
-        ((moments$value[21] + moments$value[23])^2 - (moments$value[22] + moments$value[24])^2) +
-        4 * moments$value[19] * (moments$value[21] + moments$value[23]) * (moments$value[22] + moments$value[24]),
-      (3 * moments$value[22] - moments$value[24]) * (moments$value[22] + moments$value[24]) *
-        (3 * (moments$value[21] + moments$value[23])^2 - (moments$value[22] + moments$value[24])^2) -
-        (moments$value[21] - 3 * moments$value[23]) * (moments$value[22] + moments$value[24]) *
-          (3 * (moments$value[21] + moments$value[23])^2 - (moments$value[22] + moments$value[24])^2),
-      moments$value[19] * ((moments$value[21] + moments$value[23])^2 - (moments$value[24] + moments$value[23])^2) -
-        (moments$value[18] - moments$value[20]) * (moments$value[21] + moments$value[23]) *
+        ((moments$value[21] + moments$value[23])^2 -
+          (moments$value[22] + moments$value[24])^2) +
+        4 *
+          moments$value[19] *
+          (moments$value[21] + moments$value[23]) *
+          (moments$value[22] + moments$value[24]),
+      (3 * moments$value[22] - moments$value[24]) *
+        (moments$value[22] + moments$value[24]) *
+        (3 *
+          (moments$value[21] + moments$value[23])^2 -
+          (moments$value[22] + moments$value[24])^2) -
+        (moments$value[21] - 3 * moments$value[23]) *
+          (moments$value[22] + moments$value[24]) *
+          (3 *
+            (moments$value[21] + moments$value[23])^2 -
+            (moments$value[22] + moments$value[24])^2),
+      moments$value[19] *
+        ((moments$value[21] + moments$value[23])^2 -
+          (moments$value[24] + moments$value[23])^2) -
+        (moments$value[18] - moments$value[20]) *
+          (moments$value[21] + moments$value[23]) *
           (moments$value[24] + moments$value[22])
     )
   )
@@ -837,8 +930,10 @@ matchShapes <- function(x1, x2, method = "I1") {
     }
 
     `_matchShapesIMG`(
-      x1, x2,
-      switch(method,
+      x1,
+      x2,
+      switch(
+        method,
         "I1" = 1,
         "I2" = 2,
         "I3" = 3,
@@ -855,8 +950,10 @@ matchShapes <- function(x1, x2, method = "I1") {
     }
 
     `_matchShapesCT`(
-      x1, x2,
-      switch(method,
+      x1,
+      x2,
+      switch(
+        method,
         "I1" = 1,
         "I2" = 2,
         "I3" = 3,
@@ -901,7 +998,9 @@ matchShapes <- function(x1, x2, method = "I1") {
 #' @export
 pixelsInContour <- function(contours, id = NULL) {
   if (!all(names(contours) == c("contours", "hierarchy"))) {
-    stop("contours must be a list of two data frames as produced by `findContours`.")
+    stop(
+      "contours must be a list of two data frames as produced by `findContours`."
+    )
   }
 
   if (!is.null(id)) {
@@ -920,7 +1019,9 @@ pixelsInContour <- function(contours, id = NULL) {
 
         mask <- zeros(
           nrow = max(contour[, 3]),
-          ncol = max(contour[, 2]), 1, "8U"
+          ncol = max(contour[, 2]),
+          1,
+          "8U"
         )
         fillConvexPoly(mask, contour[, 2:3])
         nz <- findNonZero(mask)

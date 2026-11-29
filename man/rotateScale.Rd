@@ -6,7 +6,7 @@
 \usage{
 rotateScale(
   image,
-  center = (dim(image)[2:1] - 1)/2,
+  center = (dim(image)[2:1] + 1)/2,
   angle = 90,
   scale = 1,
   ...
@@ -15,9 +15,9 @@ rotateScale(
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
 
-\item{center}{A 2-elements vector indicating the location (row, column) of
-the center of the rotation in the source image. It defaults to the center of
-the image.}
+\item{center}{A 2-elements vector indicating the location (x, y) of the
+center of the rotation in the source image, where x is the column and y is
+the row. It defaults to the center of the image.}
 
 \item{angle}{A numeric value indicating the rotation angle in degrees
 (default: 90).}

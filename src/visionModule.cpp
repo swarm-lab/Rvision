@@ -391,10 +391,8 @@ RCPP_MODULE(methods_Transform) {
     _["interpMode"], _["borderType"], _["borderColor"], _["target"]), "");
   function("_warpPerspective", &_warpPerspective, List::create(_["image"], _["m"],
     _["interpMode"], _["borderType"], _["borderColor"], _["target"]), "");
-  function("_linearPolar", &_linearPolar, List::create(_["image"], _["center"],
-    _["M"], _["interpMode"], _["target"]), "");
-  function("_logPolar", &_logPolar, List::create(_["image"], _["center"],
-    _["M"], _["interpMode"], _["target"]), "");
+  function("_warpPolar", &_warpPolar, List::create(_["image"], _["center"],
+    _["maxRadius"], _["flags"], _["target"]), "");
   function("_distanceTransform", &_distanceTransform, List::create(_["image"],
     _["distanceType"], _["maskSize"], _["target"]), "");
   function("_floodFill", &_floodFill, List::create(_["image"], _["seedPoint"],
@@ -486,4 +484,11 @@ RCPP_MODULE(methods_Calib3d) {
   function("_remap", &_remap, List::create(_["image"], _["map1"],
     _["map2"], _["interpolation"], _["borderMode"], _["borderColor"],
     _["target"]), "");
+}
+
+#include "motion.h"
+RCPP_MODULE(methods_Motion) {
+  function("_createHanningWindow", &_createHanningWindow, List::create(_["winSize"], _["type"], _["target"]), "");
+  function("_phaseCorrelate", &_phaseCorrelate, List::create(_["image1"], _["image2"]), "");
+  function("_phaseCorrelateWin", &_phaseCorrelate, List::create(_["image1"], _["image2"], _["window"]), "");
 }

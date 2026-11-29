@@ -42,8 +42,15 @@
 #' pts <- findChessboardCorners(checkerboard, 6, 9)
 #'
 #' @export
-findChessboardCorners <- function(image, pprow, ppcol, adaptive_threshold = TRUE,
-                                  normalize = TRUE, filter_quads = FALSE, fast_check = TRUE) {
+findChessboardCorners <- function(
+  image,
+  pprow,
+  ppcol,
+  adaptive_threshold = TRUE,
+  normalize = TRUE,
+  filter_quads = FALSE,
+  fast_check = TRUE
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -52,9 +59,13 @@ findChessboardCorners <- function(image, pprow, ppcol, adaptive_threshold = TRUE
     stop("'image' is not an 8U 'Image' object.")
   }
 
-  flags <- 1 * adaptive_threshold + 2 * normalize + 4 * filter_quads + 8 * fast_check
+  flags <- 1 *
+    adaptive_threshold +
+    2 * normalize +
+    4 * filter_quads +
+    8 * fast_check
 
-  `_findChessboardCorners`(image, pprow, ppcol, flags)[, , ]
+  `_findChessboardCorners`(image, pprow, ppcol, flags)[,,]
 }
 
 
@@ -102,8 +113,14 @@ findChessboardCorners <- function(image, pprow, ppcol, adaptive_threshold = TRUE
 #' pts_refined <- cornerSubPix(checkerboard_gray, pts)
 #'
 #' @export
-cornerSubPix <- function(image, corners, win_size = c(11, 11), zero_zone = c(-1, -1),
-                         maxit = 30, eps = 0.0001) {
+cornerSubPix <- function(
+  image,
+  corners,
+  win_size = c(11, 11),
+  zero_zone = c(-1, -1),
+  maxit = 30,
+  eps = 0.0001
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -125,7 +142,7 @@ cornerSubPix <- function(image, corners, win_size = c(11, 11), zero_zone = c(-1,
   }
 
   dim(corners) <- c(nrow(corners), 1, 2)
-  `_cornerSubPix`(image, corners, win_size, zero_zone, maxit, eps)[, , ]
+  `_cornerSubPix`(image, corners, win_size, zero_zone, maxit, eps)[,,]
 }
 
 
@@ -208,19 +225,33 @@ cornerSubPix <- function(image, corners, win_size = c(11, 11), zero_zone = c(-1,
 #' }
 #'
 #' @export
-calibrateCamera <- function(ref_points, img_points, nrow, ncol, fixed_point = 1,
-                            maxit = 30, eps = .Machine$double.eps) {
+calibrateCamera <- function(
+  ref_points,
+  img_points,
+  nrow,
+  ncol,
+  fixed_point = 1,
+  maxit = 30,
+  eps = .Machine$double.eps
+) {
   if (length(ref_points) != length(img_points)) {
     stop("'ref_points' and 'img_points' should have the same length.")
   }
 
   if (!all(sapply(ref_points, nrow) == sapply(img_points, nrow))) {
-    stop("Each matrix in 'ref_points' should have the same number of rows as the corresponding matrix in 'img_points'.")
+    stop(
+      "Each matrix in 'ref_points' should have the same number of rows as the corresponding matrix in 'img_points'."
+    )
   }
 
   `_calibrateCameraRO`(
-    ref_points, img_points, c(nrow, ncol), fixed_point,
-    0, maxit, eps
+    ref_points,
+    img_points,
+    c(nrow, ncol),
+    fixed_point,
+    0,
+    maxit,
+    eps
   )
 }
 
@@ -272,8 +303,14 @@ calibrateCamera <- function(ref_points, img_points, nrow, ncol, fixed_point = 1,
 #' }
 #'
 #' @export
-getOptimalNewCameraMatrix <- function(camera_matrix, dist_coefs, nrow, ncol,
-                                      alpha = 0, center_principal_point = FALSE) {
+getOptimalNewCameraMatrix <- function(
+  camera_matrix,
+  dist_coefs,
+  nrow,
+  ncol,
+  alpha = 0,
+  center_principal_point = FALSE
+) {
   if (!all(dim(camera_matrix) == 3)) {
     stop("'camera_matrix' should have exactly 3 rows and 3 columns.")
   }
@@ -283,7 +320,10 @@ getOptimalNewCameraMatrix <- function(camera_matrix, dist_coefs, nrow, ncol,
   }
 
   `_getOptimalNewCameraMatrix`(
-    camera_matrix, dist_coefs, c(nrow, ncol), alpha,
+    camera_matrix,
+    dist_coefs,
+    c(nrow, ncol),
+    alpha,
     center_principal_point
   )
 }
@@ -334,8 +374,13 @@ getOptimalNewCameraMatrix <- function(camera_matrix, dist_coefs, nrow, ncol,
 #' }
 #'
 #' @export
-undistort <- function(image, camera_matrix, dist_coefs, new_camera_matrix = camera_matrix,
-                      target = "new") {
+undistort <- function(
+  image,
+  camera_matrix,
+  dist_coefs,
+  new_camera_matrix = camera_matrix,
+  target = "new"
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -363,7 +408,13 @@ undistort <- function(image, camera_matrix, dist_coefs, new_camera_matrix = came
 
     `_undistort`(image, camera_matrix, dist_coefs, new_camera_matrix, target)
   } else if (target == "new") {
-    out <- zeros(image$nrow(), image$ncol(), image$nchan(), image$depth(), image$space)
+    out <- zeros(
+      image$nrow(),
+      image$ncol(),
+      image$nchan(),
+      image$depth(),
+      image$space
+    )
     `_undistort`(image, camera_matrix, dist_coefs, new_camera_matrix, out)
     out
   } else {
@@ -404,7 +455,12 @@ undistort <- function(image, camera_matrix, dist_coefs, new_camera_matrix = came
 #' }
 #'
 #' @export
-undistortPoints <- function(points, camera_matrix, dist_coefs, new_camera_matrix = camera_matrix) {
+undistortPoints <- function(
+  points,
+  camera_matrix,
+  dist_coefs,
+  new_camera_matrix = camera_matrix
+) {
   if (!all(dim(camera_matrix) == 3)) {
     stop("'camera_matrix' should have exactly 3 rows and 3 columns.")
   }
@@ -426,7 +482,7 @@ undistortPoints <- function(points, camera_matrix, dist_coefs, new_camera_matrix
   }
 
   dim(points) <- c(nrow(points), 1, 2)
-  `_undistortPoints`(points, camera_matrix, dist_coefs, new_camera_matrix)[, , ]
+  `_undistortPoints`(points, camera_matrix, dist_coefs, new_camera_matrix)[,,]
 }
 
 
@@ -449,8 +505,8 @@ undistortPoints <- function(points, camera_matrix, dist_coefs, new_camera_matrix
 #' @param new_camera_matrix A 3x3 camera intrinsic matrix as returned by
 #'  \code{\link{getOptimalNewCameraMatrix}} if you chose to execute this
 #'  optional step (default: \code{camera_matrix}).
-#' 
-#' @param nrow,ncol The number of rows and columns of the undistorted image. 
+#'
+#' @param nrow,ncol The number of rows and columns of the undistorted image.
 #'
 #' @return A 2xN matrix of transformed X/Y coordinates.
 #'
@@ -467,8 +523,12 @@ undistortPoints <- function(points, camera_matrix, dist_coefs, new_camera_matrix
 #'
 #' @export
 initUndistortRectifyMap <- function(
-    camera_matrix, dist_coefs, new_camera_matrix = camera_matrix, 
-    nrow, ncol) {
+  camera_matrix,
+  dist_coefs,
+  new_camera_matrix = camera_matrix,
+  nrow,
+  ncol
+) {
   if (!all(dim(camera_matrix) == 3)) {
     stop("'camera_matrix' should have exactly 3 rows and 3 columns.")
   }
@@ -482,31 +542,36 @@ initUndistortRectifyMap <- function(
   }
 
   `_initUndistortRectifyMap`(
-    camera_matrix, dist_coefs, diag(3), new_camera_matrix, nrow, ncol
+    camera_matrix,
+    dist_coefs,
+    diag(3),
+    new_camera_matrix,
+    nrow,
+    ncol
   )
 }
 
 #' @title Geometrical Transformation to an Image
-#' 
-#' @description \code{remap} transforms the source image using the specified 
-#'  maps and interpolation methods. 
-#' 
+#'
+#' @description \code{remap} transforms the source image using the specified
+#'  maps and interpolation methods.
+#'
 #' @param image An \code{\link{Image}} object.
-#' 
+#'
 #' @param map1,map2 \code{\link{Image}} objects representing a joint
-#'  undistortion and rectification transformation as computed by 
+#'  undistortion and rectification transformation as computed by
 #'  \code{\link{initUndistortRectifyMap}}.
-#'  
+#'
 #' @param interpolation A character string representing the type of interpolation
 #'  to use during transformation (default: "linear"). See notes for all accepted
-#'  interpolation methods. It can be any of the following: 
+#'  interpolation methods. It can be any of the following:
 #'  \describe{
 #'   \item{"nearest": }{nearest neighbor interpolation.}
 #'   \item{"linear": }{bilinear interpolation.}
 #'   \item{"cubic": }{bicubic interpolation.}
 #'   \item{"Lanczos": }{Lanczos interpolation over 8x8 neighborhood.}
 #'  }
-#' 
+#'
 #' @param border_type A character string indicating the extrapolation method to
 #'  use when filling empty pixels created during the transformation. It can be
 #'  any of the following:
@@ -519,11 +584,11 @@ initUndistortRectifyMap <- function(
 #'   \item{"reflect_101":}{\code{gfedcb|abcdefgh|gfedcb}.}
 #'   \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 #'  }
-#' 
+#'
 #' @param border_color A value or vector of any kind of R color specification
 #'  compatible with \code{\link{col2bgr}} representing the color of the border
 #'  (default: "black").
-#' 
+#'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
 #'  \describe{
@@ -531,15 +596,21 @@ initUndistortRectifyMap <- function(
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} must have the same 
-#'    dimensions, bit depth and number of channels as \code{image} but that it 
+#'    content of \code{target}. Note that \code{target} must have the same
+#'    dimensions, bit depth and number of channels as \code{image} but that it
 #'    cannot be \code{image} itself or an error will be thrown.}
 #'  }
-#' 
+#'
 #' @export
 remap <- function(
-    image, map1, map2, interpolation = "linear",
-    border_type = "constant", border_color = "black", target = "new") {
+  image,
+  map1,
+  map2,
+  interpolation = "linear",
+  border_type = "constant",
+  border_color = "black",
+  target = "new"
+) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
   }
@@ -552,12 +623,19 @@ remap <- function(
     stop("'map2' is not an Image object.")
   }
 
-  if ((map1$depth() != map2$depth()) || !all(map1$dim() == map2$dim()) ||
-    (map1$nchan() != 1) || (map2$nchan() != 1)) {
-    stop("'map1' and 'map2' must be single-channel images with the same dimensions and bit depth.")
+  if (
+    (map1$depth() != map2$depth()) ||
+      !all(map1$dim() == map2$dim()) ||
+      (map1$nchan() != 1) ||
+      (map2$nchan() != 1)
+  ) {
+    stop(
+      "'map1' and 'map2' must be single-channel images with the same dimensions and bit depth."
+    )
   }
 
-  interp <- switch(interpolation,
+  interp <- switch(
+    interpolation,
     nearest = 0,
     linear = 1,
     cubic = 2,
@@ -565,7 +643,8 @@ remap <- function(
     stop("This is not a valid interpolation method.")
   )
 
-  border_mode <- switch(border_type,
+  border_mode <- switch(
+    border_type,
     constant = 0,
     replicate = 1,
     reflect = 2,
@@ -584,22 +663,39 @@ remap <- function(
       stop("'target' must have the same dimensions as 'map1'.")
     }
 
-    if ((target$nchan() != image$nchan()) || (target$depth() != image$depth())) {
-      stop("'target' must have the same bit depth and number of channels as 'image'.")
+    if (
+      (target$nchan() != image$nchan()) || (target$depth() != image$depth())
+    ) {
+      stop(
+        "'target' must have the same bit depth and number of channels as 'image'."
+      )
     }
 
     `_remap`(
-      image, map1, map2, interp, border_mode,
-      col2bgr(border_color), target
+      image,
+      map1,
+      map2,
+      interp,
+      border_mode,
+      col2bgr(border_color),
+      target
     )
   } else if (target == "new") {
     out <- zeros(
-      map1$nrow(), map1$ncol(), image$nchan(),
-      image$depth(), image$space
+      map1$nrow(),
+      map1$ncol(),
+      image$nchan(),
+      image$depth(),
+      image$space
     )
     `_remap`(
-      image, map1, map2, interp, border_mode,
-      col2bgr(border_color), out
+      image,
+      map1,
+      map2,
+      interp,
+      border_mode,
+      col2bgr(border_color),
+      out
     )
     out
   } else {

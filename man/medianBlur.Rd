@@ -7,8 +7,8 @@
 medianBlur(image, k_size = 2, target = "new", in_place = NULL)
 }
 \arguments{
-\item{image}{If \code{k_size=1} or \code{k_size=3}, an 8-bit (8U), 16-bit 
-(16U) or 32-bit (32F) \code{\link{Image}} object. For any other value of 
+\item{image}{If \code{k_size=1} or \code{k_size=3}, an 8-bit (8U), 16-bit
+(16U) or 32-bit (32F) \code{\link{Image}} object. For any other value of
 \code{k_size}, an 8-bit (8U) \code{\link{Image}} object.}
 
 \item{k_size}{The half-size in pixels of the kernel (default: 2).}

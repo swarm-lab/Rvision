@@ -54,11 +54,13 @@ filter2D <- function(image, kernel, target = "new", in_place = NULL) {
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (!is.matrix(kernel))
+  if (!is.matrix(kernel)) {
     stop("'kernel' must be a matrix.")
+  }
 
   if (isImage(target)) {
     `_filter2D`(image, kernel, target)
@@ -124,7 +126,13 @@ filter2D <- function(image, kernel, target = "new", in_place = NULL) {
 #' balloon_edge <- sepFilter2D(balloon, k_edge_detection_x, k_edge_detection_y)
 #'
 #' @export
-sepFilter2D <- function(image, kernel_x, kernel_y, target = "new", in_place = NULL) {
+sepFilter2D <- function(
+  image,
+  kernel_x,
+  kernel_y,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -135,8 +143,9 @@ sepFilter2D <- function(image, kernel_x, kernel_y, target = "new", in_place = NU
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_sepFilter2D`(image, kernel_x, kernel_y, target)
@@ -201,8 +210,15 @@ sepFilter2D <- function(image, kernel_x, kernel_y, target = "new", in_place = NU
 #' balloon_blur <- gaussianBlur(balloon, 11, 11, 5, 5)
 #'
 #' @export
-gaussianBlur <- function(image, k_height = 5, k_width = 5, sigma_x = 1,
-                         sigma_y = 1, target = "new", in_place = NULL) {
+gaussianBlur <- function(
+  image,
+  k_height = 5,
+  k_width = 5,
+  sigma_x = 1,
+  sigma_y = 1,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -213,8 +229,9 @@ gaussianBlur <- function(image, k_height = 5, k_width = 5, sigma_x = 1,
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_gaussianBlur`(image, k_height, k_width, sigma_x, sigma_y, target)
@@ -273,7 +290,13 @@ gaussianBlur <- function(image, k_height = 5, k_width = 5, sigma_x = 1,
 #' balloon_blur <- boxFilter(balloon, 11, 11)
 #'
 #' @export
-boxFilter <- function(image, k_height = 5, k_width = 5, target = "new", in_place = NULL) {
+boxFilter <- function(
+  image,
+  k_height = 5,
+  k_width = 5,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -284,8 +307,9 @@ boxFilter <- function(image, k_height = 5, k_width = 5, target = "new", in_place
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_boxFilter`(image, k_height, k_width, target)
@@ -344,7 +368,13 @@ boxFilter <- function(image, k_height = 5, k_width = 5, target = "new", in_place
 #' balloon_blur <- blur(balloon, 11, 11)
 #'
 #' @export
-blur <- function(image, k_height = 5, k_width = 5, target = "new", in_place = NULL) {
+blur <- function(
+  image,
+  k_height = 5,
+  k_width = 5,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -355,8 +385,9 @@ blur <- function(image, k_height = 5, k_width = 5, target = "new", in_place = NU
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_blur`(image, k_height, k_width, target)
@@ -378,8 +409,8 @@ blur <- function(image, k_height = 5, k_width = 5, target = "new", in_place = NU
 #'  the value of each pixel is replaced by the median value of all the pixels in
 #'  its neighborhood.
 #'
-#' @param image If \code{k_size=1} or \code{k_size=3}, an 8-bit (8U), 16-bit 
-#'  (16U) or 32-bit (32F) \code{\link{Image}} object. For any other value of 
+#' @param image If \code{k_size=1} or \code{k_size=3}, an 8-bit (8U), 16-bit
+#'  (16U) or 32-bit (32F) \code{\link{Image}} object. For any other value of
 #'  \code{k_size}, an 8-bit (8U) \code{\link{Image}} object.
 #'
 #' @param k_size The half-size in pixels of the kernel (default: 2).
@@ -426,15 +457,20 @@ medianBlur <- function(image, k_size = 2, target = "new", in_place = NULL) {
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (!(k_size %in% c(1, 2))) {
-    if (image$depth() != "8U")
+    if (image$depth() != "8U") {
       stop("This is not an 8-bit (8U) Image object.")
+    }
   } else {
-    if (!(image$depth() %in% c("8U", "16U", "32F")))
-      stop("This is not an 8-bit (8U), 16-bit (16U), or 32-bit (32F) Image object.")
+    if (!(image$depth() %in% c("8U", "16U", "32F"))) {
+      stop(
+        "This is not an 8-bit (8U), 16-bit (16U), or 32-bit (32F) Image object."
+      )
+    }
   }
 
   # if (image$depth() != "8U")
@@ -500,8 +536,14 @@ medianBlur <- function(image, k_size = 2, target = "new", in_place = NULL) {
 #' balloon_blur <- sqrBoxFilter(balloon, 11, 11)
 #'
 #' @export
-sqrBoxFilter <- function(image, k_height = 5, k_width = 5, normalize = TRUE,
-                         target = "new", in_place = NULL) {
+sqrBoxFilter <- function(
+  image,
+  k_height = 5,
+  k_width = 5,
+  normalize = TRUE,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -512,8 +554,9 @@ sqrBoxFilter <- function(image, k_height = 5, k_width = 5, normalize = TRUE,
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_sqrBoxFilter`(image, k_height, k_width, normalize, target)
@@ -575,7 +618,14 @@ sqrBoxFilter <- function(image, k_height = 5, k_width = 5, normalize = TRUE,
 #' balloon_scharr <- scharr(balloon)
 #'
 #' @export
-scharr <- function(image, dx = 1, dy = 0, scale = 1, target = "new", in_place = NULL) {
+scharr <- function(
+  image,
+  dx = 1,
+  dy = 0,
+  scale = 1,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -586,11 +636,13 @@ scharr <- function(image, dx = 1, dy = 0, scale = 1, target = "new", in_place = 
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (!(dx >= 0 & dy >= 0 & dx+dy == 1))
+  if (!(dx >= 0 & dy >= 0 & dx + dy == 1)) {
     stop("One of dx and dy must be 1. The other must be 0.")
+  }
 
   if (isImage(target)) {
     `_scharr`(image, dx, dy, scale, target)
@@ -652,8 +704,15 @@ scharr <- function(image, dx = 1, dy = 0, scale = 1, target = "new", in_place = 
 #' balloon_sobel <- sobel(balloon)
 #'
 #' @export
-sobel <- function(image, dx = 1, dy = 1, k_size = 5, scale = 1, target = "new",
-                  in_place = NULL) {
+sobel <- function(
+  image,
+  dx = 1,
+  dy = 1,
+  k_size = 5,
+  scale = 1,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -664,8 +723,9 @@ sobel <- function(image, dx = 1, dy = 1, k_size = 5, scale = 1, target = "new",
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_sobel`(image, dx, dy, k_size, scale, target)
@@ -723,7 +783,13 @@ sobel <- function(image, dx = 1, dy = 1, k_size = 5, scale = 1, target = "new",
 #' balloon_laplacian <- laplacian(balloon, 5)
 #'
 #' @export
-laplacian <- function(image, k_size = 5, scale = 1, target = "new", in_place = NULL) {
+laplacian <- function(
+  image,
+  k_size = 5,
+  scale = 1,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -734,8 +800,9 @@ laplacian <- function(image, k_size = 5, scale = 1, target = "new", in_place = N
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_laplacian`(image, k_size, scale, target)
@@ -773,11 +840,14 @@ laplacian <- function(image, k_size = 5, scale = 1, target = "new", in_place = N
 #'
 #' @export
 spatialGradient <- function(image, k_size = 5) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  list(dx = sobel(image, dx = 1, dy = 0, k_size),
-       dy = sobel(image, dx = 0, dy = 1, k_size))
+  list(
+    dx = sobel(image, dx = 1, dy = 0, k_size),
+    dy = sobel(image, dx = 0, dy = 1, k_size)
+  )
 }
 
 
@@ -835,13 +905,20 @@ spatialGradient <- function(image, k_size = 5) {
 #' balloon_bilateral <- bilateralFilter(balloon_noisy, 25)
 #'
 #' @export
-bilateralFilter <- function(image, d = 5, sigma_color = 25, sigma_space = 25,
-                            target = "new") {
-  if (!isImage(image))
+bilateralFilter <- function(
+  image,
+  d = 5,
+  sigma_color = 25,
+  sigma_space = 25,
+  target = "new"
+) {
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
-  if (!(image$nchan() %in% c(1, 3)))
+  if (!(image$nchan() %in% c(1, 3))) {
     stop("'image' must be an Image object with 1 or 3 channels only.")
+  }
 
   if (isImage(target)) {
     `_bilateralFilter`(image, d, sigma_color, sigma_space, target)
@@ -915,9 +992,16 @@ bilateralFilter <- function(image, d = 5, sigma_color = 25, sigma_space = 25,
 #' balloon_th <- adaptiveThreshold(balloon_gray)
 #'
 #' @export
-adaptiveThreshold <- function(image, max_value = 255, method = "mean",
-                              threshold_type = "inverse", block_size = 31, C = 25,
-                              target = "new", in_place = NULL) {
+adaptiveThreshold <- function(
+  image,
+  max_value = 255,
+  method = "mean",
+  threshold_type = "inverse",
+  block_size = 31,
+  C = 25,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -928,37 +1012,61 @@ adaptiveThreshold <- function(image, max_value = 255, method = "mean",
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (image$nchan() != 1 || image$depth() != "8U")
+  if (image$nchan() != 1 || image$depth() != "8U") {
     stop("'image' must be an 8-bit (8U) single-channel Image object.")
+  }
 
-  if (max_value <= 0)
+  if (max_value <= 0) {
     stop("'max_value' must be a positive, non-zero value.")
+  }
 
-  if (!(method %in% c("mean", "gaussian")))
+  if (!(method %in% c("mean", "gaussian"))) {
     stop("'method' must be either 'mean' or 'gaussian'.")
+  }
 
-  if (!(threshold_type %in% c("binary", "inverse")))
+  if (!(threshold_type %in% c("binary", "inverse"))) {
     stop("'threshold_type' must be either 'binary' or 'inverse'.")
+  }
 
-  if ((block_size %% 2 != 1) | (block_size < 2))
+  if ((block_size %% 2 != 1) | (block_size < 2)) {
     stop("'block_size' must be an odd number greater than 1.")
+  }
 
   if (isImage(target)) {
-    `_adaptiveThreshold`(image, max_value, if (method == "mean") 0 else 1,
-                         if (threshold_type == "binary") 0 else 1,
-                         block_size, C, target)
+    `_adaptiveThreshold`(
+      image,
+      max_value,
+      if (method == "mean") 0 else 1,
+      if (threshold_type == "binary") 0 else 1,
+      block_size,
+      C,
+      target
+    )
   } else if (target == "self") {
-    `_adaptiveThreshold`(image, max_value, if (method == "mean") 0 else 1,
-                         if (threshold_type == "binary") 0 else 1,
-                         block_size, C, image)
+    `_adaptiveThreshold`(
+      image,
+      max_value,
+      if (method == "mean") 0 else 1,
+      if (threshold_type == "binary") 0 else 1,
+      block_size,
+      C,
+      image
+    )
   } else if (target == "new") {
     out <- cloneImage(image)
-    `_adaptiveThreshold`(image, max_value, if (method == "mean") 0 else 1,
-                         if (threshold_type == "binary") 0 else 1,
-                         block_size, C, out)
+    `_adaptiveThreshold`(
+      image,
+      max_value,
+      if (method == "mean") 0 else 1,
+      if (threshold_type == "binary") 0 else 1,
+      block_size,
+      C,
+      out
+    )
     out
   } else {
     stop("Invalid target.")
@@ -1106,9 +1214,16 @@ adaptiveThreshold <- function(image, max_value = 255, method = "mean",
 #' balloon_th <- threshold(balloon_gray)
 #'
 #' @export
-threshold <- function(image, thresh = 127, max_value = 255, method = "none",
-                      threshold_type = "binary", mask = NULL, target = "new",
-                      in_place = NULL) {
+threshold <- function(
+  image,
+  thresh = 127,
+  max_value = 255,
+  method = "none",
+  threshold_type = "binary",
+  mask = NULL,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -1119,17 +1234,21 @@ threshold <- function(image, thresh = 127, max_value = 255, method = "none",
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (!(image$depth() %in% c("8U", "32F")))
+  if (!(image$depth() %in% c("8U", "32F"))) {
     stop("'image' must be an 8-bit (8U) or 32-bit floating (32F) Image object.")
+  }
 
-  if (max_value <= 0)
+  if (max_value <= 0) {
     stop("'max_value' must be a positive, non-zero value.")
+  }
 
-  if (!is.numeric(thresh))
+  if (!is.numeric(thresh)) {
     stop("'thresh' must be a numeric value.")
+  }
 
   if (method != "none") {
     r <- c(floor(min(min(image))), ceiling(max(max(image)) + 1))
@@ -1140,34 +1259,38 @@ threshold <- function(image, thresh = 127, max_value = 255, method = "none",
     dt <- dt[min(which(dt != 0)):max(which(dt != 0))]
   }
 
-  thresh <- switch(method,
-                   none = thresh,
-                   ImageJ = `_autothreshIJ`(dt) + minimum,
-                   Huang = `_autothreshHuang`(dt) + minimum,
-                   Huang2 = `_autothreshHuang2`(dt) + minimum,
-                   Intermodes = `_autothreshIM`(dt) + minimum,
-                   IsoData = `_autothreshIsoData`(dt) + minimum,
-                   Li = `_autothreshLi`(dt) + minimum,
-                   MaxEntropy = `_autothreshME`(dt) + minimum,
-                   Mean = `_autothreshMean`(dt) + minimum,
-                   MinErrorI = `_autothreshMinErrorI`(dt) + minimum,
-                   Minimum = `_autothreshMinimum`(dt) + minimum,
-                   Moments = `_autothreshMoments`(dt) + minimum,
-                   Otsu = `_autothreshOtsu`(dt) + minimum,
-                   Percentile = `_autothreshPercentile`(dt) + minimum,
-                   RenyiEntropy = `_autothreshRenyiEntropy`(dt) + minimum,
-                   Shanbhag = `_autothreshShanbhag`(dt) + minimum,
-                   Triangle = `_autothreshTriangle`(dt) + minimum,
-                   Yen = `_autothreshYen`(dt) + minimum,
-                   stop("This is not a valid method."))
+  thresh <- switch(
+    method,
+    none = thresh,
+    ImageJ = `_autothreshIJ`(dt) + minimum,
+    Huang = `_autothreshHuang`(dt) + minimum,
+    Huang2 = `_autothreshHuang2`(dt) + minimum,
+    Intermodes = `_autothreshIM`(dt) + minimum,
+    IsoData = `_autothreshIsoData`(dt) + minimum,
+    Li = `_autothreshLi`(dt) + minimum,
+    MaxEntropy = `_autothreshME`(dt) + minimum,
+    Mean = `_autothreshMean`(dt) + minimum,
+    MinErrorI = `_autothreshMinErrorI`(dt) + minimum,
+    Minimum = `_autothreshMinimum`(dt) + minimum,
+    Moments = `_autothreshMoments`(dt) + minimum,
+    Otsu = `_autothreshOtsu`(dt) + minimum,
+    Percentile = `_autothreshPercentile`(dt) + minimum,
+    RenyiEntropy = `_autothreshRenyiEntropy`(dt) + minimum,
+    Shanbhag = `_autothreshShanbhag`(dt) + minimum,
+    Triangle = `_autothreshTriangle`(dt) + minimum,
+    Yen = `_autothreshYen`(dt) + minimum,
+    stop("This is not a valid method.")
+  )
 
-  t_type <- switch(threshold_type,
-                   binary = 0,
-                   inverse = 1,
-                   truncate = 2,
-                   to_zero = 3,
-                   to_zero_inverse = 4,
-                   stop("This is not a valid threshold type."))
+  t_type <- switch(
+    threshold_type,
+    binary = 0,
+    inverse = 1,
+    truncate = 2,
+    to_zero = 3,
+    to_zero_inverse = 4,
+    stop("This is not a valid threshold type.")
+  )
 
   if (isImage(target)) {
     void <- `_threshold`(image, thresh, max_value, t_type, target)
@@ -1283,11 +1406,13 @@ threshold <- function(image, thresh = 127, max_value = 255, method = "none",
 #'
 #' @export
 autothreshold <- function(image, method = "ImageJ", mask = NULL) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (!(image$depth() %in% c("8U", "32F")))
+  if (!(image$depth() %in% c("8U", "32F"))) {
     stop("'image' must be an 8-bit (8U) or 32-bit floating (32F) Image object.")
+  }
 
   r <- c(floor(min(min(image))), ceiling(max(max(image)) + 1))
   n <- diff(r) + 1
@@ -1296,25 +1421,27 @@ autothreshold <- function(image, method = "ImageJ", mask = NULL) {
   minimum <- m[min(which(dt != 0)), 1]
   dt <- dt[min(which(dt != 0)):max(which(dt != 0))]
 
-  switch(method,
-         ImageJ = `_autothreshIJ`(dt) + minimum,
-         Huang = `_autothreshHuang`(dt) + minimum,
-         Huang2 = `_autothreshHuang2`(dt) + minimum,
-         Intermodes = `_autothreshIM`(dt) + minimum,
-         IsoData = `_autothreshIsoData`(dt) + minimum,
-         Li = `_autothreshLi`(dt) + minimum,
-         MaxEntropy = `_autothreshME`(dt) + minimum,
-         Mean = `_autothreshMean`(dt) + minimum,
-         MinErrorI = `_autothreshMinErrorI`(dt) + minimum,
-         Minimum = `_autothreshMinimum`(dt) + minimum,
-         Moments = `_autothreshMoments`(dt) + minimum,
-         Otsu = `_autothreshOtsu`(dt) + minimum,
-         Percentile = `_autothreshPercentile`(dt) + minimum,
-         RenyiEntropy = `_autothreshRenyiEntropy`(dt) + minimum,
-         Shanbhag = `_autothreshShanbhag`(dt) + minimum,
-         Triangle = `_autothreshTriangle`(dt) + minimum,
-         Yen = `_autothreshYen`(dt) + minimum,
-         stop("This is not a valid method."))
+  switch(
+    method,
+    ImageJ = `_autothreshIJ`(dt) + minimum,
+    Huang = `_autothreshHuang`(dt) + minimum,
+    Huang2 = `_autothreshHuang2`(dt) + minimum,
+    Intermodes = `_autothreshIM`(dt) + minimum,
+    IsoData = `_autothreshIsoData`(dt) + minimum,
+    Li = `_autothreshLi`(dt) + minimum,
+    MaxEntropy = `_autothreshME`(dt) + minimum,
+    Mean = `_autothreshMean`(dt) + minimum,
+    MinErrorI = `_autothreshMinErrorI`(dt) + minimum,
+    Minimum = `_autothreshMinimum`(dt) + minimum,
+    Moments = `_autothreshMoments`(dt) + minimum,
+    Otsu = `_autothreshOtsu`(dt) + minimum,
+    Percentile = `_autothreshPercentile`(dt) + minimum,
+    RenyiEntropy = `_autothreshRenyiEntropy`(dt) + minimum,
+    Shanbhag = `_autothreshShanbhag`(dt) + minimum,
+    Triangle = `_autothreshTriangle`(dt) + minimum,
+    Yen = `_autothreshYen`(dt) + minimum,
+    stop("This is not a valid method.")
+  )
 }
 
 
@@ -1367,8 +1494,9 @@ invert <- function(image, target = "new", in_place = NULL) {
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_not`(image, target)
@@ -1417,8 +1545,15 @@ invert <- function(image, target = "new", in_place = NULL) {
 #' getGaborKernel()
 #'
 #' @export
-getGaborKernel <- function(width = 31, height = 31, sigma = 5, theta = pi,
-                           lambda = 31, gamma = 5, psi = 0) {
+getGaborKernel <- function(
+  width = 31,
+  height = 31,
+  sigma = 5,
+  theta = pi,
+  lambda = 31,
+  gamma = 5,
+  psi = 0
+) {
   `_getGaborKernel`(width, height, sigma, theta, lambda, gamma, psi)
 }
 
@@ -1456,13 +1591,19 @@ getGaborKernel <- function(width = 31, height = 31, sigma = 5, theta = pi,
 #' getStructuringElement()
 #'
 #' @export
-getStructuringElement <- function(k_shape = "rectangle", k_height = 5, k_width = 5,
-                                  anchor = c(-1, -1)) {
-  sh <- switch(k_shape,
-               "rectangle" = 0,
-               "cross" = 1,
-               "ellipse" = 2,
-               stop("This is not a valid kernel shape"))
+getStructuringElement <- function(
+  k_shape = "rectangle",
+  k_height = 5,
+  k_width = 5,
+  anchor = c(-1, -1)
+) {
+  sh <- switch(
+    k_shape,
+    "rectangle" = 0,
+    "cross" = 1,
+    "ellipse" = 2,
+    stop("This is not a valid kernel shape")
+  )
   `_getStructuringElement`(sh, k_width, k_height, anchor[1], anchor[2])
 }
 
@@ -1505,12 +1646,14 @@ getStructuringElement <- function(k_shape = "rectangle", k_height = 5, k_width =
 #'
 #' @export
 pyrDown <- function(image, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
-    if (target$nchan() != image$nchan() | target$depth() != image$depth())
+    if (target$nchan() != image$nchan() | target$depth() != image$depth()) {
       stop("target is not of the same type and depth as image.")
+    }
 
     `_pyrDown`(image, target)
   } else if (target == "new") {
@@ -1561,17 +1704,24 @@ pyrDown <- function(image, target = "new") {
 #'
 #' @export
 pyrUp <- function(image, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
-    if (target$nchan() != image$nchan() | target$depth() != image$depth())
+    if (target$nchan() != image$nchan() | target$depth() != image$depth()) {
       stop("target is not of the same type and depth as image.")
+    }
 
     `_pyrUp`(image, target)
   } else if (target == "new") {
-    out <- zeros(image$nrow() * 2, image$ncol() * 2, image$nchan(),
-                 image$depth(), image$space)
+    out <- zeros(
+      image$nrow() * 2,
+      image$ncol() * 2,
+      image$nchan(),
+      image$depth(),
+      image$space
+    )
     `_pyrUp`(image, out)
     out
   } else {

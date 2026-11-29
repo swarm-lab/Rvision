@@ -41,7 +41,9 @@
 #' comp <- compare(balloon1, balloon2, ">=")
 #'
 #' @export
-setGeneric("compare", function(e1, e2, comparison, target) { standardGeneric("compare") })
+setGeneric("compare", function(e1, e2, comparison, target) {
+  standardGeneric("compare")
+})
 
 
 #' @title In Place Comparison Operators for Images
@@ -70,27 +72,39 @@ NULL
 
 #' @rdname inPlaceComparison
 #' @export
-setGeneric("%i>%", function(e1, e2) { standardGeneric("%i>%") })
+setGeneric("%i>%", function(e1, e2) {
+  standardGeneric("%i>%")
+})
 
 #' @rdname inPlaceComparison
 #' @export
-setGeneric("%i<%", function(e1, e2) { standardGeneric("%i<%") })
+setGeneric("%i<%", function(e1, e2) {
+  standardGeneric("%i<%")
+})
 
 #' @rdname inPlaceComparison
 #' @export
-setGeneric("%i>=%", function(e1, e2) { standardGeneric("%i>=%") })
+setGeneric("%i>=%", function(e1, e2) {
+  standardGeneric("%i>=%")
+})
 
 #' @rdname inPlaceComparison
 #' @export
-setGeneric("%i<=%", function(e1, e2) { standardGeneric("%i<=%") })
+setGeneric("%i<=%", function(e1, e2) {
+  standardGeneric("%i<=%")
+})
 
 #' @rdname inPlaceComparison
 #' @export
-setGeneric("%i==%", function(e1, e2) { standardGeneric("%i==%") })
+setGeneric("%i==%", function(e1, e2) {
+  standardGeneric("%i==%")
+})
 
 #' @rdname inPlaceComparison
 #' @export
-setGeneric("%i!=%", function(e1, e2) { standardGeneric("%i!=%") })
+setGeneric("%i!=%", function(e1, e2) {
+  standardGeneric("%i!=%")
+})
 
 
 #' @title Template Matching
@@ -159,24 +173,38 @@ setGeneric("%i!=%", function(e1, e2) { standardGeneric("%i!=%") })
 #' mm <- minMaxLoc(match)
 #'
 #' @export
-matchTemplate <- function(image, template, method, mask = NULL, target = "new") {
-  if (!isImage(image))
+matchTemplate <- function(
+  image,
+  template,
+  method,
+  mask = NULL,
+  target = "new"
+) {
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  if (template$nrow() > image$nrow() | template$ncol() > image$ncol())
-    stop("The dimensions of 'template' must be not greater than that of 'image'.")
+  if (template$nrow() > image$nrow() | template$ncol() > image$ncol()) {
+    stop(
+      "The dimensions of 'template' must be not greater than that of 'image'."
+    )
+  }
 
-  if (template$nchan() != image$nchan() | template$depth() != image$depth())
-    stop("'template' must have the same number of channels and bit depth as 'image'.")
+  if (template$nchan() != image$nchan() | template$depth() != image$depth()) {
+    stop(
+      "'template' must have the same number of channels and bit depth as 'image'."
+    )
+  }
 
-  meth <- switch(method,
-                 "SQDIFF" = 0,
-                 "SQDIFF_NORMED" = 1,
-                 "CCORR" = 2,
-                 "CCORR_NORMED" = 3,
-                 "CCOEFF" = 4,
-                 "CCOEFF_NORMED" = 5,
-                 stop("Unsupported method.")
+  meth <- switch(
+    method,
+    "SQDIFF" = 0,
+    "SQDIFF_NORMED" = 1,
+    "CCORR" = 2,
+    "CCORR_NORMED" = 3,
+    "CCOEFF" = 4,
+    "CCOEFF_NORMED" = 5,
+    stop("Unsupported method.")
   )
 
   if (!is.null(mask) & meth == 5) {
@@ -185,43 +213,60 @@ matchTemplate <- function(image, template, method, mask = NULL, target = "new") 
   }
 
   if (isImage(target)) {
-    if (target$nchan() != 1 | target$depth() != "32F")
+    if (target$nchan() != 1 | target$depth() != "32F") {
       stop("'target' must be a single channel, 32F Image object.")
+    }
 
-    if (target$nrow() != (image$nrow() - template$nrow() + 1) |
-        target$ncol() != (image$ncol() - template$ncol() + 1))
+    if (
+      target$nrow() != (image$nrow() - template$nrow() + 1) |
+        target$ncol() != (image$ncol() - template$ncol() + 1)
+    ) {
       stop("Incorrect 'target' dimensions.")
+    }
 
     if (is.null(mask)) {
       `_matchTemplateNoMask`(image, template, meth, target)
     } else {
-      if (!all(template$dim() == mask$dim()))
+      if (!all(template$dim() == mask$dim())) {
         stop("'mask' and 'template' must have the same dimensions.")
+      }
 
-      if (mask$nchan() != template$nchan() & mask$nchan() != 1)
-        stop("'mask' must either have one channel or the same number of channels as 'template'.")
+      if (mask$nchan() != template$nchan() & mask$nchan() != 1) {
+        stop(
+          "'mask' must either have one channel or the same number of channels as 'template'."
+        )
+      }
 
-      if (mask$depth() != "8U" & mask$depth() != "32F")
+      if (mask$depth() != "8U" & mask$depth() != "32F") {
         stop("'mask' must either be a 8U or 32F Image object.")
+      }
 
       `_matchTemplate`(image, template, meth, mask, target)
     }
   } else if (target == "new") {
-    out <- zeros(image$nrow() - template$nrow() + 1,
-                 image$ncol() - template$ncol() + 1,
-                 1, "32F")
+    out <- zeros(
+      image$nrow() - template$nrow() + 1,
+      image$ncol() - template$ncol() + 1,
+      1,
+      "32F"
+    )
 
     if (is.null(mask)) {
       `_matchTemplateNoMask`(image, template, meth, out)
     } else {
-      if (!all(template$dim() == mask$dim()))
+      if (!all(template$dim() == mask$dim())) {
         stop("'mask' and 'template' must have the same dimensions.")
+      }
 
-      if (mask$nchan() != template$nchan() & mask$nchan() != 1)
-        stop("'mask' must either have one channel or the same number of channels as 'template'.")
+      if (mask$nchan() != template$nchan() & mask$nchan() != 1) {
+        stop(
+          "'mask' must either have one channel or the same number of channels as 'template'."
+        )
+      }
 
-      if (mask$depth() != "8U" & mask$depth() != "32F")
+      if (mask$depth() != "8U" & mask$depth() != "32F") {
         stop("'mask' must either be a 8U or 32F Image object.")
+      }
 
       `_matchTemplate`(image, template, meth, mask, out)
     }
@@ -282,8 +327,9 @@ matchTemplate <- function(image, template, method, mask = NULL, target = "new") 
 #'
 #' @export
 inRange <- function(image, low = 0, up = 255, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
 
   low <- rep(low, length.out = image$nchan())
   up <- rep(up, length.out = image$nchan())

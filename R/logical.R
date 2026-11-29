@@ -41,16 +41,21 @@ NULL
 
 #' @rdname imageLogic
 #' @export
-setGeneric("bitAnd", function(e1, e2, target) { standardGeneric("bitAnd") })
+setGeneric("bitAnd", function(e1, e2, target) {
+  standardGeneric("bitAnd")
+})
 
 #' @rdname imageLogic
 #' @export
-setGeneric("bitOr", function(e1, e2, target) { standardGeneric("bitOr") })
+setGeneric("bitOr", function(e1, e2, target) {
+  standardGeneric("bitOr")
+})
 
 #' @rdname imageLogic
 #' @export
-setGeneric("bitNot", function(e1, target) { standardGeneric("bitNot") })
-
+setGeneric("bitNot", function(e1, target) {
+  standardGeneric("bitNot")
+})
 
 
 #' @title In Place Logical Operators for Images
@@ -103,17 +108,22 @@ NULL
 
 #' @rdname inPlaceLogical
 #' @export
-setGeneric("%i&%", function(e1, e2) { standardGeneric("%i&%") })
+setGeneric("%i&%", function(e1, e2) {
+  standardGeneric("%i&%")
+})
 
 #' @rdname inPlaceLogical
 #' @export
-setGeneric("%i|%", function(e1, e2) { standardGeneric("%i|%") })
+setGeneric("%i|%", function(e1, e2) {
+  standardGeneric("%i|%")
+})
 
 #' @rdname inPlaceLogical
 #' @export
 not <- function(image, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
   if (isImage(target)) {
     `_not`(image, target)
@@ -154,11 +164,13 @@ not <- function(image, target = "new") {
 #'
 #' @export
 findNonZero <- function(image, values = FALSE) {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
-  if (image$nchan() != 1)
+  if (image$nchan() != 1) {
     stop("'image' must be a single-channel Image object.")
+  }
 
   `_findNonZero`(image, values)
 }

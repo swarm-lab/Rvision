@@ -39,7 +39,6 @@
 #'
 #' @seealso \code{\link{queue}}, \code{\link{Video}}, \code{\link{Stream}}
 
-
 #' @title Create an Object of Class \code{Queue}
 #'
 #' @description Function for creating \code{\link{Queue}} objects for
@@ -79,7 +78,8 @@
 #'
 #' @export
 queue <- function(x, size = 10, delay = 1000, overflow = "pause") {
-  ovrflw <- switch (overflow,
+  ovrflw <- switch(
+    overflow,
     "pause" = 0,
     "replace" = 1,
     "grow" = 2,
@@ -142,12 +142,12 @@ isQueue <- function(object) {
 #'
 #' @export
 capacity <- function(x) {
-  if (!isQueue(x))
+  if (!isQueue(x)) {
     stop("This is not a Queue object.")
+  }
 
   x$capacity()
 }
-
 
 
 #' @title Reset a Queue
@@ -170,8 +170,9 @@ capacity <- function(x) {
 #'
 #' @export
 reset <- function(x) {
-  if (!isQueue(x))
+  if (!isQueue(x)) {
     stop("This is not a Queue object.")
+  }
 
   x$reset()
 }
@@ -273,8 +274,9 @@ length.Rcpp_Queue <- function(x) {
 #'
 #' @export
 full <- function(x) {
-  if (!isQueue(x))
+  if (!isQueue(x)) {
     stop("This is not a Queue object.")
+  }
 
   x$full()
 }
@@ -282,8 +284,9 @@ full <- function(x) {
 #' @rdname full
 #' @export
 empty <- function(x) {
-  if (!isQueue(x))
+  if (!isQueue(x)) {
     stop("This is not a Queue object.")
+  }
 
   x$empty()
 }

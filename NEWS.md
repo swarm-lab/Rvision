@@ -1,3 +1,20 @@
+# Rvision (development version)
+
+## Breaking changes
+
+* Remove linearPolar and logPolar (removed from OpenCV 5). Use the new warpPolar function with mode = "linear" or mode = "log". The default center of the transformation is the exact center of the image, including for non-square images.
+
+## New features
+
+* Add createHanningWindow and phaseCorrelate functions.
+* Add warpPolar function.
+
+## Minor improvements and fixes
+
+* rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
+
+---
+
 # Rvision 0.8.0
 
 **Full Changelog**: https://github.com/swarm-lab/Rvision/compare/v0.7.0...v0.8.0

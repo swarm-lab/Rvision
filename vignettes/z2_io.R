@@ -1,7 +1,7 @@
 ## ----eval=FALSE, echo=TRUE-----------------------------------------------------------------------------------------------------------------------
 #  # Find the path to the Balloon.mp4 video provided with Rvision
 #  path_to_video <- system.file("sample_vid", "Balloon.mp4", package = "Rvision")
-#  
+#
 #  # Open the video file stream
 #  my_video <- video(filename = path_to_video)
 
@@ -18,14 +18,14 @@
 ## ----eval=FALSE, echo=TRUE-----------------------------------------------------------------------------------------------------------------------
 #  # Find the path to the balloon1.png image provided with Rvision
 #  path_to_image <- system.file("sample_img", "balloon1.png", package = "Rvision")
-#  
+#
 #  # Load the image in memory
 #  my_image <- image(filename = path_to_image)
 
 ## ----eval=FALSE, echo=TRUE-----------------------------------------------------------------------------------------------------------------------
 #  # Capture the next available frame from the my_video object created earlier
 #  my_image <- readNext(my_video)
-#  
+#
 #  # Capture frame 100 from the my_video object created earlier
 #  my_image <- readFrame(my_video, 100)
 
@@ -36,7 +36,7 @@
 ## ----eval=FALSE, echo=TRUE-----------------------------------------------------------------------------------------------------------------------
 #  # Create a 100 x 100 x 3 random array
 #  my_array <- array(rnorm(30000), dim = c(100, 100, 3))
-#  
+#
 #  # Load the image in memory
 #  my_image <- image(my_array)
 

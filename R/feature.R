@@ -41,10 +41,17 @@
 #' balloon_canny <- canny(balloon, 50, 50)
 #'
 #' @export
-canny <- function(image, threshold1, threshold2, aperture_size = 3,
-                  L2_gradient = FALSE, target = "new") {
-  if (!isImage(image))
+canny <- function(
+  image,
+  threshold1,
+  threshold2,
+  aperture_size = 3,
+  L2_gradient = FALSE,
+  target = "new"
+) {
+  if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_canny`(image, threshold1, threshold2, aperture_size, L2_gradient, target)
@@ -117,18 +124,41 @@ canny <- function(image, threshold1, threshold2, aperture_size = 3,
 #' circ <- houghCircles(dots_gray, "ALT", 1.5, 25, 300, 0.9)
 #'
 #' @export
-houghCircles <- function(image, method, dp, min_dist, param1 = 100, param2 = 100,
-                         min_radius = 0, max_radius = 0) {
-  if (!isImage(image))
+houghCircles <- function(
+  image,
+  method,
+  dp,
+  min_dist,
+  param1 = 100,
+  param2 = 100,
+  min_radius = 0,
+  max_radius = 0
+) {
+  if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
 
-  if (image$depth() != "8U" | image$nchan() != 1)
+  if (image$depth() != "8U" | image$nchan() != 1) {
     stop("image is not an 8U single-channel 'Image' object.")
+  }
 
-  meth <- switch(method, "GRADIENT" = 3, "ALT" = 4,
-                 stop("This is not a valid method."))
+  meth <- switch(
+    method,
+    "GRADIENT" = 3,
+    "ALT" = 4,
+    stop("This is not a valid method.")
+  )
 
-  `_houghCircles`(image, meth, dp, min_dist, param1, param2, min_radius, max_radius)
+  `_houghCircles`(
+    image,
+    meth,
+    dp,
+    min_dist,
+    param1,
+    param2,
+    min_radius,
+    max_radius
+  )
 }
 
 
@@ -166,12 +196,21 @@ houghCircles <- function(image, method, dp, min_dist, param1 = 100, param2 = 100
 #' lines <- houghLinesP(balloon_canny, 1, pi / 180, 80, 0, 50)
 #'
 #' @export
-houghLinesP <- function(image, rho, theta, threshold, min_line_length = 0, max_line_gap = 0) {
-  if (!isImage(image))
+houghLinesP <- function(
+  image,
+  rho,
+  theta,
+  threshold,
+  min_line_length = 0,
+  max_line_gap = 0
+) {
+  if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
 
-  if (image$depth() != "8U" | image$nchan() != 1)
+  if (image$depth() != "8U" | image$nchan() != 1) {
     stop("image is not an 8U single-channel 'Image' object.")
+  }
 
   `_houghLinesP`(image, rho, theta, threshold, min_line_length, max_line_gap)
 }
@@ -234,33 +273,56 @@ houghLinesP <- function(image, rho, theta, threshold, min_line_length = 0, max_l
 #' corners <- goodFeaturesToTrack(balloon_gray, 100, 0.01, 10)
 #'
 #' @export
-goodFeaturesToTrack <- function(image, max_corners, quality_level, min_distance,
-                                mask = NULL, block_size = 3, gradient_size = 3,
-                                use_harris = FALSE, k = 0.04) {
-  if (!isImage(image))
+goodFeaturesToTrack <- function(
+  image,
+  max_corners,
+  quality_level,
+  min_distance,
+  mask = NULL,
+  block_size = 3,
+  gradient_size = 3,
+  use_harris = FALSE,
+  k = 0.04
+) {
+  if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
 
-  if (image$nchan() != 1)
+  if (image$nchan() != 1) {
     stop("image is not a single-channel 'Image' object.")
+  }
 
-  if (image$depth() != "8U" & image$depth() != "32F")
+  if (image$depth() != "8U" & image$depth() != "32F") {
     stop("image is not an 8U or 32F 'Image' object.")
+  }
 
   if (is.null(mask)) {
     mask <- ones(nrow(image), ncol(image), 1)
   } else {
-    if (!isImage(mask))
+    if (!isImage(mask)) {
       stop("'mask' is not an Image object.")
+    }
 
-    if (!all(mask$dim()[1:2] == image$dim()[1:2]))
+    if (!all(mask$dim()[1:2] == image$dim()[1:2])) {
       stop("mask does not have the same dimensions as image.")
+    }
 
-    if (mask$depth() != "8U")
+    if (mask$depth() != "8U") {
       stop("mask is not an 8U 'Image' object.")
+    }
   }
 
-  `_goodFeaturesToTrack`(image, max_corners, quality_level, min_distance, mask,
-                         block_size, gradient_size, use_harris, k)
+  `_goodFeaturesToTrack`(
+    image,
+    max_corners,
+    quality_level,
+    min_distance,
+    mask,
+    block_size,
+    gradient_size,
+    use_harris,
+    k
+  )
 }
 
 
@@ -348,30 +410,55 @@ goodFeaturesToTrack <- function(image, max_corners, quality_level, min_distance,
 #' points(kp$keypoints[, c("x", "y")], pch = 19, col = "red")
 #'
 #' @export
-ORBkeypoints <- function(image, mask = NULL, n_features = 500, scale_factor = 1.2,
-                         n_levels = 8, edge_threshold = 31, first_level = 0, WTA_K = 2,
-                         score_type = "HARRIS", patch_size = 31, fast_threshold = 20) {
-  if (!isImage(image))
+ORBkeypoints <- function(
+  image,
+  mask = NULL,
+  n_features = 500,
+  scale_factor = 1.2,
+  n_levels = 8,
+  edge_threshold = 31,
+  first_level = 0,
+  WTA_K = 2,
+  score_type = "HARRIS",
+  patch_size = 31,
+  fast_threshold = 20
+) {
+  if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
 
   if (is.null(mask)) {
     mask <- ones(nrow(image), ncol(image), 1)
   } else {
-    if (!isImage(mask))
+    if (!isImage(mask)) {
       stop("'mask' is not an Image object.")
+    }
 
-    if (!all(mask$dim()[1:2] == image$dim()[1:2]))
+    if (!all(mask$dim()[1:2] == image$dim()[1:2])) {
       stop("mask does not have the same dimensions as image.")
+    }
   }
 
-  st <- switch(score_type,
-               "HARRIS" = 0,
-               "FAST" = 1,
-               stop("Invalid score type.")
+  st <- switch(
+    score_type,
+    "HARRIS" = 0,
+    "FAST" = 1,
+    stop("Invalid score type.")
   )
 
-  `_ORBkeypoints`(image, mask, n_features, scale_factor, n_levels, edge_threshold,
-                  first_level, WTA_K, st, patch_size, fast_threshold)
+  `_ORBkeypoints`(
+    image,
+    mask,
+    n_features,
+    scale_factor,
+    n_levels,
+    edge_threshold,
+    first_level,
+    WTA_K,
+    st,
+    patch_size,
+    fast_threshold
+  )
 }
 
 
@@ -408,29 +495,48 @@ ORBkeypoints <- function(image, mask = NULL, n_features = 500, scale_factor = 1.
 #' matchKeypoints(kp1$descriptors, kp2$descriptors, match_frac = 1)
 #'
 #' @export
-matchKeypoints <- function(source, target, descriptor_matcher = "BruteForce-Hamming",
-                           match_frac = 0.15) {
-  if (!isImage(source))
+matchKeypoints <- function(
+  source,
+  target,
+  descriptor_matcher = "BruteForce-Hamming",
+  match_frac = 0.15
+) {
+  if (!isImage(source)) {
     stop("'source' is not an Image object.")
+  }
 
-  if (!isImage(target))
+  if (!isImage(target)) {
     stop("'target' is not an Image object.")
+  }
 
-  if (source$nchan() != 1)
+  if (source$nchan() != 1) {
     stop("'source' has more than one channel.")
+  }
 
-  if (target$nchan() != 1)
+  if (target$nchan() != 1) {
     stop("'target' has more than one channel.")
+  }
 
-  if (source$ncol() != target$ncol())
+  if (source$ncol() != target$ncol()) {
     stop("'target' does not have the same number of columns as 'source'.")
+  }
 
-  if (match_frac <= 0 | match_frac > 1)
+  if (match_frac <= 0 | match_frac > 1) {
     stop("'match_frac' is out of bounds.")
+  }
 
-  if (!(descriptor_matcher %in% c("BruteForce", "BruteForce-L1", "BruteForce-Hamming",
-                                  "BruteForce-Hamming(2)", "FlannBased")))
+  if (
+    !(descriptor_matcher %in%
+      c(
+        "BruteForce",
+        "BruteForce-L1",
+        "BruteForce-Hamming",
+        "BruteForce-Hamming(2)",
+        "FlannBased"
+      ))
+  ) {
     stop("Invalid descriptor matcher.")
+  }
 
   `_matchKeypoints`(source, target, descriptor_matcher, match_frac)
 }

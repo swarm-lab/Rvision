@@ -82,9 +82,17 @@
 #' balloon_eroded <- morph(balloon, "erode")
 #'
 #' @export
-morph <- function(image, operation, kernel = NULL, k_shape = "rectangle",
-                  k_height = 5, k_width = 5, iterations = 1, target = "new",
-                  in_place = NULL) {
+morph <- function(
+  image,
+  operation,
+  kernel = NULL,
+  k_shape = "rectangle",
+  k_height = 5,
+  k_width = 5,
+  iterations = 1,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -95,26 +103,31 @@ morph <- function(image, operation, kernel = NULL, k_shape = "rectangle",
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
-  op <- switch(operation,
-               "erode" = 0,
-               "dilate" = 1,
-               "open" = 2,
-               "close" = 3,
-               "gradient" = 4,
-               "tophat" = 5,
-               "blackhat" = 6,
-               "hitmiss" = 7,
-               stop("This is not a valid operation."))
+  op <- switch(
+    operation,
+    "erode" = 0,
+    "dilate" = 1,
+    "open" = 2,
+    "close" = 3,
+    "gradient" = 4,
+    "tophat" = 5,
+    "blackhat" = 6,
+    "hitmiss" = 7,
+    stop("This is not a valid operation.")
+  )
 
   if (is.null(kernel)) {
-    sh <- switch(k_shape,
-                 "rectangle" = 0,
-                 "cross" = 1,
-                 "ellipse" = 2,
-                 stop("This is not a valid kernel shape."))
+    sh <- switch(
+      k_shape,
+      "rectangle" = 0,
+      "cross" = 1,
+      "ellipse" = 2,
+      stop("This is not a valid kernel shape.")
+    )
 
     if (isImage(target)) {
       `_morph`(image, op, sh, k_height, k_width, iterations, target)
@@ -128,8 +141,9 @@ morph <- function(image, operation, kernel = NULL, k_shape = "rectangle",
       stop("Invalid target.")
     }
   } else {
-    if (!is.matrix(kernel))
+    if (!is.matrix(kernel)) {
       stop("'kernel' must be a matrix.")
+    }
 
     if (isImage(target)) {
       `_morphCustom`(image, op, kernel, iterations, target)

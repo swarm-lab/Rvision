@@ -52,38 +52,51 @@
 #' balloon_resized <- resize(balloon, fx = 0.2, fy = 0.5)
 #'
 #' @export
-resize <- function(image, height = NULL, width = NULL, fx = NULL, fy = NULL,
-                   interpolation = "linear", target = "new") {
-  if (!isImage(image))
+resize <- function(
+  image,
+  height = NULL,
+  width = NULL,
+  fx = NULL,
+  fy = NULL,
+  interpolation = "linear",
+  target = "new"
+) {
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
   test <- !c(is.null(height), is.null(width), is.null(fx), is.null(fy))
   new_dims <- c(NA, NA)
 
   if (sum(test[1:2]) == 2) {
-    if (sum(test[3:4]) > 0)
+    if (sum(test[3:4]) > 0) {
       warning("When 'height' and 'width' are set 'fx' and 'fy' are ignored.")
+    }
 
     new_dims <- c(height, width)
     fx <- 0
     fy <- 0
   } else if (sum(test[1:2]) == 1) {
     if (test[1]) {
-      if (test[4])
+      if (test[4]) {
         warning("When 'height' is set 'fy' is ignored.")
+      }
 
-      if (!test[3])
+      if (!test[3]) {
         stop("When 'width' is not set, 'fx' must be set")
+      }
 
       fy <- 0
       width <- ncol(image) * fx
       fx <- 0
     } else {
-      if (test[3])
+      if (test[3]) {
         warning("When 'width' is set 'fx' is ignored.")
+      }
 
-      if (!test[4])
+      if (!test[4]) {
         stop("When 'height' is not set, 'fy' must be set")
+      }
 
       fx <- 0
       height <- nrow(image) * fy
@@ -98,20 +111,27 @@ resize <- function(image, height = NULL, width = NULL, fx = NULL, fy = NULL,
     stop("At least two of 'height', 'width', 'fx' and 'fy' must be set.")
   }
 
-  interp <- switch(interpolation,
-                   nearest = 0,
-                   linear = 1,
-                   cubic = 2,
-                   area = 3,
-                   Lanczos = 4,
-                   exact = 5,
-                   stop("This is not a valid interpolation method."))
+  interp <- switch(
+    interpolation,
+    nearest = 0,
+    linear = 1,
+    cubic = 2,
+    area = 3,
+    Lanczos = 4,
+    exact = 5,
+    stop("This is not a valid interpolation method.")
+  )
 
   if (isImage(target)) {
     `_resize`(image, height, width, fx, fy, interp, target)
   } else if (target == "new") {
-    out <- zeros(new_dims[1], new_dims[2], bitdepth = image$depth(),
-                 nchan = image$nchan(), colorspace = image$space)
+    out <- zeros(
+      new_dims[1],
+      new_dims[2],
+      bitdepth = image$depth(),
+      nchan = image$nchan(),
+      colorspace = image$space
+    )
     `_resize`(image, height, width, fx, fy, interp, out)
     out
   } else {
@@ -175,8 +195,9 @@ flip <- function(image, type = 0, target = "new", in_place = NULL) {
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_flip`(image, type, target)

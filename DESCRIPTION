@@ -19,7 +19,7 @@ Depends:
 Imports:
     Rcpp (>= 1.0.1),
     RcppArmadillo,
-    ROpenCVLite (>= 4.90.2),
+    ROpenCVLite (>= 5.10.0),
     methods,
     pbapply,
     stats,
@@ -29,16 +29,19 @@ RcppModules: class_Image, class_Capture, class_VideoWriter,
     methods_Arithmetic, methods_Statistics, methods_Comparisons, methods_Logical, 
     methods_OpticalFlow, methods_Blob, methods_Morphology, methods_Filters, 
     methods_Display, methods_Draw, methods_Geometry, methods_Shape, methods_Transform,
-    methods_Feature, methods_Autothresh, methods_Ximgproc, methods_Calib3d
-RoxygenNote: 7.3.2
+    methods_Feature, methods_Autothresh, methods_Ximgproc, methods_Calib3d, 
+    methods_Motion
 Biarch: false
 StagedInstall: false
 Encoding: UTF-8
 Suggests: 
     covr,
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 URL: https://swarm-lab.github.io/Rvision/,
     https://github.com/swarm-lab/Rvision
 BugReports: https://github.com/swarm-lab/Rvision/issues
+Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3

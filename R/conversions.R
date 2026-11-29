@@ -61,7 +61,12 @@
 #' grey_balloon <- changeColorSpace(balloon, "GRAY")
 #'
 #' @export
-changeColorSpace <- function(image, colorspace, target = "new", in_place = NULL) {
+changeColorSpace <- function(
+  image,
+  colorspace,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -72,8 +77,9 @@ changeColorSpace <- function(image, colorspace, target = "new", in_place = NULL)
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
   if (isImage(target)) {
     `_changeColorSpace`(image, colorspace, target)
@@ -133,7 +139,13 @@ changeColorSpace <- function(image, colorspace, target = "new", in_place = NULL)
 #' balloon_16 <- changeBitDepth(balloon, "16U")
 #'
 #' @export
-changeBitDepth <- function(image, bitdepth, scale = 1, target = "new", in_place = NULL) {
+changeBitDepth <- function(
+  image,
+  bitdepth,
+  scale = 1,
+  target = "new",
+  in_place = NULL
+) {
   if (!missing(in_place)) {
     if (in_place) {
       warning("in_place is deprecated. Use target='self' instead.")
@@ -144,18 +156,21 @@ changeBitDepth <- function(image, bitdepth, scale = 1, target = "new", in_place 
     }
   }
 
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("This is not an Image object.")
+  }
 
-  bitdepth <- switch(bitdepth,
-                     "8U" = 0L,
-                     "8S" = 1L,
-                     "16U" = 2L,
-                     "16S" = 3L,
-                     "32S" = 4L,
-                     "32F" = 5L,
-                     "64F" = 6L,
-                     stop("Invalid bit depth."))
+  bitdepth <- switch(
+    bitdepth,
+    "8U" = 0L,
+    "8S" = 1L,
+    "16U" = 2L,
+    "16S" = 3L,
+    "32S" = 4L,
+    "32F" = 5L,
+    "64F" = 6L,
+    stop("Invalid bit depth.")
+  )
 
   if (isImage(target)) {
     `_changeBitDepth`(image, bitdepth, scale, target)

@@ -41,23 +41,37 @@
 #' balloon_smooth <- anisotropicDiffusion(balloon)
 #'
 #' @export
-anisotropicDiffusion <- function(image, alpha = 0.1, K = 1, n_iters = 1, target = "new") {
-  if (!isImage(image))
+anisotropicDiffusion <- function(
+  image,
+  alpha = 0.1,
+  K = 1,
+  n_iters = 1,
+  target = "new"
+) {
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
-  if (image$nchan() != 3)
+  if (image$nchan() != 3) {
     stop("'image' must have exactly 3 channels.")
+  }
 
-  if (image$depth() != "8U")
+  if (image$depth() != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
+  }
 
   if (isImage(target)) {
     `_anisotropicDiffusion`(image, alpha, K, n_iters, target)
   } else if (target == "self") {
     `_anisotropicDiffusion`(image, alpha, K, n_iters, image)
   } else if (target == "new") {
-    out <- zeros(image$nrow(), image$ncol(), bitdepth = image$depth(),
-                 nchan = image$nchan(), colorspace = image$space)
+    out <- zeros(
+      image$nrow(),
+      image$ncol(),
+      bitdepth = image$depth(),
+      nchan = image$nchan(),
+      colorspace = image$space
+    )
     `_anisotropicDiffusion`(image, alpha, K, n_iters, out)
     out
   } else {
@@ -117,25 +131,34 @@ anisotropicDiffusion <- function(image, alpha = 0.1, K = 1, n_iters = 1, target 
 #'
 #' @export
 edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
-  if (image$nchan() != 3)
+  if (image$nchan() != 3) {
     stop("'image' must have exactly 3 channels.")
+  }
 
-  if (image$depth() != "8U")
+  if (image$depth() != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
+  }
 
-  if (d < 3)
+  if (d < 3) {
     stop("'d' must be equal to or greater than 3.")
+  }
 
   if (isImage(target)) {
     `_edgePreservingFilter`(image, d, threshold, target)
   } else if (target == "self") {
     `_edgePreservingFilter`(image, d, threshold, image)
   } else if (target == "new") {
-    out <- zeros(image$nrow(), image$ncol(), bitdepth = image$depth(),
-                 nchan = image$nchan(), colorspace = image$space)
+    out <- zeros(
+      image$nrow(),
+      image$ncol(),
+      bitdepth = image$depth(),
+      nchan = image$nchan(),
+      colorspace = image$space
+    )
     `_edgePreservingFilter`(image, d, threshold, out)
     out
   } else {
@@ -221,46 +244,67 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
 #' balloon_th <- niBlackThreshold(balloon_gray)
 #'
 #' @export
-niBlackThreshold <- function(image, max_value = 255, threshold_type = "binary",
-                             block_size = 31, k = 0.5, method = "Niblack", r = 128,
-                             target = "new") {
-  if (!isImage(image))
-  stop("'image' must be an Image object.")
+niBlackThreshold <- function(
+  image,
+  max_value = 255,
+  threshold_type = "binary",
+  block_size = 31,
+  k = 0.5,
+  method = "Niblack",
+  r = 128,
+  target = "new"
+) {
+  if (!isImage(image)) {
+    stop("'image' must be an Image object.")
+  }
 
-  if (image$nchan() != 1)
+  if (image$nchan() != 1) {
     stop("'image' must have exactly 1 channel.")
+  }
 
-  if (image$depth() != "8U")
+  if (image$depth() != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
+  }
 
-  if (max_value <= 0)
+  if (max_value <= 0) {
     stop("'max_value' must be a positive, non-zero value.")
+  }
 
-  if ((block_size %% 2 != 1) | (block_size < 2))
+  if ((block_size %% 2 != 1) | (block_size < 2)) {
     stop("'block_size' must be an odd number greater than 1.")
+  }
 
-  t_type <- switch(threshold_type,
-                   binary = 0,
-                   inverse = 1,
-                   truncate = 2,
-                   to_zero = 3,
-                   to_zero_inverse = 4,
-                   stop("This is not a valid threshold type."))
+  t_type <- switch(
+    threshold_type,
+    binary = 0,
+    inverse = 1,
+    truncate = 2,
+    to_zero = 3,
+    to_zero_inverse = 4,
+    stop("This is not a valid threshold type.")
+  )
 
-  m <- switch(method,
-              Niblack = 0,
-              Sauvola = 1,
-              Wolf = 2,
-              Nick = 3,
-              stop("This is not a valid method."))
+  m <- switch(
+    method,
+    Niblack = 0,
+    Sauvola = 1,
+    Wolf = 2,
+    Nick = 3,
+    stop("This is not a valid method.")
+  )
 
   if (isImage(target)) {
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, target)
   } else if (target == "self") {
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, image)
   } else if (target == "new") {
-    out <- zeros(image$nrow(), image$ncol(), bitdepth = image$depth(),
-                 nchan = image$nchan(), colorspace = image$space)
+    out <- zeros(
+      image$nrow(),
+      image$ncol(),
+      bitdepth = image$depth(),
+      nchan = image$nchan(),
+      colorspace = image$space
+    )
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, out)
     out
   } else {
@@ -315,27 +359,37 @@ niBlackThreshold <- function(image, max_value = 255, threshold_type = "binary",
 #'
 #' @export
 thinning <- function(image, method = "Zhang-Suen", target = "new") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
-  if (image$nchan() != 1)
+  if (image$nchan() != 1) {
     stop("'image' must have exactly 1 channel.")
+  }
 
-  if (image$depth() != "8U")
+  if (image$depth() != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
+  }
 
-  m <- switch(method,
-              "Zhang-Suen" = 0,
-              "Guo-Hall" = 1,
-              stop("This is not a valid method."))
+  m <- switch(
+    method,
+    "Zhang-Suen" = 0,
+    "Guo-Hall" = 1,
+    stop("This is not a valid method.")
+  )
 
   if (isImage(target)) {
     `_thinning`(image, m, target)
   } else if (target == "self") {
     `_thinning`(image, m, image)
   } else if (target == "new") {
-    out <- zeros(image$nrow(), image$ncol(), bitdepth = image$depth(),
-                 nchan = image$nchan(), colorspace = image$space)
+    out <- zeros(
+      image$nrow(),
+      image$ncol(),
+      bitdepth = image$depth(),
+      nchan = image$nchan(),
+      colorspace = image$space
+    )
     `_thinning`(image, m, out)
     out
   } else {

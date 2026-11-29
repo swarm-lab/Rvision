@@ -1,9 +1,11 @@
 backgrounder <- function(video, n = 10, method = "mean") {
-  if (!isVideo(video))
+  if (!isVideo(video)) {
     stop("This is not a Video object.")
+  }
 
-  if (n > video$nframes())
+  if (n > video$nframes()) {
     stop("n should be smaller than the total number of frames in the video.")
+  }
 
   frames <- round(seq.int(1, video$nframes() - 2, length.out = n))
 
@@ -21,7 +23,7 @@ backgrounder <- function(video, n = 10, method = "mean") {
 
     l3 <- list()
     for (i in 1:l1[[1]]$nchan()) {
-      l3[[i]] <- simplify2array(lapply(l2, function(m, i) m[, , i], i = i))
+      l3[[i]] <- simplify2array(lapply(l2, function(m, i) m[,, i], i = i))
     }
 
     print("Computing median image. This is a slow process, please be patient.")
@@ -29,7 +31,7 @@ backgrounder <- function(video, n = 10, method = "mean") {
     mat <- array(NA, dim = dim(l1[[1]]))
     for (i in 1:l1[[1]]$nchan()) {
       print(paste0("Processing channel ", i, " out of ", l1[[1]]$nchan()))
-      mat[, , i] <- pbapply::pbapply(l3[[i]], c(1, 2), stats::median.default)
+      mat[,, i] <- pbapply::pbapply(l3[[i]], c(1, 2), stats::median.default)
     }
 
     if (bitdepth(l1[[1]]) == "8U") {
@@ -46,7 +48,3 @@ backgrounder <- function(video, n = 10, method = "mean") {
 
   out
 }
-
-
-
-

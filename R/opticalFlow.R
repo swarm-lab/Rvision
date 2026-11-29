@@ -72,28 +72,64 @@
 #' of <- farneback(balloon1, balloon2)
 #'
 #' @export
-farneback <- function(image1, image2, pyr_scale = 0.5, levels = 3, winsize = 43,
-                      iterations = 3, poly_n = 7, poly_sigma = 1.5, use_init = FALSE,
-                      Gaussian = FALSE, target = "new") {
-  if (pyr_scale >= 1)
+farneback <- function(
+  image1,
+  image2,
+  pyr_scale = 0.5,
+  levels = 3,
+  winsize = 43,
+  iterations = 3,
+  poly_n = 7,
+  poly_sigma = 1.5,
+  use_init = FALSE,
+  Gaussian = FALSE,
+  target = "new"
+) {
+  if (pyr_scale >= 1) {
     stop("'pyr_scale' must be < 1.")
+  }
 
-  if (!isImage(image1) | !isImage(image2))
+  if (!isImage(image1) | !isImage(image2)) {
     stop("'image1' and 'image2' must be Image objects.")
+  }
 
-  if (image1$nchan() != 1 | image2$nchan() != 1)
+  if (image1$nchan() != 1 | image2$nchan() != 1) {
     stop("'image1' and 'image2' must be single-channel Image objects.")
+  }
 
-  if (image1$depth() != "8U" | image2$depth() != "8U")
+  if (image1$depth() != "8U" | image2$depth() != "8U") {
     stop("'image1' and 'image2' must be 8U Image objects.")
+  }
 
   if (isImage(target)) {
-    `_farneback`(image1, image2, pyr_scale, levels, winsize, iterations, poly_n,
-                 poly_sigma, use_init, Gaussian, target)
+    `_farneback`(
+      image1,
+      image2,
+      pyr_scale,
+      levels,
+      winsize,
+      iterations,
+      poly_n,
+      poly_sigma,
+      use_init,
+      Gaussian,
+      target
+    )
   } else if (target == "new") {
     out <- zeros(image1$nrow(), image1$ncol(), 2, "32F")
-    `_farneback`(image1, image2, pyr_scale, levels, winsize, iterations, poly_n,
-                 poly_sigma, use_init, Gaussian, out)
+    `_farneback`(
+      image1,
+      image2,
+      pyr_scale,
+      levels,
+      winsize,
+      iterations,
+      poly_n,
+      poly_sigma,
+      use_init,
+      Gaussian,
+      out
+    )
     out
   } else {
     stop("Invalid target.")
@@ -144,30 +180,45 @@ farneback <- function(image1, image2, pyr_scale = 0.5, levels = 3, winsize = 43,
 #' plotOF(of, length = 0.05)
 #'
 #' @export
-plotOF <- function(of, gridsize = c(25, 25), thresh = 0, add = TRUE,
-                   arrow.ex = 0.05, xpd = TRUE, ...) {
-  if (!isImage(of))
+plotOF <- function(
+  of,
+  gridsize = c(25, 25),
+  thresh = 0,
+  add = TRUE,
+  arrow.ex = 0.05,
+  xpd = TRUE,
+  ...
+) {
+  if (!isImage(of)) {
     stop("'of' must be an Image object.")
+  }
 
-  if (of$nchan() != 2 | of$depth() != "32F")
-    stop("'of' must be a single-channel, 32F Image object as produced by the farneback function.")
+  if (of$nchan() != 2 | of$depth() != "32F") {
+    stop(
+      "'of' must be a single-channel, 32F Image object as produced by the farneback function."
+    )
+  }
 
   x <- of$toR()
 
-  if (length(gridsize) == 1)
+  if (length(gridsize) == 1) {
     gridsize <- c(gridsize, gridsize)
+  }
 
-  if (length(gridsize) > 2)
+  if (length(gridsize) > 2) {
     gridsize <- gridsize[1:2]
+  }
 
-  locs <- expand.grid(x = floor(seq(1, ncol(x), length.out = gridsize[1])),
-                      y = floor(seq(1, nrow(x), length.out = gridsize[2])))
+  locs <- expand.grid(
+    x = floor(seq(1, ncol(x), length.out = gridsize[1])),
+    y = floor(seq(1, nrow(x), length.out = gridsize[2]))
+  )
 
   id <- (locs$x - 1) * nrow(x) + locs$y
-  u <- x[, , 1][id]
-  v <- x[, , 2][id]
+  u <- x[,, 1][id]
+  v <- x[,, 2][id]
 
-  valid <- sqrt(u ^ 2 + v ^ 2) >= thresh
+  valid <- sqrt(u^2 + v^2) >= thresh
 
   if (add == FALSE) {
     plot(NA, xlim = c(1, ncol(x)), ylim = c(1, nrow(x)))
@@ -176,11 +227,17 @@ plotOF <- function(of, gridsize = c(25, 25), thresh = 0, add = TRUE,
   ucord <- par()$usr
   arrow.ex <- arrow.ex * min(ucord[2] - ucord[1], ucord[4] - ucord[3])
 
-  maxr <- max(sqrt(u ^ 2 + v ^ 2))
+  maxr <- max(sqrt(u^2 + v^2))
   u <- (arrow.ex * u) / maxr
   v <- (arrow.ex * v) / maxr
   old.xpd <- par()$xpd
   graphics::par(xpd = xpd)
-  graphics::arrows(locs$x[valid], locs$y[valid], locs$x[valid] + u[valid], locs$y[valid] + v[valid], ...)
+  graphics::arrows(
+    locs$x[valid],
+    locs$y[valid],
+    locs$x[valid] + u[valid],
+    locs$y[valid] + v[valid],
+    ...
+  )
   graphics::par(xpd = old.xpd)
 }

@@ -30,7 +30,7 @@ window.}
 
 \item{interpolation}{A character string representing the type of interpolation
 to use if the display size is different from the image size (default: "linear").
-It can be any of the following: 
+It can be any of the following:
 \describe{
  \item{"nearest": }{nearest neighbor interpolation.}
  \item{"linear": }{bilinear interpolation.}

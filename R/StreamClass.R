@@ -20,9 +20,8 @@
 #' @slot release Function to release the object from memory.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
-#' 
+#'
 #' @seealso \code{\link{stream}}, \code{\link{queue}}
-
 
 #' @title Create an Object of Class \code{Stream}
 #'
@@ -89,12 +88,15 @@
 stream <- function(..., api = "ANY") {
   args <- list(...)
 
-  if (!inherits(args[[1]], "character"))
+  if (!inherits(args[[1]], "character")) {
     args[[1]] <- as.integer(args[[1]])
+  }
 
-  if (length(args) > 1)
-    if (inherits(args[[2]], "character"))
+  if (length(args) > 1) {
+    if (inherits(args[[2]], "character")) {
       api <- args[[2]]
+    }
+  }
 
   new(Stream, args[[1]], api = api)
 }
@@ -122,7 +124,8 @@ stream <- function(..., api = "ANY") {
 #'
 #' @export
 isStream <- function(object) {
-  inherits(object, "Rcpp_Stream") & tryCatch(object$isOpened(), error = function(e) FALSE)
+  inherits(object, "Rcpp_Stream") &
+    tryCatch(object$isOpened(), error = function(e) FALSE)
 }
 
 
@@ -193,8 +196,9 @@ ncol.Rcpp_Stream <- function(x) {
 #' @export
 #' @rdname release
 release.Rcpp_Stream <- function(x) {
-  if (!isStream(x))
+  if (!isStream(x)) {
     stop("This is not a Stream object.")
+  }
 
   x$release()
 
@@ -211,8 +215,9 @@ release.Rcpp_Stream <- function(x) {
 #' @export
 #' @rdname readNext
 readNext.Rcpp_Stream <- function(x, target = "new") {
-  if (!isStream(x))
+  if (!isStream(x)) {
     stop("This is not a Stream object.")
+  }
 
   if (isImage(target)) {
     x$readNext(target)
@@ -229,8 +234,9 @@ readNext.Rcpp_Stream <- function(x, target = "new") {
 #' @rdname setProp
 #' @export
 setProp.Rcpp_Stream <- function(x, property, value) {
-  if (!isStream(x))
+  if (!isStream(x)) {
     stop("This is not a Stream object.")
+  }
 
   x$set(property, value)
 }
@@ -238,8 +244,9 @@ setProp.Rcpp_Stream <- function(x, property, value) {
 #' @export
 #' @rdname setProp
 getProp.Rcpp_Stream <- function(x, property) {
-  if (!isStream(x))
+  if (!isStream(x)) {
     stop("This is not a Stream object.")
+  }
 
   x$get(property)
 }
@@ -280,10 +287,16 @@ getProp.Rcpp_Stream <- function(x, property) {
 #' }
 #'
 #' @export
-timelapse <- function(x, outputFolder, interval = 1, duration = Inf,
-                      format = "png") {
-  if (!isStream(x))
+timelapse <- function(
+  x,
+  outputFolder,
+  interval = 1,
+  duration = Inf,
+  format = "png"
+) {
+  if (!isStream(x)) {
     stop("This is not a Stream object.")
+  }
 
   outputFolder <- suppressWarnings(normalizePath(outputFolder))
   if (!file.exists(outputFolder)) {

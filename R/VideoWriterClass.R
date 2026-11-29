@@ -32,7 +32,6 @@
 #'
 #' @seealso \code{\link{videoWriter}}
 
-
 #' @title Create an object of class \code{VideoWriter}
 #'
 #' @description Function for creating \code{\link{VideoWriter}} objects.
@@ -100,13 +99,29 @@
 #' }
 #'
 #' @export
-videoWriter <- function(outputFile, fourcc, fps, height, width, isColor = TRUE,
-                        api = "ANY") {
-  if (is.numeric(fourcc))
+videoWriter <- function(
+  outputFile,
+  fourcc,
+  fps,
+  height,
+  width,
+  isColor = TRUE,
+  api = "ANY"
+) {
+  if (is.numeric(fourcc)) {
     fourcc <- as.integer(fourcc)
+  }
 
-  new(VideoWriter, outputFile = outputFile, fourcc = fourcc, fps = fps,
-      height = height, width = width, isColor = isColor, api = api)
+  new(
+    VideoWriter,
+    outputFile = outputFile,
+    fourcc = fourcc,
+    fps = fps,
+    height = height,
+    width = width,
+    isColor = isColor,
+    api = api
+  )
 }
 
 
@@ -133,15 +148,17 @@ videoWriter <- function(outputFile, fourcc, fps, height, width, isColor = TRUE,
 #' @export
 #'
 isVideoWriter <- function(object) {
-  inherits(object, "Rcpp_VideoWriter") & tryCatch(object$isOpened(), error = function(e) FALSE)
+  inherits(object, "Rcpp_VideoWriter") &
+    tryCatch(object$isOpened(), error = function(e) FALSE)
 }
 
 
 #' @export
 #' @rdname release
 release.Rcpp_VideoWriter <- function(x) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
   x$release()
 
@@ -182,11 +199,13 @@ release.Rcpp_VideoWriter <- function(x) {
 #' }
 #' @export
 writeFrame <- function(x, frame) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
-  if (!isImage(frame))
+  if (!isImage(frame)) {
     stop("This is not an Image object.")
+  }
 
   x$write(frame)
 }
@@ -195,8 +214,9 @@ writeFrame <- function(x, frame) {
 #' @rdname setProp
 #' @export
 setProp.Rcpp_VideoWriter <- function(x, property, value) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
   x$set(property, value)
 }
@@ -205,8 +225,9 @@ setProp.Rcpp_VideoWriter <- function(x, property, value) {
 #' @export
 #' @rdname setProp
 getProp.Rcpp_VideoWriter <- function(x, property) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
   x$get(property)
 }
@@ -278,8 +299,9 @@ ncol.Rcpp_VideoWriter <- function(x) {
 #' @export
 #' @rdname fps
 fps.Rcpp_VideoWriter <- function(x) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
   x$fps()
 }
@@ -288,8 +310,9 @@ fps.Rcpp_VideoWriter <- function(x) {
 #' @export
 #' @rdname codec
 codec.Rcpp_VideoWriter <- function(x) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
   x$codec()
 }
@@ -317,8 +340,9 @@ codec.Rcpp_VideoWriter <- function(x) {
 #'
 #' @export
 api <- function(x) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
   x$api()
 }
@@ -346,8 +370,9 @@ api <- function(x) {
 #'
 #' @export
 writerOuput <- function(x) {
-  if (!isVideoWriter(x))
+  if (!isVideoWriter(x)) {
     stop("This is not a VideoWriter object.")
+  }
 
   x$output()
 }
@@ -374,11 +399,13 @@ writerOuput <- function(x) {
 #'
 #' @export
 fourcc <- function(x) {
-  if (!is.character(x))
+  if (!is.character(x)) {
     stop("x must be a character string of length 4.")
+  }
 
-  if  (nchar(x) != 4)
+  if (nchar(x) != 4) {
     stop("x must be a character string of length 4.")
+  }
 
   str <- strsplit(x, "")[[1]]
 
@@ -406,11 +433,13 @@ fourcc <- function(x) {
 #'
 #' @export
 invertFourcc <- function(x) {
-  if (is.numeric(x))
+  if (is.numeric(x)) {
     x <- as.integer(x)
+  }
 
-  if (!is.integer(x))
+  if (!is.integer(x)) {
     stop("x must be an integer number.")
+  }
 
   `_invertFourcc`(x)
 }

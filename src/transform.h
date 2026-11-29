@@ -267,52 +267,25 @@ void _warpPerspective(Image &image, arma::Mat<float> m, int interpMode,
                       col2Scalar(borderColor));
 }
 
-void _linearPolar(Image &image, Rcpp::NumericVector center, double M,
-                  int interpMode, Image &target) {
+void _warpPolar(Image &image, Rcpp::NumericVector center, double maxRadius,
+                int flags, Image &target) {
+  cv::Point2f c(center(0) - 1, -center(1) + image.nrow());
 
   if (image.GPU) {
     if (target.GPU)
-      return cv::linearPolar(
-          image.uimage, target.uimage,
-          cv::Point2f(center(0) - 1, -center(1) + image.nrow()), M, interpMode);
+      return cv::warpPolar(image.uimage, target.uimage, target.uimage.size(),
+                           c, maxRadius, flags);
 
-    return cv::linearPolar(
-        image.uimage, target.image,
-        cv::Point2f(center(0) - 1, -center(1) + image.nrow()), M, interpMode);
+    return cv::warpPolar(image.uimage, target.image, target.image.size(), c,
+                         maxRadius, flags);
   }
 
   if (target.GPU)
-    return cv::linearPolar(
-        image.image, target.uimage,
-        cv::Point2f(center(0) - 1, -center(1) + image.nrow()), M, interpMode);
+    return cv::warpPolar(image.image, target.uimage, target.uimage.size(), c,
+                         maxRadius, flags);
 
-  cv::linearPolar(image.image, target.image,
-                  cv::Point2f(center(0) - 1, -center(1) + image.nrow()), M,
-                  interpMode);
-}
-
-void _logPolar(Image &image, Rcpp::NumericVector center, double M,
-               int interpMode, Image &target) {
-
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::logPolar(image.uimage, target.uimage,
-                          cv::Point2f(center(0) - 1, -center(1) + image.nrow()),
-                          M, interpMode);
-
-    return cv::logPolar(image.uimage, target.image,
-                        cv::Point2f(center(0) - 1, -center(1) + image.nrow()),
-                        M, interpMode);
-  }
-
-  if (target.GPU)
-    return cv::logPolar(image.image, target.uimage,
-                        cv::Point2f(center(0) - 1, -center(1) + image.nrow()),
-                        M, interpMode);
-
-  cv::logPolar(image.image, target.image,
-               cv::Point2f(center(0) - 1, -center(1) + image.nrow()), M,
-               interpMode);
+  cv::warpPolar(image.image, target.image, target.image.size(), c, maxRadius,
+                flags);
 }
 
 void _distanceTransform(Image &image, int distanceType, int maskSize,

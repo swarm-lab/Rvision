@@ -53,7 +53,7 @@ newDisplay <- function(window_name = "Display", height = 480, width = 640) {
 #'
 #' @param interpolation A character string representing the type of interpolation
 #'  to use if the display size is different from the image size (default: "linear").
-#'  It can be any of the following: 
+#'  It can be any of the following:
 #'  \describe{
 #'   \item{"nearest": }{nearest neighbor interpolation.}
 #'   \item{"linear": }{bilinear interpolation.}
@@ -77,19 +77,28 @@ newDisplay <- function(window_name = "Display", height = 480, width = 640) {
 #' }
 #'
 #' @export
-display <- function(image, window_name = "Display", delay = 25, height = 480,
-                    width = 640, interpolation = "linear") {
-  if (!isImage(image))
+display <- function(
+  image,
+  window_name = "Display",
+  delay = 25,
+  height = 480,
+  width = 640,
+  interpolation = "linear"
+) {
+  if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
 
-  interp <- switch(interpolation,
-                   nearest = 0,
-                   linear = 1,
-                   cubic = 2,
-                   area = 3,
-                   Lanczos = 4,
-                   exact = 5,
-                   stop("This is not a valid interpolation method."))
+  interp <- switch(
+    interpolation,
+    nearest = 0,
+    linear = 1,
+    cubic = 2,
+    area = 3,
+    Lanczos = 4,
+    exact = 5,
+    stop("This is not a valid interpolation method.")
+  )
 
   invisible(`_display`(image, window_name, delay, height, width, interp))
 }
@@ -165,11 +174,17 @@ destroyAllDisplays <- function() {
 #'
 #' @export
 click <- function(image, scale = 1, window_name = "Display") {
-  if (!isImage(image))
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
-  display(image, window_name = window_name, delay = 10,
-          height = nrow(image) * scale, width = ncol(image) * scale)
+  display(
+    image,
+    window_name = window_name,
+    delay = 10,
+    height = nrow(image) * scale,
+    width = ncol(image) * scale
+  )
 
   out <- `_click`(window_name)
   out$y <- -out$y / scale + nrow(image)
@@ -217,43 +232,83 @@ click <- function(image, scale = 1, window_name = "Display") {
 #' }
 #'
 #' @export
-selectROI <- function(image, window_name = "Display", scale = 1, return_mask = TRUE) {
-  if (!isImage(image))
+selectROI <- function(
+  image,
+  window_name = "Display",
+  scale = 1,
+  return_mask = TRUE
+) {
+  if (!isImage(image)) {
     stop("image is not an 'Image' object.")
+  }
 
   image_copy <- cloneImage(image)
   ROI <- data.frame()
   done <- FALSE
 
-  message("Use left click to draw the ROI. Use right click to close it and
-          return the result.")
+  message(
+    "Use left click to draw the ROI. Use right click to close it and
+          return the result."
+  )
 
   r <- 0.01 * min(nrow(image_copy), ncol(image_copy))
   l <- max(1, round(r / 2))
 
   while (!done) {
-    ROI <- rbind(ROI, click(image_copy, scale = scale, window_name = window_name))
+    ROI <- rbind(
+      ROI,
+      click(image_copy, scale = scale, window_name = window_name)
+    )
 
     if (nrow(ROI) > 1) {
-      drawLine(image_copy, pt1_x = ROI$x[nrow(ROI)], pt1_y = ROI$y[nrow(ROI)],
-               pt2_x = ROI$x[nrow(ROI) - 1], pt2_y = ROI$y[nrow(ROI) - 1],
-               thickness = l, color = "red")
+      drawLine(
+        image_copy,
+        pt1_x = ROI$x[nrow(ROI)],
+        pt1_y = ROI$y[nrow(ROI)],
+        pt2_x = ROI$x[nrow(ROI) - 1],
+        pt2_y = ROI$y[nrow(ROI) - 1],
+        thickness = l,
+        color = "red"
+      )
     }
 
     if (ROI$button[nrow(ROI)] == 1) {
-      drawLine(image_copy, pt1_x = ROI$x[nrow(ROI)], pt1_y = ROI$y[nrow(ROI)],
-               pt2_x = ROI$x[1], pt2_y = ROI$y[1],
-               thickness = l, color = "red")
+      drawLine(
+        image_copy,
+        pt1_x = ROI$x[nrow(ROI)],
+        pt1_y = ROI$y[nrow(ROI)],
+        pt2_x = ROI$x[1],
+        pt2_y = ROI$y[1],
+        thickness = l,
+        color = "red"
+      )
       done <- TRUE
     }
 
-    drawCircle(image_copy, x = ROI$x, y = ROI$y,
-               radius = 1.5 * r, thickness = -1, color = "white")
-    drawCircle(image_copy, x = ROI$x, y = ROI$y,
-               radius = r, thickness = -1, color = "red")
+    drawCircle(
+      image_copy,
+      x = ROI$x,
+      y = ROI$y,
+      radius = 1.5 * r,
+      thickness = -1,
+      color = "white"
+    )
+    drawCircle(
+      image_copy,
+      x = ROI$x,
+      y = ROI$y,
+      radius = r,
+      thickness = -1,
+      color = "red"
+    )
 
-    display(image_copy, window_name = window_name, delay = 10,
-            height = nrow(image_copy) * scale, width = ncol(image_copy) * scale)
+    display(
+      image_copy,
+      window_name = window_name,
+      delay = 10,
+      height = nrow(image_copy) * scale,
+      width = ncol(image_copy) * scale
+    )
   }
 
   if (return_mask) {
