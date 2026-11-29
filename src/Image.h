@@ -33,7 +33,7 @@ private:
   void _set4(int x, int y, Rcpp::NumericVector color);
 };
 
-Image::Image() {
+Image::Image() : GPU(false) {
 
 }
 
@@ -302,19 +302,19 @@ Rcpp::NumericMatrix Image::pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y) {
 
 void Image::_set1(int x, int y, Rcpp::NumericVector color) {
   if (this->depth() == "8U") {
-    this->image.at< cv::Vec<uchar, 1> >(y, x) = color(0);
+    this->image.at< cv::Vec<uchar, 1> >(y, x) = cv::saturate_cast<uchar>(color(0));
   } else if (this->depth() == "16U") {
-    this->image.at< cv::Vec<ushort, 1> >(y, x) = color(0);
+    this->image.at< cv::Vec<ushort, 1> >(y, x) = cv::saturate_cast<ushort>(color(0));
   } else if (this->depth() == "32S") {
-    this->image.at< cv::Vec<int, 1> >(y, x) = color(0);
+    this->image.at< cv::Vec<int, 1> >(y, x) = cv::saturate_cast<int>(color(0));
   } else if (this->depth() == "32F") {
-    this->image.at< cv::Vec<float, 1> >(y, x) = color(0);
+    this->image.at< cv::Vec<float, 1> >(y, x) = cv::saturate_cast<float>(color(0));
   } else if (this->depth() == "8S") {
-    this->image.at< cv::Vec<schar, 1> >(y, x) = color(0);
+    this->image.at< cv::Vec<schar, 1> >(y, x) = cv::saturate_cast<schar>(color(0));
   } else if (this->depth() == "16S") {
-    this->image.at< cv::Vec<short, 1> >(y, x) = color(0);
+    this->image.at< cv::Vec<short, 1> >(y, x) = cv::saturate_cast<short>(color(0));
   } else if (this->depth() == "64F") {
-    this->image.at< cv::Vec<double, 1> >(y, x) = color(0);
+    this->image.at< cv::Vec<double, 1> >(y, x) = cv::saturate_cast<double>(color(0));
   } else {
     Rcpp::stop("Invalid bit depth.");
   }
@@ -322,19 +322,26 @@ void Image::_set1(int x, int y, Rcpp::NumericVector color) {
 
 void Image::_set2(int x, int y, Rcpp::NumericVector color) {
   if (this->depth() == "8U") {
-    this->image.at< cv::Vec<uchar, 2> >(y, x) = cv::Vec<uchar, 2>(color(0), color(1));
+    this->image.at< cv::Vec<uchar, 2> >(y, x) = cv::Vec<uchar, 2>(
+      cv::saturate_cast<uchar>(color(0)), cv::saturate_cast<uchar>(color(1)));
   } else if (this->depth() == "16U") {
-    this->image.at< cv::Vec<ushort, 2> >(y, x) = cv::Vec<ushort, 2>(color(0), color(1));
+    this->image.at< cv::Vec<ushort, 2> >(y, x) = cv::Vec<ushort, 2>(
+      cv::saturate_cast<ushort>(color(0)), cv::saturate_cast<ushort>(color(1)));
   } else if (this->depth() == "32S") {
-    this->image.at< cv::Vec<int, 2> >(y, x) = cv::Vec<int, 2>(color(0), color(1));
+    this->image.at< cv::Vec<int, 2> >(y, x) = cv::Vec<int, 2>(
+      cv::saturate_cast<int>(color(0)), cv::saturate_cast<int>(color(1)));
   } else if (this->depth() == "32F") {
-    this->image.at< cv::Vec<float, 2> >(y, x) = cv::Vec<float, 2>(color(0), color(1));
+    this->image.at< cv::Vec<float, 2> >(y, x) = cv::Vec<float, 2>(
+      cv::saturate_cast<float>(color(0)), cv::saturate_cast<float>(color(1)));
   } else if (this->depth() == "8S") {
-    this->image.at< cv::Vec<schar, 2> >(y, x) = cv::Vec<schar, 2>(color(0), color(1));
+    this->image.at< cv::Vec<schar, 2> >(y, x) = cv::Vec<schar, 2>(
+      cv::saturate_cast<schar>(color(0)), cv::saturate_cast<schar>(color(1)));
   } else if (this->depth() == "16S") {
-    this->image.at< cv::Vec<short, 2> >(y, x) = cv::Vec<short, 2>(color(0), color(1));
+    this->image.at< cv::Vec<short, 2> >(y, x) = cv::Vec<short, 2>(
+      cv::saturate_cast<short>(color(0)), cv::saturate_cast<short>(color(1)));
   } else if (this->depth() == "64F") {
-    this->image.at< cv::Vec<double, 2> >(y, x) = cv::Vec<double, 2>(color(0), color(1));
+    this->image.at< cv::Vec<double, 2> >(y, x) = cv::Vec<double, 2>(
+      cv::saturate_cast<double>(color(0)), cv::saturate_cast<double>(color(1)));
   } else {
     Rcpp::stop("Invalid bit depth.");
   }
@@ -342,19 +349,33 @@ void Image::_set2(int x, int y, Rcpp::NumericVector color) {
 
 void Image::_set3(int x, int y, Rcpp::NumericVector color) {
   if (this->depth() == "8U") {
-    this->image.at< cv::Vec<uchar, 3> >(y, x) = cv::Vec<uchar, 3>(color(0), color(1), color(2));
+    this->image.at< cv::Vec<uchar, 3> >(y, x) = cv::Vec<uchar, 3>(
+      cv::saturate_cast<uchar>(color(0)), cv::saturate_cast<uchar>(color(1)),
+      cv::saturate_cast<uchar>(color(2)));
   } else if (this->depth() == "16U") {
-    this->image.at< cv::Vec<ushort, 3> >(y, x) = cv::Vec<ushort, 3>(color(0), color(1), color(2));
+    this->image.at< cv::Vec<ushort, 3> >(y, x) = cv::Vec<ushort, 3>(
+      cv::saturate_cast<ushort>(color(0)), cv::saturate_cast<ushort>(color(1)),
+      cv::saturate_cast<ushort>(color(2)));
   } else if (this->depth() == "32S") {
-    this->image.at< cv::Vec<int, 3> >(y, x) = cv::Vec<int, 3>(color(0), color(1), color(2));
+    this->image.at< cv::Vec<int, 3> >(y, x) = cv::Vec<int, 3>(
+      cv::saturate_cast<int>(color(0)), cv::saturate_cast<int>(color(1)),
+      cv::saturate_cast<int>(color(2)));
   } else if (this->depth() == "32F") {
-    this->image.at< cv::Vec<float, 3> >(y, x) = cv::Vec<float, 3>(color(0), color(1), color(2));
+    this->image.at< cv::Vec<float, 3> >(y, x) = cv::Vec<float, 3>(
+      cv::saturate_cast<float>(color(0)), cv::saturate_cast<float>(color(1)),
+      cv::saturate_cast<float>(color(2)));
   } else if (this->depth() == "8S") {
-    this->image.at< cv::Vec<schar, 3> >(y, x) = cv::Vec<schar, 3>(color(0), color(1), color(2));
+    this->image.at< cv::Vec<schar, 3> >(y, x) = cv::Vec<schar, 3>(
+      cv::saturate_cast<schar>(color(0)), cv::saturate_cast<schar>(color(1)),
+      cv::saturate_cast<schar>(color(2)));
   } else if (this->depth() == "16S") {
-    this->image.at< cv::Vec<short, 3> >(y, x) = cv::Vec<short, 3>(color(0), color(1), color(2));
+    this->image.at< cv::Vec<short, 3> >(y, x) = cv::Vec<short, 3>(
+      cv::saturate_cast<short>(color(0)), cv::saturate_cast<short>(color(1)),
+      cv::saturate_cast<short>(color(2)));
   } else if (this->depth() == "64F") {
-    this->image.at< cv::Vec<double, 3> >(y, x) = cv::Vec<double, 3>(color(0), color(1), color(2));
+    this->image.at< cv::Vec<double, 3> >(y, x) = cv::Vec<double, 3>(
+      cv::saturate_cast<double>(color(0)), cv::saturate_cast<double>(color(1)),
+      cv::saturate_cast<double>(color(2)));
   } else {
     Rcpp::stop("Invalid bit depth.");
   }
@@ -362,26 +383,33 @@ void Image::_set3(int x, int y, Rcpp::NumericVector color) {
 
 void Image::_set4(int x, int y, Rcpp::NumericVector color) {
   if (this->depth() == "8U") {
-    this->image.at< cv::Vec<uchar, 4> >(y, x) = cv::Vec<uchar, 4>(color(0),
-                                        color(1), color(2), color(3));
+    this->image.at< cv::Vec<uchar, 4> >(y, x) = cv::Vec<uchar, 4>(
+      cv::saturate_cast<uchar>(color(0)), cv::saturate_cast<uchar>(color(1)),
+      cv::saturate_cast<uchar>(color(2)), cv::saturate_cast<uchar>(color(3)));
   } else if (this->depth() == "16U") {
-    this->image.at< cv::Vec<ushort, 4> >(y, x) = cv::Vec<ushort, 4>(color(0),
-                                         color(1), color(2), color(3));
+    this->image.at< cv::Vec<ushort, 4> >(y, x) = cv::Vec<ushort, 4>(
+      cv::saturate_cast<ushort>(color(0)), cv::saturate_cast<ushort>(color(1)),
+      cv::saturate_cast<ushort>(color(2)), cv::saturate_cast<ushort>(color(3)));
   } else if (this->depth() == "32S") {
-    this->image.at< cv::Vec<int, 4> >(y, x) = cv::Vec<int, 4>(color(0),
-                                      color(1), color(2), color(3));
+    this->image.at< cv::Vec<int, 4> >(y, x) = cv::Vec<int, 4>(
+      cv::saturate_cast<int>(color(0)), cv::saturate_cast<int>(color(1)),
+      cv::saturate_cast<int>(color(2)), cv::saturate_cast<int>(color(3)));
   } else if (this->depth() == "32F") {
-    this->image.at< cv::Vec<float, 4> >(y, x) = cv::Vec<float, 4>(color(0),
-                                        color(1), color(2), color(3));
+    this->image.at< cv::Vec<float, 4> >(y, x) = cv::Vec<float, 4>(
+      cv::saturate_cast<float>(color(0)), cv::saturate_cast<float>(color(1)),
+      cv::saturate_cast<float>(color(2)), cv::saturate_cast<float>(color(3)));
   } else if (this->depth() == "8S") {
-    this->image.at< cv::Vec<schar, 4> >(y, x) = cv::Vec<schar, 4>(color(0),
-                                        color(1), color(2), color(3));
+    this->image.at< cv::Vec<schar, 4> >(y, x) = cv::Vec<schar, 4>(
+      cv::saturate_cast<schar>(color(0)), cv::saturate_cast<schar>(color(1)),
+      cv::saturate_cast<schar>(color(2)), cv::saturate_cast<schar>(color(3)));
   } else if (this->depth() == "16S") {
-    this->image.at< cv::Vec<short, 4> >(y, x) = cv::Vec<short, 4>(color(0),
-                                        color(1), color(2), color(3));
+    this->image.at< cv::Vec<short, 4> >(y, x) = cv::Vec<short, 4>(
+      cv::saturate_cast<short>(color(0)), cv::saturate_cast<short>(color(1)),
+      cv::saturate_cast<short>(color(2)), cv::saturate_cast<short>(color(3)));
   } else if (this->depth() == "64F") {
-    this->image.at< cv::Vec<double, 4> >(y, x) = cv::Vec<double, 4>(color(0),
-                                         color(1), color(2), color(3));
+    this->image.at< cv::Vec<double, 4> >(y, x) = cv::Vec<double, 4>(
+      cv::saturate_cast<double>(color(0)), cv::saturate_cast<double>(color(1)),
+      cv::saturate_cast<double>(color(2)), cv::saturate_cast<double>(color(3)));
   } else {
     Rcpp::stop("Invalid bit depth.");
   }

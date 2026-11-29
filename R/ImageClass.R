@@ -258,7 +258,7 @@ dim.Rcpp_Image <- function(x) {
 
 #' @title The Number of Rows/Columns/Channels of an Image
 #'
-#' @aliases nrow.Image ncol.Rcpp_Image ncol.Image nchan
+#' @aliases ncol.Rcpp_Image nchan
 #'
 #' @description nrow, ncol and nchan return the number of rows, columns or
 #'  channels present in an \code{\link{Image}} object.
@@ -703,7 +703,16 @@ readMulti <- function(x, colorspace = "BGR") {
     stop("File not found.")
   }
 
-  `_readMulti`(x, colorspace = colorspace)
+  out <- `_readMulti`(x, colorspace = colorspace)
+
+  if (length(out) == 0) {
+    stop(
+      "Could not read 'x' as a multi-page image. ",
+      "Check that the file is a valid multi-page image such as a TIFF."
+    )
+  }
+
+  out
 }
 
 
@@ -714,7 +723,9 @@ readMulti <- function(x, colorspace = "BGR") {
 #'
 #' @param x A character string naming the path to a multi-page image file.
 #'
-#' @param img_list A list of \code{\link{Image}} objects.
+#' @param img_list A list of \code{\link{Image}} objects. All images must be on
+#'  the CPU. Call \code{$fromGPU()} on an image that is on the GPU before
+#'  writing it.
 #'
 #' @param overwrite Should the file be overwritten if it already exists?
 #'  (default: FALSE)
@@ -740,6 +751,13 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 
   if (!all(sapply(img_list, isImage))) {
     stop("All elements of the list should be images.")
+  }
+
+  if (any(vapply(img_list, function(img) img$GPU, logical(1)))) {
+    stop(
+      "'img_list' contains an image on the GPU. ",
+      "Call $fromGPU() on each image before writing."
+    )
   }
 
   out <- `_writeMulti`(x, img_list)
@@ -1429,9 +1447,17 @@ randn <- function(image, mean = 127, sd = 1) {
 #' @seealso \code{\link{Image}}
 #'
 #' @examples
-#' #TODO
+#' \dontrun{
+#' img <- readHIS("path/to/file.HIS")
+#' }
 #'
 #' @export
 readHIS <- function(x) {
+  x <- path.expand(x)
+
+  if (!file.exists(x)) {
+    stop("'x' must be the path to an existing file.")
+  }
+
   `_readHIS`(x)
 }

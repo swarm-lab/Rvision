@@ -18,7 +18,9 @@ A 16U grayscale \code{\link{Image}} object.
  be processed by this package.
 }
 \examples{
-#TODO
+\dontrun{
+img <- readHIS("path/to/file.HIS")
+}
 
 }
 \seealso{

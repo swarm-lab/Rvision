@@ -9,7 +9,9 @@ writeMulti(x, img_list, overwrite = FALSE)
 \arguments{
 \item{x}{A character string naming the path to a multi-page image file.}
 
-\item{img_list}{A list of \code{\link{Image}} objects.}
+\item{img_list}{A list of \code{\link{Image}} objects. All images must be on
+the CPU. Call \code{$fromGPU()} on an image that is on the GPU before
+writing it.}
 
 \item{overwrite}{Should the file be overwritten if it already exists?
 (default: FALSE)}

@@ -12,9 +12,12 @@
 ## Minor improvements and fixes
 
 * plot: the graphical margins are restored when drawing an Image fails.
-* readMulti: the colorspace argument is no longer ignored.
+* pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
+* readHIS: the path can start with `~`, and a missing file gives a clear error.
+* readMulti: the colorspace argument is no longer ignored, and a file that cannot be read as an image gives an error.
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
 * tile: the output image keeps the colorspace of the input image.
+* writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 
 ---
 
