@@ -51,6 +51,34 @@ test_that("pset() rounds and saturates values for 3-channel and 16U images", {
   expect_equal(as.numeric(pget(gray16, c(1, 2), c(1, 2))), c(65535, 0))
 })
 
+test_that("pset() writes the same pixels as the equivalent color matrix", {
+  x <- c(1, 2, 3, 1)
+  y <- c(1, 2, 3, 2)
+
+  same_pixels <- function(color, nchan = 3, space = "BGR") {
+    reference <- col2bgr(rep_len(color, length(x)), alpha = nchan == 4)
+    img <- zeros(3, 3, nchan, "8U", space)
+    img_ref <- zeros(3, 3, nchan, "8U", space)
+    pset(img, x, y, color)
+    pset(img_ref, x, y, reference)
+    expect_equal(pget(img, x, y), pget(img_ref, x, y))
+  }
+
+  same_pixels("red")
+  same_pixels("#FF8000")
+  same_pixels(1:4)
+  same_pixels(factor(c("red", "blue", "red", "green")))
+  same_pixels(NA)
+  same_pixels(c(a = "red", b = "blue", c = "green", d = "black"))
+  same_pixels(c("red", "blue", "green", "black", "white"))
+  same_pixels(c("red", "blue", "red", "blue"))
+  same_pixels(character(0))
+
+  same_pixels("#FF800080", 4, "BGRA")
+  same_pixels(NA, 4, "BGRA")
+  same_pixels(c("#FF000080", "#0000FF40", "#FF000080", "#0000FF40"), 4, "BGRA")
+})
+
 test_that("an empty Image is created on the CPU", {
   expect_false(new(Image)$GPU)
 })
@@ -154,7 +182,12 @@ oracle_value <- function(depth, v) {
 for (depth in c("8U", "8S", "16U", "16S", "32S", "32F", "64F")) {
   for (nch in 1:4) {
     test_that(
-      paste("as.array() returns the pixels written with pset():", depth, nch, "channel(s)"),
+      paste(
+        "as.array() returns the pixels written with pset():",
+        depth,
+        nch,
+        "channel(s)"
+      ),
       {
         nr <- 5
         nc <- 7
@@ -162,7 +195,10 @@ for (depth in c("8U", "8S", "16U", "16S", "32S", "32F", "64F")) {
         expected <- array(0, dim = c(nr, nc, nch))
         color <- matrix(0, nrow = nch, ncol = nrow(grid))
         for (k in seq_len(nch)) {
-          values <- oracle_value(depth, (grid$y * 7 + grid$x * 3 + k * 11) %% 200)
+          values <- oracle_value(
+            depth,
+            (grid$y * 7 + grid$x * 3 + k * 11) %% 200
+          )
           expected[cbind(grid$y, grid$x, k)] <- values
           color[k, ] <- values
         }

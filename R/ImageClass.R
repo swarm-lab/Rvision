@@ -887,7 +887,12 @@ pset <- function(image, x, y, color) {
         )
       }
     } else {
-      color <- col2bgr(rep_len(color, length(x)), alpha = image$nchan() == 4)
+      cr <- rep_len(color, length(x))
+      u <- unique(cr)
+      color <- col2bgr(u, alpha = image$nchan() == 4)[,
+        match(cr, u),
+        drop = FALSE
+      ]
     }
 
     image$pset(x, y, color)
