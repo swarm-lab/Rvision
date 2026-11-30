@@ -392,12 +392,12 @@ colorspace <- function(x) {
 #'
 #' @export
 as.array.Rcpp_Image <- function(x, ...) {
-  x[, drop = FALSE]
+  x$toR()
 }
 
 #' @export
 as.matrix.Rcpp_Image <- function(x, ...) {
-  x[]
+  x$toR()
 }
 
 

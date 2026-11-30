@@ -174,3 +174,11 @@ for (depth in c("8U", "8S", "16U", "16S", "32S", "32F", "64F")) {
     )
   }
 }
+
+test_that("as.matrix() and as.array() return the array that toR() builds", {
+  img <- zeros(5, 7, 3, "8U", "BGR")
+  pset(img, c(1, 7), c(1, 5), matrix(c(10, 20, 30, 40, 50, 60), nrow = 3))
+
+  expect_identical(as.matrix(img), img$toR())
+  expect_identical(as.array(img), img$toR())
+})
