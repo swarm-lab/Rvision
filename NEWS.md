@@ -12,6 +12,7 @@
 
 ## Minor improvements and fixes
 
+* as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * plot: the graphical margins are restored when drawing an Image fails.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * readHIS: the path can start with `~`, and a missing file gives a clear error.

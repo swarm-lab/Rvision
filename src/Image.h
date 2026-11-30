@@ -14,7 +14,7 @@ public:
   bool write(std::string outputFile);
   Rcpp::NumericMatrix pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y);
   void pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color);
-  arma::fcube toR();
+  arma::cube toR();
   void toGPU(), fromGPU();
   bool GPU;
   Rcpp::NumericVector dim();
@@ -471,34 +471,34 @@ std::string Image::depth() {
   return type2str(this->image.depth());
 }
 
-arma::Cube< float > Image::toR() {
+arma::Cube< double > Image::toR() {
   if (this->GPU)
     Rcpp::stop("Conversion to R array is not available when 'image' is on the GPU.");
 
-  arma::Cube< float > outputArray;
+  arma::Cube< double > outputArray;
 
   switch(this->image.channels()) {
   case 1: {
-    cv::Mat_< cv::Vec< float, 1> > tmp;
-    this->image.convertTo(tmp, CV_32FC1);
+    cv::Mat_< cv::Vec< double, 1> > tmp;
+    this->image.convertTo(tmp, CV_64FC1);
     cv2arma(tmp, outputArray);
     break;
   }
   case 2: {
-    cv::Mat_< cv::Vec< float, 2> > tmp;
-    this->image.convertTo(tmp, CV_32FC2);
+    cv::Mat_< cv::Vec< double, 2> > tmp;
+    this->image.convertTo(tmp, CV_64FC2);
     cv2arma(tmp, outputArray);
     break;
   }
   case 3: {
-    cv::Mat_< cv::Vec< float, 3> > tmp;
-    this->image.convertTo(tmp, CV_32FC3);
+    cv::Mat_< cv::Vec< double, 3> > tmp;
+    this->image.convertTo(tmp, CV_64FC3);
     cv2arma(tmp, outputArray);
     break;
   }
   case 4: {
-    cv::Mat_< cv::Vec< float, 4> > tmp;
-    this->image.convertTo(tmp, CV_32FC4);
+    cv::Mat_< cv::Vec< double, 4> > tmp;
+    this->image.convertTo(tmp, CV_64FC4);
     cv2arma(tmp, outputArray);
     break;
   }

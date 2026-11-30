@@ -127,3 +127,13 @@ test_that("mergeChannels() follows the order of the list", {
 
   expect_equal(as.numeric(pget(swapped, 1, 1)), c(30, 20, 10))
 })
+
+test_that("as.matrix() keeps the full precision of 64F and 32S images", {
+  img64 <- zeros(1, 1, 1, "64F", "GRAY")
+  pset(img64, 1, 1, matrix(0.1))
+  expect_identical(as.numeric(as.matrix(img64)), 0.1)
+
+  img32 <- zeros(1, 1, 1, "32S", "GRAY")
+  pset(img32, 1, 1, matrix(16777217))
+  expect_identical(as.numeric(as.matrix(img32)), 16777217)
+})
