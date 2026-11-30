@@ -14,7 +14,7 @@ public:
   bool write(std::string outputFile);
   Rcpp::NumericMatrix pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y);
   void pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color);
-  arma::cube toR();
+  Rcpp::NumericVector toR();
   void toGPU(), fromGPU();
   bool GPU;
   Rcpp::NumericVector dim();
@@ -471,44 +471,87 @@ std::string Image::depth() {
   return type2str(this->image.depth());
 }
 
-arma::Cube< double > Image::toR() {
+// Fill an R array (column-major, with row 1 at the bottom of the image) from a
+// cv::Mat in a single pass. Values are converted to double.
+template <typename T, int NC>
+void fillR(const cv::Mat &src, double *out) {
+  const int nr = src.rows;
+  const int nc = src.cols;
+  const R_xlen_t plane = static_cast<R_xlen_t>(nr) * nc;
+
+  for (int r = 0; r < nr; ++r) {
+    const T *row = src.ptr<T>(r);
+    double *dst = out + (nr - 1 - r);
+    for (int c = 0; c < nc; ++c) {
+      for (int k = 0; k < NC; ++k)
+        dst[static_cast<R_xlen_t>(c) * nr + k * plane] =
+          static_cast<double>(row[c * NC + k]);
+    }
+  }
+}
+
+template <typename T>
+void fillRByChannels(const cv::Mat &src, double *out) {
+  switch (src.channels()) {
+  case 1:
+    fillR<T, 1>(src, out);
+    break;
+  case 2:
+    fillR<T, 2>(src, out);
+    break;
+  case 3:
+    fillR<T, 3>(src, out);
+    break;
+  case 4:
+    fillR<T, 4>(src, out);
+    break;
+  default:
+    Rcpp::stop("Images with more than 4 channels are not supported yet.");
+  }
+}
+
+Rcpp::NumericVector Image::toR() {
   if (this->GPU)
     Rcpp::stop("Conversion to R array is not available when 'image' is on the GPU.");
 
-  arma::Cube< double > outputArray;
+  const int nr = this->image.rows;
+  const int nc = this->image.cols;
+  const int nch = this->image.channels();
 
-  switch(this->image.channels()) {
-  case 1: {
-    cv::Mat_< cv::Vec< double, 1> > tmp;
-    this->image.convertTo(tmp, CV_64FC1);
-    cv2arma(tmp, outputArray);
-    break;
-  }
-  case 2: {
-    cv::Mat_< cv::Vec< double, 2> > tmp;
-    this->image.convertTo(tmp, CV_64FC2);
-    cv2arma(tmp, outputArray);
-    break;
-  }
-  case 3: {
-    cv::Mat_< cv::Vec< double, 3> > tmp;
-    this->image.convertTo(tmp, CV_64FC3);
-    cv2arma(tmp, outputArray);
-    break;
-  }
-  case 4: {
-    cv::Mat_< cv::Vec< double, 4> > tmp;
-    this->image.convertTo(tmp, CV_64FC4);
-    cv2arma(tmp, outputArray);
-    break;
-  }
-  default: {
+  if (nch > 4)
     Rcpp::stop("Images with more than 4 channels are not supported yet.");
+
+  Rcpp::NumericVector out(Rcpp::no_init(static_cast<R_xlen_t>(nr) * nc * nch));
+  out.attr("dim") = Rcpp::IntegerVector::create(nr, nc, nch);
+  double *ptr = out.begin();
+
+  switch (this->image.depth()) {
+  case CV_8U:
+    fillRByChannels<uchar>(this->image, ptr);
     break;
-  }
+  case CV_8S:
+    fillRByChannels<schar>(this->image, ptr);
+    break;
+  case CV_16U:
+    fillRByChannels<ushort>(this->image, ptr);
+    break;
+  case CV_16S:
+    fillRByChannels<short>(this->image, ptr);
+    break;
+  case CV_32S:
+    fillRByChannels<int>(this->image, ptr);
+    break;
+  case CV_32F:
+    fillRByChannels<float>(this->image, ptr);
+    break;
+  case CV_64F:
+    fillRByChannels<double>(this->image, ptr);
+    break;
+  default:
+    Rcpp::stop("Invalid bit depth.");
   }
 
-  return outputArray;
+  return out;
 }
 
 void _changeBitDepth(Image& image, int depth, double scale, Image& target) {

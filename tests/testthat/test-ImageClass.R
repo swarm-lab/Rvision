@@ -137,3 +137,40 @@ test_that("as.matrix() keeps the full precision of 64F and 32S images", {
   pset(img32, 1, 1, matrix(16777217))
   expect_identical(as.numeric(as.matrix(img32)), 16777217)
 })
+
+oracle_value <- function(depth, v) {
+  switch(
+    depth,
+    "8U" = v,
+    "8S" = v - 100,
+    "16U" = v * 300,
+    "16S" = v * 300 - 30000,
+    "32S" = v * 1e7 - 1e9,
+    "32F" = v / 4 - 20,
+    "64F" = v / 10 - 7
+  )
+}
+
+for (depth in c("8U", "8S", "16U", "16S", "32S", "32F", "64F")) {
+  for (nch in 1:4) {
+    test_that(
+      paste("as.array() returns the pixels written with pset():", depth, nch, "channel(s)"),
+      {
+        nr <- 5
+        nc <- 7
+        grid <- expand.grid(y = seq_len(nr), x = seq_len(nc))
+        expected <- array(0, dim = c(nr, nc, nch))
+        color <- matrix(0, nrow = nch, ncol = nrow(grid))
+        for (k in seq_len(nch)) {
+          values <- oracle_value(depth, (grid$y * 7 + grid$x * 3 + k * 11) %% 200)
+          expected[cbind(grid$y, grid$x, k)] <- values
+          color[k, ] <- values
+        }
+        img <- zeros(nr, nc, nch, depth)
+        pset(img, grid$x, grid$y, color)
+
+        expect_identical(as.array(img), expected)
+      }
+    )
+  }
+}
