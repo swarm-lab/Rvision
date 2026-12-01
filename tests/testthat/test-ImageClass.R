@@ -79,6 +79,49 @@ test_that("pset() writes the same pixels as the equivalent color matrix", {
   same_pixels(c("#FF000080", "#0000FF40", "#FF000080", "#0000FF40"), 4, "BGRA")
 })
 
+test_that("functions that take an Image name 'x' in their error", {
+  expect_snapshot(plot(new(Image)), error = TRUE)
+  expect_snapshot(write.Image(1, "x.png"), error = TRUE)
+  expect_snapshot(bitdepth(1), error = TRUE)
+  expect_snapshot(colorspace(1), error = TRUE)
+  expect_snapshot(cloneImage(1), error = TRUE)
+  expect_snapshot(splitChannels(1), error = TRUE)
+  expect_snapshot(
+    {
+      empty <- new(Image)
+      empty[1, 1] <- 1
+    },
+    error = TRUE
+  )
+})
+
+test_that("functions that take an Image name 'image' in their error", {
+  expect_snapshot(extractChannel(1, 1), error = TRUE)
+  expect_snapshot(insertChannel(1, 1, 1), error = TRUE)
+  expect_snapshot(pget(1, 1, 1), error = TRUE)
+  expect_snapshot(pset(1, 1, 1, "red"), error = TRUE)
+  expect_snapshot(subImage(1, 1, 1, 1, 1), error = TRUE)
+  expect_snapshot(randu(1), error = TRUE)
+  expect_snapshot(randn(1), error = TRUE)
+})
+
+test_that("functions with a 'target' argument name it in their error", {
+  img <- zeros(2, 2, 1, "8U", "GRAY")
+  expect_snapshot(cloneImage(img, target = "bad"), error = TRUE)
+  expect_snapshot(mergeChannels(list(img), target = "bad"), error = TRUE)
+  expect_snapshot(extractChannel(img, 1, target = "bad"), error = TRUE)
+  expect_snapshot(subImage(img, 1, 1, 1, 1, target = "bad"), error = TRUE)
+  expect_snapshot(tile(img, target = "bad"), error = TRUE)
+  expect_snapshot(border(img, 1, target = "bad"), error = TRUE)
+})
+
+test_that("extractChannel() and insertChannel() name 'channel' and 'insert'", {
+  img <- zeros(2, 2, 1, "8U", "GRAY")
+  expect_snapshot(extractChannel(img, 5), error = TRUE)
+  expect_snapshot(insertChannel(img, 5, img), error = TRUE)
+  expect_snapshot(insertChannel(img, 1, "bad"), error = TRUE)
+})
+
 test_that("an empty Image is created on the CPU", {
   expect_false(new(Image)$GPU)
 })

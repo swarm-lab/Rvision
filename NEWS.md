@@ -14,6 +14,7 @@
 
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
+* bitdepth, border, cloneImage, colorspace, extractChannel, insertChannel, mergeChannels, pget, plot, pset, randn, randu, splitChannels, subImage, tile, write.Image and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
 * plot: the graphical margins are restored when drawing an Image fails.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.

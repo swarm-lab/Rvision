@@ -6,6 +6,191 @@
       Error in `readMulti()`:
       ! Could not read 'x' as a multi-page image. Check that the file is a valid multi-page image such as a TIFF.
 
+# functions that take an Image name 'x' in their error
+
+    Code
+      plot(new(Image))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'x' must be an Image object.
+
+---
+
+    Code
+      write.Image(1, "x.png")
+    Condition
+      Error in `write.Image()`:
+      ! 'x' must be an Image object.
+
+---
+
+    Code
+      bitdepth(1)
+    Condition
+      Error in `bitdepth()`:
+      ! 'x' must be an Image object.
+
+---
+
+    Code
+      colorspace(1)
+    Condition
+      Error in `colorspace()`:
+      ! 'x' must be an Image object.
+
+---
+
+    Code
+      cloneImage(1)
+    Condition
+      Error in `cloneImage()`:
+      ! 'x' must be an Image object.
+
+---
+
+    Code
+      splitChannels(1)
+    Condition
+      Error in `splitChannels()`:
+      ! 'x' must be an Image object.
+
+---
+
+    Code
+      empty <- new(Image)
+      empty[1, 1] <- 1
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'x' must be an Image object.
+
+# functions that take an Image name 'image' in their error
+
+    Code
+      extractChannel(1, 1)
+    Condition
+      Error in `extractChannel()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      insertChannel(1, 1, 1)
+    Condition
+      Error in `insertChannel()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      pget(1, 1, 1)
+    Condition
+      Error in `pget()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      pset(1, 1, 1, "red")
+    Condition
+      Error in `pset()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      subImage(1, 1, 1, 1, 1)
+    Condition
+      Error in `subImage()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      randu(1)
+    Condition
+      Error in `randu()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      randn(1)
+    Condition
+      Error in `randn()`:
+      ! 'image' must be an Image object.
+
+# functions with a 'target' argument name it in their error
+
+    Code
+      cloneImage(img, target = "bad")
+    Condition
+      Error in `cloneImage()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      mergeChannels(list(img), target = "bad")
+    Condition
+      Error in `mergeChannels()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      extractChannel(img, 1, target = "bad")
+    Condition
+      Error in `extractChannel()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      subImage(img, 1, 1, 1, 1, target = "bad")
+    Condition
+      Error in `subImage()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      tile(img, target = "bad")
+    Condition
+      Error in `tile()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      border(img, 1, target = "bad")
+    Condition
+      Error in `border()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+# extractChannel() and insertChannel() name 'channel' and 'insert'
+
+    Code
+      extractChannel(img, 5)
+    Condition
+      Error in `extractChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
+---
+
+    Code
+      insertChannel(img, 5, img)
+    Condition
+      Error in `insertChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
+---
+
+    Code
+      insertChannel(img, 1, "bad")
+    Condition
+      Error in `insertChannel()`:
+      ! 'insert' must be an Image object.
+
 # writeMulti() rejects images on the GPU
 
     Code

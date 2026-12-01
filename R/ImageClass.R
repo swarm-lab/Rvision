@@ -88,7 +88,7 @@ image <- function(..., colorspace = "BGR") {
 #' @export
 plot.Rcpp_Image <- function(x, ...) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   args <- list(...)
@@ -217,7 +217,7 @@ isImage <- function(object) {
 #' @export
 write.Image <- function(x, file, overwrite = FALSE) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   if (file.exists(file) & !overwrite) {
@@ -328,7 +328,7 @@ nchan <- function(x) {
 #' @export
 bitdepth <- function(x) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   x$depth()
@@ -362,7 +362,7 @@ bitdepth <- function(x) {
 #' @export
 colorspace <- function(x) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   x$space
@@ -439,7 +439,7 @@ as.matrix.Rcpp_Image <- function(x, ...) {
 #' @export
 cloneImage <- function(x, target = "new") {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -454,7 +454,7 @@ cloneImage <- function(x, target = "new") {
     `_cloneImage`(x, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -483,7 +483,7 @@ cloneImage <- function(x, target = "new") {
 #' @export
 splitChannels <- function(x) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   out <- `_split`(x)
@@ -562,7 +562,7 @@ mergeChannels <- function(x, target = "new") {
     `_merge`(x, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -606,11 +606,13 @@ mergeChannels <- function(x, target = "new") {
 #' @export
 extractChannel <- function(image, channel, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!(channel %in% 1:image$nchan())) {
-    stop("Invalid channel number.")
+    stop(
+      "'channel' must be an integer between 1 and the number of channels of 'image'."
+    )
   }
 
   if (isImage(target)) {
@@ -628,7 +630,7 @@ extractChannel <- function(image, channel, target = "new") {
     `_extractChannel`(image, channel - 1L, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -661,11 +663,13 @@ extractChannel <- function(image, channel, target = "new") {
 #' @export
 insertChannel <- function(image, channel, insert) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!(channel %in% 1:image$nchan())) {
-    stop("Invalid channel number.")
+    stop(
+      "'channel' must be an integer between 1 and the number of channels of 'image'."
+    )
   }
 
   if (isImage(insert)) {
@@ -679,7 +683,7 @@ insertChannel <- function(image, channel, insert) {
 
     `_insertChannel`(image, channel - 1L, insert)
   } else {
-    stop("Invalid insert.")
+    stop("'insert' must be an Image object.")
   }
 }
 
@@ -800,7 +804,7 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 #' @export
 pget <- function(image, x, y) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (image$GPU) {
@@ -859,7 +863,7 @@ pget <- function(image, x, y) {
 pset <- function(image, x, y, color) {
   invisible({
     if (!isImage(image)) {
-      stop("This is not an Image object.")
+      stop("'image' must be an Image object.")
     }
 
     if (image$GPU) {
@@ -945,7 +949,7 @@ pset <- function(image, x, y, color) {
 #' @export
 `[<-.Rcpp_Image` <- function(x, i = NULL, j = NULL, value) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   if (nargs() == 2) {
@@ -1130,7 +1134,7 @@ border <- function(
     )
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -1178,7 +1182,7 @@ border <- function(
 #' @export
 subImage <- function(image, x, y, width, height, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -1213,7 +1217,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
     `_subimage`(image, x, y, width, height, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -1347,7 +1351,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
     `_repeat`(image, ny, nx, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -1386,7 +1390,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
 #' @export
 randu <- function(image, low = 0, high = 256) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   `_randu`(
@@ -1431,7 +1435,7 @@ randu <- function(image, low = 0, high = 256) {
 #' @export
 randn <- function(image, mean = 127, sd = 1) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   `_randn`(
