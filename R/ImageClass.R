@@ -220,7 +220,7 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("'x' must be an Image object.")
   }
 
-  if (file.exists(file) & !overwrite) {
+  if (file.exists(file) && !overwrite) {
     stop("A file with the same name already exists at that location.")
   }
 
@@ -754,7 +754,7 @@ readMulti <- function(x, colorspace = "BGR") {
 #'
 #' @export
 writeMulti <- function(x, img_list, overwrite = FALSE) {
-  if (file.exists(x) & !overwrite) {
+  if (file.exists(x) && !overwrite) {
     stop("A file with the same name already exists at that location.")
   }
 
@@ -811,11 +811,13 @@ pget <- function(image, x, y) {
     stop("'pget' is not available when 'image' is on the GPU.")
   }
 
-  if (length(x) != length(y) | !is.vector(x) | !is.vector(y)) {
+  if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
     stop("x and y should be vector of the same length.")
   }
 
-  if (max(x) > ncol(image) | max(y) > nrow(image) | min(x) < 1 | min(y) < 1) {
+  if (
+    max(x) > ncol(image) || max(y) > nrow(image) || min(x) < 1 || min(y) < 1
+  ) {
     stop("Index out of bounds.")
   }
 
@@ -870,11 +872,13 @@ pset <- function(image, x, y, color) {
       stop("'pset' is not available when 'image' is on the GPU.")
     }
 
-    if (length(x) != length(y) | !is.vector(x) | !is.vector(y)) {
+    if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
       stop("'x' and 'y' should be vectors of the same length.")
     }
 
-    if (max(x) > ncol(image) | max(y) > nrow(image) | min(x) < 1 | min(y) < 1) {
+    if (
+      max(x) > ncol(image) || max(y) > nrow(image) || min(x) < 1 || min(y) < 1
+    ) {
       stop("Index out of bounds.")
     }
 
@@ -988,9 +992,9 @@ pset <- function(image, x, y, color) {
   }
 
   if (
-    any(pixel$row < 1) |
-      any(pixel$row > nrow(x)) |
-      any(pixel$column < 1) |
+    any(pixel$row < 1) ||
+      any(pixel$row > nrow(x)) ||
+      any(pixel$column < 1) ||
       any(pixel$column > ncol(x))
   ) {
     stop("Subscript out of bounds.")
@@ -1088,7 +1092,7 @@ border <- function(
   }
 
   if (isImage(target)) {
-    if (image$nchan() != target$nchan() | image$depth() != target$depth()) {
+    if (image$nchan() != target$nchan() || image$depth() != target$depth()) {
       stop(
         "'target' must have the same number of channels and bit depth as 'image'."
       )
@@ -1191,16 +1195,16 @@ subImage <- function(image, x, y, width, height, target = "new") {
   }
 
   if (
-    (y < 1) |
-      (x < 1) |
-      (y + height - 1 > image$nrow()) |
+    (y < 1) ||
+      (x < 1) ||
+      (y + height - 1 > image$nrow()) ||
       (x + width - 1 > image$ncol())
   ) {
     stop("Subscript out of bound.")
   }
 
   if (isImage(target)) {
-    if (image$nchan() != target$nchan() | image$depth() != target$depth()) {
+    if (image$nchan() != target$nchan() || image$depth() != target$depth()) {
       stop(
         "'target' must have the same number of channels and bit depth as 'image'."
       )
@@ -1330,7 +1334,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  if ((ny %% 1) != 0 | (nx %% 1) != 0 | ny < 1 | nx < 1) {
+  if ((ny %% 1) != 0 || (nx %% 1) != 0 || ny < 1 || nx < 1) {
     stop("'ny' and 'nx' must strictly positive integer numbers.")
   }
 
