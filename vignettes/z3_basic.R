@@ -49,7 +49,7 @@
 
 ## ----eval=FALSE, echo=TRUE-----------------------------------------------------------------------------------------------------------------------
 #  # Make a grayscale copy of the my_image object created earlier
-#  my_gray_image <- changeColorSpace(my_image, "GRAY")
+#  my_gray_image <- changeColorSpace(my_image, "BGR", "GRAY")
 #
 #  # Turn the bottom-left corner of the image black (0 in the grayscale space)
 #  my_gray_image[1:250, 1:250] <- 0

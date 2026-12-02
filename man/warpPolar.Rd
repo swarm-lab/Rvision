@@ -79,7 +79,7 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 }
 \examples{
 file <- system.file("sample_img/dots.jpg", package = "Rvision")
-dots <- changeColorSpace(image(file), "GRAY")
+dots <- changeColorSpace(image(file), "BGR", "GRAY")
 dots_polar <- warpPolar(dots)
 dots_log_polar <- warpPolar(dots, mode = "log")
 

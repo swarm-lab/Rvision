@@ -26,8 +26,8 @@ A numerical value.
 \examples{
 file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 file2 <- system.file("sample_img/balloon2.png", package = "Rvision")
-balloon1 <- changeColorSpace(image(file1), "GRAY")
-balloon2 <- changeColorSpace(image(file2), "GRAY")
+balloon1 <- changeColorSpace(image(file1), "BGR", "GRAY")
+balloon2 <- changeColorSpace(image(file2), "BGR", "GRAY")
 computeECC(balloon1, balloon2)
 
 }

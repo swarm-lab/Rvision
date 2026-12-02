@@ -4,7 +4,7 @@
 \alias{ones}
 \title{Create a One-Filled Image}
 \usage{
-ones(nrow, ncol, nchan = 3, bitdepth = "8U", colorspace = "BGR")
+ones(nrow, ncol, nchan = 3, bitdepth = "8U")
 }
 \arguments{
 \item{nrow}{An integer indicating desired the number of rows for the image.}
@@ -15,8 +15,6 @@ ones(nrow, ncol, nchan = 3, bitdepth = "8U", colorspace = "BGR")
 
 \item{bitdepth}{A string indicating the desired bit depth for the image.
 Options are "8U" (the default), "8S", "16U", "16S", "32S", "32F", and "64F".}
-
-\item{colorspace}{A string indicating the desired color space for the image.}
 }
 \value{
 An \code{\link{Image}} object.

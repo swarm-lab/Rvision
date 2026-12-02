@@ -33,7 +33,7 @@ bitdepth(balloon)
 
 }
 \seealso{
-\code{\link{Image}}, \code{\link{colorspace}}.
+\code{\link{Image}}.
 }
 \author{
 Simon Garnier, \email{garnier@njit.edu}

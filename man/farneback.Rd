@@ -79,9 +79,9 @@ Computes a dense optical flow using the Gunnar Farneback’s algorithm.
 \examples{
 balloon <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
 balloon1 <- readFrame(balloon, 1)
-changeColorSpace(balloon1, "GRAY", "self")
+changeColorSpace(balloon1, "BGR", "GRAY", "self")
 balloon2 <- readFrame(balloon, 2)
-changeColorSpace(balloon2, "GRAY", "self")
+changeColorSpace(balloon2, "BGR", "GRAY", "self")
 of <- farneback(balloon1, balloon2)
 
 }

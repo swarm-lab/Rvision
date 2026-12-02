@@ -48,8 +48,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -447,13 +448,6 @@ images</a></li>
 <td align="left"><code>bitdepth(x)</code></td>
 <td align="left">-</td>
 </tr>
-<tr class="even">
-<td align="left"><strong>Color space</strong></td>
-<td align="left">-</td>
-<td align="left">-</td>
-<td align="left"><code>colorspace(x)</code></td>
-<td align="left">-</td>
-</tr>
 </tbody>
 </table>
 <hr />
@@ -555,7 +549,7 @@ and therefore behave similarly to regular monolayer matrices in base
 replace parts of a grayscale image, like it would be used to replace any
 parts of a traditional <code>base::matrix</code>. For instance:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Make a grayscale copy of the my_image object created earlier</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>my_gray_image <span class="ot">&lt;-</span> <span class="fu">changeColorSpace</span>(my_image, <span class="st">&quot;GRAY&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>my_gray_image <span class="ot">&lt;-</span> <span class="fu">changeColorSpace</span>(my_image, <span class="st">&quot;BGR&quot;</span>, <span class="st">&quot;GRAY&quot;</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co"># Turn the bottom-left corner of the image black (0 in the grayscale space)</span></span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>my_gray_image[<span class="dv">1</span><span class="sc">:</span><span class="dv">250</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">250</span>] <span class="ot">&lt;-</span> <span class="dv">0</span>  </span>

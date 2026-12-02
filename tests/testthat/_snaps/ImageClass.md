@@ -33,14 +33,6 @@
 ---
 
     Code
-      colorspace(1)
-    Condition
-      Error in `colorspace()`:
-      ! 'x' must be an Image object.
-
----
-
-    Code
       cloneImage(1)
     Condition
       Error in `cloneImage()`:

@@ -74,7 +74,7 @@
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #'
@@ -257,7 +257,7 @@ contourArea <- function(x, y, oriented = FALSE) {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' cc <- connectedComponents(dots_bin)
 #'
@@ -315,7 +315,7 @@ connectedComponents <- function(
       }
     }
   } else if (target == "new") {
-    out <- zeros(nrow(image), ncol(image), 1, "32S", "GRAY")
+    out <- zeros(nrow(image), ncol(image), 1, "32S")
 
     if (table) {
       if (stats) {
@@ -398,7 +398,7 @@ watershed <- function(image, markers) {
     stop("'image' must be a 3-channel, 8U Image object.")
   }
 
-  if (markers$depth() != "32S" | markers$space != "GRAY") {
+  if (markers$depth() != "32S" | markers$nchan() != 1) {
     stop("'markers' must be a 32S GRAY Image object.")
   }
 
@@ -635,7 +635,7 @@ convexHull <- function(x, y, clockwise = TRUE) {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #' contour0 <- contours$contours[contours$contours[, 1] == 0, 2:3]
@@ -693,7 +693,7 @@ convexityDefects <- function(x) {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #' contour0 <- contours$contours[contours$contours[, 1] == 0, 2:3]
@@ -811,7 +811,7 @@ moments <- function(x, binary = FALSE) {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #' contour0 <- contours$contours[contours$contours[, 1] == 0, 2:3]
@@ -911,7 +911,7 @@ huInvariants <- function(moments) {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #' contour0 <- contours$contours[contours$contours[, 1] == 0, 2:3]
@@ -990,7 +990,7 @@ matchShapes <- function(x1, x2, method = "I1") {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #' pixelsInContour(contours, id = c(3, 5))
@@ -1051,7 +1051,7 @@ pixelsInContour <- function(contours, id = NULL) {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #' ix <- contours$contours[, 1] == 0
@@ -1104,7 +1104,7 @@ arcLength <- function(curve, closed = TRUE) {
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' dots_bin <- dots_gray < 200
 #' contours <- findContours(dots_bin)
 #' ix <- contours$contours[, 1] == 0

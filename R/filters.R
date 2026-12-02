@@ -990,7 +990,7 @@ bilateralFilter <- function(
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_gray <- changeColorSpace(balloon, "GRAY")
+#' balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 #' balloon_th <- adaptiveThreshold(balloon_gray)
 #'
 #' @export
@@ -1212,7 +1212,7 @@ adaptiveThreshold <- function(
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_gray <- changeColorSpace(balloon, "GRAY")
+#' balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 #' balloon_th <- threshold(balloon_gray)
 #'
 #' @export
@@ -1403,7 +1403,7 @@ threshold <- function(
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_gray <- changeColorSpace(balloon, "GRAY")
+#' balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 #' th <- autothreshold(balloon_gray)
 #'
 #' @export
@@ -1721,8 +1721,7 @@ pyrUp <- function(image, target = "new") {
       image$nrow() * 2,
       image$ncol() * 2,
       image$nchan(),
-      image$depth(),
-      image$space
+      image$depth()
     )
     `_pyrUp`(image, out)
     out

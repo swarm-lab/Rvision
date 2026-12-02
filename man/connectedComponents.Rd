@@ -78,7 +78,7 @@ A list with 1 to 4 items:
 }
 \examples{
 dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-dots_gray <- changeColorSpace(dots, "GRAY")
+dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 dots_bin <- dots_gray < 200
 cc <- connectedComponents(dots_bin)
 

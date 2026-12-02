@@ -8,15 +8,13 @@
 \alias{Image}
 \title{An S4 Class Containing an OpenCV Image}
 \usage{
-image(..., colorspace = "BGR")
+image(...)
 }
 \arguments{
 \item{...}{When created from an image file, \code{image} takes one argument
 that is a character string indicating the path to the image file. When
 created from an array (e.g. a matrix), it takes this array as its single
 argument.}
-
-\item{colorspace}{A string indicating the desired color space for the image.}
 }
 \value{
 An \code{\link{Image}} object.
@@ -37,8 +35,6 @@ Function for creating \code{\link{Image}} objects from arrays
 \item{\code{depth}}{A function returning the bit depth of the object.}
 
 \item{\code{dim,ncol,nrow,nchan}}{Functions returning the dimensions of the object.}
-
-\item{\code{space}}{A character string indicating the colorspace of the object.}
 
 \item{\code{pget,pset}}{Functions to get and set single pixel values.}
 

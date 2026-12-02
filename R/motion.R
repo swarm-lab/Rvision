@@ -116,7 +116,7 @@ createHanningWindow <- function(
 #'
 #' @examples
 #' file <- system.file("sample_img/dots.jpg", package = "Rvision")
-#' dots <- changeBitDepth(changeColorSpace(image(file), "GRAY"), "32F")
+#' dots <- changeBitDepth(changeColorSpace(image(file), "BGR", "GRAY"), "32F")
 #' m <- rbind(c(1, 0, 10), c(0, 1, 10))
 #' dots_shifted <- warpAffine(dots, m)
 #' phaseCorrelate(dots, dots_shifted)

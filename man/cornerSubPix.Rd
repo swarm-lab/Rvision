@@ -45,7 +45,7 @@ A \code{(pprow * ppcol)}x\code{2} matrix. If the matrix is empty then no
 \examples{
 checkerboard <- image(system.file("sample_img/checkerboard6x9.png", package = "Rvision"))
 pts <- findChessboardCorners(checkerboard, 6, 9)
-checkerboard_gray <- changeColorSpace(checkerboard, "GRAY")
+checkerboard_gray <- changeColorSpace(checkerboard, "BGR", "GRAY")
 pts_refined <- cornerSubPix(checkerboard_gray, pts)
 
 }

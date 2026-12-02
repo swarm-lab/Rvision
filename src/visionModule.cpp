@@ -19,12 +19,11 @@ RCPP_MODULE(class_Image) {
 
   Rcpp::class_<Image>("Image")
     .constructor()
-    .constructor< std::string, std::string > ("", &ImageConst1)
-    .constructor< arma::icube, std::string > ("", &ImageConst2)
-    .constructor< arma::fcube, std::string > ("", &ImageConst3)
-    .constructor< Rcpp::IntegerMatrix, std::string > ("", &ImageConst4)
-    .constructor< Rcpp::NumericMatrix, std::string > ("", &ImageConst5)
-    .field("space", &Image::space)
+    .constructor< std::string > ("", &ImageConst1)
+    .constructor< arma::icube > ("", &ImageConst2)
+    .constructor< arma::fcube > ("", &ImageConst3)
+    .constructor< Rcpp::IntegerMatrix > ("", &ImageConst4)
+    .constructor< Rcpp::NumericMatrix > ("", &ImageConst5)
     .field("GPU", &Image::GPU)
     .method("write", &Image::write)
     .method("pget", &Image::pget)
@@ -37,25 +36,24 @@ RCPP_MODULE(class_Image) {
     .method("ncol", &Image::ncol)
     .method("nchan", &Image::nchan)
     .method("depth", &Image::depth)
-    .method("init", &Image::init)
   ;
 
   function("_changeBitDepth", &_changeBitDepth, List::create(_["image"], _["depth"],
     _["scale"], _["target"]), "");
   function("_changeColorSpace", &_changeColorSpace, List::create(_["image"],
-    _["colorspace"], _["target"]), "");
+    _["from"], _["to"], _["target"]), "");
   function("_cloneImage", &_cloneImage, List::create(_["image"], _["target"]), "");
   function("_split", &_split, List::create(_["image"]), "");
   function("_merge", &_merge, List::create(_["channels"], _["target"]), "");
   function("_extractChannel", &_extractChannel, List::create(_["image"], _["channel"], _["target"]), "");
   function("_insertChannel", &_insertChannel, List::create(_["image"], _["channel"], _["target"]), "");
-  function("_readMulti", &_readMulti, List::create(_["file"], _["colorspace"]), "");
+  function("_readMulti", &_readMulti, List::create(_["file"]), "");
   function("_writeMulti", &_writeMulti, List::create(_["file"], _["imgList"]), "");
   function("_subimage", &_subimage, List::create(_["image"], _["x"], _["y"],
     _["width"], _["height"], _["target"]), "");
   function("_copyMakeBorder", &_copyMakeBorder, List::create(_["image"], _["top"],
     _["bottom"], _["left"], _["right"], _["borderType"], _["borderValue"], _["target"]), "");
-  function("_zeros", &_zeros, List::create(_["nrow"], _["ncol"], _["type"], _["colorspace"]), "");
+  function("_zeros", &_zeros, List::create(_["nrow"], _["ncol"], _["type"]), "");
   function("_repeat", &_repeat, List::create(_["image"], _["nx"], _["ny"], _["target"]), "");
   function("_randu", &_randu, List::create(_["image"], _["low"], _["high"]), "");
   function("_randn", &_randn, List::create(_["image"], _["mean"], _["stddev"]), "");

@@ -192,8 +192,8 @@ Rcpp::List _initUndistortRectifyMap(arma::Mat<double> cameraMatrix,
                           cv::Size(width, height), 5, map1, map2);
 
   return Rcpp::List::create(
-      Rcpp::Named("map1") = Image(map1, "UNKNOWN"),
-      Rcpp::Named("map2") = Image(map2, "UNKNOWN"));
+      Rcpp::Named("map1") = Image(map1),
+      Rcpp::Named("map2") = Image(map2));
 }
 
 void _remap(Image &image, Image &map1, Image &map2, int interpolation,

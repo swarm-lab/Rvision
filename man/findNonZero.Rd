@@ -24,7 +24,7 @@ If \code{values=FALSE}, a matrix with two columns, corresponding to
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-balloon_gray <- changeColorSpace(balloon, "GRAY")
+balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 findNonZero(balloon_gray)
 
 }

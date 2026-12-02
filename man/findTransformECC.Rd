@@ -59,8 +59,8 @@ A 2x3 or 3x3 (if \code{warp_mode = "homography"}) matrix.
 \examples{
 file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 file2 <- system.file("sample_img/balloon2.png", package = "Rvision")
-balloon1 <- changeColorSpace(image(file1), "GRAY")
-balloon2 <- changeColorSpace(image(file2), "GRAY")
+balloon1 <- changeColorSpace(image(file1), "BGR", "GRAY")
+balloon2 <- changeColorSpace(image(file2), "BGR", "GRAY")
 findTransformECC(balloon1, balloon2)
 
 }

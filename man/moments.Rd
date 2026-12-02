@@ -39,7 +39,7 @@ The normalized central moments \eqn{\eta_{ji}} are computed as:
 }
 \examples{
 dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-dots_gray <- changeColorSpace(dots, "GRAY")
+dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 dots_bin <- dots_gray < 200
 contours <- findContours(dots_bin)
 contour0 <- contours$contours[contours$contours[, 1] == 0, 2:3]

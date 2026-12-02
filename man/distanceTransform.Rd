@@ -59,7 +59,7 @@ An \code{\link{Image}} object.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-changeColorSpace(balloon, "GRAY", target = "self")
+changeColorSpace(balloon, "BGR", "GRAY", target = "self")
 bin <- balloon < 200
 dst <- distanceTransform(bin)
 

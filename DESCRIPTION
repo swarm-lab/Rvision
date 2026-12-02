@@ -1,7 +1,7 @@
 Package: Rvision
 Type: Package
 Title: Computer Vision Library for R
-Version: 0.8.1.9000
+Version: 0.8.1.9001
 Date: 2026-11-29
 Authors@R: c(
     person("Simon", "Garnier", email = "garnier@njit.edu", role = c("aut", "cre"),
@@ -19,7 +19,7 @@ Depends:
 Imports:
     Rcpp (>= 1.0.1),
     RcppArmadillo,
-    ROpenCVLite (>= 5.10.0),
+    ROpenCVLite (>= 5.10.1),
     methods,
     pbapply,
     stats,

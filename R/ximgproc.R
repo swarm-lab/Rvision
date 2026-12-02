@@ -69,8 +69,7 @@ anisotropicDiffusion <- function(
       image$nrow(),
       image$ncol(),
       bitdepth = image$depth(),
-      nchan = image$nchan(),
-      colorspace = image$space
+      nchan = image$nchan()
     )
     `_anisotropicDiffusion`(image, alpha, K, n_iters, out)
     out
@@ -156,8 +155,7 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
       image$nrow(),
       image$ncol(),
       bitdepth = image$depth(),
-      nchan = image$nchan(),
-      colorspace = image$space
+      nchan = image$nchan()
     )
     `_edgePreservingFilter`(image, d, threshold, out)
     out
@@ -240,7 +238,7 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_gray <- changeColorSpace(balloon, "GRAY")
+#' balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 #' balloon_th <- niBlackThreshold(balloon_gray)
 #'
 #' @export
@@ -302,8 +300,7 @@ niBlackThreshold <- function(
       image$nrow(),
       image$ncol(),
       bitdepth = image$depth(),
-      nchan = image$nchan(),
-      colorspace = image$space
+      nchan = image$nchan()
     )
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, out)
     out
@@ -353,7 +350,7 @@ niBlackThreshold <- function(
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_gray <- changeColorSpace(balloon, "GRAY")
+#' balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 #' balloon_th <- niBlackThreshold(balloon_gray)
 #' skel <- thinning(balloon_th)
 #'
@@ -387,8 +384,7 @@ thinning <- function(image, method = "Zhang-Suen", target = "new") {
       image$nrow(),
       image$ncol(),
       bitdepth = image$depth(),
-      nchan = image$nchan(),
-      colorspace = image$space
+      nchan = image$nchan()
     )
     `_thinning`(image, m, out)
     out

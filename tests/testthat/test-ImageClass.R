@@ -1,24 +1,13 @@
-test_that("readMulti() labels each page with the requested colorspace", {
-  file <- system.file("sample_img/multipage.tif", package = "Rvision")
-  pages <- readMulti(file, colorspace = "RGB")
-
-  expect_equal(
-    vapply(pages, colorspace, character(1)),
-    rep("RGB", length(pages))
-  )
-})
-
-test_that("tile() keeps the colorspace of image", {
-  img <- zeros(4, 5, 3, "8U", "RGB")
+test_that("tile() repeats the image along both axes", {
+  img <- zeros(4, 5, 3, "8U")
   tiled <- tile(img, 2, 3)
 
   expect_equal(dim(tiled), c(8, 15, 3))
-  expect_equal(colorspace(tiled), "RGB")
 })
 
 test_that("plot() restores par(mar) when drawing fails", {
   withr::local_pdf(withr::local_tempfile(fileext = ".pdf"))
-  img <- zeros(10, 10, 1, "8U", "GRAY")
+  img <- zeros(10, 10, 1, "8U")
   local_mocked_bindings(rasterImage = function(...) stop("boom"))
   old <- par("mar")
 
@@ -33,7 +22,7 @@ test_that("readMulti() reports a file that is not an image", {
 })
 
 test_that("pset() rounds and saturates values to the bit depth", {
-  img <- zeros(2, 2, 1, "8U", "GRAY")
+  img <- zeros(2, 2, 1, "8U")
   x <- c(1, 2, 1)
   y <- c(1, 2, 2)
   pset(img, x, y, matrix(c(300, -5, 1.7), nrow = 1))
@@ -42,11 +31,11 @@ test_that("pset() rounds and saturates values to the bit depth", {
 })
 
 test_that("pset() rounds and saturates values for 3-channel and 16U images", {
-  bgr <- zeros(2, 2, 3, "8U", "BGR")
+  bgr <- zeros(2, 2, 3, "8U")
   pset(bgr, 1, 1, matrix(c(300, -5, 1.7), nrow = 3))
   expect_equal(as.numeric(pget(bgr, 1, 1)), c(255, 0, 2))
 
-  gray16 <- zeros(2, 2, 1, "16U", "GRAY")
+  gray16 <- zeros(2, 2, 1, "16U")
   pset(gray16, c(1, 2), c(1, 2), matrix(c(70000, -5), nrow = 1))
   expect_equal(as.numeric(pget(gray16, c(1, 2), c(1, 2))), c(65535, 0))
 })
@@ -55,10 +44,10 @@ test_that("pset() writes the same pixels as the equivalent color matrix", {
   x <- c(1, 2, 3, 1)
   y <- c(1, 2, 3, 2)
 
-  same_pixels <- function(color, nchan = 3, space = "BGR") {
+  same_pixels <- function(color, nchan = 3) {
     reference <- col2bgr(rep_len(color, length(x)), alpha = nchan == 4)
-    img <- zeros(3, 3, nchan, "8U", space)
-    img_ref <- zeros(3, 3, nchan, "8U", space)
+    img <- zeros(3, 3, nchan, "8U")
+    img_ref <- zeros(3, 3, nchan, "8U")
     pset(img, x, y, color)
     pset(img_ref, x, y, reference)
     expect_equal(pget(img, x, y), pget(img_ref, x, y))
@@ -74,16 +63,15 @@ test_that("pset() writes the same pixels as the equivalent color matrix", {
   same_pixels(c("red", "blue", "red", "blue"))
   same_pixels(character(0))
 
-  same_pixels("#FF800080", 4, "BGRA")
-  same_pixels(NA, 4, "BGRA")
-  same_pixels(c("#FF000080", "#0000FF40", "#FF000080", "#0000FF40"), 4, "BGRA")
+  same_pixels("#FF800080", 4)
+  same_pixels(NA, 4)
+  same_pixels(c("#FF000080", "#0000FF40", "#FF000080", "#0000FF40"), 4)
 })
 
 test_that("functions that take an Image name 'x' in their error", {
   expect_snapshot(plot(new(Image)), error = TRUE)
   expect_snapshot(write.Image(1, "x.png"), error = TRUE)
   expect_snapshot(bitdepth(1), error = TRUE)
-  expect_snapshot(colorspace(1), error = TRUE)
   expect_snapshot(cloneImage(1), error = TRUE)
   expect_snapshot(splitChannels(1), error = TRUE)
   expect_snapshot(
@@ -106,7 +94,7 @@ test_that("functions that take an Image name 'image' in their error", {
 })
 
 test_that("functions with a 'target' argument name it in their error", {
-  img <- zeros(2, 2, 1, "8U", "GRAY")
+  img <- zeros(2, 2, 1, "8U")
   expect_snapshot(cloneImage(img, target = "bad"), error = TRUE)
   expect_snapshot(mergeChannels(list(img), target = "bad"), error = TRUE)
   expect_snapshot(extractChannel(img, 1, target = "bad"), error = TRUE)
@@ -116,7 +104,7 @@ test_that("functions with a 'target' argument name it in their error", {
 })
 
 test_that("extractChannel() and insertChannel() name 'channel' and 'insert'", {
-  img <- zeros(2, 2, 1, "8U", "GRAY")
+  img <- zeros(2, 2, 1, "8U")
   expect_snapshot(extractChannel(img, 5), error = TRUE)
   expect_snapshot(insertChannel(img, 5, img), error = TRUE)
   expect_snapshot(insertChannel(img, 1, "bad"), error = TRUE)
@@ -128,7 +116,7 @@ test_that("an empty Image is created on the CPU", {
 
 test_that("writeMulti() rejects images on the GPU", {
   file <- withr::local_tempfile(fileext = ".tif")
-  img <- zeros(10, 10, 1, "8U", "GRAY")
+  img <- zeros(10, 10, 1, "8U")
   img$toGPU()
 
   expect_snapshot(writeMulti(file, list(img)), error = TRUE)
@@ -163,7 +151,7 @@ test_that("Rvision does not mask base merge() and split()", {
 })
 
 test_that("splitChannels() returns named single-channel images", {
-  img <- zeros(4, 5, 3, "8U", "BGR")
+  img <- zeros(4, 5, 3, "8U")
   channels <- splitChannels(img)
 
   expect_named(channels, c("B", "G", "R"))
@@ -171,7 +159,7 @@ test_that("splitChannels() returns named single-channel images", {
 })
 
 test_that("mergeChannels() undoes splitChannels()", {
-  img <- zeros(2, 2, 3, "8U", "BGR")
+  img <- zeros(2, 2, 3, "8U")
   pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))
   pset(img, 2, 2, matrix(c(40, 50, 60), nrow = 3))
 
@@ -182,7 +170,7 @@ test_that("mergeChannels() undoes splitChannels()", {
 })
 
 test_that("mergeChannels() accepts a plain list of images", {
-  img <- zeros(2, 2, 3, "8U", "BGR")
+  img <- zeros(2, 2, 3, "8U")
   pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))
 
   processed <- lapply(splitChannels(img), identity)
@@ -191,7 +179,7 @@ test_that("mergeChannels() accepts a plain list of images", {
 })
 
 test_that("mergeChannels() follows the order of the list", {
-  img <- zeros(2, 2, 3, "8U", "BGR")
+  img <- zeros(2, 2, 3, "8U")
   pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))
 
   swapped <- mergeChannels(splitChannels(img)[c(3, 2, 1)])
@@ -200,11 +188,11 @@ test_that("mergeChannels() follows the order of the list", {
 })
 
 test_that("as.matrix() keeps the full precision of 64F and 32S images", {
-  img64 <- zeros(1, 1, 1, "64F", "GRAY")
+  img64 <- zeros(1, 1, 1, "64F")
   pset(img64, 1, 1, matrix(0.1))
   expect_identical(as.numeric(as.matrix(img64)), 0.1)
 
-  img32 <- zeros(1, 1, 1, "32S", "GRAY")
+  img32 <- zeros(1, 1, 1, "32S")
   pset(img32, 1, 1, matrix(16777217))
   expect_identical(as.numeric(as.matrix(img32)), 16777217)
 })
@@ -255,7 +243,7 @@ for (depth in c("8U", "8S", "16U", "16S", "32S", "32F", "64F")) {
 }
 
 test_that("as.matrix() and as.array() return the array that toR() builds", {
-  img <- zeros(5, 7, 3, "8U", "BGR")
+  img <- zeros(5, 7, 3, "8U")
   pset(img, c(1, 7), c(1, 5), matrix(c(10, 20, 30, 40, 50, 60), nrow = 3))
 
   expect_identical(as.matrix(img), img$toR())

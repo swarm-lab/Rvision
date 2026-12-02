@@ -50,11 +50,11 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-balloon_Lab <- changeColorSpace(balloon, "Lab")
+balloon_Lab <- changeColorSpace(balloon, "BGR", "Lab")
 L <- extractChannel(balloon_Lab, 1)
 clahe <- CLAHE(L, 1, c(2, 2))
 insertChannel(balloon_Lab, 1, clahe)
-balloon_contrast <- changeColorSpace(balloon_Lab, "BGR")
+balloon_contrast <- changeColorSpace(balloon_Lab, "Lab", "BGR")
 
 }
 \seealso{

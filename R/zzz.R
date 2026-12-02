@@ -2230,14 +2230,13 @@ methods::evalqOnLoad({
 
     width <- object$ncol()
     height <- object$nrow()
-    type <- object$space
     depth <- object$depth()
     chan <- object$nchan()
     gpu <- object$GPU
 
     cat("Class: image. \n")
     cat("Dimensions: ", width, "x", height, ".\n", sep = "")
-    cat("Type: ", type, ", ", chan, "-channel, ", depth, ".\n", sep = "")
+    cat("Type: ", chan, "-channel, ", depth, ".\n", sep = "")
     cat("GPU: ", gpu, ".\n", sep = "")
   })
 

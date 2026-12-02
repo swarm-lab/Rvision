@@ -67,7 +67,7 @@
 #    # If the function was able to find all the corners...
 #    if (nrow(corners) == prod(cdims)) {
 #      # Convert the frame to grayscale.
-#      changeColorSpace(fr, "GRAY", gray)
+#      changeColorSpace(fr, "BGR", "GRAY", gray)
 #
 #      # Refine the corner coordinates. This is done using the function called
 #      # `cornerSubPix`. The first argument is the grayscale image. The second

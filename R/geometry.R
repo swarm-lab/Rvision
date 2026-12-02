@@ -129,8 +129,7 @@ resize <- function(
       new_dims[1],
       new_dims[2],
       bitdepth = image$depth(),
-      nchan = image$nchan(),
-      colorspace = image$space
+      nchan = image$nchan()
     )
     `_resize`(image, height, width, fx, fy, interp, out)
     out

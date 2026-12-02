@@ -118,8 +118,8 @@ findHomography <- function(
 #' @examples
 #' file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 #' file2 <- system.file("sample_img/balloon2.png", package = "Rvision")
-#' balloon1 <- changeColorSpace(image(file1), "GRAY")
-#' balloon2 <- changeColorSpace(image(file2), "GRAY")
+#' balloon1 <- changeColorSpace(image(file1), "BGR", "GRAY")
+#' balloon2 <- changeColorSpace(image(file2), "BGR", "GRAY")
 #' computeECC(balloon1, balloon2)
 #'
 #' @export
@@ -132,7 +132,7 @@ computeECC <- function(template, image, mask = NULL) {
     stop("'image' is not an Image object.")
   }
 
-  if (template$space != "GRAY" | image$space != "GRAY") {
+  if (template$nchan() != 1 | image$nchan() != 1) {
     stop("'template' and 'image' must be grayscale images.")
   }
 
@@ -199,8 +199,8 @@ computeECC <- function(template, image, mask = NULL) {
 #' @examples
 #' file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 #' file2 <- system.file("sample_img/balloon2.png", package = "Rvision")
-#' balloon1 <- changeColorSpace(image(file1), "GRAY")
-#' balloon2 <- changeColorSpace(image(file2), "GRAY")
+#' balloon1 <- changeColorSpace(image(file1), "BGR", "GRAY")
+#' balloon2 <- changeColorSpace(image(file2), "BGR", "GRAY")
 #' findTransformECC(balloon1, balloon2)
 #'
 #' @export
@@ -222,7 +222,7 @@ findTransformECC <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (template$space != "GRAY" | image$space != "GRAY") {
+  if (template$nchan() != 1 | image$nchan() != 1) {
     stop("'template' and 'image' must be grayscale images.")
   }
 
@@ -320,8 +320,8 @@ findTransformECC <- function(
 #' @examples
 #' file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 #' file2 <- system.file("sample_img/balloon2.png", package = "Rvision")
-#' balloon1 <- changeColorSpace(image(file1), "GRAY")
-#' balloon2 <- changeColorSpace(image(file2), "GRAY")
+#' balloon1 <- changeColorSpace(image(file1), "BGR", "GRAY")
+#' balloon2 <- changeColorSpace(image(file2), "BGR", "GRAY")
 #' findTransformORB(balloon1, balloon2)
 #'
 #' @export
@@ -342,7 +342,7 @@ findTransformORB <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (template$space != "GRAY" | image$space != "GRAY") {
+  if (template$nchan() != 1 | image$nchan() != 1) {
     stop("'template' and 'image' must be grayscale images.")
   }
 
@@ -517,16 +517,14 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
         image$ncol(),
         image$nrow(),
         image$nchan(),
-        image$depth(),
-        image$space
+        image$depth()
       )
     } else {
       out <- zeros(
         image$nrow(),
         image$ncol(),
         image$nchan(),
-        image$depth(),
-        image$space
+        image$depth()
       )
     }
 
@@ -616,8 +614,8 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #' @examples
 #' file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 #' file2 <- system.file("sample_img/balloon2.png", package = "Rvision")
-#' balloon1 <- changeColorSpace(image(file1), "GRAY")
-#' balloon2 <- changeColorSpace(image(file2), "GRAY")
+#' balloon1 <- changeColorSpace(image(file1), "BGR", "GRAY")
+#' balloon2 <- changeColorSpace(image(file2), "BGR", "GRAY")
 #' ecc <- findTransformORB(balloon1, balloon2)
 #' balloon2_transformed <- warpAffine(balloon2, ecc)
 #'
@@ -699,8 +697,7 @@ warpAffine <- function(
       output_size[1],
       output_size[2],
       image$nchan(),
-      image$depth(),
-      image$space
+      image$depth()
     )
     `_warpAffine`(
       image,
@@ -889,8 +886,8 @@ getAffineTransform <- function(from, to, from_dim, to_dim = from_dim) {
 #' @examples
 #' file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 #' file2 <- system.file("sample_img/balloon2.png", package = "Rvision")
-#' balloon1 <- changeColorSpace(image(file1), "GRAY")
-#' balloon2 <- changeColorSpace(image(file2), "GRAY")
+#' balloon1 <- changeColorSpace(image(file1), "BGR", "GRAY")
+#' balloon2 <- changeColorSpace(image(file2), "BGR", "GRAY")
 #' ecc <- findTransformORB(balloon1, balloon2, warp_mode = "homography")
 #' balloon2_transformed <- warpPerspective(balloon2, ecc)
 #'
@@ -968,8 +965,7 @@ warpPerspective <- function(
       output_size[1],
       output_size[2],
       image$nchan(),
-      image$depth(),
-      image$space
+      image$depth()
     )
     `_warpPerspective`(
       image,
@@ -1052,7 +1048,7 @@ warpPerspective <- function(
 #'
 #' @examples
 #' file <- system.file("sample_img/dots.jpg", package = "Rvision")
-#' dots <- changeColorSpace(image(file), "GRAY")
+#' dots <- changeColorSpace(image(file), "BGR", "GRAY")
 #' dots_polar <- warpPolar(dots)
 #' dots_log_polar <- warpPolar(dots, mode = "log")
 #'
@@ -1105,8 +1101,7 @@ warpPolar <- function(
       image$nrow(),
       image$ncol(),
       image$nchan(),
-      image$depth(),
-      image$space
+      image$depth()
     )
     `_warpPolar`(image, center, max_radius, flags, out)
     out
@@ -1170,7 +1165,7 @@ warpPolar <- function(
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' changeColorSpace(balloon, "GRAY", target = "self")
+#' changeColorSpace(balloon, "BGR", "GRAY", target = "self")
 #' bin <- balloon < 200
 #' dst <- distanceTransform(bin)
 #'
@@ -1185,7 +1180,7 @@ distanceTransform <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (image$space != "GRAY") {
+  if (image$nchan() != 1) {
     stop("'image' should be a grayscale object.")
   }
 
@@ -1993,11 +1988,11 @@ reduce <- function(image, dim, fun = "sum", target = "new") {
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_Lab <- changeColorSpace(balloon, "Lab")
+#' balloon_Lab <- changeColorSpace(balloon, "BGR", "Lab")
 #' L <- extractChannel(balloon_Lab, 1)
 #' clahe <- CLAHE(L, 1, c(2, 2))
 #' insertChannel(balloon_Lab, 1, clahe)
-#' balloon_contrast <- changeColorSpace(balloon_Lab, "BGR")
+#' balloon_contrast <- changeColorSpace(balloon_Lab, "Lab", "BGR")
 #'
 #' @export
 CLAHE <- function(image, clip_limit = 40, n_tiles = c(8, 8), target = "new") {

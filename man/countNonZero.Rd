@@ -18,7 +18,7 @@ An integer.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-changeColorSpace(balloon, "GRAY", "self")
+changeColorSpace(balloon, "BGR", "GRAY", "self")
 countNonZero(balloon > 100)
 
 }

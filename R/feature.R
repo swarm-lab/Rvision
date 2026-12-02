@@ -120,7 +120,7 @@ canny <- function(
 #'
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-#' dots_gray <- changeColorSpace(dots, "GRAY")
+#' dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 #' circ <- houghCircles(dots_gray, "ALT", 1.5, 25, 300, 0.9)
 #'
 #' @export
@@ -269,7 +269,7 @@ houghLinesP <- function(
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_gray <- changeColorSpace(balloon, "GRAY")
+#' balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 #' corners <- goodFeaturesToTrack(balloon_gray, 100, 0.01, 10)
 #'
 #' @export

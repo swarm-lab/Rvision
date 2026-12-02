@@ -62,7 +62,7 @@ A matrix with 2 columns corresponding to the x and y coordinates of
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-balloon_gray <- changeColorSpace(balloon, "GRAY")
+balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 corners <- goodFeaturesToTrack(balloon_gray, 100, 0.01, 10)
 
 }

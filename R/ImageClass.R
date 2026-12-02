@@ -16,8 +16,6 @@
 #'
 #' @slot dim,ncol,nrow,nchan Functions returning the dimensions of the object.
 #'
-#' @slot space A character string indicating the colorspace of the object.
-#'
 #' @slot pget,pset Functions to get and set single pixel values.
 #'
 #' @slot toR A function to convert the object to an R array.
@@ -44,8 +42,6 @@
 #'  created from an array (e.g. a matrix), it takes this array as its single
 #'  argument.
 #'
-#' @param colorspace A string indicating the desired color space for the image.
-#'
 #' @return An \code{\link{Image}} object.
 #'
 #' @note \code{Image} objects can be created from video files and video streams
@@ -60,8 +56,8 @@
 #' noise <- image(array(sample(0:255, 100 * 100 * 3, replace = TRUE), dim = c(100, 100, 3)))
 #'
 #' @export
-image <- function(..., colorspace = "BGR") {
-  new(Image, ..., colorspace)
+image <- function(...) {
+  new(Image, ...)
 }
 
 
@@ -319,7 +315,7 @@ nchan <- function(x) {
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
-#' @seealso \code{\link{Image}}, \code{\link{colorspace}}.
+#' @seealso \code{\link{Image}}.
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
@@ -332,40 +328,6 @@ bitdepth <- function(x) {
   }
 
   x$depth()
-}
-
-
-#' @title The Color Space of an Image
-#'
-#' @description This function returns the color space of an \code{\link{Image}}
-#'  object, that is the range of colors of an image.
-#'
-#' @param x An \code{\link{Image}} object.
-#'
-#' @return A character string indicating the color space of the image. For now,
-#'  it can only be one of the following:
-#'  \describe{
-#'   \item{BGR:}{an image with 3 channels, Blue, Green, and Red.}
-#'   \item{BGRA:}{an image with 4 channels, Blue, Green, Red, and Alpha
-#'               (transparency).}
-#'   \item{GRAY:}{a grayscale image (1 channel only).}
-#'  }
-#'
-#' @author Simon Garnier, \email{garnier@@njit.edu}
-#'
-#' @seealso \code{\link{Image}}, \code{\link{bitdepth}}.
-#'
-#' @examples
-#' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' colorspace(balloon)
-#'
-#' @export
-colorspace <- function(x) {
-  if (!isImage(x)) {
-    stop("'x' must be an Image object.")
-  }
-
-  x$space
 }
 
 
@@ -448,8 +410,7 @@ cloneImage <- function(x, target = "new") {
     out <- `_zeros`(
       x$nrow(),
       x$ncol(),
-      paste0(x$depth(), "C", x$nchan()),
-      x$space
+      paste0(x$depth(), "C", x$nchan())
     )
     `_cloneImage`(x, out)
     out
@@ -695,8 +656,6 @@ insertChannel <- function(image, channel, insert) {
 #'
 #' @param x A character string naming the path to a multi-page image file.
 #'
-#' @param colorspace A string indicating the desired color space for the images.
-#'
 #' @return A list of \code{\link{Image}} objects.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
@@ -707,12 +666,12 @@ insertChannel <- function(image, channel, insert) {
 #' balloon <- readMulti(system.file("sample_img/multipage.tif", package = "Rvision"))
 #'
 #' @export
-readMulti <- function(x, colorspace = "BGR") {
+readMulti <- function(x) {
   if (!file.exists(x)) {
     stop("File not found.")
   }
 
-  out <- `_readMulti`(x, colorspace = colorspace)
+  out <- `_readMulti`(x)
 
   if (length(out) == 0) {
     stop(
@@ -1123,8 +1082,7 @@ border <- function(
     out <- `_zeros`(
       image$nrow() + top + bottom,
       image$ncol() + left + right,
-      paste0(image$depth(), "C", image$nchan()),
-      image$space
+      paste0(image$depth(), "C", image$nchan())
     )
     `_copyMakeBorder`(
       image,
@@ -1215,8 +1173,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
     out <- `_zeros`(
       height,
       width,
-      paste0(image$depth(), "C", image$nchan()),
-      image$space
+      paste0(image$depth(), "C", image$nchan())
     )
     `_subimage`(image, x, y, width, height, out)
     out
@@ -1240,8 +1197,6 @@ subImage <- function(image, x, y, width, height, target = "new") {
 #' @param bitdepth A string indicating the desired bit depth for the image.
 #'  Options are "8U" (the default), "8S", "16U", "16S", "32S", "32F", and "64F".
 #'
-#' @param colorspace A string indicating the desired color space for the image.
-#'
 #' @return An \code{\link{Image}} object.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
@@ -1252,8 +1207,8 @@ subImage <- function(image, x, y, width, height, target = "new") {
 #' zero <- zeros(100, 100)
 #'
 #' @export
-zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U", colorspace = "BGR") {
-  `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan), colorspace)
+zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
+  `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
 }
 
 
@@ -1271,8 +1226,6 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U", colorspace = "BGR") {
 #' @param bitdepth A string indicating the desired bit depth for the image.
 #'  Options are "8U" (the default), "8S", "16U", "16S", "32S", "32F", and "64F".
 #'
-#' @param colorspace A string indicating the desired color space for the image.
-#'
 #' @return An \code{\link{Image}} object.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
@@ -1283,8 +1236,8 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U", colorspace = "BGR") {
 #' one <- ones(100, 100)
 #'
 #' @export
-ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U", colorspace = "BGR") {
-  out <- `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan), colorspace)
+ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
+  out <- `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
   out %i+% 1
   out
 }
@@ -1339,18 +1292,13 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
   }
 
   if (isImage(target)) {
-    if (image$space != target$space) {
-      changeColorSpace(target, image$space, "self")
-    }
-
     `_repeat`(image, ny, nx, target)
   } else if (target == "new") {
     out <- zeros(
       image$nrow() * ny,
       image$ncol() * nx,
       image$nchan(),
-      image$depth(),
-      image$space
+      image$depth()
     )
     `_repeat`(image, ny, nx, out)
     out

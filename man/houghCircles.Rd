@@ -67,7 +67,7 @@ A matrix with 5 columns corresponding to the unique id of each circle,
 }
 \examples{
 dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-dots_gray <- changeColorSpace(dots, "GRAY")
+dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 circ <- houghCircles(dots_gray, "ALT", 1.5, 25, 300, 0.9)
 
 }

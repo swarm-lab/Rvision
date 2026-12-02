@@ -1,13 +1,13 @@
 class Image {
 public:
   Image();
-  Image(std::string filename, std::string colorspace);
-  Image(cv::Mat inputImage, std::string colorspace);
-  Image(cv::UMat inputImage, std::string colorspace);
-  Image(arma::icube inputArray, std::string colorspace);
-  Image(arma::fcube inputArray, std::string colorspace);
-  Image(Rcpp::IntegerMatrix inputArray, std::string colorspace);
-  Image(Rcpp::NumericMatrix inputArray, std::string colorspace);
+  Image(std::string filename);
+  Image(cv::Mat inputImage);
+  Image(cv::UMat inputImage);
+  Image(arma::icube inputArray);
+  Image(arma::fcube inputArray);
+  Image(Rcpp::IntegerMatrix inputArray);
+  Image(Rcpp::NumericMatrix inputArray);
   Image(const Image& image);
   cv::Mat image;
   cv::UMat uimage;
@@ -19,8 +19,7 @@ public:
   bool GPU;
   Rcpp::NumericVector dim();
   int nrow(), ncol(), nchan();
-  std::string depth(), space;
-  void init();
+  std::string depth();
 
 private:
   Rcpp::NumericVector _get1(int x, int y);
@@ -37,65 +36,51 @@ Image::Image() : GPU(false) {
 
 }
 
-Image::Image(std::string filename, std::string colorspace) {
+Image::Image(std::string filename) {
   Rcpp::Environment base = Rcpp::Environment::base_env();
   Rcpp::Function pathExpand = base["path.expand"];
 
   this->image = cv::imread(Rcpp::as<std::string>(pathExpand(filename)), cv::IMREAD_UNCHANGED);
-  this->space = colorspace;
 
   if (!this->image.data) {
     Rcpp::stop("Could not open the image file.");
   }
 
   this->GPU = false;
-  this->init();
 }
 
-Image::Image(cv::Mat inputMat, std::string colorspace) {
+Image::Image(cv::Mat inputMat) {
   this->image = inputMat;
-  this->space = colorspace;
   this->GPU = false;
-  this->init();
 }
 
-Image::Image(cv::UMat inputMat, std::string colorspace) {
+Image::Image(cv::UMat inputMat) {
   this->uimage = inputMat;
-  this->space = colorspace;
   this->GPU = true;
-  this->init();
 }
 
-Image::Image(arma::icube inputArray, std::string colorspace) {
+Image::Image(arma::icube inputArray) {
   arma2cv(inputArray, this->image);
-  this->space = colorspace;
   this->GPU = false;
-  this->init();
 }
 
-Image::Image(arma::fcube inputArray, std::string colorspace) {
+Image::Image(arma::fcube inputArray) {
   arma2cv(inputArray, this->image);
-  this->space = colorspace;
   this->GPU = false;
-  this->init();
 }
 
-Image::Image(Rcpp::IntegerMatrix inputArray, std::string colorspace) {
+Image::Image(Rcpp::IntegerMatrix inputArray) {
   arma::icube tmp = arma::icube(inputArray.begin(), inputArray.nrow(),
                                 inputArray.ncol(), 1, false);
   arma2cv(tmp, this->image);
-  this->space = colorspace;
   this->GPU = false;
-  this->init();
 }
 
-Image::Image(Rcpp::NumericMatrix inputArray, std::string colorspace) {
+Image::Image(Rcpp::NumericMatrix inputArray) {
   arma::cube tmp = arma::cube(inputArray.begin(), inputArray.nrow(),
                               inputArray.ncol(), 1, false);
   arma2cv(tmp, this->image);
-  this->space = colorspace;
   this->GPU = false;
-  this->init();
 }
 
 // Copy constructor
@@ -103,48 +88,6 @@ Image::Image(const Image& image) {
   image.image.copyTo(this->image);
   image.uimage.copyTo(this->uimage);
   this->GPU = image.GPU;
-  this->space = image.space;
-}
-
-void Image::init() {
-  if (this->space == "GRAY" && this->nchan() != 1) {
-    switch(this->nchan()) {
-    case 3:
-      this->space = "BGR";
-      break;
-    case 4:
-      this->space = "BGRA";
-      break;
-    default:
-      this->space = "UNKNOWN";
-    }
-  }
-
-  if (this->space == "BGR" && this->nchan() != 3) {
-    switch(this->nchan()) {
-    case 1:
-      this->space = "GRAY";
-      break;
-    case 4:
-      this->space = "BGRA";
-      break;
-    default:
-      this->space = "UNKNOWN";
-    }
-  }
-
-  if (this->space == "BGRA" && this->nchan() != 4) {
-    switch(this->nchan()) {
-    case 1:
-      this->space = "GRAY";
-      break;
-    case 3:
-      this->space = "BGR";
-      break;
-    default:
-      this->space = "UNKNOWN";
-    }
-  }
 }
 
 void Image::toGPU() {
@@ -568,27 +511,25 @@ void _changeBitDepth(Image& image, int depth, double scale, Image& target) {
   image.image.convertTo(target.image, depth, scale);
 }
 
-void _changeColorSpace(Image& image, std::string colorSpace, Image& target) {
+void _changeColorSpace(Image& image, std::string from, std::string to, Image& target) {
+  int code = string2conv(from + "2" + to);
+
   if (image.GPU) {
     if (target.GPU) {
-      cv::cvtColor(image.uimage, target.uimage, string2conv(image.space + "2" + colorSpace));
-      target.space = colorSpace;
+      cv::cvtColor(image.uimage, target.uimage, code);
       return;
     }
 
-    cv::cvtColor(image.uimage, target.image, string2conv(image.space + "2" + colorSpace));
-    target.space = colorSpace;
+    cv::cvtColor(image.uimage, target.image, code);
     return;
   }
 
   if (target.GPU) {
-    cv::cvtColor(image.image, target.uimage, string2conv(image.space + "2" + colorSpace));
-    target.space = colorSpace;
+    cv::cvtColor(image.image, target.uimage, code);
     return;
   }
 
-  cv::cvtColor(image.image, target.image, string2conv(image.space + "2" + colorSpace));
-  target.space = colorSpace;
+  cv::cvtColor(image.image, target.image, code);
 }
 
 // Image _cloneImage(Image& image) {
@@ -599,7 +540,6 @@ void _cloneImage(Image& image, Image& target) {
   image.image.copyTo(target.image);
   image.uimage.copyTo(target.uimage);
   target.GPU = image.GPU;
-  target.space = image.space;
 }
 
 Rcpp::List _split(Image& image) {
@@ -609,13 +549,13 @@ Rcpp::List _split(Image& image) {
     std::vector<cv::UMat> channels(image.nchan());
     cv::split(image.uimage, channels);
     for (int i = 0; i < image.nchan(); i++) {
-      out[i] = Image(channels[i], "GRAY");
+      out[i] = Image(channels[i]);
     }
   } else {
     std::vector<cv::Mat> channels(image.nchan());
     cv::split(image.image, channels);
     for (int i = 0; i < image.nchan(); i++) {
-      out[i] = Image(channels[i], "GRAY");
+      out[i] = Image(channels[i]);
     }
   }
 
@@ -672,7 +612,7 @@ void _insertChannel(Image& image, int channel, Image& insert) {
   cv::insertChannel(insert.image, image.image, channel);
 }
 
-Rcpp::List _readMulti(std::string file, std::string colorspace) {
+Rcpp::List _readMulti(std::string file) {
   std::vector<cv::Mat> mats;
   Rcpp::Environment base = Rcpp::Environment::base_env();
   Rcpp::Function pathExpand = base["path.expand"];
@@ -682,7 +622,7 @@ Rcpp::List _readMulti(std::string file, std::string colorspace) {
   Rcpp::List out(mats.size());
 
   for (unsigned int i = 0; i < mats.size(); i++) {
-    out[i] = Image(mats[i], colorspace);
+    out[i] = Image(mats[i]);
   }
 
   return out;
@@ -733,8 +673,8 @@ void _copyMakeBorder(Image &image, int top, int bottom, int left, int right,
                      borderType, col2Scalar(borderColor));
 }
 
-Image _zeros(int nrow, int ncol, std::string type, std::string colorspace) {
-  return Image(cv::Mat::zeros(nrow, ncol, str2type(type)), colorspace);
+Image _zeros(int nrow, int ncol, std::string type) {
+  return Image(cv::Mat::zeros(nrow, ncol, str2type(type)));
 }
 
 void _repeat(Image& image, int ny, int nx, Image& target) {
@@ -779,7 +719,7 @@ Image _readHIS(std::string filename) {
   his.seekg(9 * sizeof(int16_t), his.beg);
   his.read(reinterpret_cast<char*>(&ncol), sizeof(int16_t));
 
-  Image out = _zeros(nrow, ncol, "16UC1", "GRAY");
+  Image out = _zeros(nrow, ncol, "16UC1");
   his.seekg(49 * sizeof(int16_t), his.beg);
 
   for (int i = 0; i < nrow; ++i) {

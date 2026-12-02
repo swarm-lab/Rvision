@@ -71,7 +71,7 @@ A list of two matrices:
 }
 \examples{
 dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
-dots_gray <- changeColorSpace(dots, "GRAY")
+dots_gray <- changeColorSpace(dots, "BGR", "GRAY")
 dots_bin <- dots_gray < 200
 contours <- findContours(dots_bin)
 

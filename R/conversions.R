@@ -27,8 +27,12 @@
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param colorspace A string corresponding to the color space the image should
-#'  be converted to. Not all conversions between color spaces are possible. All
+#' @param from A string corresponding to the color space of \code{image} (e.g.,
+#'  "BGR"). An \code{\link{Image}} object does not store its color space, so
+#'  \code{from} must always be given.
+#'
+#' @param to A string corresponding to the color space the image should be
+#'  converted to. Not all conversions between color spaces are possible. All
 #'  available color space conversions can be found in \code{\link{cc_table}}.
 #'
 #' @param target The location where the results should be stored. It can take 3
@@ -50,44 +54,37 @@
 #'  the function returns nothing and modifies that \code{\link{Image}} object in
 #'  place.
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{Image}}, \code{\link{changeBitDepth}}
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' grey_balloon <- changeColorSpace(balloon, "GRAY")
+#' grey_balloon <- changeColorSpace(balloon, "BGR", "GRAY")
 #'
 #' @export
-changeColorSpace <- function(
-  image,
-  colorspace,
-  target = "new",
-  in_place = NULL
-) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
+changeColorSpace <- function(image, from, to, target = "new") {
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
 
+  if (
+    missing(from) || !is.character(from) || length(from) != 1 || is.na(from)
+  ) {
+    stop("'from' must be a single string naming the color space of 'image'.")
+  }
+
+  if (missing(to) || !is.character(to) || length(to) != 1 || is.na(to)) {
+    stop("'to' must be a single string naming the color space to convert to.")
+  }
+
   if (isImage(target)) {
-    `_changeColorSpace`(image, colorspace, target)
+    `_changeColorSpace`(image, from, to, target)
   } else if (target == "self") {
-    `_changeColorSpace`(image, colorspace, image)
+    `_changeColorSpace`(image, from, to, image)
   } else if (target == "new") {
     out <- cloneImage(image)
-    `_changeColorSpace`(image, colorspace, out)
+    `_changeColorSpace`(image, from, to, out)
     out
   } else {
     stop("Invalid target.")

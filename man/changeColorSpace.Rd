@@ -4,13 +4,17 @@
 \alias{changeColorSpace}
 \title{Convert Image to New Color Space}
 \usage{
-changeColorSpace(image, colorspace, target = "new", in_place = NULL)
+changeColorSpace(image, from, to, target = "new")
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
 
-\item{colorspace}{A string corresponding to the color space the image should
-be converted to. Not all conversions between color spaces are possible. All
+\item{from}{A string corresponding to the color space of \code{image} (e.g.,
+"BGR"). An \code{\link{Image}} object does not store its color space, so
+\code{from} must always be given.}
+
+\item{to}{A string corresponding to the color space the image should be
+converted to. Not all conversions between color spaces are possible. All
 available color space conversions can be found in \code{\link{cc_table}}.}
 
 \item{target}{The location where the results should be stored. It can take 3
@@ -25,8 +29,6 @@ values:
   content of \code{image} but will replace that of \code{target}. Note that
   \code{target} must have the same dimensions as \code{image}.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -41,7 +43,7 @@ This function takes an \code{\link{Image}} object and converts
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-grey_balloon <- changeColorSpace(balloon, "GRAY")
+grey_balloon <- changeColorSpace(balloon, "BGR", "GRAY")
 
 }
 \seealso{

@@ -68,7 +68,7 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-balloon_gray <- changeColorSpace(balloon, "GRAY")
+balloon_gray <- changeColorSpace(balloon, "BGR", "GRAY")
 balloon_th <- adaptiveThreshold(balloon_gray)
 
 }

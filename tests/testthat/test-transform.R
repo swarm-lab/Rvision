@@ -1,5 +1,5 @@
 make_disc <- function() {
-  img <- zeros(61, 101, 1, "8U", "GRAY")
+  img <- zeros(61, 101, 1, "8U")
   drawCircle(img, 51, 31, 15, color = "white", thickness = -1)
   img
 }
@@ -31,7 +31,7 @@ test_that("warpPolar() output size follows target", {
 
   expect_equal(dim(warpPolar(disc)), dim(disc))
 
-  target <- zeros(40, 70, 1, "8U", "GRAY")
+  target <- zeros(40, 70, 1, "8U")
   warpPolar(disc, target = target)
   expect_gt(sum(as.matrix(target)), 0)
 })

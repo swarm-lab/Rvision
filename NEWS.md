@@ -4,6 +4,9 @@
 
 * Remove linearPolar and logPolar (removed from OpenCV 5). Use the new warpPolar function with mode = "linear" or mode = "log". The default center of the transformation is the exact center of the image, including for non-square images.
 * Replace split and merge with splitChannels and mergeChannels. They no longer mask base::split and base::merge. mergeChannels accepts any list of single-channel images, such as the output of lapply() on the result of splitChannels.
+* Remove the color space label of an Image (the space field). Remove the colorspace function and the colorspace argument of image, ones, readMulti and zeros. A conversion no longer reads a label.
+* changeColorSpace now takes the arguments image, from, to and target. The new argument from is required. It names the color space of image. The argument colorspace is now to. Remove the deprecated argument in_place. Use target = "self" instead.
+* tile: an Image target is no longer converted to the color space of the input image.
 
 ## New features
 
@@ -12,16 +15,18 @@
 
 ## Minor improvements and fixes
 
+* Require ROpenCVLite 5.10.1 or later.
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
-* bitdepth, border, cloneImage, colorspace, extractChannel, insertChannel, mergeChannels, pget, plot, pset, randn, randu, splitChannels, subImage, tile, write.Image and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
+* bitdepth, border, cloneImage, extractChannel, insertChannel, mergeChannels, pget, plot, pset, randn, randu, splitChannels, subImage, tile, write.Image and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
+* computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.
 * plot: the graphical margins are restored when drawing an Image fails.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
 * readHIS: the path can start with `~`, and a missing file gives a clear error.
-* readMulti: the colorspace argument is no longer ignored, and a file that cannot be read as an image gives an error.
+* readMulti: a file that cannot be read as an image gives an error.
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
-* tile: the output image keeps the colorspace of the input image.
+* show: the output for an Image no longer prints the color space label.
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 
 ---

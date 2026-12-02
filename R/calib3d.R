@@ -109,7 +109,7 @@ findChessboardCorners <- function(
 #' @examples
 #' checkerboard <- image(system.file("sample_img/checkerboard6x9.png", package = "Rvision"))
 #' pts <- findChessboardCorners(checkerboard, 6, 9)
-#' checkerboard_gray <- changeColorSpace(checkerboard, "GRAY")
+#' checkerboard_gray <- changeColorSpace(checkerboard, "BGR", "GRAY")
 #' pts_refined <- cornerSubPix(checkerboard_gray, pts)
 #'
 #' @export
@@ -412,8 +412,7 @@ undistort <- function(
       image$nrow(),
       image$ncol(),
       image$nchan(),
-      image$depth(),
-      image$space
+      image$depth()
     )
     `_undistort`(image, camera_matrix, dist_coefs, new_camera_matrix, out)
     out
@@ -685,8 +684,7 @@ remap <- function(
       map1$nrow(),
       map1$ncol(),
       image$nchan(),
-      image$depth(),
-      image$space
+      image$depth()
     )
     `_remap`(
       image,

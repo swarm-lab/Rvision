@@ -150,7 +150,7 @@ mean.Rcpp_Image <- function(x, ..., mask = NA) {
   }
 
   if (isImage(mask)) {
-    if (colorspace(mask) != "GRAY") {
+    if (mask$nchan() != 1) {
       stop("mask is not a grayscale Image object.")
     }
 
@@ -299,7 +299,7 @@ minMaxLoc <- function(x, mask = NULL) {
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' changeColorSpace(balloon, "GRAY", "self")
+#' changeColorSpace(balloon, "BGR", "GRAY", "self")
 #' countNonZero(balloon > 100)
 #'
 #' @export
