@@ -61,7 +61,44 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
-          cache: always
+          cache-version: 2
+
+      - name: Get OpenCV cache key parts
+        id: opencv
+        shell: bash
+        run: |
+          echo "path=$(Rscript -e 'cat(ROpenCVLite::defaultOpenCVPath())')" >> "$GITHUB_OUTPUT"
+          echo "version=$(Rscript -e 'cat(as.character(packageVersion("ROpenCVLite")))')" >> "$GITHUB_OUTPUT"
+          case "$RUNNER_OS" in
+            macOS) sys="$(brew list --versions ffmpeg | cksum | cut -d' ' -f1)" ;;
+            Linux) sys="$(dpkg-query -W -f='${Version} ' libavcodec-dev libgstreamer1.0-dev | cksum | cut -d' ' -f1)" ;;
+            *) sys=none ;;
+          esac
+          echo "system=$sys" >> "$GITHUB_OUTPUT"
+
+      - name: Restore OpenCV cache
+        id: opencv-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.opencv.outputs.path }}
+          key: opencv-${{ runner.os }}-${{ runner.arch }}-${{ steps.opencv.outputs.version }}-${{ steps.opencv.outputs.system }}
+
+      - name: Install OpenCV
+        if: steps.opencv-cache.outputs.cache-hit != 'true'
+        shell: Rscript {0}
+        run: |
+          pv <- package_version(ROpenCVLite:::.opencv_version)
+          if (!ROpenCVLite::isOpenCVInstalled() || {
+            iv <- package_version(gsub("Version ", "", ROpenCVLite::opencvVersion()))
+            iv$major != pv$major || iv$minor != pv$minor
+          }) ROpenCVLite::installOpenCV(batch = TRUE)
+
+      - name: Save OpenCV cache
+        if: steps.opencv-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ steps.opencv.outputs.path }}
+          key: ${{ steps.opencv-cache.outputs.cache-primary-key }}
 
       - uses: r-lib/actions/check-r-package@v2
         with:
