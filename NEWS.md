@@ -27,6 +27,7 @@
 * readMulti: a file that cannot be read as an image gives an error.
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
 * show: the output for an Image no longer prints the color space label.
+* stream and videoWriter: the path can start with `~`.
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 
 ---

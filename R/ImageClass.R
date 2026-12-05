@@ -57,6 +57,10 @@
 #'
 #' @export
 image <- function(...) {
+  if (...length() == 1 && is.character(..1)) {
+    return(new(Image, path.expand(..1)))
+  }
+
   new(Image, ...)
 }
 
@@ -215,6 +219,8 @@ write.Image <- function(x, file, overwrite = FALSE) {
   if (!isImage(x)) {
     stop("'x' must be an Image object.")
   }
+
+  file <- path.expand(file)
 
   if (file.exists(file) && !overwrite) {
     stop("A file with the same name already exists at that location.")
@@ -667,6 +673,8 @@ insertChannel <- function(image, channel, insert) {
 #'
 #' @export
 readMulti <- function(x) {
+  x <- path.expand(x)
+
   if (!file.exists(x)) {
     stop("File not found.")
   }
@@ -713,6 +721,8 @@ readMulti <- function(x) {
 #'
 #' @export
 writeMulti <- function(x, img_list, overwrite = FALSE) {
+  x <- path.expand(x)
+
   if (file.exists(x) && !overwrite) {
     stop("A file with the same name already exists at that location.")
   }
@@ -1427,3 +1437,6 @@ readHIS <- function(x) {
 
   `_readHIS`(x)
 }
+
+# Binding that lets tests mock base::path.expand().
+path.expand <- NULL

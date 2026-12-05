@@ -81,7 +81,7 @@
 #'
 #' @export
 video <- function(filename, api = "ANY") {
-  new(Video, filename = filename, api = api)
+  new(Video, filename = path.expand(filename), api = api)
 }
 
 

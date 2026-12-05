@@ -123,8 +123,7 @@ test_that("writeMulti() rejects images on the GPU", {
 })
 
 test_that("readHIS() reads a HIS file from a path starting with ~", {
-  home <- withr::local_tempdir()
-  withr::local_envvar(HOME = home)
+  home <- local_home()
   values <- c(10L, 20L, 30L, 40L, 50L, 60L)
   header <- integer(49)
   header[9] <- 2L
@@ -137,6 +136,35 @@ test_that("readHIS() reads a HIS file from a path starting with ~", {
 
   expect_equal(dim(img), c(2, 3, 1))
   expect_equal(sum(as.matrix(img)), sum(values))
+})
+
+test_that("image() reads a file from a path starting with ~", {
+  home <- local_home()
+  sample <- system.file("sample_img/balloon1.png", package = "Rvision")
+  file.copy(sample, file.path(home, "balloon.png"))
+
+  img <- image("~/balloon.png")
+
+  expect_equal(dim(img), dim(image(sample)))
+})
+
+test_that("write.Image() writes a file to a path starting with ~", {
+  home <- local_home()
+  img <- zeros(10, 10, 3, "8U")
+
+  suppressMessages(write.Image(img, "~/out.png"))
+
+  expect_identical(file.exists(file.path(home, "out.png")), TRUE)
+})
+
+test_that("writeMulti() and readMulti() use a path starting with ~", {
+  home <- local_home()
+  imgs <- list(zeros(10, 10, 1, "8U"), ones(10, 10, 1, "8U"))
+
+  suppressMessages(writeMulti("~/multi.tif", imgs))
+
+  expect_identical(file.exists(file.path(home, "multi.tif")), TRUE)
+  expect_length(readMulti("~/multi.tif"), 2)
 })
 
 test_that("readHIS() reports a file that does not exist", {

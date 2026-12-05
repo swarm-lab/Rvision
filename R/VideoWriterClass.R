@@ -114,7 +114,7 @@ videoWriter <- function(
 
   new(
     VideoWriter,
-    outputFile = outputFile,
+    outputFile = path.expand(outputFile),
     fourcc = fourcc,
     fps = fps,
     height = height,

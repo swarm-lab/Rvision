@@ -37,10 +37,7 @@ Image::Image() : GPU(false) {
 }
 
 Image::Image(std::string filename) {
-  Rcpp::Environment base = Rcpp::Environment::base_env();
-  Rcpp::Function pathExpand = base["path.expand"];
-
-  this->image = cv::imread(Rcpp::as<std::string>(pathExpand(filename)), cv::IMREAD_UNCHANGED);
+  this->image = cv::imread(filename, cv::IMREAD_UNCHANGED);
 
   if (!this->image.data) {
     Rcpp::stop("Could not open the image file.");
@@ -109,13 +106,10 @@ void Image::fromGPU() {
 }
 
 bool Image::write(std::string outputFile) {
-  Rcpp::Environment base = Rcpp::Environment::base_env();
-  Rcpp::Function pathExpand = base["path.expand"];
-
   if (this->GPU)
-    return cv::imwrite(Rcpp::as<std::string>(pathExpand(outputFile)), this->uimage);
+    return cv::imwrite(outputFile, this->uimage);
 
-  return cv::imwrite(Rcpp::as<std::string>(pathExpand(outputFile)), this->image);
+  return cv::imwrite(outputFile, this->image);
 }
 
 Rcpp::NumericVector Image::_get1(int x, int y) {
@@ -614,10 +608,7 @@ void _insertChannel(Image& image, int channel, Image& insert) {
 
 Rcpp::List _readMulti(std::string file) {
   std::vector<cv::Mat> mats;
-  Rcpp::Environment base = Rcpp::Environment::base_env();
-  Rcpp::Function pathExpand = base["path.expand"];
-
-  cv::imreadmulti(Rcpp::as<std::string>(pathExpand(file)), mats, cv::IMREAD_ANYCOLOR+cv::IMREAD_ANYDEPTH);
+  cv::imreadmulti(file, mats, cv::IMREAD_ANYCOLOR+cv::IMREAD_ANYDEPTH);
 
   Rcpp::List out(mats.size());
 
@@ -630,14 +621,11 @@ Rcpp::List _readMulti(std::string file) {
 
 bool _writeMulti(std::string file, Rcpp::List imgList) {
   std::vector<cv::Mat> mats;
-  Rcpp::Environment base = Rcpp::Environment::base_env();
-  Rcpp::Function pathExpand = base["path.expand"];
-
   for (unsigned int i = 0; i < imgList.size(); i++) {
     mats.push_back(as<Image>(imgList[i]).image);
   }
 
-  return cv::imwritemulti(Rcpp::as<std::string>(pathExpand(file)), mats);
+  return cv::imwritemulti(file, mats);
 }
 
 void _subimage(Image& image, int x, int y, int width, int height, Image& target) {

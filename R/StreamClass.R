@@ -90,6 +90,8 @@ stream <- function(..., api = "ANY") {
 
   if (!inherits(args[[1]], "character")) {
     args[[1]] <- as.integer(args[[1]])
+  } else {
+    args[[1]] <- path.expand(args[[1]])
   }
 
   if (length(args) > 1) {

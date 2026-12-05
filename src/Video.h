@@ -12,10 +12,7 @@ private:
 };
 
 Video::Video(std::string filename, std::string api) : Capture() {
-  Rcpp::Environment base = Rcpp::Environment::base_env();
-  Rcpp::Function pathExpand = base["path.expand"];
-
-  if (!this->cap.open(Rcpp::as<std::string>(pathExpand(filename)), getAPIId(api))) {
+  if (!this->cap.open(filename, getAPIId(api))) {
     Rcpp::stop("Could not open the video.");
   } else {
     this->_nf = -1;
@@ -23,10 +20,7 @@ Video::Video(std::string filename, std::string api) : Capture() {
 }
 
 bool Video::open(std::string filename, std::string api) {
-  Rcpp::Environment base = Rcpp::Environment::base_env();
-  Rcpp::Function pathExpand = base["path.expand"];
-
-  if (!this->cap.open(Rcpp::as<std::string>(pathExpand(filename)), getAPIId(api))) {
+  if (!this->cap.open(filename, getAPIId(api))) {
     Rcpp::stop("Could not open the video."); }
   else {
     this->_nf = -1;
