@@ -1437,6 +1437,3 @@ readHIS <- function(x) {
 
   `_readHIS`(x)
 }
-
-# Binding that lets tests mock base::path.expand().
-path.expand <- NULL
