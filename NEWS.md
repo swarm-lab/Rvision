@@ -17,6 +17,7 @@
 
 * Require ROpenCVLite 5.10.1 or later.
 * On Windows, Rvision no longer copies the OpenCV DLLs into its install folder. The installed package is about 400 Mb smaller.
+* Installing Rvision from source no longer prints the message "'Rcpp:::CxxFlags' has not been needed since 2013".
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
 * bitdepth, border, cloneImage, extractChannel, insertChannel, mergeChannels, pget, plot, pset, randn, randu, splitChannels, subImage, tile, write.Image and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
