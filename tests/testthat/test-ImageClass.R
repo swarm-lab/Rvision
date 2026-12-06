@@ -68,6 +68,38 @@ test_that("pset() writes the same pixels as the equivalent color matrix", {
   same_pixels(c("#FF000080", "#0000FF40", "#FF000080", "#0000FF40"), 4)
 })
 
+test_that("pget() and pset() reject NA and fractional coordinates", {
+  img <- zeros(3, 3, 1, "8U")
+
+  expect_snapshot(pget(img, NA, 1), error = TRUE)
+  expect_snapshot(pget(img, 1, NA), error = TRUE)
+  expect_snapshot(pget(img, 1.5, 1), error = TRUE)
+  expect_snapshot(pget(img, 1, 1.5), error = TRUE)
+  expect_snapshot(pset(img, NA, 1, "white"), error = TRUE)
+  expect_snapshot(pset(img, 1, NA, "white"), error = TRUE)
+  expect_snapshot(pset(img, 1.5, 1, "white"), error = TRUE)
+  expect_snapshot(pset(img, 1, 1.5, "white"), error = TRUE)
+})
+
+test_that("pset() leaves the image unchanged when it rejects coordinates", {
+  img <- zeros(3, 3, 1, "8U")
+
+  expect_snapshot(
+    pset(img, c(1, 1.5), c(1, 1), matrix(c(200, 100), nrow = 1)),
+    error = TRUE
+  )
+  expect_equal(as.array(img), as.array(zeros(3, 3, 1, "8U")))
+})
+
+test_that("pget() and pset() accept whole-valued doubles", {
+  img <- zeros(3, 3, 1, "8U")
+  x <- c(2, 3)
+  y <- c(1, 2)
+  pset(img, x, y, matrix(c(200, 100), nrow = 1))
+
+  expect_equal(as.numeric(pget(img, x, y)), c(200, 100))
+})
+
 test_that("functions that take an Image name 'x' in their error", {
   expect_snapshot(plot(new(Image)), error = TRUE)
   expect_snapshot(write.Image(1, "x.png"), error = TRUE)

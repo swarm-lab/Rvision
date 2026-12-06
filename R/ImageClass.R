@@ -755,9 +755,11 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param x A vector of x locations (columns) in the image.
+#' @param x A vector of x locations (columns) in the image. The values must be
+#'  whole numbers and must not be \code{NA}.
 #'
-#' @param y A vector of y locations (rows) in the image.
+#' @param y A vector of y locations (rows) in the image. The values must be
+#'  whole numbers and must not be \code{NA}.
 #'
 #' @return A matrix. The number of columns of the matrix depends on the number
 #'  of channels in the image. Each row corresponds to a pair of x/y coordinates.
@@ -782,6 +784,14 @@ pget <- function(image, x, y) {
 
   if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
     stop("x and y should be vector of the same length.")
+  }
+
+  if (anyNA(x) || anyNA(y)) {
+    stop("'x' and 'y' must not contain NA.")
+  }
+
+  if (any(x != round(x)) || any(y != round(y))) {
+    stop("'x' and 'y' must be whole numbers.")
   }
 
   if (
@@ -810,9 +820,11 @@ pget <- function(image, x, y) {
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param x A vector of x locations (columns) in the image.
+#' @param x A vector of x locations (columns) in the image. The values must be
+#'  whole numbers and must not be \code{NA}.
 #'
-#' @param y A vector of y locations (rows) in the image.
+#' @param y A vector of y locations (rows) in the image. The values must be
+#'  whole numbers and must not be \code{NA}.
 #'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}}. It can also be a matrix with the same number of
@@ -843,6 +855,14 @@ pset <- function(image, x, y, color) {
 
     if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
       stop("'x' and 'y' should be vectors of the same length.")
+    }
+
+    if (anyNA(x) || anyNA(y)) {
+      stop("'x' and 'y' must not contain NA.")
+    }
+
+    if (any(x != round(x)) || any(y != round(y))) {
+      stop("'x' and 'y' must be whole numbers.")
     }
 
     if (

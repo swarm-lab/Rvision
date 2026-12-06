@@ -9,9 +9,11 @@ pget(image, x, y)
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
 
-\item{x}{A vector of x locations (columns) in the image.}
+\item{x}{A vector of x locations (columns) in the image. The values must be
+whole numbers and must not be \code{NA}.}
 
-\item{y}{A vector of y locations (rows) in the image.}
+\item{y}{A vector of y locations (rows) in the image. The values must be
+whole numbers and must not be \code{NA}.}
 }
 \value{
 A matrix. The number of columns of the matrix depends on the number

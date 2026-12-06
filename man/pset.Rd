@@ -9,9 +9,11 @@ pset(image, x, y, color)
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
 
-\item{x}{A vector of x locations (columns) in the image.}
+\item{x}{A vector of x locations (columns) in the image. The values must be
+whole numbers and must not be \code{NA}.}
 
-\item{y}{A vector of y locations (rows) in the image.}
+\item{y}{A vector of y locations (rows) in the image. The values must be
+whole numbers and must not be \code{NA}.}
 
 \item{color}{A value or vector of any kind of R color specification compatible
 with \code{\link{col2bgr}}. It can also be a matrix with the same number of

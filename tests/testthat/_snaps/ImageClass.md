@@ -6,6 +6,78 @@
       Error in `readMulti()`:
       ! Could not read 'x' as a multi-page image. Check that the file is a valid multi-page image such as a TIFF.
 
+# pget() and pset() reject NA and fractional coordinates
+
+    Code
+      pget(img, NA, 1)
+    Condition
+      Error in `pget()`:
+      ! 'x' and 'y' must not contain NA.
+
+---
+
+    Code
+      pget(img, 1, NA)
+    Condition
+      Error in `pget()`:
+      ! 'x' and 'y' must not contain NA.
+
+---
+
+    Code
+      pget(img, 1.5, 1)
+    Condition
+      Error in `pget()`:
+      ! 'x' and 'y' must be whole numbers.
+
+---
+
+    Code
+      pget(img, 1, 1.5)
+    Condition
+      Error in `pget()`:
+      ! 'x' and 'y' must be whole numbers.
+
+---
+
+    Code
+      pset(img, NA, 1, "white")
+    Condition
+      Error in `pset()`:
+      ! 'x' and 'y' must not contain NA.
+
+---
+
+    Code
+      pset(img, 1, NA, "white")
+    Condition
+      Error in `pset()`:
+      ! 'x' and 'y' must not contain NA.
+
+---
+
+    Code
+      pset(img, 1.5, 1, "white")
+    Condition
+      Error in `pset()`:
+      ! 'x' and 'y' must be whole numbers.
+
+---
+
+    Code
+      pset(img, 1, 1.5, "white")
+    Condition
+      Error in `pset()`:
+      ! 'x' and 'y' must be whole numbers.
+
+# pset() leaves the image unchanged when it rejects coordinates
+
+    Code
+      pset(img, c(1, 1.5), c(1, 1), matrix(c(200, 100), nrow = 1))
+    Condition
+      Error in `pset()`:
+      ! 'x' and 'y' must be whole numbers.
+
 # functions that take an Image name 'x' in their error
 
     Code
