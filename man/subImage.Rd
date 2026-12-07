@@ -10,13 +10,13 @@ subImage(image, x, y, width, height, target = "new")
 \item{image}{An \code{\link{Image}} object.}
 
 \item{x, y}{The coordinates of the bottom-left corner of the subimage within
-the original image.}
+the original image. The values must not be \code{NA}.}
 
 \item{width}{The width of the subimage. Ignored if \code{target} is an
-\code{\link{Image}} object.}
+\code{\link{Image}} object. The value must not be \code{NA} or negative.}
 
 \item{height}{The height of the subimage. Ignored if \code{target} is an
-\code{\link{Image}} object.}
+\code{\link{Image}} object. The value must not be \code{NA} or negative.}
 
 \item{target}{The location where the results should be stored. It can take 2
 values:

@@ -1004,7 +1004,8 @@ pset <- function(image, x, y, color) {
 #'
 #' @param top,bottom,left,right The width in pixels of the border on each side
 #'  of the image. By default, \code{bottom}, \code{left} and \code{right} are
-#'  set to the same value as \code{top}.
+#'  set to the same value as \code{top}. The values must not be \code{NA} or
+#'  negative.
 #'
 #' @param border_type A character string indicating the extrapolation method to
 #'  use when filling empty pixels created during the transformation. It can be
@@ -1080,6 +1081,15 @@ border <- function(
     stop("This is not a valid border type.")
   }
 
+  sides <- c(top, bottom, left, right)
+  if (anyNA(sides)) {
+    stop("'top', 'bottom', 'left' and 'right' must not contain NA.")
+  }
+
+  if (any(sides < 0)) {
+    stop("'top', 'bottom', 'left' and 'right' must not be negative.")
+  }
+
   if (isImage(target)) {
     if (image$nchan() != target$nchan() || image$depth() != target$depth()) {
       stop(
@@ -1139,13 +1149,13 @@ border <- function(
 #' @param image An \code{\link{Image}} object.
 #'
 #' @param x,y The coordinates of the bottom-left corner of the subimage within
-#'  the original image.
+#'  the original image. The values must not be \code{NA}.
 #'
 #' @param width The width of the subimage. Ignored if \code{target} is an
-#'  \code{\link{Image}} object.
+#'  \code{\link{Image}} object. The value must not be \code{NA} or negative.
 #'
 #' @param height The height of the subimage. Ignored if \code{target} is an
-#'  \code{\link{Image}} object.
+#'  \code{\link{Image}} object. The value must not be \code{NA} or negative.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -1180,6 +1190,14 @@ subImage <- function(image, x, y, width, height, target = "new") {
   if (isImage(target)) {
     width <- target$ncol()
     height <- target$nrow()
+  }
+
+  if (anyNA(c(x, y, width, height))) {
+    stop("'x', 'y', 'width' and 'height' must not contain NA.")
+  }
+
+  if (any(c(width, height) < 0)) {
+    stop("'width' and 'height' must not be negative.")
   }
 
   if (
@@ -1219,8 +1237,10 @@ subImage <- function(image, x, y, width, height, target = "new") {
 #'  zeros.
 #'
 #' @param nrow An integer indicating the desired number of rows for the image.
+#'  It must not be \code{NA} or negative.
 #'
 #' @param ncol An integer indicating the desired number of columns for the image.
+#'  It must not be \code{NA} or negative.
 #'
 #' @param nchan An integer indicating the desired number of channels for the image.
 #'
@@ -1238,6 +1258,14 @@ subImage <- function(image, x, y, width, height, target = "new") {
 #'
 #' @export
 zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
+  if (anyNA(nrow) || anyNA(ncol)) {
+    stop("'nrow' and 'ncol' must not contain NA.")
+  }
+
+  if (any(nrow < 0) || any(ncol < 0)) {
+    stop("'nrow' and 'ncol' must not be negative.")
+  }
+
   `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
 }
 
@@ -1248,8 +1276,10 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #'  ones.
 #'
 #' @param nrow An integer indicating desired the number of rows for the image.
+#'  It must not be \code{NA} or negative.
 #'
 #' @param ncol An integer indicating desired the number of columns for the image.
+#'  It must not be \code{NA} or negative.
 #'
 #' @param nchan An integer indicating the desired number of channels for the image.
 #'
@@ -1267,6 +1297,14 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #'
 #' @export
 ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
+  if (anyNA(nrow) || anyNA(ncol)) {
+    stop("'nrow' and 'ncol' must not contain NA.")
+  }
+
+  if (any(nrow < 0) || any(ncol < 0)) {
+    stop("'nrow' and 'ncol' must not be negative.")
+  }
+
   out <- `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
   out %i+% 1
   out

@@ -20,7 +20,8 @@ border(
 
 \item{top, bottom, left, right}{The width in pixels of the border on each side
 of the image. By default, \code{bottom}, \code{left} and \code{right} are
-set to the same value as \code{top}.}
+set to the same value as \code{top}. The values must not be \code{NA} or
+negative.}
 
 \item{border_type}{A character string indicating the extrapolation method to
 use when filling empty pixels created during the transformation. It can be

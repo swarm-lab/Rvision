@@ -100,6 +100,41 @@ test_that("pget() and pset() accept whole-valued doubles", {
   expect_equal(as.numeric(pget(img, x, y)), c(200, 100))
 })
 
+test_that("zeros() and ones() reject NA and negative sizes", {
+  expect_snapshot(zeros(NA, 3), error = TRUE)
+  expect_snapshot(zeros(3, NA), error = TRUE)
+  expect_snapshot(zeros(-1, 3), error = TRUE)
+  expect_snapshot(zeros(3, -1), error = TRUE)
+  expect_snapshot(ones(NA, 3), error = TRUE)
+  expect_snapshot(ones(3, NA), error = TRUE)
+  expect_snapshot(ones(-1, 3), error = TRUE)
+  expect_snapshot(ones(3, -1), error = TRUE)
+})
+
+test_that("border() rejects NA and negative sizes", {
+  img <- zeros(5, 5, 1, "8U")
+
+  expect_snapshot(border(img, NA, 1, 1, 1), error = TRUE)
+  expect_snapshot(border(img, 1, NA, 1, 1), error = TRUE)
+  expect_snapshot(border(img, 1, 1, NA, 1), error = TRUE)
+  expect_snapshot(border(img, 1, 1, 1, NA), error = TRUE)
+  expect_snapshot(border(img, -1, 1, 1, 1), error = TRUE)
+  expect_snapshot(border(img, 1, -1, 1, 1), error = TRUE)
+  expect_snapshot(border(img, 1, 1, -1, 1), error = TRUE)
+  expect_snapshot(border(img, 1, 1, 1, -1), error = TRUE)
+})
+
+test_that("subImage() rejects NA coordinates and NA or negative sizes", {
+  img <- zeros(5, 5, 1, "8U")
+
+  expect_snapshot(subImage(img, NA, 1, 2, 2), error = TRUE)
+  expect_snapshot(subImage(img, 1, NA, 2, 2), error = TRUE)
+  expect_snapshot(subImage(img, 1, 1, NA, 2), error = TRUE)
+  expect_snapshot(subImage(img, 1, 1, 2, NA), error = TRUE)
+  expect_snapshot(subImage(img, 1, 1, -1, 2), error = TRUE)
+  expect_snapshot(subImage(img, 1, 1, 2, -1), error = TRUE)
+})
+
 test_that("functions that take an Image name 'x' in their error", {
   expect_snapshot(plot(new(Image)), error = TRUE)
   expect_snapshot(write.Image(1, "x.png"), error = TRUE)

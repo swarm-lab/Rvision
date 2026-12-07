@@ -7,9 +7,11 @@
 zeros(nrow, ncol, nchan = 3, bitdepth = "8U")
 }
 \arguments{
-\item{nrow}{An integer indicating the desired number of rows for the image.}
+\item{nrow}{An integer indicating the desired number of rows for the image.
+It must not be \code{NA} or negative.}
 
-\item{ncol}{An integer indicating the desired number of columns for the image.}
+\item{ncol}{An integer indicating the desired number of columns for the image.
+It must not be \code{NA} or negative.}
 
 \item{nchan}{An integer indicating the desired number of channels for the image.}
 

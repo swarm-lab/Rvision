@@ -78,6 +78,182 @@
       Error in `pset()`:
       ! 'x' and 'y' must be whole numbers.
 
+# zeros() and ones() reject NA and negative sizes
+
+    Code
+      zeros(NA, 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not contain NA.
+
+---
+
+    Code
+      zeros(3, NA)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not contain NA.
+
+---
+
+    Code
+      zeros(-1, 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not be negative.
+
+---
+
+    Code
+      zeros(3, -1)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not be negative.
+
+---
+
+    Code
+      ones(NA, 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must not contain NA.
+
+---
+
+    Code
+      ones(3, NA)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must not contain NA.
+
+---
+
+    Code
+      ones(-1, 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must not be negative.
+
+---
+
+    Code
+      ones(3, -1)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must not be negative.
+
+# border() rejects NA and negative sizes
+
+    Code
+      border(img, NA, 1, 1, 1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+
+---
+
+    Code
+      border(img, 1, NA, 1, 1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+
+---
+
+    Code
+      border(img, 1, 1, NA, 1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+
+---
+
+    Code
+      border(img, 1, 1, 1, NA)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+
+---
+
+    Code
+      border(img, -1, 1, 1, 1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+
+---
+
+    Code
+      border(img, 1, -1, 1, 1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+
+---
+
+    Code
+      border(img, 1, 1, -1, 1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+
+---
+
+    Code
+      border(img, 1, 1, 1, -1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+
+# subImage() rejects NA coordinates and NA or negative sizes
+
+    Code
+      subImage(img, NA, 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must not contain NA.
+
+---
+
+    Code
+      subImage(img, 1, NA, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must not contain NA.
+
+---
+
+    Code
+      subImage(img, 1, 1, NA, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must not contain NA.
+
+---
+
+    Code
+      subImage(img, 1, 1, 2, NA)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must not contain NA.
+
+---
+
+    Code
+      subImage(img, 1, 1, -1, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must not be negative.
+
+---
+
+    Code
+      subImage(img, 1, 1, 2, -1)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must not be negative.
+
 # functions that take an Image name 'x' in their error
 
     Code
