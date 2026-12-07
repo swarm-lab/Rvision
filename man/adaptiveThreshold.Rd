@@ -11,8 +11,7 @@ adaptiveThreshold(
   threshold_type = "inverse",
   block_size = 31,
   C = 25,
-  target = "new",
-  in_place = NULL
+  target = "new"
 )
 }
 \arguments{
@@ -52,8 +51,6 @@ values:
   if \code{target} does not have the same dimensions, number of channels, and
   bit depth as \code{image}, an error may be thrown.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

@@ -9,8 +9,7 @@ sqrBoxFilter(
   k_height = 5,
   k_width = 5,
   normalize = TRUE,
-  target = "new",
-  in_place = NULL
+  target = "new"
 )
 }
 \arguments{
@@ -36,8 +35,6 @@ values:
   if \code{target} does not have the same dimensions, number of channels, and
   bit depth as \code{image}, an error may be thrown.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

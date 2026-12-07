@@ -20,8 +20,6 @@
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -44,17 +42,7 @@
 #' balloon_edge <- filter2D(balloon, k_edge_detection)
 #'
 #' @export
-filter2D <- function(image, kernel, target = "new", in_place = NULL) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
+filter2D <- function(image, kernel, target = "new") {
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -103,8 +91,6 @@ filter2D <- function(image, kernel, target = "new", in_place = NULL) {
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -132,19 +118,8 @@ sepFilter2D <- function(
   image,
   kernel_x,
   kernel_y,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -195,8 +170,6 @@ sepFilter2D <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -218,19 +191,8 @@ gaussianBlur <- function(
   k_width = 5,
   sigma_x = 1,
   sigma_y = 1,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -275,8 +237,6 @@ gaussianBlur <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -296,19 +256,8 @@ boxFilter <- function(
   image,
   k_height = 5,
   k_width = 5,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -353,8 +302,6 @@ boxFilter <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -374,19 +321,8 @@ blur <- function(
   image,
   k_height = 5,
   k_width = 5,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -431,8 +367,6 @@ blur <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -448,17 +382,7 @@ blur <- function(
 #' balloon_blur <- medianBlur(balloon, 11)
 #'
 #' @export
-medianBlur <- function(image, k_size = 2, target = "new", in_place = NULL) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
+medianBlur <- function(image, k_size = 2, target = "new") {
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -521,8 +445,6 @@ medianBlur <- function(image, k_size = 2, target = "new", in_place = NULL) {
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -543,19 +465,8 @@ sqrBoxFilter <- function(
   k_height = 5,
   k_width = 5,
   normalize = TRUE,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -603,8 +514,6 @@ sqrBoxFilter <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -625,19 +534,8 @@ scharr <- function(
   dx = 1,
   dy = 0,
   scale = 1,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -689,8 +587,6 @@ scharr <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -712,19 +608,8 @@ sobel <- function(
   dy = 1,
   k_size = 5,
   scale = 1,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -768,8 +653,6 @@ sobel <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -789,19 +672,8 @@ laplacian <- function(
   image,
   k_size = 5,
   scale = 1,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -976,8 +848,6 @@ bilateralFilter <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -1001,19 +871,8 @@ adaptiveThreshold <- function(
   threshold_type = "inverse",
   block_size = 31,
   C = 25,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -1154,8 +1013,6 @@ adaptiveThreshold <- function(
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -1223,19 +1080,8 @@ threshold <- function(
   method = "none",
   threshold_type = "binary",
   mask = NULL,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }
@@ -1468,8 +1314,6 @@ autothreshold <- function(image, method = "ImageJ", mask = NULL) {
 #'    bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -1485,17 +1329,7 @@ autothreshold <- function(image, method = "ImageJ", mask = NULL) {
 #' balloon_inv <- invert(balloon)
 #'
 #' @export
-invert <- function(image, target = "new", in_place = NULL) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
+invert <- function(image, target = "new") {
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }

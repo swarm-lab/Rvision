@@ -4,7 +4,7 @@
 \alias{invert}
 \title{Invert Colors}
 \usage{
-invert(image, target = "new", in_place = NULL)
+invert(image, target = "new")
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -22,8 +22,6 @@ values:
   if \code{target} does not have the same dimensions, number of channels, and
   bit depth as \code{image}, an error may be thrown.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

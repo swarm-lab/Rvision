@@ -4,7 +4,7 @@
 \alias{medianBlur}
 \title{Blurs an Image Using a Median Filter}
 \usage{
-medianBlur(image, k_size = 2, target = "new", in_place = NULL)
+medianBlur(image, k_size = 2, target = "new")
 }
 \arguments{
 \item{image}{If \code{k_size=1} or \code{k_size=3}, an 8-bit (8U), 16-bit
@@ -26,8 +26,6 @@ values:
   if \code{target} does not have the same dimensions, number of channels, and
   bit depth as \code{image}, an error may be thrown.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

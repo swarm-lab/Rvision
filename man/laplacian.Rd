@@ -4,7 +4,7 @@
 \alias{laplacian}
 \title{Calculates the Laplacian of an Image}
 \usage{
-laplacian(image, k_size = 5, scale = 1, target = "new", in_place = NULL)
+laplacian(image, k_size = 5, scale = 1, target = "new")
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -26,8 +26,6 @@ values:
   if \code{target} does not have the same dimensions, number of channels, and
   bit depth as \code{image}, an error may be thrown.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

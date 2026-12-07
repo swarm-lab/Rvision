@@ -37,8 +37,6 @@
 #'    and bit depth as \code{image}, an error will be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -90,19 +88,8 @@ morph <- function(
   k_height = 5,
   k_width = 5,
   iterations = 1,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("'image' must be an Image object.")
   }

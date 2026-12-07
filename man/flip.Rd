@@ -4,7 +4,7 @@
 \alias{flip}
 \title{Flip an \code{\link{Image}}}
 \usage{
-flip(image, type = 0, target = "new", in_place = NULL)
+flip(image, type = 0, target = "new")
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -28,8 +28,6 @@ values:
   if \code{target} does not have the same dimensions, number of channels, and
   bit depth as \code{image}, nothing will be stored.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

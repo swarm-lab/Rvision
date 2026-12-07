@@ -166,8 +166,6 @@ resize <- function(
 #'    bit depth as \code{image}, nothing will be stored.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -183,17 +181,7 @@ resize <- function(
 #' balloon_flipped <- flip(balloon, -1)
 #'
 #' @export
-flip <- function(image, type = 0, target = "new", in_place = NULL) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
+flip <- function(image, type = 0, target = "new") {
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }

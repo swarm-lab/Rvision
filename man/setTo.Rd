@@ -4,7 +4,7 @@
 \alias{setTo}
 \title{Set All or Some of an Image to the Specified Value}
 \usage{
-setTo(image, mask, color = "red", target = "new", in_place = NULL)
+setTo(image, mask, color = "red", target = "new")
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -24,8 +24,6 @@ values:
  \item{"self":}{the results are stored back into \code{image} (faster but
   destructive).}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

@@ -4,14 +4,7 @@
 \alias{inpaint}
 \title{Reconstruct Image Region from Region Neighborhood}
 \usage{
-inpaint(
-  image,
-  mask,
-  radius = 5,
-  method = "NS",
-  target = "new",
-  in_place = NULL
-)
+inpaint(image, mask, radius = 5, method = "NS", target = "new")
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -42,8 +35,6 @@ values:
   \code{target} must have the same dimensions, number of channels, and bit
   depth,  as \code{image}, otherwise an error will be thrown.}
 }}
-
-\item{in_place}{Deprecated. Use \code{target} instead.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

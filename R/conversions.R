@@ -119,8 +119,6 @@ changeColorSpace <- function(image, from, to, target = "new") {
 #'    \code{target} must have the same dimensions as \code{image}.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -140,19 +138,8 @@ changeBitDepth <- function(
   image,
   bitdepth,
   scale = 1,
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("This is not an Image object.")
   }

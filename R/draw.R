@@ -822,8 +822,6 @@ fillConvexPoly <- function(image, polygon, color = "white") {
 #'    depth,  as \code{image}, otherwise an error will be thrown.}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
@@ -851,19 +849,8 @@ inpaint <- function(
   mask,
   radius = 5,
   method = "NS",
-  target = "new",
-  in_place = NULL
+  target = "new"
 ) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
@@ -921,8 +908,6 @@ inpaint <- function(
 #'    destructive).}
 #'  }
 #'
-#' @param in_place Deprecated. Use \code{target} instead.
-#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{image} in place.
@@ -939,17 +924,7 @@ inpaint <- function(
 #' balloon_painted <- setTo(balloon, mask, "green")
 #'
 #' @export
-setTo <- function(image, mask, color = "red", target = "new", in_place = NULL) {
-  if (!missing(in_place)) {
-    if (in_place) {
-      warning("in_place is deprecated. Use target='self' instead.")
-      target <- "self"
-    } else {
-      warning("in_place is deprecated. Use target='new' instead.")
-      target <- "new"
-    }
-  }
-
+setTo <- function(image, mask, color = "red", target = "new") {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
