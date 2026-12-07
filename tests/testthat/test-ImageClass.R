@@ -306,3 +306,114 @@ test_that("as.matrix() and as.array() return the array that toR() builds", {
   expect_identical(as.matrix(img), img$toR())
   expect_identical(as.array(img), img$toR())
 })
+
+test_that("[<- sets a pixel counted down the columns for x[5]", {
+  img <- zeros(3, 4, 1, "8U")
+  img[5] <- 1
+
+  expected <- matrix(0, 3, 4)
+  expected[2, 2] <- 1
+  expect_equal(as.array(img)[,, 1], expected)
+})
+
+test_that("[<- sets a single pixel for x[2]", {
+  img <- zeros(3, 4, 1, "8U")
+  img[2] <- 1
+
+  expected <- matrix(0, 3, 4)
+  expected[2, 1] <- 1
+  expect_equal(as.array(img)[,, 1], expected)
+})
+
+test_that("[<- accepts a logical single index", {
+  img <- zeros(3, 4, 1, "8U")
+  img[c(TRUE, FALSE)] <- 1
+
+  expected <- matrix(0, 3, 4)
+  expected[cbind(c(1, 3, 2, 1, 3, 2), c(1, 1, 2, 3, 3, 4))] <- 1
+  expect_equal(as.array(img)[,, 1], expected)
+})
+
+test_that("[<- keeps the two-index and empty forms working", {
+  img <- zeros(3, 4, 1, "8U")
+  img[1, 2] <- 1
+  expected <- matrix(0, 3, 4)
+  expected[1, 2] <- 1
+  expect_equal(as.array(img)[,, 1], expected)
+
+  img <- zeros(3, 4, 1, "8U")
+  img[2, ] <- 1
+  expected <- matrix(0, 3, 4)
+  expected[2, ] <- 1
+  expect_equal(as.array(img)[,, 1], expected)
+
+  img <- zeros(3, 4, 1, "8U")
+  img[, 2] <- 1
+  expected <- matrix(0, 3, 4)
+  expected[, 2] <- 1
+  expect_equal(as.array(img)[,, 1], expected)
+
+  img <- zeros(3, 4, 1, "8U")
+  img[] <- 1
+  expect_equal(as.array(img)[,, 1], matrix(1, 3, 4))
+})
+
+test_that("write.Image() and writeMulti() refuse to overwrite a file", {
+  img <- zeros(2, 2, 1, "8U")
+  png <- withr::local_tempfile(fileext = ".png", lines = "existing")
+  tif <- withr::local_tempfile(fileext = ".tif", lines = "existing")
+
+  expect_snapshot(write.Image(img, png), error = TRUE)
+  expect_snapshot(writeMulti(tif, list(img)), error = TRUE)
+})
+
+test_that("readMulti() and writeMulti() name the argument they reject", {
+  missing_file <- withr::local_tempfile(fileext = ".tif")
+  new_file <- withr::local_tempfile(fileext = ".tif")
+
+  expect_snapshot(readMulti(missing_file), error = TRUE)
+  expect_snapshot(writeMulti(new_file, list(1)), error = TRUE)
+})
+
+test_that("mergeChannels() names 'x' when it rejects its input", {
+  gray <- zeros(4, 5, 1, "8U")
+
+  expect_snapshot(mergeChannels(1), error = TRUE)
+  expect_snapshot(mergeChannels(list(gray, 1)), error = TRUE)
+  expect_snapshot(
+    mergeChannels(list(gray, zeros(3, 5, 1, "8U"))),
+    error = TRUE
+  )
+})
+
+test_that("pget() and pset() reject coordinates outside the image", {
+  img <- zeros(3, 3, 1, "8U")
+
+  expect_snapshot(pget(img, 4, 1), error = TRUE)
+  expect_snapshot(pget(img, 1, 0), error = TRUE)
+  expect_snapshot(pset(img, 4, 1, "white"), error = TRUE)
+  expect_snapshot(pset(img, 1, 0, "white"), error = TRUE)
+})
+
+test_that("[<- rejects indices outside the image", {
+  img <- zeros(3, 4, 1, "8U")
+
+  expect_snapshot(img[13] <- 1, error = TRUE)
+  expect_snapshot(img[0] <- 1, error = TRUE)
+  expect_snapshot(img[4, 1] <- 1, error = TRUE)
+  expect_snapshot(img[1, 5] <- 1, error = TRUE)
+})
+
+test_that("border() rejects an unknown border type", {
+  img <- zeros(5, 5, 1, "8U")
+
+  expect_snapshot(border(img, 1, 1, 1, 1, border_type = "nope"), error = TRUE)
+})
+
+test_that("subImage() rejects a region outside the image", {
+  img <- zeros(5, 5, 1, "8U")
+
+  expect_snapshot(subImage(img, 4, 1, 3, 2), error = TRUE)
+  expect_snapshot(subImage(img, 1, 4, 2, 3), error = TRUE)
+  expect_snapshot(subImage(img, 0, 1, 2, 2), error = TRUE)
+})

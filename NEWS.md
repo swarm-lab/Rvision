@@ -21,7 +21,7 @@
 * Installing Rvision from source no longer prints the message "'Rcpp:::CxxFlags' has not been needed since 2013".
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
-* bitdepth, border, cloneImage, extractChannel, insertChannel, mergeChannels, pget, plot, pset, randn, randu, splitChannels, subImage, tile, write.Image and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
+* bitdepth, border, cloneImage, extractChannel, insertChannel, mergeChannels, pget, plot, pset, randn, randu, readMulti, splitChannels, subImage, tile, write.Image, writeMulti and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
 * border, ones, subImage and zeros: an NA or negative size (and an NA coordinate in subImage) now gives an error that names the argument. It used to give an unclear error from OpenCV or R.
 * computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.
 * pget and pset: NA and fractional coordinates now give an error that names the argument. Fractional coordinates used to be truncated without a message.
@@ -32,6 +32,7 @@
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
 * show: the output for an Image no longer prints the color space label.
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
+* `[<-` on an Image: a single index, as in `x[i] <- value`, now sets pixel `i`, counted down each column. It used to read `i` as a row and write the whole row, or give an error when `i` was above the number of rows.
 
 ---
 

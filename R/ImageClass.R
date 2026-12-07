@@ -223,7 +223,7 @@ write.Image <- function(x, file, overwrite = FALSE) {
   file <- path.expand(file)
 
   if (file.exists(file) && !overwrite) {
-    stop("A file with the same name already exists at that location.")
+    stop("'file' already exists. Set 'overwrite = TRUE' to replace it.")
   }
 
   if (x$write(file)) {
@@ -507,11 +507,11 @@ splitChannels <- function(x) {
 #' @export
 mergeChannels <- function(x, target = "new") {
   if (!is.list(x)) {
-    stop("This is not a list of grayscale images.")
+    stop("'x' must be a list of Image objects.")
   }
 
   if (!all(sapply(x, isImage))) {
-    stop("This is not a list of grayscale images.")
+    stop("All elements of 'x' must be Image objects.")
   }
 
   if (
@@ -519,7 +519,7 @@ mergeChannels <- function(x, target = "new") {
       diff(range(x)) < .Machine$double.eps^0.5
     }))
   ) {
-    stop("The grayscale images do not have the same dimensions.")
+    stop("All images in 'x' must have the same dimensions.")
   }
 
   if (isImage(target)) {
@@ -676,7 +676,7 @@ readMulti <- function(x) {
   x <- path.expand(x)
 
   if (!file.exists(x)) {
-    stop("File not found.")
+    stop("'x' must be the path to an existing file.")
   }
 
   out <- `_readMulti`(x)
@@ -724,11 +724,11 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
   x <- path.expand(x)
 
   if (file.exists(x) && !overwrite) {
-    stop("A file with the same name already exists at that location.")
+    stop("'x' already exists. Set 'overwrite = TRUE' to replace it.")
   }
 
   if (!all(sapply(img_list, isImage))) {
-    stop("All elements of the list should be images.")
+    stop("All elements of 'img_list' must be Image objects.")
   }
 
   if (any(vapply(img_list, function(img) img$GPU, logical(1)))) {
@@ -797,7 +797,10 @@ pget <- function(image, x, y) {
   if (
     max(x) > ncol(image) || max(y) > nrow(image) || min(x) < 1 || min(y) < 1
   ) {
-    stop("Index out of bounds.")
+    stop(
+      "'x' must be between 1 and ncol('image'). ",
+      "'y' must be between 1 and nrow('image')."
+    )
   }
 
   out <- image$pget(x, y)
@@ -868,7 +871,10 @@ pset <- function(image, x, y, color) {
     if (
       max(x) > ncol(image) || max(y) > nrow(image) || min(x) < 1 || min(y) < 1
     ) {
-      stop("Index out of bounds.")
+      stop(
+        "'x' must be between 1 and ncol('image'). ",
+        "'y' must be between 1 and nrow('image')."
+      )
     }
 
     if (is.matrix(color)) {
@@ -945,7 +951,7 @@ pset <- function(image, x, y, color) {
     stop("'x' must be an Image object.")
   }
 
-  if (nargs() == 2) {
+  if (nargs() == 3) {
     if (missing(i)) {
       i <- 1:nrow(x)
       j <- 1:ncol(x)
@@ -953,6 +959,10 @@ pset <- function(image, x, y, color) {
     } else {
       if (is.logical(i)) {
         i <- which(rep_len(i, nrow(x) * ncol(x)))
+      }
+
+      if (any(i < 1 | i > nrow(x) * ncol(x))) {
+        stop("'i' must be between 1 and nrow('x') * ncol('x').")
       }
 
       pixel <- data.frame(
@@ -977,16 +987,14 @@ pset <- function(image, x, y, color) {
       j <- which(rep_len(j, ncol(x)))
     }
 
-    pixel <- expand.grid(row = i, column = j)
-  }
+    if (any(i < 1 | i > nrow(x)) || any(j < 1 | j > ncol(x))) {
+      stop(
+        "'i' must be between 1 and nrow('x'). ",
+        "'j' must be between 1 and ncol('x')."
+      )
+    }
 
-  if (
-    any(pixel$row < 1) ||
-      any(pixel$row > nrow(x)) ||
-      any(pixel$column < 1) ||
-      any(pixel$column > ncol(x))
-  ) {
-    stop("Subscript out of bounds.")
+    pixel <- expand.grid(row = i, column = j)
   }
 
   color <- matrix(value, nrow = x$nchan(), ncol = nrow(pixel))
@@ -1078,7 +1086,11 @@ border <- function(
   )
   border_vals <- 0:5
   if (!(border_type %in% border_types)) {
-    stop("This is not a valid border type.")
+    stop(
+      "'border_type' must be one of: ",
+      toString(border_types),
+      "."
+    )
   }
 
   sides <- c(top, bottom, left, right)
@@ -1206,7 +1218,10 @@ subImage <- function(image, x, y, width, height, target = "new") {
       (y + height - 1 > image$nrow()) ||
       (x + width - 1 > image$ncol())
   ) {
-    stop("Subscript out of bound.")
+    stop(
+      "The region set by 'x', 'y', 'width' and 'height' must be inside ",
+      "'image'."
+    )
   }
 
   if (isImage(target)) {

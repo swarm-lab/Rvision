@@ -447,3 +447,155 @@
       Error in `readHIS()`:
       ! 'x' must be the path to an existing file.
 
+# write.Image() and writeMulti() refuse to overwrite a file
+
+    Code
+      write.Image(img, png)
+    Condition
+      Error in `write.Image()`:
+      ! 'file' already exists. Set 'overwrite = TRUE' to replace it.
+
+---
+
+    Code
+      writeMulti(tif, list(img))
+    Condition
+      Error in `writeMulti()`:
+      ! 'x' already exists. Set 'overwrite = TRUE' to replace it.
+
+# readMulti() and writeMulti() name the argument they reject
+
+    Code
+      readMulti(missing_file)
+    Condition
+      Error in `readMulti()`:
+      ! 'x' must be the path to an existing file.
+
+---
+
+    Code
+      writeMulti(new_file, list(1))
+    Condition
+      Error in `writeMulti()`:
+      ! All elements of 'img_list' must be Image objects.
+
+# mergeChannels() names 'x' when it rejects its input
+
+    Code
+      mergeChannels(1)
+    Condition
+      Error in `mergeChannels()`:
+      ! 'x' must be a list of Image objects.
+
+---
+
+    Code
+      mergeChannels(list(gray, 1))
+    Condition
+      Error in `mergeChannels()`:
+      ! All elements of 'x' must be Image objects.
+
+---
+
+    Code
+      mergeChannels(list(gray, zeros(3, 5, 1, "8U")))
+    Condition
+      Error in `mergeChannels()`:
+      ! All images in 'x' must have the same dimensions.
+
+# pget() and pset() reject coordinates outside the image
+
+    Code
+      pget(img, 4, 1)
+    Condition
+      Error in `pget()`:
+      ! 'x' must be between 1 and ncol('image'). 'y' must be between 1 and nrow('image').
+
+---
+
+    Code
+      pget(img, 1, 0)
+    Condition
+      Error in `pget()`:
+      ! 'x' must be between 1 and ncol('image'). 'y' must be between 1 and nrow('image').
+
+---
+
+    Code
+      pset(img, 4, 1, "white")
+    Condition
+      Error in `pset()`:
+      ! 'x' must be between 1 and ncol('image'). 'y' must be between 1 and nrow('image').
+
+---
+
+    Code
+      pset(img, 1, 0, "white")
+    Condition
+      Error in `pset()`:
+      ! 'x' must be between 1 and ncol('image'). 'y' must be between 1 and nrow('image').
+
+# [<- rejects indices outside the image
+
+    Code
+      img[13] <- 1
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' must be between 1 and nrow('x') * ncol('x').
+
+---
+
+    Code
+      img[0] <- 1
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' must be between 1 and nrow('x') * ncol('x').
+
+---
+
+    Code
+      img[4, 1] <- 1
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' must be between 1 and nrow('x'). 'j' must be between 1 and ncol('x').
+
+---
+
+    Code
+      img[1, 5] <- 1
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' must be between 1 and nrow('x'). 'j' must be between 1 and ncol('x').
+
+# border() rejects an unknown border type
+
+    Code
+      border(img, 1, 1, 1, 1, border_type = "nope")
+    Condition
+      Error in `border()`:
+      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101, transparent.
+
+# subImage() rejects a region outside the image
+
+    Code
+      subImage(img, 4, 1, 3, 2)
+    Condition
+      Error in `subImage()`:
+      ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
+
+---
+
+    Code
+      subImage(img, 1, 4, 2, 3)
+    Condition
+      Error in `subImage()`:
+      ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
+
+---
+
+    Code
+      subImage(img, 0, 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
+
