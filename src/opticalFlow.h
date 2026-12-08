@@ -9,49 +9,49 @@ void _farneback(Image& image1, Image& image2, double pyr_scale, int levels,
   if (Gaussian)
     flags += cv::OPTFLOW_FARNEBACK_GAUSSIAN;
 
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU) {
-        calcOpticalFlowFarneback(image1.uimage, image2.uimage, target.uimage, pyr_scale,
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU()) {
+        calcOpticalFlowFarneback(image1.umat(), image2.umat(), target.umat(), pyr_scale,
                                  levels, winsize, iterations, poly_n, poly_sigma, flags);
-        return cv::multiply(target.uimage, cv::Scalar(1, -1), target.uimage, 1, target.uimage.depth());
+        return cv::multiply(target.umat(), cv::Scalar(1, -1), target.umat(), 1, target.umat().depth());
       }
 
-      calcOpticalFlowFarneback(image1.uimage, image2.uimage, target.image, pyr_scale,
+      calcOpticalFlowFarneback(image1.umat(), image2.umat(), target.mat(), pyr_scale,
                                levels, winsize, iterations, poly_n, poly_sigma, flags);
-      return cv::multiply(target.image, cv::Scalar(1, -1), target.image, 1, target.image.depth());
+      return cv::multiply(target.mat(), cv::Scalar(1, -1), target.mat(), 1, target.mat().depth());
     }
 
-    if (target.GPU) {
-      calcOpticalFlowFarneback(image1.uimage, image2.image, target.uimage, pyr_scale,
+    if (target.onGPU()) {
+      calcOpticalFlowFarneback(image1.umat(), image2.mat(), target.umat(), pyr_scale,
                                levels, winsize, iterations, poly_n, poly_sigma, flags);
-      return cv::multiply(target.uimage, cv::Scalar(1, -1), target.uimage, 1, target.uimage.depth());
+      return cv::multiply(target.umat(), cv::Scalar(1, -1), target.umat(), 1, target.umat().depth());
     }
 
-    calcOpticalFlowFarneback(image1.uimage, image2.image, target.image, pyr_scale,
+    calcOpticalFlowFarneback(image1.umat(), image2.mat(), target.mat(), pyr_scale,
                              levels, winsize, iterations, poly_n, poly_sigma, flags);
-    return cv::multiply(target.image, cv::Scalar(1, -1), target.image, 1, target.image.depth());
+    return cv::multiply(target.mat(), cv::Scalar(1, -1), target.mat(), 1, target.mat().depth());
   }
 
-  if (image2.GPU) {
-    if (target.GPU) {
-      calcOpticalFlowFarneback(image1.image, image2.uimage, target.uimage, pyr_scale,
+  if (image2.onGPU()) {
+    if (target.onGPU()) {
+      calcOpticalFlowFarneback(image1.mat(), image2.umat(), target.umat(), pyr_scale,
                                levels, winsize, iterations, poly_n, poly_sigma, flags);
-      return cv::multiply(target.uimage, cv::Scalar(1, -1), target.uimage, 1, target.uimage.depth());
+      return cv::multiply(target.umat(), cv::Scalar(1, -1), target.umat(), 1, target.umat().depth());
     }
 
-    calcOpticalFlowFarneback(image1.image, image2.uimage, target.image, pyr_scale,
+    calcOpticalFlowFarneback(image1.mat(), image2.umat(), target.mat(), pyr_scale,
                              levels, winsize, iterations, poly_n, poly_sigma, flags);
-    return cv::multiply(target.image, cv::Scalar(1, -1), target.image, 1, target.image.depth());
+    return cv::multiply(target.mat(), cv::Scalar(1, -1), target.mat(), 1, target.mat().depth());
   }
 
-  if (target.GPU) {
-    calcOpticalFlowFarneback(image1.image, image2.image, target.uimage, pyr_scale,
+  if (target.onGPU()) {
+    calcOpticalFlowFarneback(image1.mat(), image2.mat(), target.umat(), pyr_scale,
                              levels, winsize, iterations, poly_n, poly_sigma, flags);
-    return cv::multiply(target.uimage, cv::Scalar(1, -1), target.uimage, 1, target.uimage.depth());
+    return cv::multiply(target.umat(), cv::Scalar(1, -1), target.umat(), 1, target.umat().depth());
   }
 
-  calcOpticalFlowFarneback(image1.image, image2.image, target.image, pyr_scale,
+  calcOpticalFlowFarneback(image1.mat(), image2.mat(), target.mat(), pyr_scale,
                            levels, winsize, iterations, poly_n, poly_sigma, flags);
-  return cv::multiply(target.image, cv::Scalar(1, -1), target.image, 1, target.image.depth());
+  return cv::multiply(target.mat(), cv::Scalar(1, -1), target.mat(), 1, target.mat().depth());
 }

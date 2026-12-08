@@ -181,11 +181,10 @@ int Queue::readNext(Image& target) {
     return 2;
   }
 
-  if (target.GPU) {
-    // target.uimage = this->_buffer[this->_head].getUMat(cv::ACCESS_READ);
-    this->_buffer[this->_head].copyTo(target.uimage);
+  if (target.onGPU()) {
+    this->_buffer[this->_head].copyTo(target.umat());
   } else {
-    target.image = this->_buffer[this->_head];
+    target.mat() = this->_buffer[this->_head];
   }
 
   this->_head += 1;

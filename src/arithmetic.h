@@ -1,436 +1,436 @@
 void _plus(Image& image1, Image& image2, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::add(image1.uimage, image2.uimage, target.uimage, cv::noArray(), target.uimage.depth());
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::add(image1.umat(), image2.umat(), target.umat(), cv::noArray(), target.umat().depth());
 
-      return cv::add(image1.uimage, image2.uimage, target.image, cv::noArray(), target.image.depth());
+      return cv::add(image1.umat(), image2.umat(), target.mat(), cv::noArray(), target.mat().depth());
     }
 
-    if (target.GPU)
-      return cv::add(image1.uimage, image2.image, target.uimage, cv::noArray(), target.uimage.depth());
+    if (target.onGPU())
+      return cv::add(image1.umat(), image2.mat(), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::add(image1.uimage, image2.image, target.image, cv::noArray(), target.image.depth());
+    return cv::add(image1.umat(), image2.mat(), target.mat(), cv::noArray(), target.mat().depth());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::add(image1.image, image2.uimage, target.uimage, cv::noArray(), target.uimage.depth());
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::add(image1.mat(), image2.umat(), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::add(image1.image, image2.uimage, target.image, cv::noArray(), target.image.depth());
+    return cv::add(image1.mat(), image2.umat(), target.mat(), cv::noArray(), target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::add(image1.image, image2.image, target.uimage, cv::noArray(), target.uimage.depth());
+  if (target.onGPU())
+    return cv::add(image1.mat(), image2.mat(), target.umat(), cv::noArray(), target.umat().depth());
 
-  cv::add(image1.image, image2.image, target.image, cv::noArray(), target.image.depth());
+  cv::add(image1.mat(), image2.mat(), target.mat(), cv::noArray(), target.mat().depth());
 }
 
 void _plusScalar(Image& image, Rcpp::NumericVector value, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::add(image.uimage, col2Scalar(value), target.uimage, cv::noArray(), target.uimage.depth());
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::add(image.umat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::add(image.uimage, col2Scalar(value), target.image, cv::noArray(), target.image.depth());
+    return cv::add(image.umat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::add(image.image, col2Scalar(value), target.uimage, cv::noArray(), target.uimage.depth());
+  if (target.onGPU())
+    return cv::add(image.mat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-  cv::add(image.image, col2Scalar(value), target.image, cv::noArray(), target.image.depth());
+  cv::add(image.mat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
 }
 
 void _minus(Image& image1, Image& image2, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::subtract(image1.uimage, image2.uimage, target.uimage, cv::noArray(), target.uimage.depth());
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::subtract(image1.umat(), image2.umat(), target.umat(), cv::noArray(), target.umat().depth());
 
-      return cv::subtract(image1.uimage, image2.uimage, target.image, cv::noArray(), target.image.depth());
+      return cv::subtract(image1.umat(), image2.umat(), target.mat(), cv::noArray(), target.mat().depth());
     }
 
-    if (target.GPU)
-      return cv::subtract(image1.uimage, image2.image, target.uimage, cv::noArray(), target.uimage.depth());
+    if (target.onGPU())
+      return cv::subtract(image1.umat(), image2.mat(), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::subtract(image1.uimage, image2.image, target.image, cv::noArray(), target.image.depth());
+    return cv::subtract(image1.umat(), image2.mat(), target.mat(), cv::noArray(), target.mat().depth());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::subtract(image1.image, image2.uimage, target.uimage, cv::noArray(), target.uimage.depth());
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::subtract(image1.mat(), image2.umat(), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::subtract(image1.image, image2.uimage, target.image, cv::noArray(), target.image.depth());
+    return cv::subtract(image1.mat(), image2.umat(), target.mat(), cv::noArray(), target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::subtract(image1.image, image2.image, target.uimage, cv::noArray(), target.uimage.depth());
+  if (target.onGPU())
+    return cv::subtract(image1.mat(), image2.mat(), target.umat(), cv::noArray(), target.umat().depth());
 
-  cv::subtract(image1.image, image2.image, target.image, cv::noArray(), target.image.depth());
+  cv::subtract(image1.mat(), image2.mat(), target.mat(), cv::noArray(), target.mat().depth());
 }
 
 void _minusScalar(Image& image, Rcpp::NumericVector value, bool order, Image& target) {
   if (order) {
-    if (image.GPU) {
-      if (target.GPU)
-        return cv::subtract(image.uimage, col2Scalar(value), target.uimage, cv::noArray(), target.uimage.depth());
+    if (image.onGPU()) {
+      if (target.onGPU())
+        return cv::subtract(image.umat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-      return cv::subtract(image.uimage, col2Scalar(value), target.image, cv::noArray(), target.image.depth());
+      return cv::subtract(image.umat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
     }
 
-    if (target.GPU)
-      return cv::subtract(image.image, col2Scalar(value), target.uimage, cv::noArray(), target.uimage.depth());
+    if (target.onGPU())
+      return cv::subtract(image.mat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::subtract(image.image, col2Scalar(value), target.image, cv::noArray(), target.image.depth());
+    return cv::subtract(image.mat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
   }
 
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::subtract(col2Scalar(value), image.uimage, target.uimage, cv::noArray(), target.uimage.depth());
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::subtract(col2Scalar(value), image.umat(), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::subtract(col2Scalar(value), image.uimage, target.image, cv::noArray(), target.image.depth());
+    return cv::subtract(col2Scalar(value), image.umat(), target.mat(), cv::noArray(), target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::subtract(col2Scalar(value), image.image, target.uimage, cv::noArray(), target.uimage.depth());
+  if (target.onGPU())
+    return cv::subtract(col2Scalar(value), image.mat(), target.umat(), cv::noArray(), target.umat().depth());
 
-  cv::subtract(col2Scalar(value), image.image, target.image, cv::noArray(), target.image.depth());
+  cv::subtract(col2Scalar(value), image.mat(), target.mat(), cv::noArray(), target.mat().depth());
 }
 
 void _multiply(Image& image1, Image& image2, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::multiply(image1.uimage, image2.uimage, target.uimage, 1, target.uimage.depth());
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::multiply(image1.umat(), image2.umat(), target.umat(), 1, target.umat().depth());
 
-      return cv::multiply(image1.uimage, image2.uimage, target.image, 1, target.image.depth());
+      return cv::multiply(image1.umat(), image2.umat(), target.mat(), 1, target.mat().depth());
     }
 
-    if (target.GPU)
-      return cv::multiply(image1.uimage, image2.image, target.uimage, 1, target.uimage.depth());
+    if (target.onGPU())
+      return cv::multiply(image1.umat(), image2.mat(), target.umat(), 1, target.umat().depth());
 
-    return cv::multiply(image1.uimage, image2.image, target.image, 1, target.image.depth());
+    return cv::multiply(image1.umat(), image2.mat(), target.mat(), 1, target.mat().depth());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::multiply(image1.image, image2.uimage, target.uimage, 1, target.uimage.depth());
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::multiply(image1.mat(), image2.umat(), target.umat(), 1, target.umat().depth());
 
-    return cv::multiply(image1.image, image2.uimage, target.image, 1, target.image.depth());
+    return cv::multiply(image1.mat(), image2.umat(), target.mat(), 1, target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::multiply(image1.image, image2.image, target.uimage, 1, target.uimage.depth());
+  if (target.onGPU())
+    return cv::multiply(image1.mat(), image2.mat(), target.umat(), 1, target.umat().depth());
 
-  cv::multiply(image1.image, image2.image, target.image, 1, target.image.depth());
+  cv::multiply(image1.mat(), image2.mat(), target.mat(), 1, target.mat().depth());
 }
 
 void _multiplyScalar(Image& image, Rcpp::NumericVector value, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::multiply(image.uimage, col2Scalar(value), target.uimage, 1, target.uimage.depth());
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::multiply(image.umat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
 
-    return cv::multiply(image.uimage, col2Scalar(value), target.image, 1, target.image.depth());
+    return cv::multiply(image.umat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::multiply(image.image, col2Scalar(value), target.uimage, 1, target.uimage.depth());
+  if (target.onGPU())
+    return cv::multiply(image.mat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
 
-  cv::multiply(image.image, col2Scalar(value), target.image, 1, target.image.depth());
+  cv::multiply(image.mat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
 }
 
 void _divide(Image& image1, Image& image2, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::divide(image1.uimage, image2.uimage, target.uimage, 1, target.uimage.depth());
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::divide(image1.umat(), image2.umat(), target.umat(), 1, target.umat().depth());
 
-      return cv::divide(image1.uimage, image2.uimage, target.image, 1, target.image.depth());
+      return cv::divide(image1.umat(), image2.umat(), target.mat(), 1, target.mat().depth());
     }
 
-    if (target.GPU)
-      return cv::divide(image1.uimage, image2.image, target.uimage, 1, target.uimage.depth());
+    if (target.onGPU())
+      return cv::divide(image1.umat(), image2.mat(), target.umat(), 1, target.umat().depth());
 
-    return cv::divide(image1.uimage, image2.image, target.image, 1, target.image.depth());
+    return cv::divide(image1.umat(), image2.mat(), target.mat(), 1, target.mat().depth());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::divide(image1.image, image2.uimage, target.uimage, 1, target.uimage.depth());
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::divide(image1.mat(), image2.umat(), target.umat(), 1, target.umat().depth());
 
-    return cv::divide(image1.image, image2.uimage, target.image, 1, target.image.depth());
+    return cv::divide(image1.mat(), image2.umat(), target.mat(), 1, target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::divide(image1.image, image2.image, target.uimage, 1, target.uimage.depth());
+  if (target.onGPU())
+    return cv::divide(image1.mat(), image2.mat(), target.umat(), 1, target.umat().depth());
 
-  cv::divide(image1.image, image2.image, target.image, 1, target.image.depth());
+  cv::divide(image1.mat(), image2.mat(), target.mat(), 1, target.mat().depth());
 }
 
 void _divideScalar(Image& image, Rcpp::NumericVector value, bool order, Image& target) {
   if (order) {
-    if (image.GPU) {
-      if (target.GPU)
-        return cv::divide(image.uimage, col2Scalar(value), target.uimage, 1, target.uimage.depth());
+    if (image.onGPU()) {
+      if (target.onGPU())
+        return cv::divide(image.umat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
 
-      return cv::divide(image.uimage, col2Scalar(value), target.image, 1, target.image.depth());
+      return cv::divide(image.umat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
     }
 
-    if (target.GPU)
-      return cv::divide(image.image, col2Scalar(value), target.uimage, 1, target.uimage.depth());
+    if (target.onGPU())
+      return cv::divide(image.mat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
 
-    return cv::divide(image.image, col2Scalar(value), target.image, 1, target.image.depth());
+    return cv::divide(image.mat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
   }
 
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::divide(col2Scalar(value), image.uimage, target.uimage, 1, target.uimage.depth());
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::divide(col2Scalar(value), image.umat(), target.umat(), 1, target.umat().depth());
 
-    return cv::divide(col2Scalar(value), image.uimage, target.image, 1, target.image.depth());
+    return cv::divide(col2Scalar(value), image.umat(), target.mat(), 1, target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::divide(col2Scalar(value), image.image, target.uimage, 1, target.uimage.depth());
+  if (target.onGPU())
+    return cv::divide(col2Scalar(value), image.mat(), target.umat(), 1, target.umat().depth());
 
-  cv::divide(col2Scalar(value), image.image, target.image, 1, target.image.depth());
+  cv::divide(col2Scalar(value), image.mat(), target.mat(), 1, target.mat().depth());
 }
 
 void _absdiff(Image& image1, Image& image2, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::absdiff(image1.uimage, image2.uimage, target.uimage);
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::absdiff(image1.umat(), image2.umat(), target.umat());
 
-      return cv::absdiff(image1.uimage, image2.uimage, target.image);
+      return cv::absdiff(image1.umat(), image2.umat(), target.mat());
     }
 
-    if (target.GPU)
-      return cv::absdiff(image1.uimage, image2.image, target.uimage);
+    if (target.onGPU())
+      return cv::absdiff(image1.umat(), image2.mat(), target.umat());
 
-    return cv::absdiff(image1.uimage, image2.image, target.image);
+    return cv::absdiff(image1.umat(), image2.mat(), target.mat());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::absdiff(image1.image, image2.uimage, target.uimage);
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::absdiff(image1.mat(), image2.umat(), target.umat());
 
-    return cv::absdiff(image1.image, image2.uimage, target.image);
+    return cv::absdiff(image1.mat(), image2.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::absdiff(image1.image, image2.image, target.uimage);
+  if (target.onGPU())
+    return cv::absdiff(image1.mat(), image2.mat(), target.umat());
 
-  cv::absdiff(image1.image, image2.image, target.image);
+  cv::absdiff(image1.mat(), image2.mat(), target.mat());
 }
 
 void _absdiffScalar(Image& image, Rcpp::NumericVector value, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::absdiff(image.uimage, col2Scalar(value), target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::absdiff(image.umat(), col2Scalar(value), target.umat());
 
-    return cv::absdiff(image.uimage, col2Scalar(value), target.image);
+    return cv::absdiff(image.umat(), col2Scalar(value), target.mat());
   }
 
-  if (target.GPU)
-    return cv::absdiff(image.image, col2Scalar(value), target.uimage);
+  if (target.onGPU())
+    return cv::absdiff(image.mat(), col2Scalar(value), target.umat());
 
-  cv::absdiff(image.image, col2Scalar(value), target.image);
+  cv::absdiff(image.mat(), col2Scalar(value), target.mat());
 }
 
 void _addWeighted(Image& image1, double alpha, Image& image2, double beta, Image& target) {
   alpha = alpha / (alpha + beta);
   beta = 1 - alpha;
 
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::addWeighted(image1.uimage, alpha, image2.uimage, beta, 0, target.uimage, target.uimage.depth());
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::addWeighted(image1.umat(), alpha, image2.umat(), beta, 0, target.umat(), target.umat().depth());
 
-      return cv::addWeighted(image1.uimage, alpha, image2.uimage, beta, 0, target.image, target.image.depth());
+      return cv::addWeighted(image1.umat(), alpha, image2.umat(), beta, 0, target.mat(), target.mat().depth());
     }
 
-    if (target.GPU)
-      return cv::addWeighted(image1.uimage, alpha, image2.image, beta, 0, target.uimage, target.uimage.depth());
+    if (target.onGPU())
+      return cv::addWeighted(image1.umat(), alpha, image2.mat(), beta, 0, target.umat(), target.umat().depth());
 
-    return cv::addWeighted(image1.uimage, alpha, image2.image, beta, 0, target.image, target.image.depth());
+    return cv::addWeighted(image1.umat(), alpha, image2.mat(), beta, 0, target.mat(), target.mat().depth());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::addWeighted(image1.image, alpha, image2.uimage, beta, 0, target.uimage, target.uimage.depth());
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::addWeighted(image1.mat(), alpha, image2.umat(), beta, 0, target.umat(), target.umat().depth());
 
-    return cv::addWeighted(image1.image, alpha, image2.uimage, beta, 0, target.image, target.image.depth());
+    return cv::addWeighted(image1.mat(), alpha, image2.umat(), beta, 0, target.mat(), target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::addWeighted(image1.image, alpha, image2.image, beta, 0, target.uimage, target.uimage.depth());
+  if (target.onGPU())
+    return cv::addWeighted(image1.mat(), alpha, image2.mat(), beta, 0, target.umat(), target.umat().depth());
 
-  cv::addWeighted(image1.image, alpha, image2.image, beta, 0, target.image, target.image.depth());
+  cv::addWeighted(image1.mat(), alpha, image2.mat(), beta, 0, target.mat(), target.mat().depth());
 }
 
 void _cartToPolar(Image& x, Image& y, Image& magnitude, Image& angle, bool angleInDegrees) {
-  if (x.GPU) {
-    if (y.GPU) {
-      if (magnitude.GPU) {
-        if (angle.GPU)
-          return cv::cartToPolar(x.uimage, y.uimage, magnitude.uimage, angle.uimage, angleInDegrees);
+  if (x.onGPU()) {
+    if (y.onGPU()) {
+      if (magnitude.onGPU()) {
+        if (angle.onGPU())
+          return cv::cartToPolar(x.umat(), y.umat(), magnitude.umat(), angle.umat(), angleInDegrees);
 
-        return cv::cartToPolar(x.uimage, y.uimage, magnitude.uimage, angle.image, angleInDegrees);
+        return cv::cartToPolar(x.umat(), y.umat(), magnitude.umat(), angle.mat(), angleInDegrees);
       }
 
-      if (angle.GPU)
-        return cv::cartToPolar(x.uimage, y.uimage, magnitude.image, angle.uimage, angleInDegrees);
+      if (angle.onGPU())
+        return cv::cartToPolar(x.umat(), y.umat(), magnitude.mat(), angle.umat(), angleInDegrees);
 
-      return cv::cartToPolar(x.uimage, y.uimage, magnitude.image, angle.image, angleInDegrees);
+      return cv::cartToPolar(x.umat(), y.umat(), magnitude.mat(), angle.mat(), angleInDegrees);
     }
 
-    if (magnitude.GPU) {
-      if (angle.GPU)
-        return cv::cartToPolar(x.uimage, y.image, magnitude.uimage, angle.uimage, angleInDegrees);
+    if (magnitude.onGPU()) {
+      if (angle.onGPU())
+        return cv::cartToPolar(x.umat(), y.mat(), magnitude.umat(), angle.umat(), angleInDegrees);
 
-      return cv::cartToPolar(x.uimage, y.image, magnitude.uimage, angle.image, angleInDegrees);
+      return cv::cartToPolar(x.umat(), y.mat(), magnitude.umat(), angle.mat(), angleInDegrees);
     }
 
-    if (angle.GPU)
-      return cv::cartToPolar(x.uimage, y.image, magnitude.image, angle.uimage, angleInDegrees);
+    if (angle.onGPU())
+      return cv::cartToPolar(x.umat(), y.mat(), magnitude.mat(), angle.umat(), angleInDegrees);
 
-    return cv::cartToPolar(x.uimage, y.image, magnitude.image, angle.image, angleInDegrees);
+    return cv::cartToPolar(x.umat(), y.mat(), magnitude.mat(), angle.mat(), angleInDegrees);
   }
 
-  if (y.GPU) {
-    if (magnitude.GPU) {
-      if (angle.GPU)
-        return cv::cartToPolar(x.image, y.uimage, magnitude.uimage, angle.uimage, angleInDegrees);
+  if (y.onGPU()) {
+    if (magnitude.onGPU()) {
+      if (angle.onGPU())
+        return cv::cartToPolar(x.mat(), y.umat(), magnitude.umat(), angle.umat(), angleInDegrees);
 
-      return cv::cartToPolar(x.image, y.uimage, magnitude.uimage, angle.image, angleInDegrees);
+      return cv::cartToPolar(x.mat(), y.umat(), magnitude.umat(), angle.mat(), angleInDegrees);
     }
 
-    if (angle.GPU)
-      return cv::cartToPolar(x.image, y.uimage, magnitude.image, angle.uimage, angleInDegrees);
+    if (angle.onGPU())
+      return cv::cartToPolar(x.mat(), y.umat(), magnitude.mat(), angle.umat(), angleInDegrees);
 
-    return cv::cartToPolar(x.image, y.uimage, magnitude.image, angle.image, angleInDegrees);
+    return cv::cartToPolar(x.mat(), y.umat(), magnitude.mat(), angle.mat(), angleInDegrees);
   }
 
-  if (magnitude.GPU) {
-    if (angle.GPU)
-      return cv::cartToPolar(x.image, y.image, magnitude.uimage, angle.uimage, angleInDegrees);
+  if (magnitude.onGPU()) {
+    if (angle.onGPU())
+      return cv::cartToPolar(x.mat(), y.mat(), magnitude.umat(), angle.umat(), angleInDegrees);
 
-    return cv::cartToPolar(x.image, y.image, magnitude.uimage, angle.image, angleInDegrees);
+    return cv::cartToPolar(x.mat(), y.mat(), magnitude.umat(), angle.mat(), angleInDegrees);
   }
 
-  if (angle.GPU)
-    return cv::cartToPolar(x.image, y.image, magnitude.image, angle.uimage, angleInDegrees);
+  if (angle.onGPU())
+    return cv::cartToPolar(x.mat(), y.mat(), magnitude.mat(), angle.umat(), angleInDegrees);
 
-  cv::cartToPolar(x.image, y.image, magnitude.image, angle.image, angleInDegrees);
+  cv::cartToPolar(x.mat(), y.mat(), magnitude.mat(), angle.mat(), angleInDegrees);
 }
 
 void _polarToCart(Image& magnitude, Image& angle, Image& x, Image& y, bool angleInDegrees) {
-  if (magnitude.GPU) {
-    if (angle.GPU) {
-      if (x.GPU) {
-        if (y.GPU)
-          return cv::cartToPolar(magnitude.uimage, angle.uimage, x.uimage, y.uimage, angleInDegrees);
+  if (magnitude.onGPU()) {
+    if (angle.onGPU()) {
+      if (x.onGPU()) {
+        if (y.onGPU())
+          return cv::cartToPolar(magnitude.umat(), angle.umat(), x.umat(), y.umat(), angleInDegrees);
 
-        return cv::cartToPolar(magnitude.uimage, angle.uimage, x.uimage, y.image, angleInDegrees);
+        return cv::cartToPolar(magnitude.umat(), angle.umat(), x.umat(), y.mat(), angleInDegrees);
       }
 
-      if (y.GPU)
-        return cv::cartToPolar(magnitude.uimage, angle.uimage, x.image, y.uimage, angleInDegrees);
+      if (y.onGPU())
+        return cv::cartToPolar(magnitude.umat(), angle.umat(), x.mat(), y.umat(), angleInDegrees);
 
-      return cv::cartToPolar(magnitude.uimage, angle.uimage, x.image, y.image, angleInDegrees);
+      return cv::cartToPolar(magnitude.umat(), angle.umat(), x.mat(), y.mat(), angleInDegrees);
     }
 
-    if (x.GPU) {
-      if (y.GPU)
-        return cv::cartToPolar(magnitude.uimage, angle.image, x.uimage, y.uimage, angleInDegrees);
+    if (x.onGPU()) {
+      if (y.onGPU())
+        return cv::cartToPolar(magnitude.umat(), angle.mat(), x.umat(), y.umat(), angleInDegrees);
 
-      return cv::cartToPolar(magnitude.uimage, angle.image, x.uimage, y.image, angleInDegrees);
+      return cv::cartToPolar(magnitude.umat(), angle.mat(), x.umat(), y.mat(), angleInDegrees);
     }
 
-    if (y.GPU)
-      return cv::cartToPolar(magnitude.uimage, angle.image, x.image, y.uimage, angleInDegrees);
+    if (y.onGPU())
+      return cv::cartToPolar(magnitude.umat(), angle.mat(), x.mat(), y.umat(), angleInDegrees);
 
-    return cv::cartToPolar(magnitude.uimage, y.image, x.image, y.image, angleInDegrees);
+    return cv::cartToPolar(magnitude.umat(), y.mat(), x.mat(), y.mat(), angleInDegrees);
   }
 
-  if (angle.GPU) {
-    if (x.GPU) {
-      if (y.GPU)
-        return cv::cartToPolar(magnitude.image, angle.uimage, x.uimage, y.uimage, angleInDegrees);
+  if (angle.onGPU()) {
+    if (x.onGPU()) {
+      if (y.onGPU())
+        return cv::cartToPolar(magnitude.mat(), angle.umat(), x.umat(), y.umat(), angleInDegrees);
 
-      return cv::cartToPolar(magnitude.image, angle.uimage, x.uimage, y.image, angleInDegrees);
+      return cv::cartToPolar(magnitude.mat(), angle.umat(), x.umat(), y.mat(), angleInDegrees);
     }
 
-    if (y.GPU)
-      return cv::cartToPolar(magnitude.image, angle.uimage, x.image, y.uimage, angleInDegrees);
+    if (y.onGPU())
+      return cv::cartToPolar(magnitude.mat(), angle.umat(), x.mat(), y.umat(), angleInDegrees);
 
-    return cv::cartToPolar(magnitude.image, angle.uimage, x.image, y.image, angleInDegrees);
+    return cv::cartToPolar(magnitude.mat(), angle.umat(), x.mat(), y.mat(), angleInDegrees);
   }
 
-  if (x.GPU) {
-    if (y.GPU)
-      return cv::cartToPolar(magnitude.image, angle.image, x.uimage, y.uimage, angleInDegrees);
+  if (x.onGPU()) {
+    if (y.onGPU())
+      return cv::cartToPolar(magnitude.mat(), angle.mat(), x.umat(), y.umat(), angleInDegrees);
 
-    return cv::cartToPolar(magnitude.image, angle.image, x.uimage, y.image, angleInDegrees);
+    return cv::cartToPolar(magnitude.mat(), angle.mat(), x.umat(), y.mat(), angleInDegrees);
   }
 
-  if (y.GPU)
-    return cv::cartToPolar(magnitude.image, angle.image, x.image, y.uimage, angleInDegrees);
+  if (y.onGPU())
+    return cv::cartToPolar(magnitude.mat(), angle.mat(), x.mat(), y.umat(), angleInDegrees);
 
-  cv::cartToPolar(magnitude.image, angle.image, x.image, y.image, angleInDegrees);
+  cv::cartToPolar(magnitude.mat(), angle.mat(), x.mat(), y.mat(), angleInDegrees);
 }
 
 void _sqrt(Image& image, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::sqrt(image.uimage, target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::sqrt(image.umat(), target.umat());
 
-    return cv::sqrt(image.uimage, target.image);
+    return cv::sqrt(image.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::sqrt(image.image, target.uimage);
+  if (target.onGPU())
+    return cv::sqrt(image.mat(), target.umat());
 
-  cv::sqrt(image.image, target.image);
+  cv::sqrt(image.mat(), target.mat());
 }
 
 void _exp(Image& image, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::exp(image.uimage, target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::exp(image.umat(), target.umat());
 
-    return cv::exp(image.uimage, target.image);
+    return cv::exp(image.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::exp(image.image, target.uimage);
+  if (target.onGPU())
+    return cv::exp(image.mat(), target.umat());
 
-  cv::exp(image.image, target.image);
+  cv::exp(image.mat(), target.mat());
 }
 
 void _log(Image& image, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::log(image.uimage, target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::log(image.umat(), target.umat());
 
-    return cv::log(image.uimage, target.image);
+    return cv::log(image.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::log(image.image, target.uimage);
+  if (target.onGPU())
+    return cv::log(image.mat(), target.umat());
 
-  cv::log(image.image, target.image);
+  cv::log(image.mat(), target.mat());
 }
 
 void _pow(Image& image, double power, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::pow(image.uimage, power, target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::pow(image.umat(), power, target.umat());
 
-    return cv::pow(image.uimage, power, target.image);
+    return cv::pow(image.umat(), power, target.mat());
   }
 
-  if (target.GPU)
-    return cv::pow(image.image, power, target.uimage);
+  if (target.onGPU())
+    return cv::pow(image.mat(), power, target.umat());
 
-  cv::pow(image.image, power, target.image);
+  cv::pow(image.mat(), power, target.mat());
 }

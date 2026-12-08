@@ -2,10 +2,10 @@ Rcpp::List _findContours(Image& image, int mode, int method, Rcpp::NumericVector
   std::vector< std::vector< cv::Point > > contours;
   std::vector< cv::Vec4i > hierarchy;
 
-  if (image.GPU) {
-    cv::findContours(image.uimage, contours, hierarchy, mode, method, cv::Point(offset(0), offset(1)));
+  if (image.onGPU()) {
+    cv::findContours(image.umat(), contours, hierarchy, mode, method, cv::Point(offset(0), offset(1)));
   } else {
-    cv::findContours(image.image, contours, hierarchy, mode, method, cv::Point(offset(0), offset(1)));
+    cv::findContours(image.mat(), contours, hierarchy, mode, method, cv::Point(offset(0), offset(1)));
   }
 
   int size = 0;
@@ -23,7 +23,7 @@ Rcpp::List _findContours(Image& image, int mode, int method, Rcpp::NumericVector
     for (uint j = 0; j < contours[i].size(); j++) {
       contours_mat(counter, 0) = i;
       contours_mat(counter, 1) = contours[i][j].x + 1;
-      contours_mat(counter, 2) = -contours[i][j].y + image.image.rows;
+      contours_mat(counter, 2) = -contours[i][j].y + image.mat().rows;
       counter += 1;
     }
 
@@ -53,25 +53,25 @@ Rcpp::List _connectedComponentsTAB(Image& image, int connectivity, int algorithm
   int n;
   Rcpp::NumericMatrix table;
 
-  if (image.GPU) {
-    if (target.GPU) {
-      n = cv::connectedComponents(image.uimage, target.uimage, connectivity,
-                                  target.uimage.type(), algorithm);
-      _findNonZeroVAL(target.uimage, table);
+  if (image.onGPU()) {
+    if (target.onGPU()) {
+      n = cv::connectedComponents(image.umat(), target.umat(), connectivity,
+                                  target.umat().type(), algorithm);
+      _findNonZeroVAL(target.umat(), table);
     } else {
-      n = cv::connectedComponents(image.uimage, target.image, connectivity,
-                                  target.image.type(), algorithm);
-      _findNonZeroVAL(target.image, table);
+      n = cv::connectedComponents(image.umat(), target.mat(), connectivity,
+                                  target.mat().type(), algorithm);
+      _findNonZeroVAL(target.mat(), table);
     }
   } else {
-    if (target.GPU) {
-      n = cv::connectedComponents(image.image, target.uimage, connectivity,
-                                  target.uimage.type(), algorithm);
-      _findNonZeroVAL(target.uimage, table);
+    if (target.onGPU()) {
+      n = cv::connectedComponents(image.mat(), target.umat(), connectivity,
+                                  target.umat().type(), algorithm);
+      _findNonZeroVAL(target.umat(), table);
     } else {
-      n = cv::connectedComponents(image.image, target.image, connectivity,
-                                  target.image.type(), algorithm);
-      _findNonZeroVAL(target.image, table);
+      n = cv::connectedComponents(image.mat(), target.mat(), connectivity,
+                                  target.mat().type(), algorithm);
+      _findNonZeroVAL(target.mat(), table);
     }
   }
 
@@ -85,21 +85,21 @@ Rcpp::List _connectedComponentsNOTAB(Image& image, int connectivity, int algorit
                                      Image& target) {
   int n;
 
-  if (image.GPU) {
-    if (target.GPU) {
-      n = cv::connectedComponents(image.uimage, target.uimage, connectivity,
-                                  target.uimage.type(), algorithm);
+  if (image.onGPU()) {
+    if (target.onGPU()) {
+      n = cv::connectedComponents(image.umat(), target.umat(), connectivity,
+                                  target.umat().type(), algorithm);
     } else {
-      n = cv::connectedComponents(image.uimage, target.image, connectivity,
-                                  target.image.type(), algorithm);
+      n = cv::connectedComponents(image.umat(), target.mat(), connectivity,
+                                  target.mat().type(), algorithm);
     }
   } else {
-    if (target.GPU) {
-      n = cv::connectedComponents(image.image, target.uimage, connectivity,
-                                  target.uimage.type(), algorithm);
+    if (target.onGPU()) {
+      n = cv::connectedComponents(image.mat(), target.umat(), connectivity,
+                                  target.umat().type(), algorithm);
     } else {
-      n = cv::connectedComponents(image.image, target.image, connectivity,
-                                  target.image.type(), algorithm);
+      n = cv::connectedComponents(image.mat(), target.mat(), connectivity,
+                                  target.mat().type(), algorithm);
     }
   }
 
@@ -113,29 +113,29 @@ Rcpp::List _connectedComponentsWithStatsTAB(Image& image, int connectivity,
   cv::Mat stats;
   cv::Mat centroids;
 
-  if (image.GPU) {
-    if (target.GPU) {
-      n = cv::connectedComponentsWithStats(image.uimage, target.uimage, stats,
+  if (image.onGPU()) {
+    if (target.onGPU()) {
+      n = cv::connectedComponentsWithStats(image.umat(), target.umat(), stats,
                                            centroids, connectivity,
-                                           target.uimage.type(), algorithm);
-      _findNonZeroVAL(target.uimage, table);
+                                           target.umat().type(), algorithm);
+      _findNonZeroVAL(target.umat(), table);
     } else {
-      n = cv::connectedComponentsWithStats(image.uimage, target.image, stats,
+      n = cv::connectedComponentsWithStats(image.umat(), target.mat(), stats,
                                            centroids, connectivity,
-                                           target.image.type(), algorithm);
-      _findNonZeroVAL(target.image, table);
+                                           target.mat().type(), algorithm);
+      _findNonZeroVAL(target.mat(), table);
     }
   } else {
-    if (target.GPU) {
-      n = cv::connectedComponentsWithStats(image.image, target.uimage, stats,
+    if (target.onGPU()) {
+      n = cv::connectedComponentsWithStats(image.mat(), target.umat(), stats,
                                            centroids, connectivity,
-                                           target.uimage.type(), algorithm);
-      _findNonZeroVAL(target.uimage, table);
+                                           target.umat().type(), algorithm);
+      _findNonZeroVAL(target.umat(), table);
     } else {
-      n = cv::connectedComponentsWithStats(image.image, target.image, stats,
+      n = cv::connectedComponentsWithStats(image.mat(), target.mat(), stats,
                                            centroids, connectivity,
-                                           target.image.type(), algorithm);
-      _findNonZeroVAL(target.image, table);
+                                           target.mat().type(), algorithm);
+      _findNonZeroVAL(target.mat(), table);
     }
   }
 
@@ -166,25 +166,25 @@ Rcpp::List _connectedComponentsWithStatsNOTAB(Image& image, int connectivity,
   cv::Mat stats;
   cv::Mat centroids;
 
-  if (image.GPU) {
-    if (target.GPU) {
-      n = cv::connectedComponentsWithStats(image.uimage, target.uimage, stats,
+  if (image.onGPU()) {
+    if (target.onGPU()) {
+      n = cv::connectedComponentsWithStats(image.umat(), target.umat(), stats,
                                            centroids, connectivity,
-                                           target.uimage.type(), algorithm);
+                                           target.umat().type(), algorithm);
     } else {
-      n = cv::connectedComponentsWithStats(image.uimage, target.image, stats,
+      n = cv::connectedComponentsWithStats(image.umat(), target.mat(), stats,
                                            centroids, connectivity,
-                                           target.image.type(), algorithm);
+                                           target.mat().type(), algorithm);
     }
   } else {
-    if (target.GPU) {
-      n = cv::connectedComponentsWithStats(image.image, target.uimage, stats,
+    if (target.onGPU()) {
+      n = cv::connectedComponentsWithStats(image.mat(), target.umat(), stats,
                                            centroids, connectivity,
-                                           target.uimage.type(), algorithm);
+                                           target.umat().type(), algorithm);
     } else {
-      n = cv::connectedComponentsWithStats(image.image, target.image, stats,
+      n = cv::connectedComponentsWithStats(image.mat(), target.mat(), stats,
                                            centroids, connectivity,
-                                           target.image.type(), algorithm);
+                                           target.mat().type(), algorithm);
     }
   }
 
@@ -207,17 +207,17 @@ Rcpp::List _connectedComponentsWithStatsNOTAB(Image& image, int connectivity,
 }
 
 void _watershed(Image& image, Image& markers) {
-  if (image.GPU) {
-    if (markers.GPU)
-      return cv::watershed(image.uimage, markers.uimage);
+  if (image.onGPU()) {
+    if (markers.onGPU())
+      return cv::watershed(image.umat(), markers.umat());
 
-    return cv::watershed(image.uimage, markers.image);
+    return cv::watershed(image.umat(), markers.mat());
   }
 
-  if (markers.GPU)
-    return cv::watershed(image.image, markers.uimage);
+  if (markers.onGPU())
+    return cv::watershed(image.mat(), markers.umat());
 
-  cv::watershed(image.image, markers.image);
+  cv::watershed(image.mat(), markers.mat());
 }
 
 Rcpp::List _fitEllipse(arma::Mat< float > points) {
@@ -311,7 +311,7 @@ Rcpp::NumericVector _momentsCT(Rcpp::NumericMatrix contour) {
 }
 
 Rcpp::NumericVector _momentsIMG(Image& image, bool binary) {
-  cv::Moments m = cv::moments(image.image, binary);
+  cv::Moments m = cv::moments(image.mat(), binary);
 
   Rcpp::NumericVector out = { m.m00, m.m10, m.m01, m.m20, m.m11, m.m02, m.m30,
                               m.m21, m.m12, m.m03, m.mu20, m.mu11, m.mu02, m.mu30, m.mu21, m.mu12, m.mu03,
@@ -338,7 +338,7 @@ double _matchShapesCT(Rcpp::NumericMatrix contour1, Rcpp::NumericMatrix contour2
 }
 
 double _matchShapesIMG(Image& image1, Image& image2, int method) {
-  return cv::matchShapes(image1.image, image2.image, method, 0);
+  return cv::matchShapes(image1.mat(), image2.mat(), method, 0);
 }
 
 Rcpp::List _minAreaRect(arma::Mat< float > points) {
@@ -388,7 +388,7 @@ Rcpp::NumericMatrix _approxPolyDP(Rcpp::NumericMatrix curve, double epsilon, boo
 Rcpp::NumericMatrix _pline(Image& image, Rcpp::NumericVector xi,
                            Rcpp::NumericVector yi, int connectivity,
                            bool leftToRight) {
-  cv::LineIterator lineit(image.image, cv::Point(xi(0), yi(0)),
+  cv::LineIterator lineit(image.mat(), cv::Point(xi(0), yi(0)),
                           cv::Point(xi(1), yi(1)), connectivity, leftToRight);
   Rcpp::NumericMatrix out(lineit.count, 2);
 

@@ -15,17 +15,17 @@ arma::Mat<float> _findHomography(arma::Cube<float> from, arma::Cube<float> to,
 }
 
 double _computeECC(Image &image1, Image &image2, Image &mask) {
-  if (image1.GPU) {
-    if (image2.GPU)
-      return cv::computeECC(image1.uimage, image2.uimage, mask.image);
+  if (image1.onGPU()) {
+    if (image2.onGPU())
+      return cv::computeECC(image1.umat(), image2.umat(), mask.mat());
 
-    return cv::computeECC(image1.uimage, image2.image, mask.image);
+    return cv::computeECC(image1.umat(), image2.mat(), mask.mat());
   }
 
-  if (image2.GPU)
-    return cv::computeECC(image1.image, image2.uimage, mask.image);
+  if (image2.onGPU())
+    return cv::computeECC(image1.mat(), image2.umat(), mask.mat());
 
-  return cv::computeECC(image1.image, image2.image, mask.image);
+  return cv::computeECC(image1.mat(), image2.mat(), mask.mat());
 }
 
 arma::Mat<float> _findTransformECC(Image &image1, Image &image2,
@@ -36,63 +36,63 @@ arma::Mat<float> _findTransformECC(Image &image1, Image &image2,
   arma2cv(warpMatrix, CVwarpMatrix);
 
   if (gaussFiltSize > 0) {
-    if (image1.GPU) {
-      if (image2.GPU) {
+    if (image1.onGPU()) {
+      if (image2.onGPU()) {
         cv::findTransformECC(
-            image1.uimage, image2.uimage, CVwarpMatrix, warpMode,
+            image1.umat(), image2.umat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image, gaussFiltSize);
+            mask.mat(), gaussFiltSize);
       } else {
         cv::findTransformECC(
-            image1.uimage, image2.image, CVwarpMatrix, warpMode,
+            image1.umat(), image2.mat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image, gaussFiltSize);
+            mask.mat(), gaussFiltSize);
       }
     } else {
-      if (image2.GPU) {
+      if (image2.onGPU()) {
         cv::findTransformECC(
-            image1.image, image2.uimage, CVwarpMatrix, warpMode,
+            image1.mat(), image2.umat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image, gaussFiltSize);
+            mask.mat(), gaussFiltSize);
       } else {
         cv::findTransformECC(
-            image1.image, image2.image, CVwarpMatrix, warpMode,
+            image1.mat(), image2.mat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image, gaussFiltSize);
+            mask.mat(), gaussFiltSize);
       }
     }
   } else {
-    if (image1.GPU) {
-      if (image2.GPU) {
+    if (image1.onGPU()) {
+      if (image2.onGPU()) {
         cv::findTransformECC(
-            image1.uimage, image2.uimage, CVwarpMatrix, warpMode,
+            image1.umat(), image2.umat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image);
+            mask.mat());
       } else {
         cv::findTransformECC(
-            image1.uimage, image2.image, CVwarpMatrix, warpMode,
+            image1.umat(), image2.mat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image);
+            mask.mat());
       }
     } else {
-      if (image2.GPU) {
+      if (image2.onGPU()) {
         cv::findTransformECC(
-            image1.image, image2.uimage, CVwarpMatrix, warpMode,
+            image1.mat(), image2.umat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image);
+            mask.mat());
       } else {
         cv::findTransformECC(
-            image1.image, image2.image, CVwarpMatrix, warpMode,
+            image1.mat(), image2.mat(), CVwarpMatrix, warpMode,
             cv::TermCriteria(cv::TermCriteria::COUNT + cv::TermCriteria::EPS,
                              count, eps),
-            mask.image);
+            mask.mat());
       }
     }
   }
@@ -112,21 +112,21 @@ arma::Mat<float> _findTransformORB(Image &image1, Image &image2, int warpMode,
 
   cv::Ptr<cv::Feature2D> orb = cv::ORB::create(maxFeatures);
 
-  if (image1.GPU) {
-    if (image2.GPU) {
-      orb->detectAndCompute(image1.uimage, cv::Mat(), keypoints1, descriptors1);
-      orb->detectAndCompute(image2.uimage, cv::Mat(), keypoints2, descriptors2);
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      orb->detectAndCompute(image1.umat(), cv::Mat(), keypoints1, descriptors1);
+      orb->detectAndCompute(image2.umat(), cv::Mat(), keypoints2, descriptors2);
     } else {
-      orb->detectAndCompute(image1.uimage, cv::Mat(), keypoints1, descriptors1);
-      orb->detectAndCompute(image2.image, cv::Mat(), keypoints2, descriptors2);
+      orb->detectAndCompute(image1.umat(), cv::Mat(), keypoints1, descriptors1);
+      orb->detectAndCompute(image2.mat(), cv::Mat(), keypoints2, descriptors2);
     }
   } else {
-    if (image2.GPU) {
-      orb->detectAndCompute(image1.image, cv::Mat(), keypoints1, descriptors1);
-      orb->detectAndCompute(image2.uimage, cv::Mat(), keypoints2, descriptors2);
+    if (image2.onGPU()) {
+      orb->detectAndCompute(image1.mat(), cv::Mat(), keypoints1, descriptors1);
+      orb->detectAndCompute(image2.umat(), cv::Mat(), keypoints2, descriptors2);
     } else {
-      orb->detectAndCompute(image1.image, cv::Mat(), keypoints1, descriptors1);
-      orb->detectAndCompute(image2.image, cv::Mat(), keypoints2, descriptors2);
+      orb->detectAndCompute(image1.mat(), cv::Mat(), keypoints1, descriptors1);
+      orb->detectAndCompute(image2.mat(), cv::Mat(), keypoints2, descriptors2);
     }
   }
 
@@ -167,17 +167,17 @@ arma::Mat<float> _getRotationMatrix2D(arma::fvec center, double angle,
 }
 
 void _rotate(Image &image, int rotateCode, Image &target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::rotate(image.uimage, target.uimage, rotateCode);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::rotate(image.umat(), target.umat(), rotateCode);
 
-    return cv::rotate(image.uimage, target.image, rotateCode);
+    return cv::rotate(image.umat(), target.mat(), rotateCode);
   }
 
-  if (target.GPU)
-    return cv::rotate(image.image, target.uimage, rotateCode);
+  if (target.onGPU())
+    return cv::rotate(image.mat(), target.umat(), rotateCode);
 
-  cv::rotate(image.image, target.image, rotateCode);
+  cv::rotate(image.mat(), target.mat(), rotateCode);
 }
 
 void _warpAffine(Image &image, arma::Mat<float> m, int interpMode,
@@ -186,23 +186,23 @@ void _warpAffine(Image &image, arma::Mat<float> m, int interpMode,
   cv::Mat_<float> warpMatrix;
   arma2cv(m, warpMatrix);
 
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::warpAffine(image.uimage, target.uimage, warpMatrix,
-                            target.uimage.size(), interpMode, borderType,
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::warpAffine(image.umat(), target.umat(), warpMatrix,
+                            target.umat().size(), interpMode, borderType,
                             col2Scalar(borderColor));
 
-    return cv::warpAffine(image.uimage, target.image, warpMatrix,
-                          target.image.size(), interpMode, borderType,
+    return cv::warpAffine(image.umat(), target.mat(), warpMatrix,
+                          target.mat().size(), interpMode, borderType,
                           col2Scalar(borderColor));
   }
 
-  if (target.GPU)
-    return cv::warpAffine(image.image, target.uimage, warpMatrix,
-                          target.uimage.size(), interpMode, borderType,
+  if (target.onGPU())
+    return cv::warpAffine(image.mat(), target.umat(), warpMatrix,
+                          target.umat().size(), interpMode, borderType,
                           col2Scalar(borderColor));
 
-  cv::warpAffine(image.image, target.image, warpMatrix, target.image.size(),
+  cv::warpAffine(image.mat(), target.mat(), warpMatrix, target.mat().size(),
                  interpMode, borderType, col2Scalar(borderColor));
 }
 
@@ -246,24 +246,24 @@ void _warpPerspective(Image &image, arma::Mat<float> m, int interpMode,
   cv::Mat_<float> warpMatrix;
   arma2cv(m, warpMatrix);
 
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::warpPerspective(image.uimage, target.uimage, warpMatrix,
-                                 target.uimage.size(), interpMode, borderType,
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::warpPerspective(image.umat(), target.umat(), warpMatrix,
+                                 target.umat().size(), interpMode, borderType,
                                  col2Scalar(borderColor));
 
-    return cv::warpPerspective(image.uimage, target.image, warpMatrix,
-                               target.image.size(), interpMode, borderType,
+    return cv::warpPerspective(image.umat(), target.mat(), warpMatrix,
+                               target.mat().size(), interpMode, borderType,
                                col2Scalar(borderColor));
   }
 
-  if (target.GPU)
-    return cv::warpPerspective(image.image, target.uimage, warpMatrix,
-                               target.uimage.size(), interpMode, borderType,
+  if (target.onGPU())
+    return cv::warpPerspective(image.mat(), target.umat(), warpMatrix,
+                               target.umat().size(), interpMode, borderType,
                                col2Scalar(borderColor));
 
-  cv::warpPerspective(image.image, target.image, warpMatrix,
-                      target.image.size(), interpMode, borderType,
+  cv::warpPerspective(image.mat(), target.mat(), warpMatrix,
+                      target.mat().size(), interpMode, borderType,
                       col2Scalar(borderColor));
 }
 
@@ -271,52 +271,52 @@ void _warpPolar(Image &image, Rcpp::NumericVector center, double maxRadius,
                 int flags, Image &target) {
   cv::Point2f c(center(0) - 1, -center(1) + image.nrow());
 
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::warpPolar(image.uimage, target.uimage, target.uimage.size(),
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::warpPolar(image.umat(), target.umat(), target.umat().size(),
                            c, maxRadius, flags);
 
-    return cv::warpPolar(image.uimage, target.image, target.image.size(), c,
+    return cv::warpPolar(image.umat(), target.mat(), target.mat().size(), c,
                          maxRadius, flags);
   }
 
-  if (target.GPU)
-    return cv::warpPolar(image.image, target.uimage, target.uimage.size(), c,
+  if (target.onGPU())
+    return cv::warpPolar(image.mat(), target.umat(), target.umat().size(), c,
                          maxRadius, flags);
 
-  cv::warpPolar(image.image, target.image, target.image.size(), c, maxRadius,
+  cv::warpPolar(image.mat(), target.mat(), target.mat().size(), c, maxRadius,
                 flags);
 }
 
 void _distanceTransform(Image &image, int distanceType, int maskSize,
                         Image &target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::distanceTransform(image.uimage, target.uimage, distanceType,
-                                   maskSize, target.uimage.type());
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::distanceTransform(image.umat(), target.umat(), distanceType,
+                                   maskSize, target.umat().type());
 
-    return cv::distanceTransform(image.uimage, target.image, distanceType,
-                                 maskSize, target.image.type());
+    return cv::distanceTransform(image.umat(), target.mat(), distanceType,
+                                 maskSize, target.mat().type());
   }
 
-  if (target.GPU)
-    return cv::distanceTransform(image.image, target.uimage, distanceType,
-                                 maskSize, target.uimage.type());
+  if (target.onGPU())
+    return cv::distanceTransform(image.mat(), target.umat(), distanceType,
+                                 maskSize, target.umat().type());
 
-  cv::distanceTransform(image.image, target.image, distanceType, maskSize,
-                        target.image.type());
+  cv::distanceTransform(image.mat(), target.mat(), distanceType, maskSize,
+                        target.mat().type());
 }
 
 int _floodFill(Image &image, IntegerVector seedPoint, NumericVector newVal,
                NumericVector loDiff, NumericVector upDiff, int connectivity) {
   int area;
 
-  if (image.GPU) {
-    area = cv::floodFill(image.uimage, cv::Point(seedPoint(0), seedPoint(1)),
+  if (image.onGPU()) {
+    area = cv::floodFill(image.umat(), cv::Point(seedPoint(0), seedPoint(1)),
                          col2Scalar(newVal), 0, col2Scalar(loDiff),
                          col2Scalar(upDiff), connectivity);
   } else {
-    area = cv::floodFill(image.image, cv::Point(seedPoint(0), seedPoint(1)),
+    area = cv::floodFill(image.mat(), cv::Point(seedPoint(0), seedPoint(1)),
                          col2Scalar(newVal), 0, col2Scalar(loDiff),
                          col2Scalar(upDiff), connectivity);
   }
@@ -325,59 +325,59 @@ int _floodFill(Image &image, IntegerVector seedPoint, NumericVector newVal,
 }
 
 void _LUT(Image &image, Image &lut, Image &target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::LUT(image.uimage, lut.image, target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::LUT(image.umat(), lut.mat(), target.umat());
 
-    return cv::LUT(image.uimage, lut.image, target.image);
+    return cv::LUT(image.umat(), lut.mat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::LUT(image.image, lut.image, target.uimage);
+  if (target.onGPU())
+    return cv::LUT(image.mat(), lut.mat(), target.umat());
 
-  cv::LUT(image.image, lut.image, target.image);
+  cv::LUT(image.mat(), lut.mat(), target.mat());
 }
 
 void _histEqGRAY(Image &image, Image &target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::equalizeHist(image.uimage, target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::equalizeHist(image.umat(), target.umat());
 
-    return cv::equalizeHist(image.uimage, target.image);
+    return cv::equalizeHist(image.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::equalizeHist(image.image, target.uimage);
+  if (target.onGPU())
+    return cv::equalizeHist(image.mat(), target.umat());
 
-  cv::equalizeHist(image.image, target.image);
+  cv::equalizeHist(image.mat(), target.mat());
 }
 
 void _histEqBGR(Image &image, Image &target) {
-  if (image.GPU) {
+  if (image.onGPU()) {
     cv::UMat ycrcb;
-    cv::cvtColor(image.uimage, ycrcb, cv::COLOR_BGR2YCrCb);
+    cv::cvtColor(image.umat(), ycrcb, cv::COLOR_BGR2YCrCb);
     std::vector<cv::UMat> channels;
     cv::split(ycrcb, channels);
     cv::equalizeHist(channels[0], channels[0]);
     cv::merge(channels, ycrcb);
 
-    if (target.GPU)
-      return cv::cvtColor(ycrcb, target.uimage, cv::COLOR_YCrCb2BGR);
+    if (target.onGPU())
+      return cv::cvtColor(ycrcb, target.umat(), cv::COLOR_YCrCb2BGR);
 
-    return cv::cvtColor(ycrcb, target.image, cv::COLOR_YCrCb2BGR);
+    return cv::cvtColor(ycrcb, target.mat(), cv::COLOR_YCrCb2BGR);
   }
 
   cv::Mat ycrcb;
-  cv::cvtColor(image.image, ycrcb, cv::COLOR_BGR2YCrCb);
+  cv::cvtColor(image.mat(), ycrcb, cv::COLOR_BGR2YCrCb);
   std::vector<cv::Mat> channels;
   cv::split(ycrcb, channels);
   cv::equalizeHist(channels[0], channels[0]);
   cv::merge(channels, ycrcb);
 
-  if (target.GPU)
-    return cv::cvtColor(ycrcb, target.uimage, cv::COLOR_YCrCb2BGR);
+  if (target.onGPU())
+    return cv::cvtColor(ycrcb, target.umat(), cv::COLOR_YCrCb2BGR);
 
-  cv::cvtColor(ycrcb, target.image, cv::COLOR_YCrCb2BGR);
+  cv::cvtColor(ycrcb, target.mat(), cv::COLOR_YCrCb2BGR);
 }
 
 void _grabCut(Image &image, Image &mask, Rcpp::NumericVector rect,
@@ -388,46 +388,46 @@ void _grabCut(Image &image, Image &mask, Rcpp::NumericVector rect,
   r.width = rect(2);
   r.height = rect(3);
 
-  if (image.GPU) {
-    if (!mask.GPU | !bgdModel.GPU | !fgdModel.GPU)
+  if (image.onGPU()) {
+    if (!mask.onGPU() | !bgdModel.onGPU() | !fgdModel.onGPU())
       Rcpp::stop("'image' is on the GPU. 'mask', 'bgdModel', and 'fgdModel' "
                  "should be as well.");
 
-    cv::grabCut(image.uimage, mask.uimage, r, bgdModel.uimage, fgdModel.uimage,
+    cv::grabCut(image.umat(), mask.umat(), r, bgdModel.umat(), fgdModel.umat(),
                 iterCount, mode);
   } else {
-    if (mask.GPU | bgdModel.GPU | fgdModel.GPU)
+    if (mask.onGPU() | bgdModel.onGPU() | fgdModel.onGPU())
       Rcpp::stop("'image' is on the CPU. 'mask', 'bgdModel', and 'fgdModel' "
                  "should be as well.");
 
-    cv::grabCut(image.image, mask.image, r, bgdModel.image, fgdModel.image,
+    cv::grabCut(image.mat(), mask.mat(), r, bgdModel.mat(), fgdModel.mat(),
                 iterCount, mode);
   }
 }
 
 void _vconcat(Image &image1, Image &image2, Image &target) {
-  cv::vconcat(image1.image, image2.image, target.image);
+  cv::vconcat(image1.mat(), image2.mat(), target.mat());
 }
 
 void _hconcat(Image &image1, Image &image2, Image &target) {
-  cv::hconcat(image1.image, image2.image, target.image);
+  cv::hconcat(image1.mat(), image2.mat(), target.mat());
 }
 
 void _reduce(Image &image, int dim, int rtype, Image &target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::reduce(image.uimage, target.uimage, dim, rtype,
-                        target.uimage.depth());
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::reduce(image.umat(), target.umat(), dim, rtype,
+                        target.umat().depth());
 
-    return cv::reduce(image.uimage, target.image, dim, rtype,
-                      target.image.depth());
+    return cv::reduce(image.umat(), target.mat(), dim, rtype,
+                      target.mat().depth());
   }
 
-  if (target.GPU)
-    return cv::reduce(image.image, target.uimage, dim, rtype,
-                      target.uimage.depth());
+  if (target.onGPU())
+    return cv::reduce(image.mat(), target.umat(), dim, rtype,
+                      target.umat().depth());
 
-  cv::reduce(image.image, target.image, dim, rtype, target.image.depth());
+  cv::reduce(image.mat(), target.mat(), dim, rtype, target.mat().depth());
 }
 
 void _CLAHE(Image &image, double clipLimit, Rcpp::IntegerVector nTiles,
@@ -436,15 +436,15 @@ void _CLAHE(Image &image, double clipLimit, Rcpp::IntegerVector nTiles,
   clahe->setClipLimit(clipLimit);
   clahe->setTilesGridSize(cv::Size(nTiles[0], nTiles[1]));
 
-  if (image.GPU) {
-    if (target.GPU)
-      return clahe->apply(image.uimage, image.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return clahe->apply(image.umat(), image.umat());
 
-    return clahe->apply(image.uimage, target.image);
+    return clahe->apply(image.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return clahe->apply(image.image, target.uimage);
+  if (target.onGPU())
+    return clahe->apply(image.mat(), target.umat());
 
-  clahe->apply(image.image, target.image);
+  clahe->apply(image.mat(), target.mat());
 }

@@ -7,23 +7,23 @@ void _newDisplay(std::string window_name, int height, int width) {
 
 void _display(Image& image, std::string window_name, int delay, int height,
               int width, int interpolation) {
-  if (image.GPU) {
-    if ((image.uimage.rows != height) || (image.uimage.cols != width)) {
+  if (image.onGPU()) {
+    if ((image.umat().rows != height) || (image.umat().cols != width)) {
       cv::UMat screen;
-      image.uimage.copyTo(screen);
+      image.umat().copyTo(screen);
       cv::resize(screen, screen, cv::Size(width, height), 0, 0, interpolation);
       cv::imshow(window_name, screen);
     } else {
-      cv::imshow(window_name, image.uimage);
+      cv::imshow(window_name, image.umat());
     }
   } else {
-    if ((image.image.rows != height) || (image.image.cols != width)) {
+    if ((image.mat().rows != height) || (image.mat().cols != width)) {
       cv::Mat screen;
-      image.image.copyTo(screen);
+      image.mat().copyTo(screen);
       cv::resize(screen, screen, cv::Size(width, height), 0, 0, interpolation);
       cv::imshow(window_name, screen);
     } else {
-      cv::imshow(window_name, image.image);
+      cv::imshow(window_name, image.mat());
     }
   }
 
@@ -48,10 +48,10 @@ void _destroyAllDisplays() {
 Rcpp::DataFrame _selectBoundingBoxes(Image& image, std::string window_name, bool crosshair) {
   std::vector< cv::Rect > ROIs;
 
-  if (image.GPU) {
-    cv::selectROIs(window_name, image.uimage, ROIs, crosshair);
+  if (image.onGPU()) {
+    cv::selectROIs(window_name, image.umat(), ROIs, crosshair);
   } else {
-    cv::selectROIs(window_name, image.image, ROIs, crosshair);
+    cv::selectROIs(window_name, image.mat(), ROIs, crosshair);
   }
 
   Rcpp::NumericVector left(ROIs.size());

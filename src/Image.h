@@ -9,97 +9,107 @@ public:
   Image(Rcpp::IntegerMatrix inputArray);
   Image(Rcpp::NumericMatrix inputArray);
   Image(const Image& image);
-  cv::Mat image;
-  cv::UMat uimage;
+  cv::Mat& mat() { return image_; }
+  cv::UMat& umat() { return uimage_; }
+  bool onGPU() const { return GPU_; }
+  void cloneTo(Image& target) const;
   bool write(std::string outputFile);
   Rcpp::NumericMatrix pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y);
   void pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color);
   Rcpp::NumericVector toR();
   void toGPU(), fromGPU();
-  bool GPU;
   Rcpp::NumericVector dim();
   int nrow(), ncol(), nchan();
   std::string depth();
+
+private:
+  cv::Mat image_;
+  cv::UMat uimage_;
+  bool GPU_;
 };
 
-Image::Image() : GPU(false) {
+Image::Image() : GPU_(false) {
 
 }
 
 Image::Image(std::string filename) {
-  this->image = cv::imread(filename, cv::IMREAD_UNCHANGED);
+  this->image_ = cv::imread(filename, cv::IMREAD_UNCHANGED);
 
-  if (!this->image.data) {
+  if (!this->image_.data) {
     Rcpp::stop("Could not open the image file.");
   }
 
-  this->GPU = false;
+  this->GPU_ = false;
 }
 
 Image::Image(cv::Mat inputMat) {
-  this->image = inputMat;
-  this->GPU = false;
+  this->image_ = inputMat;
+  this->GPU_ = false;
 }
 
 Image::Image(cv::UMat inputMat) {
-  this->uimage = inputMat;
-  this->GPU = true;
+  this->uimage_ = inputMat;
+  this->GPU_ = true;
 }
 
 Image::Image(arma::icube inputArray) {
-  arma2cv(inputArray, this->image);
-  this->GPU = false;
+  arma2cv(inputArray, this->image_);
+  this->GPU_ = false;
 }
 
 Image::Image(arma::fcube inputArray) {
-  arma2cv(inputArray, this->image);
-  this->GPU = false;
+  arma2cv(inputArray, this->image_);
+  this->GPU_ = false;
 }
 
 Image::Image(Rcpp::IntegerMatrix inputArray) {
   arma::icube tmp = arma::icube(inputArray.begin(), inputArray.nrow(),
                                 inputArray.ncol(), 1, false);
-  arma2cv(tmp, this->image);
-  this->GPU = false;
+  arma2cv(tmp, this->image_);
+  this->GPU_ = false;
 }
 
 Image::Image(Rcpp::NumericMatrix inputArray) {
   arma::cube tmp = arma::cube(inputArray.begin(), inputArray.nrow(),
                               inputArray.ncol(), 1, false);
-  arma2cv(tmp, this->image);
-  this->GPU = false;
+  arma2cv(tmp, this->image_);
+  this->GPU_ = false;
 }
 
 // Copy constructor
 Image::Image(const Image& image) {
-  image.image.copyTo(this->image);
-  image.uimage.copyTo(this->uimage);
-  this->GPU = image.GPU;
+  image.cloneTo(*this);
+}
+
+void Image::cloneTo(Image& target) const {
+  this->image_.copyTo(target.image_);
+  this->uimage_.copyTo(target.uimage_);
+  target.GPU_ = this->GPU_;
 }
 
 void Image::toGPU() {
-  if (!this->GPU) {
-    this->image.copyTo(this->uimage);
-    this->GPU = true;
+  if (!this->GPU_) {
+    this->image_.copyTo(this->uimage_);
+    this->GPU_ = true;
   } else {
     Rcpp::warning("The image is already on the GPU.");
   }
 }
 
 void Image::fromGPU() {
-  if (this->GPU) {
-    this->uimage.copyTo(this->image);
-    this->GPU = false;
+  if (this->GPU_) {
+    this->uimage_.copyTo(this->image_);
+    this->GPU_ = false;
   } else {
     Rcpp::warning("The image is already on the CPU.");
   }
 }
 
 bool Image::write(std::string outputFile) {
-  if (this->GPU)
-    return cv::imwrite(outputFile, this->uimage);
+  if (this->onGPU())
+    return cv::imwrite(outputFile, this->umat());
 
-  return cv::imwrite(outputFile, this->image);
+  return cv::imwrite(outputFile, this->mat());
 }
 
 template <typename F>
@@ -156,36 +166,36 @@ void setPixels(cv::Mat &m, const Rcpp::IntegerVector &x,
 }
 
 Rcpp::NumericMatrix Image::pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y) {
-  if (this->image.channels() > 4)
+  if (this->mat().channels() > 4)
     Rcpp::stop("Images with more than 4 channels are not supported yet.");
 
-  Rcpp::NumericMatrix out(this->image.channels(), x.length());
-  dispatchDepth(this->image.depth(), [&](auto t) {
-    getPixels<decltype(t)>(this->image, x, y, out);
+  Rcpp::NumericMatrix out(this->mat().channels(), x.length());
+  dispatchDepth(this->mat().depth(), [&](auto t) {
+    getPixels<decltype(t)>(this->mat(), x, y, out);
   });
 
   return out;
 }
 
 void Image::pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color) {
-  if (this->image.channels() > 4)
+  if (this->mat().channels() > 4)
     Rcpp::stop("Images with more than 4 channels are not supported yet.");
 
-  dispatchDepth(this->image.depth(), [&](auto t) {
-    setPixels<decltype(t)>(this->image, x, y, color);
+  dispatchDepth(this->mat().depth(), [&](auto t) {
+    setPixels<decltype(t)>(this->mat(), x, y, color);
   });
 }
 
 inline cv::_InputArray inArr(Image &im) {
-  return im.GPU ? cv::_InputArray(im.uimage) : cv::_InputArray(im.image);
+  return im.onGPU() ? cv::_InputArray(im.umat()) : cv::_InputArray(im.mat());
 }
 
 inline cv::_OutputArray outArr(Image &im) {
-  return im.GPU ? cv::_OutputArray(im.uimage) : cv::_OutputArray(im.image);
+  return im.onGPU() ? cv::_OutputArray(im.umat()) : cv::_OutputArray(im.mat());
 }
 
 inline cv::_InputOutputArray ioArr(Image &im) {
-  return im.GPU ? cv::_InputOutputArray(im.uimage) : cv::_InputOutputArray(im.image);
+  return im.onGPU() ? cv::_InputOutputArray(im.umat()) : cv::_InputOutputArray(im.mat());
 }
 
 Rcpp::NumericVector Image::dim() {
@@ -249,12 +259,12 @@ void fillRByChannels(const cv::Mat &src, double *out) {
 }
 
 Rcpp::NumericVector Image::toR() {
-  if (this->GPU)
+  if (this->onGPU())
     Rcpp::stop("Conversion to R array is not available when 'image' is on the GPU.");
 
-  const int nr = this->image.rows;
-  const int nc = this->image.cols;
-  const int nch = this->image.channels();
+  const int nr = this->mat().rows;
+  const int nc = this->mat().cols;
+  const int nch = this->mat().channels();
 
   if (nch > 4)
     Rcpp::stop("Images with more than 4 channels are not supported yet.");
@@ -263,27 +273,27 @@ Rcpp::NumericVector Image::toR() {
   out.attr("dim") = Rcpp::IntegerVector::create(nr, nc, nch);
   double *ptr = out.begin();
 
-  switch (this->image.depth()) {
+  switch (this->mat().depth()) {
   case CV_8U:
-    fillRByChannels<uchar>(this->image, ptr);
+    fillRByChannels<uchar>(this->mat(), ptr);
     break;
   case CV_8S:
-    fillRByChannels<schar>(this->image, ptr);
+    fillRByChannels<schar>(this->mat(), ptr);
     break;
   case CV_16U:
-    fillRByChannels<ushort>(this->image, ptr);
+    fillRByChannels<ushort>(this->mat(), ptr);
     break;
   case CV_16S:
-    fillRByChannels<short>(this->image, ptr);
+    fillRByChannels<short>(this->mat(), ptr);
     break;
   case CV_32S:
-    fillRByChannels<int>(this->image, ptr);
+    fillRByChannels<int>(this->mat(), ptr);
     break;
   case CV_32F:
-    fillRByChannels<float>(this->image, ptr);
+    fillRByChannels<float>(this->mat(), ptr);
     break;
   case CV_64F:
-    fillRByChannels<double>(this->image, ptr);
+    fillRByChannels<double>(this->mat(), ptr);
     break;
   default:
     Rcpp::stop("Invalid bit depth.");
@@ -293,10 +303,10 @@ Rcpp::NumericVector Image::toR() {
 }
 
 void _changeBitDepth(Image& image, int depth, double scale, Image& target) {
-  if (image.GPU)
-    return image.uimage.convertTo(outArr(target), depth, scale);
+  if (image.onGPU())
+    return image.umat().convertTo(outArr(target), depth, scale);
 
-  image.image.convertTo(outArr(target), depth, scale);
+  image.mat().convertTo(outArr(target), depth, scale);
 }
 
 void _changeColorSpace(Image& image, std::string from, std::string to, Image& target) {
@@ -308,23 +318,21 @@ void _changeColorSpace(Image& image, std::string from, std::string to, Image& ta
 // }
 
 void _cloneImage(Image& image, Image& target) {
-  image.image.copyTo(target.image);
-  image.uimage.copyTo(target.uimage);
-  target.GPU = image.GPU;
+  image.cloneTo(target);
 }
 
 Rcpp::List _split(Image& image) {
   Rcpp::List out(image.nchan());
 
-  if (image.GPU) {
+  if (image.onGPU()) {
     std::vector<cv::UMat> channels(image.nchan());
-    cv::split(image.uimage, channels);
+    cv::split(image.umat(), channels);
     for (int i = 0; i < image.nchan(); i++) {
       out[i] = Image(channels[i]);
     }
   } else {
     std::vector<cv::Mat> channels(image.nchan());
-    cv::split(image.image, channels);
+    cv::split(image.mat(), channels);
     for (int i = 0; i < image.nchan(); i++) {
       out[i] = Image(channels[i]);
     }
@@ -334,24 +342,24 @@ Rcpp::List _split(Image& image) {
 }
 
 void _merge(Rcpp::List& channels, Image& target) {
-  if (target.GPU) {
+  if (target.onGPU()) {
     std::vector<cv::UMat> tomerge(channels.size());
     for (int i = 0; i < channels.size(); i++) {
-      if (!as<Image>(channels[i]).GPU)
+      if (!as<Image>(channels[i]).onGPU())
         Rcpp::stop("All images in x must be on the GPU.");
 
-      tomerge[i] = as<Image>(channels[i]).uimage;
+      tomerge[i] = as<Image>(channels[i]).umat();
     }
-    cv::merge(tomerge, target.uimage);
+    cv::merge(tomerge, target.umat());
   } else {
     std::vector<cv::Mat> tomerge(channels.size());
     for (int i = 0; i < channels.size(); i++) {
-      if (as<Image>(channels[i]).GPU)
+      if (as<Image>(channels[i]).onGPU())
         Rcpp::stop("All images in x must be on the CPU.");
 
-      tomerge[i] = as<Image>(channels[i]).image;
+      tomerge[i] = as<Image>(channels[i]).mat();
     }
-    cv::merge(tomerge, target.image);
+    cv::merge(tomerge, target.mat());
   }
 }
 
@@ -379,7 +387,7 @@ Rcpp::List _readMulti(std::string file) {
 bool _writeMulti(std::string file, Rcpp::List imgList) {
   std::vector<cv::Mat> mats;
   for (unsigned int i = 0; i < imgList.size(); i++) {
-    mats.push_back(as<Image>(imgList[i]).image);
+    mats.push_back(as<Image>(imgList[i]).mat());
   }
 
   return cv::imwritemulti(file, mats);
@@ -388,17 +396,17 @@ bool _writeMulti(std::string file, Rcpp::List imgList) {
 void _subimage(Image& image, int x, int y, int width, int height, Image& target) {
   const cv::Rect roi(x - 1, -(y - 1) + image.nrow() - height, width, height);
 
-  if (image.GPU)
-    return image.uimage(roi).copyTo(outArr(target));
+  if (image.onGPU())
+    return image.umat()(roi).copyTo(outArr(target));
 
-  image.image(roi).copyTo(outArr(target));
+  image.mat()(roi).copyTo(outArr(target));
 }
 
 void _copyMakeBorder(Image &image, int top, int bottom, int left, int right,
                      int borderType, Rcpp::NumericVector borderColor, Image& target) {
-  if (&image == &target && image.GPU) {
-    cv::UMat src = image.uimage.clone();
-    cv::copyMakeBorder(src, target.uimage, top, bottom, left, right,
+  if (&image == &target && image.onGPU()) {
+    cv::UMat src = image.umat().clone();
+    cv::copyMakeBorder(src, target.umat(), top, bottom, left, right,
                        borderType, col2Scalar(borderColor));
     return;
   }
@@ -440,7 +448,7 @@ Image _readHIS(std::string filename) {
   his.seekg(49 * sizeof(int16_t), his.beg);
 
   for (int i = 0; i < nrow; ++i) {
-    ushort* row_ptr = out.image.ptr<ushort>(nrow - 1 - i);
+    ushort* row_ptr = out.mat().ptr<ushort>(nrow - 1 - i);
     for (int j = 0; j < ncol; ++j) {
       his.read(reinterpret_cast<char*>(&row_ptr[j]), sizeof(int16_t));
     }

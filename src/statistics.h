@@ -1,36 +1,36 @@
 Rcpp::NumericVector _sumPx(Image& image) {
-  if (image.GPU)
-    return scalar2Col(cv::sum(image.uimage), image.uimage.channels());
+  if (image.onGPU())
+    return scalar2Col(cv::sum(image.umat()), image.umat().channels());
 
-  return scalar2Col(cv::sum(image.image), image.image.channels());
+  return scalar2Col(cv::sum(image.mat()), image.mat().channels());
 }
 
 Rcpp::NumericVector _meanPx(Image& image, Image& mask) {
-  if (image.GPU) {
-    if (mask.GPU)
-      return scalar2Col(cv::mean(image.uimage, mask.uimage), image.uimage.channels());
+  if (image.onGPU()) {
+    if (mask.onGPU())
+      return scalar2Col(cv::mean(image.umat(), mask.umat()), image.umat().channels());
 
-    return scalar2Col(cv::mean(image.uimage, mask.image), image.uimage.channels());
+    return scalar2Col(cv::mean(image.umat(), mask.mat()), image.umat().channels());
   }
 
-  if (mask.GPU)
-    return scalar2Col(cv::mean(image.image, mask.uimage), image.image.channels());
+  if (mask.onGPU())
+    return scalar2Col(cv::mean(image.mat(), mask.umat()), image.mat().channels());
 
-  return scalar2Col(cv::mean(image.image, mask.image), image.image.channels());
+  return scalar2Col(cv::mean(image.mat(), mask.mat()), image.mat().channels());
 }
 
 Rcpp::NumericVector _meanPxNOMASK(Image& image) {
-  if (image.GPU)
-    return scalar2Col(cv::mean(image.uimage, cv::noArray()), image.uimage.channels());
+  if (image.onGPU())
+    return scalar2Col(cv::mean(image.umat(), cv::noArray()), image.umat().channels());
 
-  return scalar2Col(cv::mean(image.image, cv::noArray()), image.image.channels());
+  return scalar2Col(cv::mean(image.mat(), cv::noArray()), image.mat().channels());
 }
 
 int _countNonZero(Image& image) {
-  if (image.GPU)
-    return countNonZero(image.uimage);
+  if (image.onGPU())
+    return countNonZero(image.umat());
 
-  return countNonZero(image.image);
+  return countNonZero(image.mat());
 }
 
 Rcpp::NumericMatrix _minMaxLoc(Image& image, Image& mask) {
@@ -38,17 +38,17 @@ Rcpp::NumericMatrix _minMaxLoc(Image& image, Image& mask) {
   cv::Point minLoc, maxLoc;
   Rcpp::NumericMatrix out(2, 3);
 
-  if (image.GPU) {
-    if (mask.GPU) {
-      cv::minMaxLoc(image.uimage, &minVal, &maxVal, &minLoc, &maxLoc, mask.uimage);
+  if (image.onGPU()) {
+    if (mask.onGPU()) {
+      cv::minMaxLoc(image.umat(), &minVal, &maxVal, &minLoc, &maxLoc, mask.umat());
     } else {
-      cv::minMaxLoc(image.uimage, &minVal, &maxVal, &minLoc, &maxLoc, mask.image);
+      cv::minMaxLoc(image.umat(), &minVal, &maxVal, &minLoc, &maxLoc, mask.mat());
     }
   } else {
-    if (mask.GPU) {
-      cv::minMaxLoc(image.image, &minVal, &maxVal, &minLoc, &maxLoc, mask.uimage);
+    if (mask.onGPU()) {
+      cv::minMaxLoc(image.mat(), &minVal, &maxVal, &minLoc, &maxLoc, mask.umat());
     } else {
-      cv::minMaxLoc(image.image, &minVal, &maxVal, &minLoc, &maxLoc, mask.image);
+      cv::minMaxLoc(image.mat(), &minVal, &maxVal, &minLoc, &maxLoc, mask.mat());
     }
   }
 
@@ -67,10 +67,10 @@ Rcpp::NumericMatrix _minMaxLoc(Image& image, Image& mask) {
 
 double _min(Image& image) {
   double min;
-  if (image.GPU) {
-    cv::minMaxIdx(image.uimage, &min, NULL);
+  if (image.onGPU()) {
+    cv::minMaxIdx(image.umat(), &min, NULL);
   } else {
-    cv::minMaxIdx(image.image, &min, NULL);
+    cv::minMaxIdx(image.mat(), &min, NULL);
   }
 
   return min;
@@ -78,105 +78,105 @@ double _min(Image& image) {
 
 double _max(Image& image) {
   double max;
-  if (image.GPU) {
-    cv::minMaxIdx(image.uimage, NULL, &max);
+  if (image.onGPU()) {
+    cv::minMaxIdx(image.umat(), NULL, &max);
   } else {
-    cv::minMaxIdx(image.image, NULL, &max);
+    cv::minMaxIdx(image.mat(), NULL, &max);
   }
 
   return max;
 }
 
 void _bitMin(Image& image1, Image& image2, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::min(image1.uimage, image2.uimage, target.uimage);
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::min(image1.umat(), image2.umat(), target.umat());
 
       Rcpp::stop("'target' should be in GPU memory when both 'e1' and 'e2' are.");
-      // return cv::min(image1.uimage, image2.uimage, target.image);
+      // return cv::min(image1.umat(), image2.umat(), target.mat());
     }
 
-    if (target.GPU)
-      return cv::min(image1.uimage, image2.image, target.uimage);
+    if (target.onGPU())
+      return cv::min(image1.umat(), image2.mat(), target.umat());
 
-    return cv::min(image1.uimage, image2.image, target.image);
+    return cv::min(image1.umat(), image2.mat(), target.mat());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::min(image1.image, image2.uimage, target.uimage);
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::min(image1.mat(), image2.umat(), target.umat());
 
-    return cv::min(image1.image, image2.uimage, target.image);
+    return cv::min(image1.mat(), image2.umat(), target.mat());
   }
 
-  if (target.GPU)
+  if (target.onGPU())
     Rcpp::stop("'target' should be in CPU memory when both 'e1' and 'e2' are.");
-  //return cv::min(image1.image, image2.image, target.uimage);
+  //return cv::min(image1.mat(), image2.mat(), target.umat());
 
-  cv::min(image1.image, image2.image, target.image);
+  cv::min(image1.mat(), image2.mat(), target.mat());
 }
 
 void _bitMinScalar(Image& image, Rcpp::NumericVector value, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::min(image.uimage, col2Scalar(value), target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::min(image.umat(), col2Scalar(value), target.umat());
 
-    return cv::min(image.uimage, col2Scalar(value), target.image);
+    return cv::min(image.umat(), col2Scalar(value), target.mat());
   }
 
-  if (target.GPU)
-    return cv::min(image.image, col2Scalar(value), target.uimage);
+  if (target.onGPU())
+    return cv::min(image.mat(), col2Scalar(value), target.umat());
 
-  cv::min(image.image, col2Scalar(value), target.image);
+  cv::min(image.mat(), col2Scalar(value), target.mat());
 }
 
 void _bitMax(Image& image1, Image& image2, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::max(image1.uimage, image2.uimage, target.uimage);
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::max(image1.umat(), image2.umat(), target.umat());
 
       Rcpp::stop("'target' should be in GPU memory when both 'e1' and 'e2' are.");
-      // return cv::max(image1.uimage, image2.uimage, target.image);
+      // return cv::max(image1.umat(), image2.umat(), target.mat());
     }
 
-    if (target.GPU)
-      return cv::max(image1.uimage, image2.image, target.uimage);
+    if (target.onGPU())
+      return cv::max(image1.umat(), image2.mat(), target.umat());
 
-    return cv::max(image1.uimage, image2.image, target.image);
+    return cv::max(image1.umat(), image2.mat(), target.mat());
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::max(image1.image, image2.uimage, target.uimage);
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::max(image1.mat(), image2.umat(), target.umat());
 
-    return cv::max(image1.image, image2.uimage, target.image);
+    return cv::max(image1.mat(), image2.umat(), target.mat());
   }
 
-  if (target.GPU)
+  if (target.onGPU())
     Rcpp::stop("'target' should be in CPU memory when both 'e1' and 'e2' are.");
-  // return cv::max(image1.image, image2.image, target.uimage);
+  // return cv::max(image1.mat(), image2.mat(), target.umat());
 
-  cv::max(image1.image, image2.image, target.image);
+  cv::max(image1.mat(), image2.mat(), target.mat());
 }
 
 void _bitMaxScalar(Image& image, Rcpp::NumericVector value, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::max(image.uimage, col2Scalar(value), target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::max(image.umat(), col2Scalar(value), target.umat());
 
-    return cv::max(image.uimage, col2Scalar(value), target.image);
+    return cv::max(image.umat(), col2Scalar(value), target.mat());
   }
 
-  if (target.GPU)
-    return cv::max(image.image, col2Scalar(value), target.uimage);
+  if (target.onGPU())
+    return cv::max(image.mat(), col2Scalar(value), target.umat());
 
-  cv::max(image.image, col2Scalar(value), target.image);
+  cv::max(image.mat(), col2Scalar(value), target.mat());
 }
 
 arma::Mat< float > _imhist(Image& image, int nbins, Rcpp::NumericVector range, Image& mask) {
-  if (image.GPU)
+  if (image.onGPU())
     Rcpp::stop("'imhist' does not work with images in GPU memory.");
 
   arma::Mat< float > out;
@@ -184,10 +184,10 @@ arma::Mat< float > _imhist(Image& image, int nbins, Rcpp::NumericVector range, I
   float frange[] = {(float) range[0], (float) range[1]};
   const float* histRange = { frange };
   std::vector<cv::Mat> channels;
-  cv::split(image.image, channels);
+  cv::split(image.mat(), channels);
 
   for (int i = 0; i < image.nchan(); i++) {
-    cv::calcHist(&channels[i], 1, 0, mask.image, hist.col(i), 1, &nbins, &histRange, true, false);
+    cv::calcHist(&channels[i], 1, 0, mask.mat(), hist.col(i), 1, &nbins, &histRange, true, false);
   }
 
   cv2arma(hist, out);

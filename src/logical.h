@@ -1,113 +1,113 @@
 void _and(Image &image1, Image &image2, Image &target)
 {
-  if (image1.GPU)
+  if (image1.onGPU())
   {
-    if (image2.GPU)
+    if (image2.onGPU())
     {
-      if (target.GPU)
-        return cv::bitwise_and(image1.uimage, image2.uimage, target.uimage);
+      if (target.onGPU())
+        return cv::bitwise_and(image1.umat(), image2.umat(), target.umat());
 
-      return cv::bitwise_and(image1.uimage, image2.uimage, target.image);
+      return cv::bitwise_and(image1.umat(), image2.umat(), target.mat());
     }
 
-    if (target.GPU)
-      return cv::bitwise_and(image1.uimage, image2.image, target.uimage);
+    if (target.onGPU())
+      return cv::bitwise_and(image1.umat(), image2.mat(), target.umat());
 
-    return cv::bitwise_and(image1.uimage, image2.image, target.image);
+    return cv::bitwise_and(image1.umat(), image2.mat(), target.mat());
   }
 
-  if (image2.GPU)
+  if (image2.onGPU())
   {
-    if (target.GPU)
-      return cv::bitwise_and(image1.image, image2.uimage, target.uimage);
+    if (target.onGPU())
+      return cv::bitwise_and(image1.mat(), image2.umat(), target.umat());
 
-    return cv::bitwise_and(image1.image, image2.uimage, target.image);
+    return cv::bitwise_and(image1.mat(), image2.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::bitwise_and(image1.image, image2.image, target.uimage);
+  if (target.onGPU())
+    return cv::bitwise_and(image1.mat(), image2.mat(), target.umat());
 
-  cv::bitwise_and(image1.image, image2.image, target.image);
+  cv::bitwise_and(image1.mat(), image2.mat(), target.mat());
 }
 
 void _andScalar(Image &image, Rcpp::NumericVector value, Image &target)
 {
-  if (image.GPU)
+  if (image.onGPU())
   {
-    if (target.GPU)
-      return cv::bitwise_and(image.uimage, col2Scalar(value), target.uimage);
+    if (target.onGPU())
+      return cv::bitwise_and(image.umat(), col2Scalar(value), target.umat());
 
-    return cv::bitwise_and(image.uimage, col2Scalar(value), target.image);
+    return cv::bitwise_and(image.umat(), col2Scalar(value), target.mat());
   }
 
-  if (target.GPU)
-    return cv::bitwise_and(image.image, col2Scalar(value), target.uimage);
+  if (target.onGPU())
+    return cv::bitwise_and(image.mat(), col2Scalar(value), target.umat());
 
-  cv::bitwise_and(image.image, col2Scalar(value), target.image);
+  cv::bitwise_and(image.mat(), col2Scalar(value), target.mat());
 }
 
 void _or(Image &image1, Image &image2, Image &target)
 {
-  if (image1.GPU)
+  if (image1.onGPU())
   {
-    if (image2.GPU)
+    if (image2.onGPU())
     {
-      if (target.GPU)
-        return cv::bitwise_or(image1.uimage, image2.uimage, target.uimage);
+      if (target.onGPU())
+        return cv::bitwise_or(image1.umat(), image2.umat(), target.umat());
 
-      return cv::bitwise_or(image1.uimage, image2.uimage, target.image);
+      return cv::bitwise_or(image1.umat(), image2.umat(), target.mat());
     }
 
-    if (target.GPU)
-      return cv::bitwise_or(image1.uimage, image2.image, target.uimage);
+    if (target.onGPU())
+      return cv::bitwise_or(image1.umat(), image2.mat(), target.umat());
 
-    return cv::bitwise_or(image1.uimage, image2.image, target.image);
+    return cv::bitwise_or(image1.umat(), image2.mat(), target.mat());
   }
 
-  if (image2.GPU)
+  if (image2.onGPU())
   {
-    if (target.GPU)
-      return cv::bitwise_or(image1.image, image2.uimage, target.uimage);
+    if (target.onGPU())
+      return cv::bitwise_or(image1.mat(), image2.umat(), target.umat());
 
-    return cv::bitwise_or(image1.image, image2.uimage, target.image);
+    return cv::bitwise_or(image1.mat(), image2.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::bitwise_or(image1.image, image2.image, target.uimage);
+  if (target.onGPU())
+    return cv::bitwise_or(image1.mat(), image2.mat(), target.umat());
 
-  cv::bitwise_or(image1.image, image2.image, target.image);
+  cv::bitwise_or(image1.mat(), image2.mat(), target.mat());
 }
 
 void _orScalar(Image &image, Rcpp::NumericVector value, Image &target)
 {
-  if (image.GPU)
+  if (image.onGPU())
   {
-    if (target.GPU)
-      return cv::bitwise_or(image.uimage, col2Scalar(value), target.uimage);
+    if (target.onGPU())
+      return cv::bitwise_or(image.umat(), col2Scalar(value), target.umat());
 
-    return cv::bitwise_or(image.uimage, col2Scalar(value), target.image);
+    return cv::bitwise_or(image.umat(), col2Scalar(value), target.mat());
   }
 
-  if (target.GPU)
-    return cv::bitwise_or(image.image, col2Scalar(value), target.uimage);
+  if (target.onGPU())
+    return cv::bitwise_or(image.mat(), col2Scalar(value), target.umat());
 
-  cv::bitwise_or(image.image, col2Scalar(value), target.image);
+  cv::bitwise_or(image.mat(), col2Scalar(value), target.mat());
 }
 
 void _not(Image &image, Image &target)
 {
-  if (image.GPU)
+  if (image.onGPU())
   {
-    if (target.GPU)
-      return cv::bitwise_not(image.uimage, target.uimage);
+    if (target.onGPU())
+      return cv::bitwise_not(image.umat(), target.umat());
 
-    return cv::bitwise_not(image.uimage, target.image);
+    return cv::bitwise_not(image.umat(), target.mat());
   }
 
-  if (target.GPU)
-    return cv::bitwise_not(image.image, target.uimage);
+  if (target.onGPU())
+    return cv::bitwise_not(image.mat(), target.umat());
 
-  cv::bitwise_not(image.image, target.image);
+  cv::bitwise_not(image.mat(), target.mat());
 }
 
 void _findNonZeroNOVAL(cv::InputArray &_src, Rcpp::NumericMatrix &out)
@@ -305,24 +305,24 @@ Rcpp::NumericMatrix _findNonZero(Image &image, bool values)
 
   if (values)
   {
-    if (image.GPU)
+    if (image.onGPU())
     {
-      _findNonZeroVAL(image.uimage, out);
+      _findNonZeroVAL(image.umat(), out);
     }
     else
     {
-      _findNonZeroVAL(image.image, out);
+      _findNonZeroVAL(image.mat(), out);
     }
   }
   else
   {
-    if (image.GPU)
+    if (image.onGPU())
     {
-      _findNonZeroNOVAL(image.uimage, out);
+      _findNonZeroNOVAL(image.umat(), out);
     }
     else
     {
-      _findNonZeroNOVAL(image.image, out);
+      _findNonZeroNOVAL(image.mat(), out);
     }
   }
 

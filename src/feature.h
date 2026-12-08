@@ -1,23 +1,23 @@
 void _canny(Image& image, double threshold1, double threshold2, int apertureSize,
             bool L2gradient, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::Canny(image.uimage, target.uimage, threshold1, threshold2, apertureSize, L2gradient);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::Canny(image.umat(), target.umat(), threshold1, threshold2, apertureSize, L2gradient);
 
-    return cv::Canny(image.uimage, target.image, threshold1, threshold2, apertureSize, L2gradient);
+    return cv::Canny(image.umat(), target.mat(), threshold1, threshold2, apertureSize, L2gradient);
   }
 
-  if (target.GPU)
-    return cv::Canny(image.image, target.uimage, threshold1, threshold2, apertureSize, L2gradient);
+  if (target.onGPU())
+    return cv::Canny(image.mat(), target.umat(), threshold1, threshold2, apertureSize, L2gradient);
 
-  cv::Canny(image.image, target.image, threshold1, threshold2, apertureSize, L2gradient);
+  cv::Canny(image.mat(), target.mat(), threshold1, threshold2, apertureSize, L2gradient);
 }
 
 Rcpp::NumericMatrix _houghCircles(Image& image, int method, double dp, double minDist,
                                   double param1, double param2, int minRadius,
                                   int maxRadius) {
   std::vector<cv::Vec4f> circles;
-  cv::HoughCircles(image.image, circles, method, dp, minDist, param1, param2,
+  cv::HoughCircles(image.mat(), circles, method, dp, minDist, param1, param2,
                    minRadius, maxRadius);
 
   Rcpp::NumericMatrix out = Rcpp::NumericMatrix(circles.size(), 5);
@@ -37,7 +37,7 @@ Rcpp::NumericMatrix _houghCircles(Image& image, int method, double dp, double mi
 Rcpp::NumericMatrix _houghLinesP(Image& image, double rho, double theta, int threshold,
                                  double minLineLength, double	maxLineGap) {
   std::vector<cv::Vec4f> lines;
-  cv::HoughLinesP(image.image, lines, rho, theta, threshold, minLineLength, maxLineGap);
+  cv::HoughLinesP(image.mat(), lines, rho, theta, threshold, minLineLength, maxLineGap);
 
   Rcpp::NumericMatrix out = Rcpp::NumericMatrix(lines.size(), 4);
   colnames(out) = Rcpp::CharacterVector::create("x1", "y1", "x2", "y2");
@@ -57,24 +57,24 @@ Rcpp::NumericMatrix _goodFeaturesToTrack(Image& image, int maxCorners, double qu
                                          int gradientSize, bool useHarrisDetector, double k) {
   std::vector<cv::Point2f> corners;
 
-  if (image.GPU) {
-    if (mask.GPU)
-      cv::goodFeaturesToTrack(image.uimage, corners, maxCorners,
-                              qualityLevel, minDistance, mask.uimage,
+  if (image.onGPU()) {
+    if (mask.onGPU())
+      cv::goodFeaturesToTrack(image.umat(), corners, maxCorners,
+                              qualityLevel, minDistance, mask.umat(),
                               blockSize, gradientSize, useHarrisDetector, k);
 
-    cv::goodFeaturesToTrack(image.uimage, corners, maxCorners,
-                            qualityLevel, minDistance, mask.image,
+    cv::goodFeaturesToTrack(image.umat(), corners, maxCorners,
+                            qualityLevel, minDistance, mask.mat(),
                             blockSize, gradientSize, useHarrisDetector, k);
   }
 
-  if (mask.GPU)
-    cv::goodFeaturesToTrack(image.image, corners, maxCorners,
-                            qualityLevel, minDistance, mask.uimage,
+  if (mask.onGPU())
+    cv::goodFeaturesToTrack(image.mat(), corners, maxCorners,
+                            qualityLevel, minDistance, mask.umat(),
                             blockSize, gradientSize, useHarrisDetector, k);
 
-  cv::goodFeaturesToTrack(image.image, corners, maxCorners,
-                          qualityLevel, minDistance, mask.image,
+  cv::goodFeaturesToTrack(image.mat(), corners, maxCorners,
+                          qualityLevel, minDistance, mask.mat(),
                           blockSize, gradientSize, useHarrisDetector, k);
 
   Rcpp::NumericMatrix out = Rcpp::NumericMatrix(corners.size(), 2);
@@ -105,17 +105,17 @@ Rcpp::List _ORBkeypoints(Image& image, Image& mask, int nfeatures, float scaleFa
                           fastThreshold);
   }
 
-  if (image.GPU) {
-    if (mask.GPU) {
-      orb->detectAndCompute(image.uimage, mask.uimage, kpts, descriptors);
+  if (image.onGPU()) {
+    if (mask.onGPU()) {
+      orb->detectAndCompute(image.umat(), mask.umat(), kpts, descriptors);
     } else {
-      orb->detectAndCompute(image.uimage, mask.image, kpts, descriptors);
+      orb->detectAndCompute(image.umat(), mask.mat(), kpts, descriptors);
     }
   } else {
-    if (mask.GPU) {
-      orb->detectAndCompute(image.image, mask.uimage, kpts, descriptors);
+    if (mask.onGPU()) {
+      orb->detectAndCompute(image.mat(), mask.umat(), kpts, descriptors);
     } else {
-      orb->detectAndCompute(image.image, mask.image, kpts, descriptors);
+      orb->detectAndCompute(image.mat(), mask.mat(), kpts, descriptors);
     }
   }
 
@@ -140,7 +140,7 @@ Rcpp::NumericMatrix _matchKeypoints(Image source, Image target,
                                     String descriptorMatcher, double matchFrac) {
   std::vector<cv::DMatch> matches;
   cv::Ptr<cv::DescriptorMatcher> matcher = cv::DescriptorMatcher::create(descriptorMatcher);
-  matcher->match(source.image, target.image, matches, cv::noArray() );
+  matcher->match(source.mat(), target.mat(), matches, cv::noArray() );
   std::sort(matches.begin(), matches.end());
   const int numGoodMatches = matches.size() * matchFrac;
   matches.erase(matches.begin() + numGoodMatches, matches.end());

@@ -127,10 +127,10 @@ double VideoWriter::get(std::string propId) {
 }
 
 void VideoWriter::write(Image image) {
-  if (image.GPU) {
-    this->writer << image.uimage;
+  if (image.onGPU()) {
+    this->writer << image.umat();
   } else {
-    this->writer << image.image;
+    this->writer << image.mat();
   }
 }
 

@@ -52,12 +52,12 @@ int Capture::ncol() {
 }
 
 void Capture::readNext(Image& target) {
-  if (target.GPU) {
-    if (!this->cap.read(target.uimage))
+  if (target.onGPU()) {
+    if (!this->cap.read(target.umat()))
       Rcpp::stop("No more frames available.");
     return;
   }
 
-  if (!this->cap.read(target.image))
+  if (!this->cap.read(target.mat()))
     Rcpp::stop("No more frames available.");
 }

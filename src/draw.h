@@ -1,9 +1,9 @@
 void _drawRectangles(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt1_y,
                      Rcpp::NumericVector pt2_x, Rcpp::NumericVector pt2_y,
                      Rcpp::NumericMatrix color, Rcpp::IntegerVector thickness) {
-  if (image.GPU) {
+  if (image.onGPU()) {
     for (int i = 0; i < pt1_x.size(); i++) {
-      cv::rectangle(image.uimage, cv::Point(pt1_x(i), pt1_y(i)),
+      cv::rectangle(image.umat(), cv::Point(pt1_x(i), pt1_y(i)),
                     cv::Point(pt2_x(i), pt2_y(i)), col2Scalar(color(_,i)),
                     thickness(i));
     }
@@ -11,7 +11,7 @@ void _drawRectangles(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVecto
   }
 
   for (int i = 0; i < pt1_x.size(); i++) {
-    cv::rectangle(image.image, cv::Point(pt1_x(i), pt1_y(i)),
+    cv::rectangle(image.mat(), cv::Point(pt1_x(i), pt1_y(i)),
                   cv::Point(pt2_x(i), pt2_y(i)), col2Scalar(color(_,i)),
                   thickness(i));
   }
@@ -25,20 +25,20 @@ void _drawRotatedRectangles(Image& image, Rcpp::NumericVector x, Rcpp::NumericVe
   cv::Point2f vertices[4];
   cv::Point verticesFilled[4];
 
-  if (image.GPU) {
+  if (image.onGPU()) {
     for (int i = 0; i < x.size(); i++) {
       rect = cv::RotatedRect(cv::Point2f(x(i), y(i)), cv::Size2f(axis1(i), axis2(i)), angle(i));
       rect.points(vertices);
 
       if (thickness(i) > 0) {
         for (int j = 0; j < 4; j++)
-          line(image.uimage, vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
+          line(image.umat(), vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
       } else {
         for(int j = 0; j < 4; ++j){
           verticesFilled[j] = vertices[j];
         }
 
-        cv::fillConvexPoly(image.uimage, verticesFilled, 4, col2Scalar(color(_,i)));
+        cv::fillConvexPoly(image.umat(), verticesFilled, 4, col2Scalar(color(_,i)));
       }
     }
     return;
@@ -50,13 +50,13 @@ void _drawRotatedRectangles(Image& image, Rcpp::NumericVector x, Rcpp::NumericVe
 
     if (thickness(i) > 0) {
       for (int j = 0; j < 4; j++)
-        line(image.image, vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
+        line(image.mat(), vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
     } else {
       for(int j = 0; j < 4; ++j){
         verticesFilled[j] = vertices[j];
       }
 
-      cv::fillConvexPoly(image.image, verticesFilled, 4, col2Scalar(color(_,i)));
+      cv::fillConvexPoly(image.mat(), verticesFilled, 4, col2Scalar(color(_,i)));
     }
   }
 }
@@ -64,16 +64,16 @@ void _drawRotatedRectangles(Image& image, Rcpp::NumericVector x, Rcpp::NumericVe
 void _drawCircles(Image& image, Rcpp::NumericVector x, Rcpp::NumericVector y,
                   Rcpp::IntegerVector radius, Rcpp::NumericMatrix color,
                   Rcpp::IntegerVector thickness) {
-  if (image.GPU) {
+  if (image.onGPU()) {
     for (int i = 0; i < x.size(); i++) {
-      cv::circle(image.uimage, cv::Point(x(i), y(i)), radius(i),
+      cv::circle(image.umat(), cv::Point(x(i), y(i)), radius(i),
                  col2Scalar(color(_,i)), thickness(i));
     }
     return;
   }
 
   for (int i = 0; i < x.size(); i++) {
-    cv::circle(image.image, cv::Point(x(i), y(i)), radius(i),
+    cv::circle(image.mat(), cv::Point(x(i), y(i)), radius(i),
                col2Scalar(color(_,i)), thickness(i));
   }
 }
@@ -83,9 +83,9 @@ void _drawEllipses(Image& image, Rcpp::NumericVector x, Rcpp::NumericVector y,
                    Rcpp::NumericVector angle, Rcpp::NumericVector start_angle,
                    Rcpp::NumericVector end_angle,
                    Rcpp::NumericMatrix color, Rcpp::IntegerVector thickness) {
-  if (image.GPU) {
+  if (image.onGPU()) {
     for (int i = 0; i < x.size(); i++) {
-      cv::ellipse(image.uimage, cv::Point(x(i), y(i)), cv::Size(axis1(i), axis2(i)),
+      cv::ellipse(image.umat(), cv::Point(x(i), y(i)), cv::Size(axis1(i), axis2(i)),
                   angle(i), start_angle(i), end_angle(i), col2Scalar(color(_,i)),
                   thickness(i));
     }
@@ -93,7 +93,7 @@ void _drawEllipses(Image& image, Rcpp::NumericVector x, Rcpp::NumericVector y,
   }
 
   for (int i = 0; i < x.size(); i++) {
-    cv::ellipse(image.image, cv::Point(x(i), y(i)), cv::Size(axis1(i), axis2(i)),
+    cv::ellipse(image.mat(), cv::Point(x(i), y(i)), cv::Size(axis1(i), axis2(i)),
                 angle(i), start_angle(i), end_angle(i), col2Scalar(color(_,i)),
                 thickness(i));
   }
@@ -102,9 +102,9 @@ void _drawEllipses(Image& image, Rcpp::NumericVector x, Rcpp::NumericVector y,
 void _drawLines(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt1_y,
                 Rcpp::NumericVector pt2_x, Rcpp::NumericVector pt2_y,
                 Rcpp::NumericMatrix color, Rcpp::IntegerVector thickness) {
-  if (image.GPU) {
+  if (image.onGPU()) {
     for (int i = 0; i < pt1_x.size(); i++) {
-      cv::line(image.uimage, cv::Point(pt1_x(i), pt1_y(i)),
+      cv::line(image.umat(), cv::Point(pt1_x(i), pt1_y(i)),
                cv::Point(pt2_x(i), pt2_y(i)), col2Scalar(color(_,i)),
                thickness(i));
     }
@@ -112,7 +112,7 @@ void _drawLines(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt1
   }
 
   for (int i = 0; i < pt1_x.size(); i++) {
-    cv::line(image.image, cv::Point(pt1_x(i), pt1_y(i)),
+    cv::line(image.mat(), cv::Point(pt1_x(i), pt1_y(i)),
              cv::Point(pt2_x(i), pt2_y(i)), col2Scalar(color(_,i)),
              thickness(i));
   }
@@ -126,19 +126,19 @@ void _drawPolyLines(Image& image, Rcpp::List line, bool isClosed,
     lines.push_back(rmat2poly(line[i]));
   }
 
-  if (image.GPU)
-    return cv::polylines(image.uimage, lines, isClosed, col2Scalar(color), thickness);
+  if (image.onGPU())
+    return cv::polylines(image.umat(), lines, isClosed, col2Scalar(color), thickness);
 
-  cv::polylines(image.image, lines, isClosed, col2Scalar(color), thickness);
+  cv::polylines(image.mat(), lines, isClosed, col2Scalar(color), thickness);
 }
 
 void _drawArrows(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt1_y,
                  Rcpp::NumericVector pt2_x, Rcpp::NumericVector pt2_y,
                  Rcpp::NumericVector tip_length, Rcpp::NumericMatrix color,
                  Rcpp::IntegerVector thickness) {
-  if (image.GPU) {
+  if (image.onGPU()) {
     for (int i = 0; i < pt1_x.size(); i++) {
-      cv::arrowedLine(image.uimage, cv::Point(pt1_x(i), pt1_y(i)),
+      cv::arrowedLine(image.umat(), cv::Point(pt1_x(i), pt1_y(i)),
                       cv::Point(pt2_x(i), pt2_y(i)), col2Scalar(color(_,i)),
                       thickness(i), 8, 0, tip_length(i));
     }
@@ -146,7 +146,7 @@ void _drawArrows(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt
   }
 
   for (int i = 0; i < pt1_x.size(); i++) {
-    cv::arrowedLine(image.uimage, cv::Point(pt1_x(i), pt1_y(i)),
+    cv::arrowedLine(image.umat(), cv::Point(pt1_x(i), pt1_y(i)),
                     cv::Point(pt2_x(i), pt2_y(i)), col2Scalar(color(_,i)),
                     thickness(i), 8, 0, tip_length(i));
   }
@@ -156,9 +156,9 @@ void _drawTexts(Image& image, Rcpp::StringVector text, Rcpp::NumericVector x,
                 Rcpp::NumericVector y, Rcpp::IntegerVector font_face,
                 Rcpp::NumericVector font_scale, Rcpp::NumericMatrix color,
                 Rcpp::IntegerVector thickness, Rcpp::LogicalVector bl_orig) {
-  if (image.GPU) {
+  if (image.onGPU()) {
     for (int i = 0; i < x.size(); i++) {
-      cv::putText(image.uimage, (std::string)text(i), cv::Point(x(i), y(i)),
+      cv::putText(image.umat(), (std::string)text(i), cv::Point(x(i), y(i)),
                   font_face(i), font_scale(i), col2Scalar(color(_,i)),
                   thickness(i), 8, bl_orig(i));
     }
@@ -166,7 +166,7 @@ void _drawTexts(Image& image, Rcpp::StringVector text, Rcpp::NumericVector x,
   }
 
   for (int i = 0; i < x.size(); i++) {
-    cv::putText(image.image, (std::string)text(i), cv::Point(x(i), y(i)),
+    cv::putText(image.mat(), (std::string)text(i), cv::Point(x(i), y(i)),
                 font_face(i), font_scale(i), col2Scalar(color(_,i)),
                 thickness(i), 8, bl_orig(i));
   }
@@ -185,62 +185,62 @@ void _fillPoly(Image& image, Rcpp::List polygon, Rcpp::NumericVector color) {
     polygons.push_back(rmat2poly(polygon[i]));
   }
 
-  if (image.GPU)
-    return cv::fillPoly(image.uimage, polygons, col2Scalar(color));
+  if (image.onGPU())
+    return cv::fillPoly(image.umat(), polygons, col2Scalar(color));
 
-  cv::fillPoly(image.image, polygons, col2Scalar(color));
+  cv::fillPoly(image.mat(), polygons, col2Scalar(color));
 }
 
 void _fillConvexPoly(Image& image, Rcpp::IntegerMatrix polygon, Rcpp::NumericVector color) {
-  if (image.GPU)
-    return cv::fillConvexPoly(image.uimage, rmat2poly(polygon), col2Scalar(color));
+  if (image.onGPU())
+    return cv::fillConvexPoly(image.umat(), rmat2poly(polygon), col2Scalar(color));
 
-  cv::fillConvexPoly(image.image, rmat2poly(polygon), col2Scalar(color));
+  cv::fillConvexPoly(image.mat(), rmat2poly(polygon), col2Scalar(color));
 }
 
 void _inpaint(Image& image, Image& mask, double radius, int method, Image& target) {
-  if (image.GPU) {
-    if (mask.GPU) {
-      if (target.GPU)
-        return cv::inpaint(image.uimage, mask.uimage, target.uimage, radius, method);
+  if (image.onGPU()) {
+    if (mask.onGPU()) {
+      if (target.onGPU())
+        return cv::inpaint(image.umat(), mask.umat(), target.umat(), radius, method);
 
-      return cv::inpaint(image.uimage, mask.uimage, target.image, radius, method);
+      return cv::inpaint(image.umat(), mask.umat(), target.mat(), radius, method);
     }
 
-    if (target.GPU)
-      return cv::inpaint(image.uimage, mask.image, target.uimage, radius, method);
+    if (target.onGPU())
+      return cv::inpaint(image.umat(), mask.mat(), target.umat(), radius, method);
 
-    return cv::inpaint(image.uimage, mask.image, target.image, radius, method);
+    return cv::inpaint(image.umat(), mask.mat(), target.mat(), radius, method);
   }
 
-  if (mask.GPU) {
-    if (target.GPU)
-      return cv::inpaint(image.image, mask.uimage, target.uimage, radius, method);
+  if (mask.onGPU()) {
+    if (target.onGPU())
+      return cv::inpaint(image.mat(), mask.umat(), target.umat(), radius, method);
 
-    return cv::inpaint(image.image, mask.uimage, target.image, radius, method);
+    return cv::inpaint(image.mat(), mask.umat(), target.mat(), radius, method);
   }
 
-  if (target.GPU)
-    cv::inpaint(image.image, mask.image, target.uimage, radius, method);
+  if (target.onGPU())
+    cv::inpaint(image.mat(), mask.mat(), target.umat(), radius, method);
 
-  cv::inpaint(image.image, mask.image, target.image, radius, method);
+  cv::inpaint(image.mat(), mask.mat(), target.mat(), radius, method);
 }
 
 void _setTo(Image& image, Image& mask, NumericVector color) {
-  if (image.GPU) {
-    if (mask.GPU) {
-      image.uimage.setTo(col2Scalar(color), mask.uimage);
+  if (image.onGPU()) {
+    if (mask.onGPU()) {
+      image.umat().setTo(col2Scalar(color), mask.umat());
       return;
     }
 
-    image.uimage.setTo(col2Scalar(color), mask.image);
+    image.umat().setTo(col2Scalar(color), mask.mat());
     return;
   }
 
-  if (mask.GPU) {
-    image.image.setTo(col2Scalar(color), mask.uimage);
+  if (mask.onGPU()) {
+    image.mat().setTo(col2Scalar(color), mask.umat());
     return;
   }
 
-  image.image.setTo(col2Scalar(color), mask.image);
+  image.mat().setTo(col2Scalar(color), mask.mat());
 }

@@ -2,13 +2,13 @@ arma::Cube<float> _findChessboardCorners(Image &image, int pprow, int ppcol, int
 {
   cv::Mat_<cv::Vec2f> cornersCV;
 
-  if (image.GPU)
+  if (image.onGPU())
   {
-    cv::findChessboardCorners(image.uimage, cv::Size(pprow, ppcol), cornersCV, flags);
+    cv::findChessboardCorners(image.umat(), cv::Size(pprow, ppcol), cornersCV, flags);
   }
   else
   {
-    cv::findChessboardCorners(image.image, cv::Size(pprow, ppcol), cornersCV, flags);
+    cv::findChessboardCorners(image.mat(), cv::Size(pprow, ppcol), cornersCV, flags);
   }
 
   arma::Cube<float> corners;
@@ -31,14 +31,14 @@ arma::Cube<float> _cornerSubPix(Image &image, arma::Cube<float> corners,
   cv::Mat_<cv::Vec2f> cornersCV;
   arma2cv(corners, cornersCV);
 
-  if (image.GPU)
+  if (image.onGPU())
   {
-    cv::cornerSubPix(image.uimage, cornersCV, cv::Size(winSize(0), winSize(1)),
+    cv::cornerSubPix(image.umat(), cornersCV, cv::Size(winSize(0), winSize(1)),
                      cv::Size(zeroZone(0), zeroZone(1)), termcrit);
   }
   else
   {
-    cv::cornerSubPix(image.image, cornersCV, cv::Size(winSize(0), winSize(1)),
+    cv::cornerSubPix(image.mat(), cornersCV, cv::Size(winSize(0), winSize(1)),
                      cv::Size(zeroZone(0), zeroZone(1)), termcrit);
   }
 
@@ -141,18 +141,18 @@ void _undistort(Image &image, arma::Mat<double> cameraMatrix, arma::Mat<double> 
   arma2cv(distCoeffs, distCoeffsCV);
   arma2cv(newCameraMatrix, newCameraMatrixCV);
 
-  if (image.GPU)
+  if (image.onGPU())
   {
-    if (target.GPU)
-      return cv::undistort(image.uimage, target.uimage, cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
+    if (target.onGPU())
+      return cv::undistort(image.umat(), target.umat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
 
-    return cv::undistort(image.uimage, target.image, cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
+    return cv::undistort(image.umat(), target.mat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
   }
 
-  if (target.GPU)
-    return cv::undistort(image.image, target.uimage, cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
+  if (target.onGPU())
+    return cv::undistort(image.mat(), target.umat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
 
-  cv::undistort(image.image, target.image, cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
+  cv::undistort(image.mat(), target.mat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
 }
 
 arma::Cube<float> _undistortPoints(arma::Cube<float> points,
@@ -199,16 +199,16 @@ Rcpp::List _initUndistortRectifyMap(arma::Mat<double> cameraMatrix,
 void _remap(Image &image, Image &map1, Image &map2, int interpolation,
             int borderMode, Rcpp::NumericVector borderColor, Image &target)
 {
-  if (image.GPU)
+  if (image.onGPU())
   {
-    if (target.GPU)
-      return cv::remap(image.uimage, target.uimage, map1.image, map2.image, interpolation, borderMode, col2Scalar(borderColor));
+    if (target.onGPU())
+      return cv::remap(image.umat(), target.umat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
 
-    return cv::remap(image.uimage, target.image, map1.image, map2.image, interpolation, borderMode, col2Scalar(borderColor));
+    return cv::remap(image.umat(), target.mat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
   }
 
-  if (target.GPU)
-    return cv::remap(image.image, target.uimage, map1.image, map2.image, interpolation, borderMode, col2Scalar(borderColor));
+  if (target.onGPU())
+    return cv::remap(image.mat(), target.umat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
 
-  cv::remap(image.image, target.image, map1.image, map2.image, interpolation, borderMode, col2Scalar(borderColor));
+  cv::remap(image.mat(), target.mat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
 }

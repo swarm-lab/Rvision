@@ -41,10 +41,10 @@ Rcpp::DataFrame _simpleBlobDetector(Image image,
   cv::Ptr<cv::SimpleBlobDetector> detector = cv::SimpleBlobDetector::create(params);
   std::vector<cv::KeyPoint> keypoints;
 
-  if (image.GPU) {
-    detector->detect(image.uimage, keypoints);
+  if (image.onGPU()) {
+    detector->detect(image.umat(), keypoints);
   } else {
-    detector->detect(image.image, keypoints);
+    detector->detect(image.mat(), keypoints);
   }
 
   Rcpp::IntegerVector id(keypoints.size());

@@ -1,28 +1,28 @@
 void _resize(Image& image, int height, int width, double fx, double fy,
               int interpolation, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::resize(image.uimage, target.uimage, cv::Size(width, height), fx, fy, interpolation);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::resize(image.umat(), target.umat(), cv::Size(width, height), fx, fy, interpolation);
 
-    return cv::resize(image.uimage, target.image, cv::Size(width, height), fx, fy, interpolation);
+    return cv::resize(image.umat(), target.mat(), cv::Size(width, height), fx, fy, interpolation);
   }
 
-  if (target.GPU)
-    return cv::resize(image.image, target.uimage, cv::Size(width, height), fx, fy, interpolation);
+  if (target.onGPU())
+    return cv::resize(image.mat(), target.umat(), cv::Size(width, height), fx, fy, interpolation);
 
-  cv::resize(image.image, target.image, cv::Size(width, height), fx, fy, interpolation);
+  cv::resize(image.mat(), target.mat(), cv::Size(width, height), fx, fy, interpolation);
 }
 
 void _flip(Image& image, int flipCode, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::flip(image.uimage, target.uimage, flipCode);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::flip(image.umat(), target.umat(), flipCode);
 
-    return cv::flip(image.uimage, target.image, flipCode);
+    return cv::flip(image.umat(), target.mat(), flipCode);
   }
 
-  if (target.GPU)
-    return cv::flip(image.image, target.uimage, flipCode);
+  if (target.onGPU())
+    return cv::flip(image.mat(), target.umat(), flipCode);
 
-  cv::flip(image.image, target.image, flipCode);
+  cv::flip(image.mat(), target.mat(), flipCode);
 }

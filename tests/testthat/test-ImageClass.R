@@ -622,3 +622,9 @@ test_that("changeColorSpace(), changeBitDepth() and border() work in place", {
     expect_equal(device_array(img), padded, info = paste("GPU:", gpu))
   }
 })
+
+test_that("the GPU field of an Image is read-only", {
+  img <- zeros(2, 2, 1, "8U")
+  expect_error(img$GPU <- TRUE)
+  expect_identical(img$GPU, FALSE)
+})

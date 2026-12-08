@@ -1,139 +1,139 @@
 void _compare(Image& image1, Image& image2, int comp, Image& target) {
-  if (image1.GPU) {
-    if (image2.GPU) {
-      if (target.GPU)
-        return cv::compare(image1.uimage, image2.uimage, target.uimage, comp);
+  if (image1.onGPU()) {
+    if (image2.onGPU()) {
+      if (target.onGPU())
+        return cv::compare(image1.umat(), image2.umat(), target.umat(), comp);
 
-      return cv::compare(image1.uimage, image2.uimage, target.image, comp);
+      return cv::compare(image1.umat(), image2.umat(), target.mat(), comp);
     }
 
-    if (target.GPU)
-      return cv::compare(image1.uimage, image2.image, target.uimage, comp);
+    if (target.onGPU())
+      return cv::compare(image1.umat(), image2.mat(), target.umat(), comp);
 
-    return cv::compare(image1.uimage, image2.image, target.image, comp);
+    return cv::compare(image1.umat(), image2.mat(), target.mat(), comp);
   }
 
-  if (image2.GPU) {
-    if (target.GPU)
-      return cv::compare(image1.image, image2.uimage, target.uimage, comp);
+  if (image2.onGPU()) {
+    if (target.onGPU())
+      return cv::compare(image1.mat(), image2.umat(), target.umat(), comp);
 
-    return cv::compare(image1.image, image2.uimage, target.image, comp);
+    return cv::compare(image1.mat(), image2.umat(), target.mat(), comp);
   }
 
-  if (target.GPU)
-    return cv::compare(image1.image, image2.image, target.uimage, comp);
+  if (target.onGPU())
+    return cv::compare(image1.mat(), image2.mat(), target.umat(), comp);
 
-  cv::compare(image1.image, image2.image, target.image, comp);
+  cv::compare(image1.mat(), image2.mat(), target.mat(), comp);
 }
 
 void _compareScalar(Image& image, Rcpp::NumericVector value, int comp, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::compare(image.uimage, col2Scalar(value), target.uimage, comp);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::compare(image.umat(), col2Scalar(value), target.umat(), comp);
 
-    return cv::compare(image.uimage, col2Scalar(value), target.image, comp);
+    return cv::compare(image.umat(), col2Scalar(value), target.mat(), comp);
   }
 
-  if (target.GPU)
-    return cv::compare(image.image, col2Scalar(value), target.uimage, comp);
+  if (target.onGPU())
+    return cv::compare(image.mat(), col2Scalar(value), target.umat(), comp);
 
-  cv::compare(image.image, col2Scalar(value), target.image, comp);
+  cv::compare(image.mat(), col2Scalar(value), target.mat(), comp);
 }
 
 void _inRange(Image& image, Rcpp::NumericVector low, Rcpp::NumericVector up, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::inRange(image.uimage, col2Scalar(low), col2Scalar(up), target.uimage);
+  if (image.onGPU()) {
+    if (target.onGPU())
+      return cv::inRange(image.umat(), col2Scalar(low), col2Scalar(up), target.umat());
 
-    return cv::inRange(image.uimage, col2Scalar(low), col2Scalar(up), target.image);
+    return cv::inRange(image.umat(), col2Scalar(low), col2Scalar(up), target.mat());
   }
 
-  if (target.GPU)
-    return cv::inRange(image.image, col2Scalar(low), col2Scalar(up), target.uimage);
+  if (target.onGPU())
+    return cv::inRange(image.mat(), col2Scalar(low), col2Scalar(up), target.umat());
 
-  cv::inRange(image.image, col2Scalar(low), col2Scalar(up), target.image);
+  cv::inRange(image.mat(), col2Scalar(low), col2Scalar(up), target.mat());
 }
 
 void _matchTemplate(Image& image, Image& templ, int method, Image& mask, Image& target) {
-  if (image.GPU) {
-    if (templ.GPU) {
-      if (mask.GPU) {
-        if (target.GPU)
-          return cv::matchTemplate(image.uimage, templ.uimage, target.uimage, method, mask.uimage);
+  if (image.onGPU()) {
+    if (templ.onGPU()) {
+      if (mask.onGPU()) {
+        if (target.onGPU())
+          return cv::matchTemplate(image.umat(), templ.umat(), target.umat(), method, mask.umat());
 
-        return cv::matchTemplate(image.uimage, templ.uimage, target.image, method, mask.uimage);
+        return cv::matchTemplate(image.umat(), templ.umat(), target.mat(), method, mask.umat());
       }
 
-      if (target.GPU)
-        return cv::matchTemplate(image.uimage, templ.uimage, target.uimage, method, mask.image);
+      if (target.onGPU())
+        return cv::matchTemplate(image.umat(), templ.umat(), target.umat(), method, mask.mat());
 
-      return cv::matchTemplate(image.uimage, templ.uimage, target.image, method, mask.image);
+      return cv::matchTemplate(image.umat(), templ.umat(), target.mat(), method, mask.mat());
     }
 
-    if (mask.GPU) {
-      if (target.GPU)
-        return cv::matchTemplate(image.uimage, templ.image, target.uimage, method, mask.uimage);
+    if (mask.onGPU()) {
+      if (target.onGPU())
+        return cv::matchTemplate(image.umat(), templ.mat(), target.umat(), method, mask.umat());
 
-      return cv::matchTemplate(image.uimage, templ.image, target.image, method, mask.uimage);
+      return cv::matchTemplate(image.umat(), templ.mat(), target.mat(), method, mask.umat());
     }
 
-    if (target.GPU)
-      return cv::matchTemplate(image.uimage, templ.image, target.uimage, method, mask.image);
+    if (target.onGPU())
+      return cv::matchTemplate(image.umat(), templ.mat(), target.umat(), method, mask.mat());
 
-    return cv::matchTemplate(image.uimage, templ.image, target.image, method, mask.image);
+    return cv::matchTemplate(image.umat(), templ.mat(), target.mat(), method, mask.mat());
   }
 
-  if (templ.GPU) {
-    if (mask.GPU) {
-      if (target.GPU)
-        return cv::matchTemplate(image.image, templ.uimage, target.uimage, method, mask.uimage);
+  if (templ.onGPU()) {
+    if (mask.onGPU()) {
+      if (target.onGPU())
+        return cv::matchTemplate(image.mat(), templ.umat(), target.umat(), method, mask.umat());
 
-      return cv::matchTemplate(image.image, templ.uimage, target.image, method, mask.uimage);
+      return cv::matchTemplate(image.mat(), templ.umat(), target.mat(), method, mask.umat());
     }
 
-    if (target.GPU)
-      return cv::matchTemplate(image.image, templ.uimage, target.uimage, method, mask.image);
+    if (target.onGPU())
+      return cv::matchTemplate(image.mat(), templ.umat(), target.umat(), method, mask.mat());
 
-    return cv::matchTemplate(image.image, templ.uimage, target.image, method, mask.image);
+    return cv::matchTemplate(image.mat(), templ.umat(), target.mat(), method, mask.mat());
   }
 
-  if (mask.GPU) {
-    if (target.GPU)
-      return cv::matchTemplate(image.image, templ.image, target.uimage, method, mask.uimage);
+  if (mask.onGPU()) {
+    if (target.onGPU())
+      return cv::matchTemplate(image.mat(), templ.mat(), target.umat(), method, mask.umat());
 
-    return cv::matchTemplate(image.image, templ.image, target.image, method, mask.uimage);
+    return cv::matchTemplate(image.mat(), templ.mat(), target.mat(), method, mask.umat());
   }
 
-  if (target.GPU)
-    return cv::matchTemplate(image.image, templ.image, target.uimage, method, mask.image);
+  if (target.onGPU())
+    return cv::matchTemplate(image.mat(), templ.mat(), target.umat(), method, mask.mat());
 
-  return cv::matchTemplate(image.image, templ.image, target.image, method, mask.image);
+  return cv::matchTemplate(image.mat(), templ.mat(), target.mat(), method, mask.mat());
 }
 
 void _matchTemplateNoMask(Image& image, Image& templ, int method, Image& target) {
-  if (image.GPU) {
-    if (templ.GPU) {
-      if (target.GPU)
-        return cv::matchTemplate(image.uimage, templ.uimage, target.uimage, method, cv::noArray());
+  if (image.onGPU()) {
+    if (templ.onGPU()) {
+      if (target.onGPU())
+        return cv::matchTemplate(image.umat(), templ.umat(), target.umat(), method, cv::noArray());
 
-      return cv::matchTemplate(image.uimage, templ.uimage, target.image, method, cv::noArray());
+      return cv::matchTemplate(image.umat(), templ.umat(), target.mat(), method, cv::noArray());
     }
 
-    if (target.GPU)
-      return cv::matchTemplate(image.uimage, templ.image, target.uimage, method, cv::noArray());
+    if (target.onGPU())
+      return cv::matchTemplate(image.umat(), templ.mat(), target.umat(), method, cv::noArray());
 
-    return cv::matchTemplate(image.uimage, templ.image, target.image, method, cv::noArray());
+    return cv::matchTemplate(image.umat(), templ.mat(), target.mat(), method, cv::noArray());
   }
 
-  if (templ.GPU) {
-    if (target.GPU)
-      return cv::matchTemplate(image.image, templ.uimage, target.uimage, method, cv::noArray());
+  if (templ.onGPU()) {
+    if (target.onGPU())
+      return cv::matchTemplate(image.mat(), templ.umat(), target.umat(), method, cv::noArray());
 
-    return cv::matchTemplate(image.image, templ.uimage, target.image, method, cv::noArray());
+    return cv::matchTemplate(image.mat(), templ.umat(), target.mat(), method, cv::noArray());
   }
 
-  if (target.GPU)
-    return cv::matchTemplate(image.image, templ.image, target.uimage, method, cv::noArray());
+  if (target.onGPU())
+    return cv::matchTemplate(image.mat(), templ.mat(), target.umat(), method, cv::noArray());
 
-  cv::matchTemplate(image.image, templ.image, target.image, method, cv::noArray());
+  cv::matchTemplate(image.mat(), templ.mat(), target.mat(), method, cv::noArray());
 }

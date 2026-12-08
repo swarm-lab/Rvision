@@ -24,7 +24,7 @@ RCPP_MODULE(class_Image) {
     .constructor< arma::fcube > ("", &ImageConst3)
     .constructor< Rcpp::IntegerMatrix > ("", &ImageConst4)
     .constructor< Rcpp::NumericMatrix > ("", &ImageConst5)
-    .field("GPU", &Image::GPU)
+    .property("GPU", &Image::onGPU)
     .method("write", &Image::write)
     .method("pget", &Image::pget)
     .method("pset", &Image::pset)
