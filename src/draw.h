@@ -146,7 +146,7 @@ void _drawArrows(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt
   }
 
   for (int i = 0; i < pt1_x.size(); i++) {
-    cv::arrowedLine(image.umat(), cv::Point(pt1_x(i), pt1_y(i)),
+    cv::arrowedLine(image.mat(), cv::Point(pt1_x(i), pt1_y(i)),
                     cv::Point(pt2_x(i), pt2_y(i)), col2Scalar(color(_,i)),
                     thickness(i), 8, 0, tip_length(i));
   }
