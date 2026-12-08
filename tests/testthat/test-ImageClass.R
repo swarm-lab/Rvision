@@ -417,3 +417,47 @@ test_that("subImage() rejects a region outside the image", {
   expect_snapshot(subImage(img, 1, 4, 2, 3), error = TRUE)
   expect_snapshot(subImage(img, 0, 1, 2, 2), error = TRUE)
 })
+
+test_that("pget() reads back what pset() wrote for every depth and channel count", {
+  for (depth in c("8U", "8S", "16U", "16S", "32S", "32F", "64F")) {
+    for (nchan in 1:4) {
+      img <- zeros(3, 4, nchan, depth)
+      color <- matrix(seq_len(2 * nchan) * 10, nrow = nchan)
+      pset(img, c(1, 4), c(1, 3), color)
+
+      expect_equal(
+        pget(img, c(1, 4), c(1, 3)),
+        color,
+        ignore_attr = TRUE,
+        info = paste(depth, nchan)
+      )
+    }
+  }
+})
+
+test_that("pset() keeps negative and fractional values where the depth allows", {
+  values <- c(
+    "8S" = -5,
+    "16S" = -300,
+    "32S" = -70000,
+    "32F" = -1.5,
+    "64F" = 2.25
+  )
+
+  for (depth in names(values)) {
+    img <- zeros(2, 2, 1, depth)
+    pset(img, 1, 1, matrix(values[[depth]], nrow = 1))
+
+    expect_equal(as.numeric(pget(img, 1, 1)), values[[depth]], info = depth)
+  }
+})
+
+test_that("pset() puts pixel (x, y) at row y and column x of the R array", {
+  img <- zeros(3, 4, 2, "16U")
+  pset(img, c(2, 4), c(3, 1), matrix(c(7, 8, 9, 10), nrow = 2))
+
+  arr <- as.array(img)
+  expect_equal(arr[3, 2, ], c(7, 8))
+  expect_equal(arr[1, 4, ], c(9, 10))
+  expect_equal(sum(arr), 34)
+})
