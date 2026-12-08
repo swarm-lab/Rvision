@@ -779,7 +779,10 @@ pget <- function(image, x, y) {
   }
 
   if (image$GPU) {
-    stop("'pget' is not available when 'image' is on the GPU.")
+    stop(
+      "'pget' is not available when 'image' is on the GPU. ",
+      "Call $fromGPU() on 'image' first."
+    )
   }
 
   if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
@@ -853,7 +856,10 @@ pset <- function(image, x, y, color) {
     }
 
     if (image$GPU) {
-      stop("'pset' is not available when 'image' is on the GPU.")
+      stop(
+        "'pset' is not available when 'image' is on the GPU. ",
+        "Call $fromGPU() on 'image' first."
+      )
     }
 
     if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
@@ -949,6 +955,13 @@ pset <- function(image, x, y, color) {
 `[<-.Rcpp_Image` <- function(x, i = NULL, j = NULL, value) {
   if (!isImage(x)) {
     stop("'x' must be an Image object.")
+  }
+
+  if (x$GPU) {
+    stop(
+      "Setting pixels is not available when 'x' is on the GPU. ",
+      "Call $fromGPU() on 'x' first."
+    )
   }
 
   if (nargs() == 3) {

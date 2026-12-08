@@ -6,6 +6,7 @@
 * Replace split and merge with splitChannels and mergeChannels. They no longer mask base::split and base::merge. mergeChannels accepts any list of single-channel images, such as the output of lapply() on the result of splitChannels.
 * Remove the color space label of an Image (the space field). Remove the colorspace function and the colorspace argument of image, ones, readMulti and zeros. A conversion no longer reads a label.
 * Image: the GPU field is now read-only. Use toGPU() and fromGPU() to move an image between the CPU and the GPU.
+* An Image on the GPU no longer keeps a copy of its pixels on the CPU. An operation that needs the CPU data now stops with an error that tells you to call $fromGPU().
 * changeColorSpace now takes the arguments image, from, to and target. The new argument from is required. It names the color space of image. The argument colorspace is now to. Remove the deprecated argument in_place. Use target = "self" instead.
 * adaptiveThreshold, blur, boxFilter, changeBitDepth, filter2D, flip, gaussianBlur, inpaint, invert, laplacian, medianBlur, morph, scharr, sepFilter2D, setTo, sobel, sqrBoxFilter and threshold: remove the deprecated argument in_place. Use target = "self" instead of in_place = TRUE. Leave out the argument, or use target = "new", instead of in_place = FALSE.
 * tile: an Image target is no longer converted to the color space of the input image.
@@ -37,6 +38,7 @@
 * show: the output for an Image no longer prints the color space label.
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 * `[<-` on an Image: a single index, as in `x[i] <- value`, now sets pixel `i`, counted down each column. It used to read `i` as a row and write the whole row, or give an error when `i` was above the number of rows.
+* `[<-` on an Image: an image on the GPU now gives an error that tells you to call $fromGPU(). It used to lose the write without a message.
 
 ---
 

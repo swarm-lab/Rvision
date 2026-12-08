@@ -1,3 +1,5 @@
+#include <variant>
+
 class Image {
 public:
   Image();
@@ -9,9 +11,9 @@ public:
   Image(Rcpp::IntegerMatrix inputArray);
   Image(Rcpp::NumericMatrix inputArray);
   Image(const Image& image);
-  cv::Mat& mat() { return image_; }
-  cv::UMat& umat() { return uimage_; }
-  bool onGPU() const { return GPU_; }
+  cv::Mat& mat();
+  cv::UMat& umat();
+  bool onGPU() const { return this->data_.index() == 1; }
   void cloneTo(Image& target) const;
   bool write(std::string outputFile);
   Rcpp::NumericMatrix pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y);
@@ -23,57 +25,63 @@ public:
   std::string depth();
 
 private:
-  cv::Mat image_;
-  cv::UMat uimage_;
-  bool GPU_;
+  std::variant<cv::Mat, cv::UMat> data_;
 };
 
-Image::Image() : GPU_(false) {
+cv::Mat& Image::mat() {
+  cv::Mat* m = std::get_if<cv::Mat>(&this->data_);
+  if (!m)
+    Rcpp::stop("This operation needs the image on the CPU. Call fromGPU() first.");
+  return *m;
+}
+
+cv::UMat& Image::umat() {
+  cv::UMat* m = std::get_if<cv::UMat>(&this->data_);
+  if (!m)
+    Rcpp::stop("This operation needs the image on the GPU. Call toGPU() first.");
+  return *m;
+}
+
+Image::Image() {
 
 }
 
 Image::Image(std::string filename) {
-  this->image_ = cv::imread(filename, cv::IMREAD_UNCHANGED);
+  cv::Mat tmp = cv::imread(filename, cv::IMREAD_UNCHANGED);
 
-  if (!this->image_.data) {
+  if (!tmp.data) {
     Rcpp::stop("Could not open the image file.");
   }
 
-  this->GPU_ = false;
+  this->data_.emplace<cv::Mat>(std::move(tmp));
 }
 
 Image::Image(cv::Mat inputMat) {
-  this->image_ = inputMat;
-  this->GPU_ = false;
+  this->data_.emplace<cv::Mat>(inputMat);
 }
 
 Image::Image(cv::UMat inputMat) {
-  this->uimage_ = inputMat;
-  this->GPU_ = true;
+  this->data_.emplace<cv::UMat>(inputMat);
 }
 
 Image::Image(arma::icube inputArray) {
-  arma2cv(inputArray, this->image_);
-  this->GPU_ = false;
+  arma2cv(inputArray, this->mat());
 }
 
 Image::Image(arma::fcube inputArray) {
-  arma2cv(inputArray, this->image_);
-  this->GPU_ = false;
+  arma2cv(inputArray, this->mat());
 }
 
 Image::Image(Rcpp::IntegerMatrix inputArray) {
   arma::icube tmp = arma::icube(inputArray.begin(), inputArray.nrow(),
                                 inputArray.ncol(), 1, false);
-  arma2cv(tmp, this->image_);
-  this->GPU_ = false;
+  arma2cv(tmp, this->mat());
 }
 
 Image::Image(Rcpp::NumericMatrix inputArray) {
   arma::cube tmp = arma::cube(inputArray.begin(), inputArray.nrow(),
                               inputArray.ncol(), 1, false);
-  arma2cv(tmp, this->image_);
-  this->GPU_ = false;
+  arma2cv(tmp, this->mat());
 }
 
 // Copy constructor
@@ -82,27 +90,37 @@ Image::Image(const Image& image) {
 }
 
 void Image::cloneTo(Image& target) const {
-  this->image_.copyTo(target.image_);
-  this->uimage_.copyTo(target.uimage_);
-  target.GPU_ = this->GPU_;
+  if (this->onGPU()) {
+    cv::UMat copy;
+    std::get<cv::UMat>(this->data_).copyTo(copy);
+    target.data_.emplace<cv::UMat>(std::move(copy));
+  } else {
+    cv::Mat copy;
+    std::get<cv::Mat>(this->data_).copyTo(copy);
+    target.data_.emplace<cv::Mat>(std::move(copy));
+  }
 }
 
 void Image::toGPU() {
-  if (!this->GPU_) {
-    this->image_.copyTo(this->uimage_);
-    this->GPU_ = true;
-  } else {
+  if (this->onGPU()) {
     Rcpp::warning("The image is already on the GPU.");
+    return;
   }
+
+  cv::UMat gpu;
+  this->mat().copyTo(gpu);
+  this->data_.emplace<cv::UMat>(std::move(gpu));
 }
 
 void Image::fromGPU() {
-  if (this->GPU_) {
-    this->uimage_.copyTo(this->image_);
-    this->GPU_ = false;
-  } else {
+  if (!this->onGPU()) {
     Rcpp::warning("The image is already on the CPU.");
+    return;
   }
+
+  cv::Mat cpu;
+  this->umat().copyTo(cpu);
+  this->data_.emplace<cv::Mat>(std::move(cpu));
 }
 
 bool Image::write(std::string outputFile) {

@@ -599,3 +599,27 @@
       Error in `subImage()`:
       ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
 
+# pget(), pset() and [<- name the fix for an image on the GPU
+
+    Code
+      pget(img, 1, 1)
+    Condition
+      Error in `pget()`:
+      ! 'pget' is not available when 'image' is on the GPU. Call $fromGPU() on 'image' first.
+
+---
+
+    Code
+      pset(img, 1, 1, "red")
+    Condition
+      Error in `pset()`:
+      ! 'pset' is not available when 'image' is on the GPU. Call $fromGPU() on 'image' first.
+
+---
+
+    Code
+      img[1] <- 255
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! Setting pixels is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+

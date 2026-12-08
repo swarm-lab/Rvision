@@ -628,3 +628,31 @@ test_that("the GPU field of an Image is read-only", {
   expect_error(img$GPU <- TRUE)
   expect_identical(img$GPU, FALSE)
 })
+
+test_that("toGPU() and fromGPU() keep the pixels", {
+  img <- sample_image()
+  img$toGPU()
+  img$fromGPU()
+  expect_equal(device_array(img), as.array(sample_image()))
+})
+
+test_that("cloneImage() of a GPU image keeps it on the GPU with the same pixels", {
+  img <- on_device(sample_image(), TRUE)
+  copy <- cloneImage(img)
+  expect_identical(copy$GPU, TRUE)
+  expect_equal(device_array(copy), as.array(sample_image()))
+})
+
+test_that("pixel access on a GPU image gives an error that names fromGPU()", {
+  img <- on_device(sample_image(), TRUE)
+  expect_error(img[1] <- 255, "fromGPU")
+  expect_error(img$pget(1L, 1L), "fromGPU")
+  expect_error(img$pset(1L, 1L, matrix(255, nrow = 3, ncol = 1)), "fromGPU")
+})
+
+test_that("pget(), pset() and [<- name the fix for an image on the GPU", {
+  img <- on_device(sample_image(), TRUE)
+  expect_snapshot(error = TRUE, pget(img, 1, 1))
+  expect_snapshot(error = TRUE, pset(img, 1, 1, "red"))
+  expect_snapshot(error = TRUE, img[1] <- 255)
+})
