@@ -396,6 +396,12 @@ void _subimage(Image& image, int x, int y, int width, int height, Image& target)
 
 void _copyMakeBorder(Image &image, int top, int bottom, int left, int right,
                      int borderType, Rcpp::NumericVector borderColor, Image& target) {
+  if (&image == &target && image.GPU) {
+    cv::UMat src = image.uimage.clone();
+    cv::copyMakeBorder(src, target.uimage, top, bottom, left, right,
+                       borderType, col2Scalar(borderColor));
+    return;
+  }
   cv::copyMakeBorder(inArr(image), outArr(target), top, bottom, left, right,
                      borderType, col2Scalar(borderColor));
 }

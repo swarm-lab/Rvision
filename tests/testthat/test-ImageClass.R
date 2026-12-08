@@ -612,7 +612,13 @@ test_that("changeColorSpace(), changeBitDepth() and border() work in place", {
     )
   }
 
-  img <- on_device(sample_image(), FALSE)
-  border(img, 1, 2, 1, 2, target = "self")
-  expect_equal(device_array(img), padded)
+  for (gpu in c(FALSE, TRUE)) {
+    img <- on_device(sample_image(), gpu)
+    border(img, 1, 2, 1, 2, target = "self")
+    expect_equal(device_array(img), padded, info = paste("GPU:", gpu))
+
+    img <- on_device(sample_image(), gpu)
+    border(img, 1, 2, 1, 2, target = img)
+    expect_equal(device_array(img), padded, info = paste("GPU:", gpu))
+  }
 })
