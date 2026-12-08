@@ -176,39 +176,37 @@ void Image::pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatr
   });
 }
 
-Rcpp::NumericVector Image::dim() {
-  if (this->GPU)
-    return Rcpp::NumericVector::create(this->uimage.rows, this->uimage.cols, this->uimage.channels());
+inline cv::_InputArray inArr(Image &im) {
+  return im.GPU ? cv::_InputArray(im.uimage) : cv::_InputArray(im.image);
+}
 
-  return Rcpp::NumericVector::create(this->image.rows, this->image.cols, this->image.channels());
+inline cv::_OutputArray outArr(Image &im) {
+  return im.GPU ? cv::_OutputArray(im.uimage) : cv::_OutputArray(im.image);
+}
+
+inline cv::_InputOutputArray ioArr(Image &im) {
+  return im.GPU ? cv::_InputOutputArray(im.uimage) : cv::_InputOutputArray(im.image);
+}
+
+Rcpp::NumericVector Image::dim() {
+  const cv::_InputArray a = inArr(*this);
+  return Rcpp::NumericVector::create(a.rows(), a.cols(), a.channels());
 }
 
 int Image::nrow() {
-  if (this->GPU)
-    return this->uimage.rows;
-
-  return this->image.rows;
+  return inArr(*this).rows();
 }
 
 int Image::ncol() {
-  if (this->GPU)
-    return this->uimage.cols;
-
-  return this->image.cols;
+  return inArr(*this).cols();
 }
 
 int Image::nchan() {
-  if (this->GPU)
-    return this->uimage.channels();
-
-  return this->image.channels();
+  return inArr(*this).channels();
 }
 
 std::string Image::depth() {
-  if (this->GPU)
-    return type2str(this->uimage.depth());
-
-  return type2str(this->image.depth());
+  return type2str(inArr(*this).depth());
 }
 
 // Fill an R array (column-major, with row 1 at the bottom of the image) from a
@@ -295,38 +293,14 @@ Rcpp::NumericVector Image::toR() {
 }
 
 void _changeBitDepth(Image& image, int depth, double scale, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return image.uimage.convertTo(target.uimage, depth, scale);
+  if (image.GPU)
+    return image.uimage.convertTo(outArr(target), depth, scale);
 
-    return image.uimage.convertTo(target.image, depth, scale);
-  }
-
-  if (target.GPU)
-    return image.image.convertTo(target.uimage, depth, scale);
-
-  image.image.convertTo(target.image, depth, scale);
+  image.image.convertTo(outArr(target), depth, scale);
 }
 
 void _changeColorSpace(Image& image, std::string from, std::string to, Image& target) {
-  int code = string2conv(from + "2" + to);
-
-  if (image.GPU) {
-    if (target.GPU) {
-      cv::cvtColor(image.uimage, target.uimage, code);
-      return;
-    }
-
-    cv::cvtColor(image.uimage, target.image, code);
-    return;
-  }
-
-  if (target.GPU) {
-    cv::cvtColor(image.image, target.uimage, code);
-    return;
-  }
-
-  cv::cvtColor(image.image, target.image, code);
+  cv::cvtColor(inArr(image), outArr(target), string2conv(from + "2" + to));
 }
 
 // Image _cloneImage(Image& image) {
@@ -382,31 +356,11 @@ void _merge(Rcpp::List& channels, Image& target) {
 }
 
 void _extractChannel(Image& image, int channel, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::extractChannel(image.uimage, target.uimage, channel);
-
-    return cv::extractChannel(image.uimage, target.image, channel);
-  }
-
-  if (target.GPU)
-    return cv::extractChannel(image.image, target.uimage, channel);
-
-  cv::extractChannel(image.image, target.image, channel);
+  cv::extractChannel(inArr(image), outArr(target), channel);
 }
 
 void _insertChannel(Image& image, int channel, Image& insert) {
-  if (image.GPU) {
-    if (insert.GPU)
-      return cv::insertChannel(insert.uimage, image.uimage, channel);
-
-    return cv::insertChannel(insert.image, image.uimage, channel);
-  }
-
-  if (insert.GPU)
-    return cv::insertChannel(insert.uimage, image.image, channel);
-
-  cv::insertChannel(insert.image, image.image, channel);
+  cv::insertChannel(inArr(insert), ioArr(image), channel);
 }
 
 Rcpp::List _readMulti(std::string file) {
@@ -432,35 +386,17 @@ bool _writeMulti(std::string file, Rcpp::List imgList) {
 }
 
 void _subimage(Image& image, int x, int y, int width, int height, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return image.uimage(cv::Rect(x - 1, -(y - 1) + image.nrow() - height, width, height)).copyTo(target.uimage);
+  const cv::Rect roi(x - 1, -(y - 1) + image.nrow() - height, width, height);
 
-    return image.uimage(cv::Rect(x - 1, -(y - 1) + image.nrow() - height, width, height)).copyTo(target.image);
-  }
+  if (image.GPU)
+    return image.uimage(roi).copyTo(outArr(target));
 
-  if (target.GPU)
-    return image.image(cv::Rect(x - 1, -(y - 1) + image.nrow() - height, width, height)).copyTo(target.uimage);
-
-  image.image(cv::Rect(x - 1, -(y - 1) + image.nrow() - height, width, height)).copyTo(target.image);
+  image.image(roi).copyTo(outArr(target));
 }
 
 void _copyMakeBorder(Image &image, int top, int bottom, int left, int right,
                      int borderType, Rcpp::NumericVector borderColor, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::copyMakeBorder(image.uimage, target.uimage, top, bottom, left, right,
-                                borderType, col2Scalar(borderColor));
-
-    return cv::copyMakeBorder(image.uimage, target.image, top, bottom, left, right,
-                              borderType, col2Scalar(borderColor));
-  }
-
-  if (target.GPU)
-    return cv::copyMakeBorder(image.image, target.uimage, top, bottom, left, right,
-                              borderType, col2Scalar(borderColor));
-
-  cv::copyMakeBorder(image.image, target.image, top, bottom, left, right,
+  cv::copyMakeBorder(inArr(image), outArr(target), top, bottom, left, right,
                      borderType, col2Scalar(borderColor));
 }
 
@@ -469,31 +405,15 @@ Image _zeros(int nrow, int ncol, std::string type) {
 }
 
 void _repeat(Image& image, int ny, int nx, Image& target) {
-  if (image.GPU) {
-    if (target.GPU)
-      return cv::repeat(image.uimage, ny, nx, target.uimage);
-
-    return cv::repeat(image.uimage, ny, nx, target.image);
-  }
-
-  if (target.GPU)
-    return cv::repeat(image.image, ny, nx, target.uimage);
-
-  cv::repeat(image.image, ny, nx, target.image);
+  cv::repeat(inArr(image), ny, nx, outArr(target));
 }
 
 void _randu(Image& image, Rcpp::NumericVector low, Rcpp::NumericVector high) {
-  if (image.GPU)
-    return cv::randu(image.uimage, col2Scalar(low), col2Scalar(high));
-
-  cv::randu(image.image, col2Scalar(low), col2Scalar(high));
+  cv::randu(ioArr(image), col2Scalar(low), col2Scalar(high));
 }
 
 void _randn(Image& image, Rcpp::NumericVector mean, Rcpp::NumericVector stddev) {
-  if (image.GPU)
-    return cv::randn(image.uimage, col2Scalar(mean), col2Scalar(stddev));
-
-  cv::randn(image.image, col2Scalar(mean), col2Scalar(stddev));
+  cv::randn(ioArr(image), col2Scalar(mean), col2Scalar(stddev));
 }
 
 Image _readHIS(std::string filename) {

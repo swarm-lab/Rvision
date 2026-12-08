@@ -461,3 +461,158 @@ test_that("pset() puts pixel (x, y) at row y and column x of the R array", {
   expect_equal(arr[1, 4, ], c(9, 10))
   expect_equal(sum(arr), 34)
 })
+
+test_that("extractChannel() gives the same channel on every device pair", {
+  expected <- as.array(sample_image())[,, 2]
+
+  for (src_gpu in c(FALSE, TRUE)) {
+    for (dst_gpu in c(FALSE, TRUE)) {
+      src <- on_device(sample_image(), src_gpu)
+      dst <- on_device(zeros(3, 4, 1, "8U"), dst_gpu)
+      extractChannel(src, 2, target = dst)
+
+      expect_equal(
+        device_array(dst)[,, 1],
+        expected,
+        info = paste("src GPU:", src_gpu, "dst GPU:", dst_gpu)
+      )
+    }
+  }
+})
+
+test_that("insertChannel() writes the same channel on every device pair", {
+  expected <- as.array(sample_image())
+  expected[,, 2] <- 100
+
+  for (img_gpu in c(FALSE, TRUE)) {
+    for (ins_gpu in c(FALSE, TRUE)) {
+      img <- on_device(sample_image(), img_gpu)
+      ins <- zeros(3, 4, 1, "8U")
+      pset(ins, rep(1:4, each = 3), rep(1:3, 4), matrix(rep(100, 12), nrow = 1))
+      ins <- on_device(ins, ins_gpu)
+      insertChannel(img, 2, ins)
+
+      expect_equal(
+        device_array(img),
+        expected,
+        info = paste("image GPU:", img_gpu, "insert GPU:", ins_gpu)
+      )
+    }
+  }
+})
+
+test_that("changeBitDepth() keeps the values on every device pair", {
+  expected <- as.array(sample_image())
+
+  for (src_gpu in c(FALSE, TRUE)) {
+    for (dst_gpu in c(FALSE, TRUE)) {
+      src <- on_device(sample_image(), src_gpu)
+      dst <- on_device(zeros(3, 4, 3, "16U"), dst_gpu)
+      changeBitDepth(src, "16U", target = dst)
+
+      expect_equal(
+        device_array(dst),
+        expected,
+        info = paste("src GPU:", src_gpu, "dst GPU:", dst_gpu)
+      )
+    }
+  }
+})
+
+test_that("changeColorSpace() gives the CPU result on every device pair", {
+  expected <- as.array(changeColorSpace(sample_image(), "BGR", "GRAY"))[,, 1]
+
+  for (src_gpu in c(FALSE, TRUE)) {
+    for (dst_gpu in c(FALSE, TRUE)) {
+      src <- on_device(sample_image(), src_gpu)
+      dst <- on_device(zeros(3, 4, 1, "8U"), dst_gpu)
+      changeColorSpace(src, "BGR", "GRAY", target = dst)
+
+      expect_equal(
+        device_array(dst)[,, 1],
+        expected,
+        info = paste("src GPU:", src_gpu, "dst GPU:", dst_gpu)
+      )
+    }
+  }
+})
+
+test_that("subImage() crops the same region on every device pair", {
+  expected <- as.array(sample_image())[1:2, 2:4, ]
+
+  for (src_gpu in c(FALSE, TRUE)) {
+    for (dst_gpu in c(FALSE, TRUE)) {
+      src <- on_device(sample_image(), src_gpu)
+      dst <- on_device(zeros(2, 3, 3, "8U"), dst_gpu)
+      subImage(src, 2, 1, 3, 2, target = dst)
+
+      expect_equal(
+        device_array(dst),
+        expected,
+        info = paste("src GPU:", src_gpu, "dst GPU:", dst_gpu)
+      )
+    }
+  }
+})
+
+test_that("border() pads the same way on every device pair", {
+  expected <- array(0, c(6, 7, 3))
+  expected[3:5, 2:5, ] <- as.array(sample_image())
+
+  for (src_gpu in c(FALSE, TRUE)) {
+    for (dst_gpu in c(FALSE, TRUE)) {
+      src <- on_device(sample_image(), src_gpu)
+      dst <- on_device(zeros(1, 1, 3, "8U"), dst_gpu)
+      border(src, 1, 2, 1, 2, target = dst)
+
+      expect_equal(
+        device_array(dst),
+        expected,
+        info = paste("src GPU:", src_gpu, "dst GPU:", dst_gpu)
+      )
+    }
+  }
+})
+
+test_that("tile() repeats the image the same way on every device pair", {
+  expected <- as.array(sample_image())[rep(1:3, 2), rep(1:4, 3), ]
+
+  for (src_gpu in c(FALSE, TRUE)) {
+    for (dst_gpu in c(FALSE, TRUE)) {
+      src <- on_device(sample_image(), src_gpu)
+      dst <- on_device(zeros(6, 12, 3, "8U"), dst_gpu)
+      tile(src, 2, 3, target = dst)
+
+      expect_equal(
+        device_array(dst),
+        expected,
+        info = paste("src GPU:", src_gpu, "dst GPU:", dst_gpu)
+      )
+    }
+  }
+})
+
+test_that("changeColorSpace(), changeBitDepth() and border() work in place", {
+  gray <- as.array(changeColorSpace(sample_image(), "BGR", "GRAY"))[,, 1]
+  padded <- array(0, c(6, 7, 3))
+  padded[3:5, 2:5, ] <- as.array(sample_image())
+
+  for (gpu in c(FALSE, TRUE)) {
+    img <- on_device(sample_image(), gpu)
+    changeColorSpace(img, "BGR", "GRAY", target = "self")
+    expect_equal(device_array(img)[,, 1], gray, info = paste("GPU:", gpu))
+
+    img <- on_device(sample_image(), gpu)
+    changeBitDepth(img, "16U", target = "self")
+    expect_equal(img$depth(), "16U", info = paste("GPU:", gpu))
+    expect_equal(
+      device_array(img),
+      as.array(sample_image()),
+      info = paste("GPU:", gpu)
+    )
+  }
+
+  img <- on_device(sample_image(), FALSE)
+  border(img, 1, 2, 1, 2, target = "self")
+  expect_equal(device_array(img), padded)
+})
