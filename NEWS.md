@@ -30,6 +30,7 @@
 * border: border_color must now be a single color. A vector of colors, such as c("red", "blue"), gives an error. It used to be accepted without a message.
 * computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.
 * drawArrow: fix the drawing of arrows on an image that is on the CPU. The function used the GPU buffer of the image.
+* image: creating an Image from a matrix or array no longer changes the matrix or array. A square matrix or array used to be transposed in your R session.
 * pget and pset: NA and fractional coordinates now give an error that names the argument. Fractional coordinates used to be truncated without a message.
 * pget and pset: reading or writing 10,000 pixels of a 1000 x 1000 image is 4 to 9 times faster (1.0 to 2.6 ms before, 0.26 to 0.32 ms after, measured on 8U images with 1 or 3 channels and on 64F images with 3 or 4 channels).
 * plot: the graphical margins are restored when drawing an Image fails.

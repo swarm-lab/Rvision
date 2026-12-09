@@ -663,3 +663,21 @@ test_that("pget(), pset() and [<- name the fix for an image on the GPU", {
   expect_snapshot(error = TRUE, pset(img, 1, 1, "red"))
   expect_snapshot(error = TRUE, img[1] <- 255)
 })
+
+test_that("image() does not change the matrix or array it reads", {
+  m <- matrix(1:4, 2, 2)
+  image(m)
+  expect_identical(m, matrix(1:4, 2, 2))
+
+  d <- matrix(c(1, 2, 3, 4), 2, 2)
+  image(d)
+  expect_identical(d, matrix(c(1, 2, 3, 4), 2, 2))
+
+  a <- array(1:8, c(2, 2, 2))
+  image(a)
+  expect_identical(a, array(1:8, c(2, 2, 2)))
+
+  f <- array(c(1, 2, 3, 4, 5, 6, 7, 8), c(2, 2, 2))
+  image(f)
+  expect_identical(f, array(c(1, 2, 3, 4, 5, 6, 7, 8), c(2, 2, 2)))
+})
