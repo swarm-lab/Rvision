@@ -21,11 +21,13 @@
 * Require ROpenCVLite 5.10.1 or later.
 * On Windows, Rvision no longer copies the OpenCV DLLs into its install folder. The installed package is about 400 Mb smaller.
 * Installing Rvision from source no longer prints the message "'Rcpp:::CxxFlags' has not been needed since 2013".
+* Functions that take a single color, such as fillPoly, now give an error when you pass several colors, as in color = c("red", "blue"). They used to accept them and could fail with an unrelated OpenCV error.
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
 * bitdepth, border, cloneImage, extractChannel, insertChannel, mergeChannels, pget, plot, pset, randn, randu, readMulti, splitChannels, subImage, tile, write.Image, writeMulti and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
 * border, ones, subImage and zeros: an NA or negative size (and an NA coordinate in subImage) now gives an error that names the argument. It used to give an unclear error from OpenCV or R.
 * border: a call with target = "self", or with the image itself as target, no longer aborts R when the image is on the GPU.
+* border: border_color must now be a single color. A vector of colors, such as c("red", "blue"), gives an error. It used to be accepted without a message.
 * computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.
 * drawArrow: fix the drawing of arrows on an image that is on the CPU. The function used the GPU buffer of the image.
 * pget and pset: NA and fractional coordinates now give an error that names the argument. Fractional coordinates used to be truncated without a message.

@@ -273,6 +273,10 @@ int getAPIId(std::string APIId) {
 }
 
 cv::Scalar col2Scalar(Rcpp::NumericVector color) {
+  if (color.size() > 4) {
+    Rcpp::stop("A color vector cannot have more than 4 numerical values.");
+  }
+
   cv::Scalar scalar;
 
   for (int i = 0; i < color.size(); i++) {

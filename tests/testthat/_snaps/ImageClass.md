@@ -575,6 +575,22 @@
       Error in `border()`:
       ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101, transparent.
 
+# border() rejects a border_color that is not a single color
+
+    Code
+      border(img, 1, border_color = c("red", "blue"))
+    Condition
+      Error in `border()`:
+      ! 'border_color' must be a single color.
+
+---
+
+    Code
+      border(img, 1, border_color = character(0))
+    Condition
+      Error in `border()`:
+      ! 'border_color' must be a single color.
+
 # subImage() rejects a region outside the image
 
     Code

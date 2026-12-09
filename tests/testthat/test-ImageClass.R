@@ -410,6 +410,13 @@ test_that("border() rejects an unknown border type", {
   expect_snapshot(border(img, 1, 1, 1, 1, border_type = "nope"), error = TRUE)
 })
 
+test_that("border() rejects a border_color that is not a single color", {
+  img <- zeros(5, 5, 3, "8U")
+
+  expect_snapshot(border(img, 1, border_color = c("red", "blue")), error = TRUE)
+  expect_snapshot(border(img, 1, border_color = character(0)), error = TRUE)
+})
+
 test_that("subImage() rejects a region outside the image", {
   img <- zeros(5, 5, 1, "8U")
 

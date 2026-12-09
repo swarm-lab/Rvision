@@ -36,9 +36,9 @@ any of the following:
  \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 }}
 
-\item{border_color}{A value or vector of any kind of R color specification
-compatible with \code{\link{col2bgr}} representing the color of the border
-(default: "black").}
+\item{border_color}{A single R color specification compatible with
+\code{\link{col2bgr}} representing the color of the border (default:
+"black").}
 
 \item{target}{The location where the results should be stored. It can take 3
 values:

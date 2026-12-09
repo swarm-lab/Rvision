@@ -11,3 +11,10 @@ test_that("drawArrow() draws a red arrow on the CPU and on the GPU", {
     )
   }
 })
+
+test_that("fillPoly() rejects a color with more than 4 values", {
+  img <- zeros(5, 5, 3, "8U")
+  poly <- data.frame(x = c(1, 1, 4, 4), y = c(1, 4, 4, 1))
+
+  expect_snapshot(fillPoly(img, poly, color = c("red", "blue")), error = TRUE)
+})

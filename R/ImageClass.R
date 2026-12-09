@@ -1041,9 +1041,9 @@ pset <- function(image, x, y, color) {
 #'   \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 #'  }
 #'
-#' @param border_color A value or vector of any kind of R color specification
-#'  compatible with \code{\link{col2bgr}} representing the color of the border
-#'  (default: "black").
+#' @param border_color A single R color specification compatible with
+#'  \code{\link{col2bgr}} representing the color of the border (default:
+#'  "black").
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -1113,6 +1113,10 @@ border <- function(
 
   if (any(sides < 0)) {
     stop("'top', 'bottom', 'left' and 'right' must not be negative.")
+  }
+
+  if (length(border_color) != 1) {
+    stop("'border_color' must be a single color.")
   }
 
   if (isImage(target)) {
