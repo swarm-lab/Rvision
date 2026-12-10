@@ -1525,5 +1525,15 @@ readHIS <- function(x) {
     stop("'x' must be the path to an existing file.")
   }
 
+  header <- readBin(x, "integer", n = 10, size = 2, signed = FALSE)
+  if (
+    length(header) < 10 ||
+      file.size(x) < 68 + header[6] + 2 * header[9] * header[10]
+  ) {
+    stop(
+      "'x' must be the path to a complete HIS file: the file is shorter than its header states."
+    )
+  }
+
   `_readHIS`(x)
 }

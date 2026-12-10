@@ -439,6 +439,14 @@
       Error in `writeMulti()`:
       ! 'img_list' contains an image on the GPU. Call $fromGPU() on each image before writing.
 
+# readHIS() reports a file with less pixel data than its header says
+
+    Code
+      readHIS(path)
+    Condition
+      Error in `readHIS()`:
+      ! 'x' must be the path to a complete HIS file: the file is shorter than its header states.
+
 # readHIS() reports a file that does not exist
 
     Code

@@ -457,13 +457,16 @@ Image _readHIS(std::string filename) {
 
   int16_t nrow(0);
   int16_t ncol(0);
+  uint16_t header_size(0);
+  his.seekg(5 * sizeof(int16_t), his.beg);
+  his.read(reinterpret_cast<char*>(&header_size), sizeof(uint16_t));
   his.seekg(8 * sizeof(int16_t), his.beg);
   his.read(reinterpret_cast<char*>(&nrow), sizeof(int16_t));
   his.seekg(9 * sizeof(int16_t), his.beg);
   his.read(reinterpret_cast<char*>(&ncol), sizeof(int16_t));
 
   Image out = _zeros(nrow, ncol, "16UC1");
-  his.seekg(49 * sizeof(int16_t), his.beg);
+  his.seekg(68 + header_size, his.beg);
 
   for (int i = 0; i < nrow; ++i) {
     ushort* row_ptr = out.mat().ptr<ushort>(nrow - 1 - i);

@@ -196,6 +196,40 @@ test_that("readHIS() reads a HIS file", {
   expect_equal(sum(as.matrix(img)), 210)
 })
 
+test_that("readHIS() starts at the pixel data given by ImageHeaderSize", {
+  write_his <- function(header_size) {
+    path <- withr::local_tempfile(
+      fileext = ".his",
+      .local_envir = parent.frame()
+    )
+    header <- integer(34)
+    header[c(1, 2, 6, 9, 10)] <- c(28672L, 68L, header_size, 4L, 4L)
+    con <- file(path, "wb")
+    writeBin(header, con, size = 2, endian = "little")
+    writeBin(integer(header_size / 2), con, size = 2, endian = "little")
+    writeBin(1:16, con, size = 2, endian = "little")
+    close(con)
+    path
+  }
+  expected <- matrix(1:16, 4, 4, byrow = TRUE)
+
+  expect_equal(as.array(readHIS(write_his(32L)))[,, 1], expected)
+  expect_equal(as.array(readHIS(write_his(40L)))[,, 1], expected)
+})
+
+test_that("readHIS() reports a file with less pixel data than its header says", {
+  path <- withr::local_tempfile(fileext = ".his")
+  header <- integer(34)
+  header[c(1, 2, 6, 9, 10)] <- c(28672L, 68L, 32L, 4L, 4L)
+  con <- file(path, "wb")
+  writeBin(header, con, size = 2, endian = "little")
+  writeBin(integer(16), con, size = 2, endian = "little")
+  writeBin(1:15, con, size = 2, endian = "little")
+  close(con)
+
+  expect_snapshot(readHIS(path), error = TRUE)
+})
+
 test_that("readHIS() reports a file that does not exist", {
   file <- withr::local_tempfile(fileext = ".his")
 
