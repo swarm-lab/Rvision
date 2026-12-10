@@ -21,6 +21,25 @@ test_that("readMulti() reports a file that is not an image", {
   expect_snapshot(readMulti(file), error = TRUE)
 })
 
+test_that("readMulti() keeps all four channels of each page", {
+  file <- withr::local_tempfile(fileext = ".tif")
+  page <- zeros(2, 3, 4, "8U")
+  pset(
+    page,
+    c(1, 3),
+    c(1, 2),
+    matrix(c(10, 20, 30, 40, 50, 60, 70, 80), nrow = 4)
+  )
+  writeMulti(file, list(page, page))
+  pages <- readMulti(file)
+
+  expect_length(pages, 2)
+  expect_equal(nchan(pages[[1]]), 4)
+  expect_equal(as.array(pages[[1]]), as.array(page))
+  expect_equal(as.array(pages[[2]]), as.array(page))
+  expect_equal(as.array(pages[[1]]), as.array(image(file)))
+})
+
 test_that("pset() rounds and saturates values to the bit depth", {
   img <- zeros(2, 2, 1, "8U")
   x <- c(1, 2, 1)

@@ -391,7 +391,7 @@ void _insertChannel(Image& image, int channel, Image& insert) {
 
 Rcpp::List _readMulti(std::string file) {
   std::vector<cv::Mat> mats;
-  cv::imreadmulti(file, mats, cv::IMREAD_ANYCOLOR+cv::IMREAD_ANYDEPTH);
+  cv::imreadmulti(file, mats, cv::IMREAD_UNCHANGED);
 
   Rcpp::List out(mats.size());
 
