@@ -472,9 +472,11 @@ splitChannels <- function(x) {
 #'  grayscale images corresponding to single channels (blue, green, red, or
 #'  alpha).
 #'
-#' @param x A list of single channel (grayscale) \code{\link{Image}} objects.
-#'  It can be the output of \code{\link{splitChannels}}, after each channel has
-#'  been processed.
+#' @param x A list of \code{\link{Image}} objects, usually single channel
+#'  (grayscale) images such as the output of \code{\link{splitChannels}}, after
+#'  each channel has been processed. All images must have the same dimensions
+#'  (including the number of channels) and the same bit depth, and they must
+#'  have 4 channels or fewer in total.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -489,8 +491,9 @@ splitChannels <- function(x) {
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
-#'  object. If \code{target} is an \code{\link{Image}} object, the function
-#'  returns nothing and modifies that \code{\link{Image}} object in place.
+#'  object. It is on the GPU if the images in \code{x} are on the GPU. If
+#'  \code{target} is an \code{\link{Image}} object, the function returns nothing
+#'  and modifies that \code{\link{Image}} object in place.
 #'
 #' @note Color images are usually represented by 3 channels (possibly 4) in the
 #'  following order: blue (1), green (2), red (3), and possibly alpha (4).
@@ -522,10 +525,21 @@ mergeChannels <- function(x, target = "new") {
     stop("All images in 'x' must have the same dimensions.")
   }
 
+  if (sum(sapply(x, nchan)) > 4) {
+    stop("The images in 'x' must have 4 channels or fewer in total.")
+  }
+
+  if (length(unique(sapply(x, bitdepth))) > 1) {
+    stop("All images in 'x' must have the same bit depth.")
+  }
+
   if (isImage(target)) {
     `_merge`(x, target)
   } else if (target == "new") {
     out <- zeros(x[[1]]$nrow(), x[[1]]$ncol(), length(x), x[[1]]$depth())
+    if (x[[1]]$GPU) {
+      out$toGPU()
+    }
     `_merge`(x, out)
     out
   } else {

@@ -297,6 +297,15 @@ test_that("mergeChannels() follows the order of the list", {
   expect_equal(as.numeric(pget(swapped, 1, 1)), c(30, 20, 10))
 })
 
+test_that("mergeChannels() keeps the images on the GPU", {
+  img <- on_device(sample_image(), TRUE)
+
+  merged <- mergeChannels(splitChannels(img))
+
+  expect_identical(merged$GPU, TRUE)
+  expect_equal(device_array(merged), as.array(sample_image()))
+})
+
 test_that("as.matrix() keeps the full precision of 64F and 32S images", {
   img64 <- zeros(1, 1, 1, "64F")
   pset(img64, 1, 1, matrix(0.1))
@@ -435,6 +444,15 @@ test_that("mergeChannels() names 'x' when it rejects its input", {
   expect_snapshot(mergeChannels(list(gray, 1)), error = TRUE)
   expect_snapshot(
     mergeChannels(list(gray, zeros(3, 5, 1, "8U"))),
+    error = TRUE
+  )
+  expect_snapshot(mergeChannels(rep(list(gray), 5)), error = TRUE)
+  expect_snapshot(
+    mergeChannels(list(gray, zeros(4, 5, 1, "16U"))),
+    error = TRUE
+  )
+  expect_snapshot(
+    mergeChannels(list(zeros(4, 5, 3, "8U"), zeros(4, 5, 3, "8U"))),
     error = TRUE
   )
 })

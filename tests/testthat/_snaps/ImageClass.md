@@ -511,6 +511,30 @@
       Error in `mergeChannels()`:
       ! All images in 'x' must have the same dimensions.
 
+---
+
+    Code
+      mergeChannels(rep(list(gray), 5))
+    Condition
+      Error in `mergeChannels()`:
+      ! The images in 'x' must have 4 channels or fewer in total.
+
+---
+
+    Code
+      mergeChannels(list(gray, zeros(4, 5, 1, "16U")))
+    Condition
+      Error in `mergeChannels()`:
+      ! All images in 'x' must have the same bit depth.
+
+---
+
+    Code
+      mergeChannels(list(zeros(4, 5, 3, "8U"), zeros(4, 5, 3, "8U")))
+    Condition
+      Error in `mergeChannels()`:
+      ! The images in 'x' must have 4 channels or fewer in total.
+
 # pget() and pset() reject coordinates outside the image
 
     Code
