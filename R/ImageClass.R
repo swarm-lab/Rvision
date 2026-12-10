@@ -75,6 +75,15 @@ image <- function(...) {
 #'
 #' @param x An \code{\link{Image}} object.
 #'
+#' @param range Either \code{"auto"} (the default) or a numeric vector of 2
+#'  increasing values. With \code{"auto"}, an integer image uses the range of
+#'  its bit depth (for example 0 to 65535 for 16U), and a float image uses the
+#'  lowest and highest finite pixel values of the image. A message reports the
+#'  range. A float image with no variation is drawn in black. With
+#'  \code{c(low, high)}, \code{low} is shown in black, \code{high} in white, and
+#'  the pixels outside the range are clipped. \code{NaN} pixels are shown in
+#'  black.
+#'
 #' @param ... Additional arguments to be passed to \code{\link{rasterImage}}.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
@@ -83,12 +92,24 @@ image <- function(...) {
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' plot(balloon)
+#' suppressMessages(plot(balloon))
 #'
 #' @export
-plot.Rcpp_Image <- function(x, ...) {
+plot.Rcpp_Image <- function(x, range = "auto", ...) {
   if (!isImage(x)) {
     stop("'x' must be an Image object.")
+  }
+
+  if (
+    !identical(range, "auto") &&
+      !(is.numeric(range) &&
+        length(range) == 2 &&
+        all(is.finite(range)) &&
+        range[1] < range[2])
+  ) {
+    stop(
+      "'range' must be \"auto\" or a numeric vector of 2 increasing values."
+    )
   }
 
   args <- list(...)
@@ -121,21 +142,44 @@ plot.Rcpp_Image <- function(x, ...) {
   }
 
   if (dim(img)[3] == 3) {
-    img <- img[,, 3:1]
+    img <- img[,, 3:1, drop = FALSE]
   } else if (dim(img)[3] == 4) {
-    img <- img[,, c(3:1, 4)]
+    img <- img[,, c(3:1, 4), drop = FALSE]
   } else {
     img <- array(img, dim = c(nrow(img), ncol(img), 3))
   }
 
-  if (x$depth() != "8U") {
-    img_range <- range(img)
+  if (identical(range, "auto")) {
+    range <- switch(
+      x$depth(),
+      "8U" = c(0, 255),
+      "8S" = c(-128, 127),
+      "16U" = c(0, 65535),
+      "16S" = c(-32768, 32767),
+      "32S" = c(-2147483648, 2147483647),
+      if (any(is.finite(img))) base::range(img[is.finite(img)]) else c(0, 0)
+    )
 
-    if (diff(img_range) != 0) {
-      img <- 255 * ((img - img_range[1]) / (img_range[2] - img_range[1]))
-    } else if (img_range[1] > 255) {
-      img <- img / img_range[1]
+    if (range[1] == range[2]) {
+      message(
+        "Plot range: none. The image has no variation and is drawn in black."
+      )
+    } else {
+      message(
+        "Plot range: ",
+        format(range[1], scientific = FALSE),
+        " to ",
+        format(range[2], scientific = FALSE),
+        "."
+      )
     }
+  }
+
+  if (range[1] == range[2]) {
+    img[] <- 0
+  } else {
+    img <- pmin(pmax((img - range[1]) / (range[2] - range[1]), 0), 1)
+    img[is.na(img)] <- 0
   }
 
   op <- par(mar = rep(0, 4))
@@ -154,7 +198,7 @@ plot.Rcpp_Image <- function(x, ...) {
   )
 
   rasterImage(
-    img / 255,
+    img,
     xleft = max(1, xlim[1]) - 0.5,
     xright = min(ncol(x), xlim[2]) + 0.5,
     ybottom = max(1, ylim[1]) - 0.5,

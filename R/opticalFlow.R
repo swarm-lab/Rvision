@@ -176,7 +176,7 @@ farneback <- function(
 #' changeColorSpace(balloon1, "BGR", "GRAY", "self")
 #' changeColorSpace(balloon2, "BGR", "GRAY", "self")
 #' of <- farneback(balloon1, balloon2)
-#' plot(of)
+#' suppressMessages(plot(of))
 #' plotOF(of, length = 0.05)
 #'
 #' @export

@@ -5,10 +5,19 @@
 \alias{plot.Rcpp_Image}
 \title{Plot \pkg{Rvision} Images}
 \usage{
-\method{plot}{Rcpp_Image}(x, ...)
+\method{plot}{Rcpp_Image}(x, range = "auto", ...)
 }
 \arguments{
 \item{x}{An \code{\link{Image}} object.}
+
+\item{range}{Either \code{"auto"} (the default) or a numeric vector of 2
+increasing values. With \code{"auto"}, an integer image uses the range of
+its bit depth (for example 0 to 65535 for 16U), and a float image uses the
+lowest and highest finite pixel values of the image. A message reports the
+range. A float image with no variation is drawn in black. With
+\code{c(low, high)}, \code{low} is shown in black, \code{high} in white, and
+the pixels outside the range are clipped. \code{NaN} pixels are shown in
+black.}
 
 \item{...}{Additional arguments to be passed to \code{\link{rasterImage}}.}
 }
@@ -17,7 +26,7 @@ Plotting method for objects inheriting from class \code{\link{Image}}.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-plot(balloon)
+suppressMessages(plot(balloon))
 
 }
 \seealso{

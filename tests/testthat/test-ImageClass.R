@@ -11,8 +11,106 @@ test_that("plot() restores par(mar) when drawing fails", {
   local_mocked_bindings(rasterImage = function(...) stop("boom"))
   old <- par("mar")
 
-  expect_error(plot(img), "boom")
+  expect_error(suppressMessages(plot(img)), "boom")
   expect_equal(par("mar"), old)
+})
+
+plot_values <- function(img, ...) {
+  withr::local_pdf(withr::local_tempfile(fileext = ".pdf"))
+  shown <- NULL
+  testthat::with_mocked_bindings(
+    suppressMessages(plot(img, ...)),
+    rasterImage = function(image, ...) shown <<- image,
+    .package = "Rvision"
+  )
+  shown
+}
+
+test_that("plot() keeps the dimensions of a 1-row colour image", {
+  expect_equal(dim(plot_values(zeros(1, 5, 3, "8U"))), c(1, 5, 3))
+})
+
+test_that("plot() scales an integer image by the range of its type", {
+  img <- zeros(1, 3, 1, "16U")
+  pset(img, 1:3, c(1, 1, 1), matrix(c(1000, 2000, 3000), nrow = 1))
+
+  expect_equal(plot_values(img)[1, , 1], c(1000, 2000, 3000) / 65535)
+})
+
+test_that("plot() draws a constant integer image without an error", {
+  img <- zeros(1, 3, 1, "16S")
+  pset(img, 1:3, c(1, 1, 1), matrix(-5, nrow = 1, ncol = 3))
+
+  expect_equal(plot_values(img)[1, , 1], rep((-5 + 32768) / 65535, 3))
+})
+
+test_that("plot() scales a float image by the range of its pixels", {
+  img <- zeros(1, 3, 1, "32F")
+  pset(img, 1:3, c(1, 1, 1), matrix(c(-1, 0, 3), nrow = 1))
+
+  expect_equal(plot_values(img)[1, , 1], c(0, 0.25, 1))
+})
+
+test_that("plot() draws a constant float image in black", {
+  img <- zeros(1, 3, 1, "32F")
+  pset(img, 1:3, c(1, 1, 1), matrix(7, nrow = 1, ncol = 3))
+
+  expect_equal(plot_values(img)[1, , 1], c(0, 0, 0))
+})
+
+test_that("plot() draws a NaN pixel in black and ignores it in the range", {
+  img <- zeros(1, 3, 1, "32F")
+  pset(img, 1:3, c(1, 1, 1), matrix(c(NaN, 0, 4), nrow = 1))
+
+  expect_equal(plot_values(img)[1, , 1], c(0, 0, 1))
+})
+
+test_that("plot() clips the pixels outside a manual range", {
+  img <- zeros(1, 3, 1, "8U")
+  pset(img, 1:3, c(1, 1, 1), matrix(c(10, 100, 250), nrow = 1))
+
+  expect_equal(
+    plot_values(img, range = c(50, 200))[1, , 1],
+    c(0, 50 / 150, 1)
+  )
+})
+
+test_that("plot() reports the range of an integer image", {
+  withr::local_pdf(withr::local_tempfile(fileext = ".pdf"))
+
+  expect_message(plot(zeros(1, 3, 1, "16U")), "Plot range: 0 to 65535.")
+})
+
+test_that("plot() reports the range of a float image", {
+  withr::local_pdf(withr::local_tempfile(fileext = ".pdf"))
+  img <- zeros(1, 3, 1, "32F")
+  pset(img, 1:3, c(1, 1, 1), matrix(c(-1, 0, 3), nrow = 1))
+
+  expect_message(plot(img), "Plot range: -1 to 3.")
+})
+
+test_that("plot() says when a float image has no variation", {
+  withr::local_pdf(withr::local_tempfile(fileext = ".pdf"))
+  img <- zeros(1, 3, 1, "32F")
+  pset(img, 1:3, c(1, 1, 1), matrix(7, nrow = 1, ncol = 3))
+
+  expect_message(plot(img), "no variation")
+})
+
+test_that("plot() prints no message for a manual range", {
+  withr::local_pdf(withr::local_tempfile(fileext = ".pdf"))
+
+  expect_no_message(plot(zeros(1, 3, 1, "8U"), range = c(0, 100)))
+})
+
+test_that("plot() names 'range' when it rejects it", {
+  img <- zeros(2, 2, 1, "8U")
+
+  expect_snapshot(plot(img, range = "x"), error = TRUE)
+  expect_snapshot(plot(img, range = c(1, 2, 3)), error = TRUE)
+  expect_snapshot(plot(img, range = c(5, 1)), error = TRUE)
+  expect_snapshot(plot(img, range = c(1, 1)), error = TRUE)
+  expect_snapshot(plot(img, range = c(NA, 1)), error = TRUE)
 })
 
 test_that("readMulti() reports a file that is not an image", {

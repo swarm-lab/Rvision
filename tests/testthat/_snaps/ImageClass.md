@@ -1,3 +1,43 @@
+# plot() names 'range' when it rejects it
+
+    Code
+      plot(img, range = "x")
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'range' must be "auto" or a numeric vector of 2 increasing values.
+
+---
+
+    Code
+      plot(img, range = c(1, 2, 3))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'range' must be "auto" or a numeric vector of 2 increasing values.
+
+---
+
+    Code
+      plot(img, range = c(5, 1))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'range' must be "auto" or a numeric vector of 2 increasing values.
+
+---
+
+    Code
+      plot(img, range = c(1, 1))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'range' must be "auto" or a numeric vector of 2 increasing values.
+
+---
+
+    Code
+      plot(img, range = c(NA, 1))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'range' must be "auto" or a numeric vector of 2 increasing values.
+
 # readMulti() reports a file that is not an image
 
     Code

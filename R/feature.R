@@ -406,7 +406,7 @@ goodFeaturesToTrack <- function(
 #' @examples
 #' dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
 #' kp <- ORBkeypoints(dots, n_features = 40000)
-#' plot(dots)
+#' suppressMessages(plot(dots))
 #' points(kp$keypoints[, c("x", "y")], pch = 19, col = "red")
 #'
 #' @export

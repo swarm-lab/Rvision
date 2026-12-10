@@ -10,11 +10,13 @@
 * changeColorSpace now takes the arguments image, from, to and target. The new argument from is required. It names the color space of image. The argument colorspace is now to. Remove the deprecated argument in_place. Use target = "self" instead.
 * adaptiveThreshold, blur, boxFilter, changeBitDepth, filter2D, flip, gaussianBlur, inpaint, invert, laplacian, medianBlur, morph, scharr, sepFilter2D, setTo, sobel, sqrBoxFilter and threshold: remove the deprecated argument in_place. Use target = "self" instead of in_place = TRUE. Leave out the argument, or use target = "new", instead of in_place = FALSE.
 * tile: an Image target is no longer converted to the color space of the input image.
+* plot: an integer image that is not 8U is now scaled by the range of its bit depth (for example 0 to 65535 for 16U). It used to be stretched from its lowest to its highest pixel. Use the new argument range to choose another range.
 
 ## New features
 
 * Add createHanningWindow and phaseCorrelate functions.
 * Add warpPolar function.
+* Add the argument range to plot. With the default "auto", plot prints the range that it uses. With range = c(low, high), the pixels outside the range are clipped.
 
 ## Minor improvements and fixes
 
@@ -36,6 +38,7 @@
 * pget and pset: NA and fractional coordinates now give an error that names the argument. Fractional coordinates used to be truncated without a message.
 * pget and pset: reading or writing 10,000 pixels of a 1000 x 1000 image is 4 to 9 times faster (1.0 to 2.6 ms before, 0.26 to 0.32 ms after, measured on 8U images with 1 or 3 channels and on 64F images with 3 or 4 channels).
 * plot: the graphical margins are restored when drawing an Image fails.
+* plot: a color image with one row or one column no longer loses its dimensions. A NaN pixel or a constant negative image no longer stops plot(). A float image with the same value in every pixel is drawn in black.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.
