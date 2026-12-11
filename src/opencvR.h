@@ -52,3 +52,24 @@ cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src) {
   cv::merge(channels, dst);
   return dst;
 }
+
+// Copy an OpenCV matrix with several channels to an R array with one slice for each channel.
+// The last row of the OpenCV matrix becomes row 1 of the R array, as in cv2arma.
+template <typename T>
+Rcpp::NumericVector cv2r3(const cv::Mat &src) {
+  std::vector<cv::Mat> channels;
+  cv::split(src, channels);
+
+  int nr = src.rows, nc = src.cols, ns = src.channels();
+  Rcpp::NumericVector out(Rcpp::Dimension(nr, nc, ns));
+
+  for (int k = 0; k < ns; k++) {
+    for (int i = 0; i < nr; i++) {
+      for (int j = 0; j < nc; j++) {
+        out[i + (R_xlen_t) nr * j + (R_xlen_t) nr * nc * k] = channels[k].at< T >(nr - 1 - i, j);
+      }
+    }
+  }
+
+  return out;
+}

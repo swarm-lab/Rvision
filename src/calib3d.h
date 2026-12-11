@@ -1,4 +1,4 @@
-arma::Cube<float> _findChessboardCorners(Image &image, int pprow, int ppcol, int flags)
+Rcpp::NumericVector _findChessboardCorners(Image &image, int pprow, int ppcol, int flags)
 {
   cv::Mat_<cv::Vec2f> cornersCV;
 
@@ -11,25 +11,27 @@ arma::Cube<float> _findChessboardCorners(Image &image, int pprow, int ppcol, int
     cv::findChessboardCorners(image.mat(), cv::Size(pprow, ppcol), cornersCV, flags);
   }
 
-  arma::Cube<float> corners;
+  if (cornersCV.empty())
+    return Rcpp::NumericVector(Rcpp::Dimension(0, 0, 0));
 
-  if (!cornersCV.empty())
+  for (int i = 0; i < cornersCV.rows; i++)
   {
-    cv2arma(cornersCV, corners);
-    corners.slice(0) += 1;
-    corners.slice(1) = -corners.slice(1) + image.nrow();
+    for (int j = 0; j < cornersCV.cols; j++)
+    {
+      cornersCV(i, j)[0] += 1;
+      cornersCV(i, j)[1] = -cornersCV(i, j)[1] + image.nrow();
+    }
   }
 
-  return corners;
+  return cv2r3< float >(cornersCV);
 }
 
-arma::Cube<float> _cornerSubPix(Image &image, arma::Cube<float> corners,
-                                Rcpp::NumericVector winSize, Rcpp::NumericVector zeroZone,
-                                int maxit, double eps)
+Rcpp::NumericVector _cornerSubPix(Image &image, Rcpp::NumericVector corners,
+                                  Rcpp::NumericVector winSize, Rcpp::NumericVector zeroZone,
+                                  int maxit, double eps)
 {
   cv::TermCriteria termcrit(cv::TermCriteria::COUNT + cv::TermCriteria::EPS, maxit, eps);
-  cv::Mat_<cv::Vec2f> cornersCV;
-  arma2cv(corners, cornersCV);
+  cv::Mat_<cv::Vec2f> cornersCV = r2cv3< float >(corners);
 
   if (image.onGPU())
   {
@@ -42,8 +44,7 @@ arma::Cube<float> _cornerSubPix(Image &image, arma::Cube<float> corners,
                      cv::Size(zeroZone(0), zeroZone(1)), termcrit);
   }
 
-  cv2arma(cornersCV, corners);
-  return corners;
+  return cv2r3< float >(cornersCV);
 }
 
 Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
@@ -150,23 +151,20 @@ void _undistort(Image &image, Rcpp::NumericMatrix cameraMatrix, Rcpp::NumericMat
   cv::undistort(image.mat(), target.mat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
 }
 
-arma::Cube<float> _undistortPoints(arma::Cube<float> points,
-                                   arma::Mat<double> cameraMatrix,
-                                   arma::Mat<double> distCoeffs,
-                                   arma::Mat<double> newCameraMatrix)
+Rcpp::NumericVector _undistortPoints(Rcpp::NumericVector points,
+                                     Rcpp::NumericMatrix cameraMatrix,
+                                     Rcpp::NumericMatrix distCoeffs,
+                                     Rcpp::NumericMatrix newCameraMatrix)
 {
-  cv::Mat_<cv::Vec2f> pointsCV;
-  arma2cv(points, pointsCV);
+  cv::Mat_<cv::Vec2f> pointsCV = r2cv3< float >(points);
 
-  cv::Mat_<double> cameraMatrixCV, distCoeffsCV, newCameraMatrixCV;
-  arma2cv(cameraMatrix, cameraMatrixCV);
-  arma2cv(distCoeffs, distCoeffsCV);
-  arma2cv(newCameraMatrix, newCameraMatrixCV);
+  cv::Mat_<double> cameraMatrixCV = r2cv< double >(cameraMatrix);
+  cv::Mat_<double> distCoeffsCV = r2cv< double >(distCoeffs);
+  cv::Mat_<double> newCameraMatrixCV = r2cv< double >(newCameraMatrix);
 
   cv::undistortPoints(pointsCV, pointsCV, cameraMatrixCV, distCoeffsCV, cv::noArray(), newCameraMatrixCV);
-  cv2arma(pointsCV, points);
 
-  return points;
+  return cv2r3< float >(pointsCV);
 }
 
 Rcpp::List _initUndistortRectifyMap(Rcpp::NumericMatrix cameraMatrix,
