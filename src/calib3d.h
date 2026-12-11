@@ -104,17 +104,15 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
   }
 }
 
-Rcpp::List _getOptimalNewCameraMatrix(arma::Mat<double> cameraMatrix,
-                                      arma::Mat<double> distCoeffs,
+Rcpp::List _getOptimalNewCameraMatrix(Rcpp::NumericMatrix cameraMatrix,
+                                      Rcpp::NumericMatrix distCoeffs,
                                       Rcpp::NumericVector imgSize, double alpha,
                                       bool centerPrincipalPoint)
 {
-  cv::Mat_<double> cameraMatrixCV, distCoeffsCV, newCameraMatrixCV;
-  arma::Mat<double> newCameraMatrix;
+  cv::Mat_<double> cameraMatrixCV = r2cv< double >(cameraMatrix);
+  cv::Mat_<double> distCoeffsCV = r2cv< double >(distCoeffs);
+  cv::Mat_<double> newCameraMatrixCV;
   cv::Rect validPixROI;
-
-  arma2cv(cameraMatrix, cameraMatrixCV);
-  arma2cv(distCoeffs, distCoeffsCV);
 
   newCameraMatrixCV = cv::getOptimalNewCameraMatrix(cameraMatrixCV, distCoeffsCV,
                                                     cv::Size(imgSize(0), imgSize(1)),
@@ -123,9 +121,7 @@ Rcpp::List _getOptimalNewCameraMatrix(arma::Mat<double> cameraMatrix,
                                                     &validPixROI,
                                                     centerPrincipalPoint);
 
-  cv2arma(newCameraMatrixCV, newCameraMatrix);
-
-  return Rcpp::List::create(Rcpp::Named("new_camera_matrix") = newCameraMatrix,
+  return Rcpp::List::create(Rcpp::Named("new_camera_matrix") = cv2r(newCameraMatrixCV),
                             Rcpp::Named("roi") =
                                 Rcpp::List::create(Rcpp::Named("x") = validPixROI.x,
                                                    Rcpp::Named("y") = validPixROI.y,
@@ -133,13 +129,12 @@ Rcpp::List _getOptimalNewCameraMatrix(arma::Mat<double> cameraMatrix,
                                                    Rcpp::Named("height") = validPixROI.height));
 }
 
-void _undistort(Image &image, arma::Mat<double> cameraMatrix, arma::Mat<double> distCoeffs,
-                arma::Mat<double> newCameraMatrix, Image &target)
+void _undistort(Image &image, Rcpp::NumericMatrix cameraMatrix, Rcpp::NumericMatrix distCoeffs,
+                Rcpp::NumericMatrix newCameraMatrix, Image &target)
 {
-  cv::Mat_<double> cameraMatrixCV, distCoeffsCV, newCameraMatrixCV;
-  arma2cv(cameraMatrix, cameraMatrixCV);
-  arma2cv(distCoeffs, distCoeffsCV);
-  arma2cv(newCameraMatrix, newCameraMatrixCV);
+  cv::Mat_<double> cameraMatrixCV = r2cv< double >(cameraMatrix);
+  cv::Mat_<double> distCoeffsCV = r2cv< double >(distCoeffs);
+  cv::Mat_<double> newCameraMatrixCV = r2cv< double >(newCameraMatrix);
 
   if (image.onGPU())
   {
@@ -174,17 +169,16 @@ arma::Cube<float> _undistortPoints(arma::Cube<float> points,
   return points;
 }
 
-Rcpp::List _initUndistortRectifyMap(arma::Mat<double> cameraMatrix,
-                                    arma::Mat<double> distCoeffs,
-                                    arma::Mat<double> R,
-                                    arma::Mat<double> newCameraMatrix,
+Rcpp::List _initUndistortRectifyMap(Rcpp::NumericMatrix cameraMatrix,
+                                    Rcpp::NumericMatrix distCoeffs,
+                                    Rcpp::NumericMatrix R,
+                                    Rcpp::NumericMatrix newCameraMatrix,
                                     int height, int width)
 {
-  cv::Mat_<double> cameraMatrixCV, distCoeffsCV, RCV, newCameraMatrixCV;
-  arma2cv(cameraMatrix, cameraMatrixCV);
-  arma2cv(distCoeffs, distCoeffsCV);
-  arma2cv(R, RCV);
-  arma2cv(newCameraMatrix, newCameraMatrixCV);
+  cv::Mat_<double> cameraMatrixCV = r2cv< double >(cameraMatrix);
+  cv::Mat_<double> distCoeffsCV = r2cv< double >(distCoeffs);
+  cv::Mat_<double> RCV = r2cv< double >(R);
+  cv::Mat_<double> newCameraMatrixCV = r2cv< double >(newCameraMatrix);
 
   cv::Mat map1, map2;
 
