@@ -55,9 +55,6 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
   cv::Mat_<double> cameraMatrix, distCoeffs;
   cv::Mat_<cv::Vec<float, 3>> newRefPoints;
   cv::Mat_<cv::Vec<double, 3>> rvecs, tvecs;
-  arma::Mat<double> out1, out2;
-  arma::Cube<double> out3, out4;
-  arma::Cube<float> out5;
   std::vector<std::vector<cv::Point3f>> referencePoints(refPoints.length());
   std::vector<std::vector<cv::Point2f>> imagePoints(imgPoints.length());
 
@@ -77,30 +74,28 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                         iFixedPoint, cameraMatrix, distCoeffs, rvecs, tvecs, newRefPoints,
                         flags, termcrit);
 
-  cv2arma(cameraMatrix, out1);
-  cv2arma(distCoeffs, out2);
-  cv2arma(rvecs, out3);
-  out3.reshape(out3.n_rows, 3, 1);
-  cv2arma(tvecs, out4);
-  out4.reshape(out4.n_rows, 3, 1);
+  Rcpp::NumericVector rvecsOut = cv2r3< double >(rvecs);
+  rvecsOut.attr("dim") = Rcpp::Dimension(rvecs.rows, 3);
+  Rcpp::NumericVector tvecsOut = cv2r3< double >(tvecs);
+  tvecsOut.attr("dim") = Rcpp::Dimension(tvecs.rows, 3);
 
   if (newRefPoints.rows > 0)
   {
-    cv2arma(newRefPoints, out5);
-    out5.reshape(out5.n_cols, 3, 1);
+    Rcpp::NumericVector newRefPointsOut = cv2r3< float >(newRefPoints);
+    newRefPointsOut.attr("dim") = Rcpp::Dimension(newRefPoints.cols, 3);
 
-    return Rcpp::List::create(Rcpp::Named("camera_matrix") = out1,
-                              Rcpp::Named("dist_coeffs") = out2,
-                              Rcpp::Named("r_vecs") = out3.slice(0),
-                              Rcpp::Named("t_vecs") = out4.slice(0),
-                              Rcpp::Named("new_ref_points") = out5.slice(0));
+    return Rcpp::List::create(Rcpp::Named("camera_matrix") = cv2r(cameraMatrix),
+                              Rcpp::Named("dist_coeffs") = cv2r(distCoeffs),
+                              Rcpp::Named("r_vecs") = rvecsOut,
+                              Rcpp::Named("t_vecs") = tvecsOut,
+                              Rcpp::Named("new_ref_points") = newRefPointsOut);
   }
   else
   {
-    return Rcpp::List::create(Rcpp::Named("camera_matrix") = out1,
-                              Rcpp::Named("dist_coeffs") = out2,
-                              Rcpp::Named("r_vecs") = out3.slice(0),
-                              Rcpp::Named("t_vecs") = out4.slice(0),
+    return Rcpp::List::create(Rcpp::Named("camera_matrix") = cv2r(cameraMatrix),
+                              Rcpp::Named("dist_coeffs") = cv2r(distCoeffs),
+                              Rcpp::Named("r_vecs") = rvecsOut,
+                              Rcpp::Named("t_vecs") = tvecsOut,
                               Rcpp::Named("new_ref_points") = R_NaN);
   }
 }
