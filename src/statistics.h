@@ -175,11 +175,10 @@ void _bitMaxScalar(Image& image, Rcpp::NumericVector value, Image& target) {
   cv::max(image.mat(), col2Scalar(value), target.mat());
 }
 
-arma::Mat< float > _imhist(Image& image, int nbins, Rcpp::NumericVector range, Image& mask) {
+Rcpp::NumericMatrix _imhist(Image& image, int nbins, Rcpp::NumericVector range, Image& mask) {
   if (image.onGPU())
     Rcpp::stop("'imhist' does not work with images in GPU memory.");
 
-  arma::Mat< float > out;
   cv::Mat_< float > hist(nbins, image.nchan());
   float frange[] = {(float) range[0], (float) range[1]};
   const float* histRange = { frange };
@@ -190,6 +189,13 @@ arma::Mat< float > _imhist(Image& image, int nbins, Rcpp::NumericVector range, I
     cv::calcHist(&channels[i], 1, 0, mask.mat(), hist.col(i), 1, &nbins, &histRange, true, false);
   }
 
-  cv2arma(hist, out);
+  Rcpp::NumericMatrix out(nbins, image.nchan());
+
+  for (int i = 0; i < nbins; i++) {
+    for (int j = 0; j < image.nchan(); j++) {
+      out(i, j) = hist(i, j);
+    }
+  }
+
   return out;
 }
