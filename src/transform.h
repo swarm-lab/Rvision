@@ -1,17 +1,14 @@
-arma::Mat<float> _findHomography(arma::Cube<float> from, arma::Cube<float> to,
-                                 int method, double ransacReprojThreshold,
-                                 const int maxIters, const double confidence) {
-  cv::Mat_<cv::Vec2f> fromCV, toCV;
-  arma2cv(from, fromCV);
-  arma2cv(to, toCV);
+Rcpp::NumericMatrix _findHomography(Rcpp::NumericVector from, Rcpp::NumericVector to,
+                                    int method, double ransacReprojThreshold,
+                                    const int maxIters, const double confidence) {
+  cv::Mat_<cv::Vec2f> fromCV = r2cv3< float >(from);
+  cv::Mat_<cv::Vec2f> toCV = r2cv3< float >(to);
   cv::Mat mask;
-  arma::Mat<float> out;
   cv::Mat_<float> warpMatrix;
 
   warpMatrix = cv::findHomography(fromCV, toCV, method, ransacReprojThreshold,
                                   mask, maxIters, confidence);
-  cv2arma(warpMatrix, out);
-  return out;
+  return cv2r(warpMatrix);
 }
 
 double _computeECC(Image &image1, Image &image2, Image &mask) {
@@ -206,10 +203,8 @@ void _warpAffine(Image &image, arma::Mat<float> m, int interpMode,
                  interpMode, borderType, col2Scalar(borderColor));
 }
 
-arma::Mat<float> _getPerspectiveTransform(arma::Mat<float> from,
-                                          arma::Mat<float> to) {
-  arma::Mat<float> out;
-
+Rcpp::NumericMatrix _getPerspectiveTransform(Rcpp::NumericMatrix from,
+                                             Rcpp::NumericMatrix to) {
   cv::Point2f from_p[] = {
       cv::Point2f(from(0, 0), from(0, 1)), cv::Point2f(from(1, 0), from(1, 1)),
       cv::Point2f(from(2, 0), from(2, 1)), cv::Point2f(from(3, 0), from(3, 1))};
@@ -219,14 +214,11 @@ arma::Mat<float> _getPerspectiveTransform(arma::Mat<float> from,
       cv::Point2f(to(2, 0), to(2, 1)), cv::Point2f(to(3, 0), to(3, 1))};
 
   cv::Mat_<float> perspMatrix = cv::getPerspectiveTransform(from_p, to_p);
-  cv2arma(perspMatrix, out);
-  return out;
+  return cv2r(perspMatrix);
 }
 
-arma::Mat<float> _getAffineTransform(arma::Mat<float> from,
-                                     arma::Mat<float> to) {
-  arma::Mat<float> out;
-
+Rcpp::NumericMatrix _getAffineTransform(Rcpp::NumericMatrix from,
+                                        Rcpp::NumericMatrix to) {
   cv::Point2f from_p[] = {
       cv::Point2f(from(0, 0), from(0, 1)), cv::Point2f(from(1, 0), from(1, 1)),
       cv::Point2f(from(2, 0), from(2, 1)), cv::Point2f(from(3, 0), from(3, 1))};
@@ -236,8 +228,7 @@ arma::Mat<float> _getAffineTransform(arma::Mat<float> from,
       cv::Point2f(to(2, 0), to(2, 1)), cv::Point2f(to(3, 0), to(3, 1))};
 
   cv::Mat_<float> affineMatrix = cv::getAffineTransform(from_p, to_p);
-  cv2arma(affineMatrix, out);
-  return out;
+  return cv2r(affineMatrix);
 }
 
 void _warpPerspective(Image &image, arma::Mat<float> m, int interpMode,
