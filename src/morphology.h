@@ -16,10 +16,16 @@ void _morph(Image& image, int operation, int k_shape, int k_height, int k_width,
   cv::morphologyEx(image.mat(), target.mat(), operation, k, p, iterations);
 }
 
-void _morphCustom(Image& image, int operation, arma::Mat<uchar> kernel,
+void _morphCustom(Image& image, int operation, Rcpp::RawMatrix kernel,
                   int iterations, Image& target) {
-  cv::Mat_<uchar> k;
-  arma2cv(kernel, k);
+  cv::Mat_<uchar> k(kernel.nrow(), kernel.ncol());
+
+  for (int i = 0; i < kernel.nrow(); i++) {
+    for (int j = 0; j < kernel.ncol(); j++) {
+      k(i, j) = kernel(i, j);
+    }
+  }
+
   cv::Point p = cv::Point(-1, -1);
 
   if (image.onGPU()) {
