@@ -8,6 +8,7 @@ using namespace Rcpp;
 #include "opencv2/ximgproc.hpp"
 #include "utils.h"
 #include "opencvarma.h"
+#include "opencvR.h"
 #include <queue>
 #include <thread>
 #include <mutex>

@@ -231,23 +231,19 @@ double _threshold(Image& image, double thresh, double max_value, int threshold_t
                        threshold_type);
 }
 
-arma::Mat< float > _getGaborKernel(int width, int height, double sigma, double theta,
-                                   double lambda, double gamma, double psi) {
-  arma::Mat< float > out;
+Rcpp::NumericMatrix _getGaborKernel(int width, int height, double sigma, double theta,
+                                    double lambda, double gamma, double psi) {
   cv::Mat_< float > k;
   k = cv::getGaborKernel(cv::Size(width, height), sigma, theta, lambda, gamma, psi, 6);
-  cv2arma(k, out);
-  return out;
+  return cv2r(k);
 }
 
-arma::Mat< float > _getStructuringElement(int k_shape, int k_width, int k_height,
-                                          double anchor_x, double anchor_y) {
-  arma::Mat< float > out;
+Rcpp::NumericMatrix _getStructuringElement(int k_shape, int k_width, int k_height,
+                                           double anchor_x, double anchor_y) {
   cv::Mat_< float > k;
   k = cv::getStructuringElement(k_shape, cv::Size(2 * k_width + 1, 2 * k_height + 1),
                                 cv::Point(anchor_x, anchor_y));
-  cv2arma(k, out);
-  return out;
+  return cv2r(k);
 }
 
 // arma::Mat< float > _getGaussianKernel(int ksize, double sigma) {

@@ -189,13 +189,5 @@ Rcpp::NumericMatrix _imhist(Image& image, int nbins, Rcpp::NumericVector range, 
     cv::calcHist(&channels[i], 1, 0, mask.mat(), hist.col(i), 1, &nbins, &histRange, true, false);
   }
 
-  Rcpp::NumericMatrix out(nbins, image.nchan());
-
-  for (int i = 0; i < nbins; i++) {
-    for (int j = 0; j < image.nchan(); j++) {
-      out(i, j) = hist(i, j);
-    }
-  }
-
-  return out;
+  return cv2r(hist);
 }
