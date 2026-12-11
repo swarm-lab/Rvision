@@ -220,9 +220,8 @@ void _watershed(Image& image, Image& markers) {
   cv::watershed(image.mat(), markers.mat());
 }
 
-Rcpp::List _fitEllipse(arma::Mat< float > points) {
-  cv::Mat_< float > cvpoints;
-  arma2cv(points, cvpoints);
+Rcpp::List _fitEllipse(Rcpp::NumericMatrix points) {
+  cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
   box = cv::fitEllipse(cvpoints);
 
@@ -232,9 +231,8 @@ Rcpp::List _fitEllipse(arma::Mat< float > points) {
                             Rcpp::Named("center") = Rcpp::NumericVector::create(box.center.x, box.center.y));
 }
 
-Rcpp::List _fitEllipseAMS(arma::Mat< float > points) {
-  cv::Mat_< float > cvpoints;
-  arma2cv(points, cvpoints);
+Rcpp::List _fitEllipseAMS(Rcpp::NumericMatrix points) {
+  cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
   box = cv::fitEllipseAMS(cvpoints);
 
@@ -244,9 +242,8 @@ Rcpp::List _fitEllipseAMS(arma::Mat< float > points) {
                             Rcpp::Named("center") = Rcpp::NumericVector::create(box.center.x, box.center.y));
 }
 
-Rcpp::List _fitEllipseDirect(arma::Mat< float > points) {
-  cv::Mat_< float > cvpoints;
-  arma2cv(points, cvpoints);
+Rcpp::List _fitEllipseDirect(Rcpp::NumericMatrix points) {
+  cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
   box = cv::fitEllipseDirect(cvpoints);
 
@@ -256,9 +253,8 @@ Rcpp::List _fitEllipseDirect(arma::Mat< float > points) {
                             Rcpp::Named("center") = Rcpp::NumericVector::create(box.center.x, box.center.y));
 }
 
-std::vector< int > _convexHull(arma::Mat< float > points, bool clockwise) {
-  cv::Mat_< float > cvpoints;
-  arma2cv(points, cvpoints);
+std::vector< int > _convexHull(Rcpp::NumericMatrix points, bool clockwise) {
+  cv::Mat_< float > cvpoints = r2cv< float >(points);
   std::vector< int > out;
   cv::convexHull(cvpoints, out, clockwise, false);
   return out;
@@ -341,9 +337,8 @@ double _matchShapesIMG(Image& image1, Image& image2, int method) {
   return cv::matchShapes(image1.mat(), image2.mat(), method, 0);
 }
 
-Rcpp::List _minAreaRect(arma::Mat< float > points) {
-  cv::Mat_< float > cvpoints;
-  arma2cv(points, cvpoints);
+Rcpp::List _minAreaRect(Rcpp::NumericMatrix points) {
+  cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
   box = minAreaRect(cvpoints);
 
