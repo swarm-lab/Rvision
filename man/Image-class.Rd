@@ -14,7 +14,7 @@ image(...)
 \item{...}{When created from an image file, \code{image} takes one argument
 that is a character string indicating the path to the image file. When
 created from an array (e.g. a matrix), it takes this array as its single
-argument.}
+argument. A numeric array must be a matrix or have 3 dimensions.}
 }
 \value{
 An \code{\link{Image}} object.

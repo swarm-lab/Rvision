@@ -890,6 +890,8 @@ test_that("image() rejects a logical matrix", {
   expect_error(image(matrix(TRUE, 2, 2)), "no valid constructor")
 })
 
-test_that("image() rejects an array with 4 dimensions", {
-  expect_error(image(array(1L, c(2, 2, 2, 2))))
+test_that("image() rejects a numeric argument without 2 or 3 dimensions", {
+  expect_snapshot(error = TRUE, image(1:6))
+  expect_snapshot(error = TRUE, image(array(1:6, 6)))
+  expect_snapshot(error = TRUE, image(array(1L, c(2, 2, 2, 2))))
 })

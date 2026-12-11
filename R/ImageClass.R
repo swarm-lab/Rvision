@@ -40,7 +40,7 @@
 #' @param ... When created from an image file, \code{image} takes one argument
 #'  that is a character string indicating the path to the image file. When
 #'  created from an array (e.g. a matrix), it takes this array as its single
-#'  argument.
+#'  argument. A numeric array must be a matrix or have 3 dimensions.
 #'
 #' @return An \code{\link{Image}} object.
 #'
@@ -59,6 +59,12 @@
 image <- function(...) {
   if (...length() == 1 && is.character(..1)) {
     return(new(Image, path.expand(..1)))
+  }
+
+  if (...length() == 1 && is.numeric(..1) && !(length(dim(..1)) %in% 2:3)) {
+    stop(
+      "The numeric argument of image() must be a matrix or an array with 3 dimensions."
+    )
   }
 
   new(Image, ...)

@@ -711,3 +711,27 @@
       Error in `[<-.Rcpp_Image`:
       ! Setting pixels is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
 
+# image() rejects a numeric argument without 2 or 3 dimensions
+
+    Code
+      image(1:6)
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must be a matrix or an array with 3 dimensions.
+
+---
+
+    Code
+      image(array(1:6, 6))
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must be a matrix or an array with 3 dimensions.
+
+---
+
+    Code
+      image(array(1L, c(2, 2, 2, 2)))
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must be a matrix or an array with 3 dimensions.
+
