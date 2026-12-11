@@ -90,3 +90,22 @@ test_that("findHomography() returns a double 3 x 3 matrix", {
   expect_type(h, "double")
   expect_equal(dim(h), c(3, 3))
 })
+
+test_that("findTransformECC() does not change the warp_matrix it reads", {
+  template <- changeColorSpace(
+    image(system.file("sample_img/balloon1.png", package = "Rvision")),
+    "BGR",
+    "GRAY"
+  )
+  moving <- changeColorSpace(
+    image(system.file("sample_img/balloon2.png", package = "Rvision")),
+    "BGR",
+    "GRAY"
+  )
+  w <- diag(1, 2, 3)
+  w_before <- w + 0
+  out <- findTransformECC(template, moving, warp_matrix = w)
+
+  expect_gt(max(abs(out - w_before)), 1e-6)
+  expect_identical(w, w_before)
+})
