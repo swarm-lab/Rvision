@@ -1,0 +1,68 @@
+test_that("findChessboardCorners() and cornerSubPix() return a double matrix of corners", {
+  img <- image(system.file(
+    "sample_img/checkerboard6x9.png",
+    package = "Rvision"
+  ))
+  pts <- findChessboardCorners(img, 6, 9)
+  refined <- cornerSubPix(changeColorSpace(img, "BGR", "GRAY"), pts)
+
+  expect_type(pts, "double")
+  expect_equal(dim(pts), c(54, 2))
+  expect_equal(dim(refined), c(54, 2))
+})
+
+test_that("undistort() returns the input image when there is no distortion", {
+  img <- sample_image()
+  k <- matrix(c(10, 0, 0, 0, 10, 0, 2, 1.5, 1), 3)
+
+  expect_equal(as.array(undistort(img, k, matrix(0, 1, 5))), as.array(img))
+})
+
+test_that("undistortPoints() returns the input points when there is no distortion", {
+  k <- matrix(c(10, 0, 0, 0, 10, 0, 2, 1.5, 1), 3)
+  pts <- cbind(c(1, 2, 3), c(1.5, 2.5, 0.5))
+
+  expect_equal(undistortPoints(pts, k, matrix(0, 1, 5)), pts, tolerance = 1e-6)
+})
+
+test_that("getOptimalNewCameraMatrix() returns a camera matrix and a region", {
+  k <- matrix(c(10, 0, 0, 0, 10, 0, 2, 1.5, 1), 3)
+  out <- getOptimalNewCameraMatrix(k, matrix(0, 1, 5), 3, 4)
+
+  expect_named(out, c("new_camera_matrix", "roi"))
+  expect_equal(dim(out$new_camera_matrix), c(3, 3))
+  expect_named(out$roi, c("x", "y", "width", "height"))
+})
+
+test_that("calibrateCamera() returns the intrinsics and one pose for each view", {
+  grid <- expand.grid(x = 0:5, y = 0:8)
+  ref <- cbind(grid$x * 25, grid$y * 25, 0)
+  k <- matrix(c(800, 0, 0, 0, 800, 0, 320, 240, 1), 3)
+  rotx <- function(a) {
+    matrix(c(1, 0, 0, 0, cos(a), sin(a), 0, -sin(a), cos(a)), 3)
+  }
+  roty <- function(a) {
+    matrix(c(cos(a), 0, -sin(a), 0, 1, 0, sin(a), 0, cos(a)), 3)
+  }
+  view <- function(r, t) {
+    p <- k %*% (r %*% t(ref) + t)
+    t(p[1:2, ] / rep(p[3, ], each = 2))
+  }
+  img <- list(
+    view(rotx(0.2), c(-60, -100, 500)),
+    view(roty(0.3), c(-80, -90, 550)),
+    view(rotx(-0.25) %*% roty(0.15), c(-70, -110, 520)),
+    view(roty(-0.2) %*% rotx(0.1), c(-90, -95, 600))
+  )
+  out <- calibrateCamera(rep(list(ref), 4), img, nrow = 480, ncol = 640)
+
+  expect_named(
+    out,
+    c("camera_matrix", "dist_coeffs", "r_vecs", "t_vecs", "new_ref_points")
+  )
+  expect_equal(dim(out$camera_matrix), c(3, 3))
+  expect_equal(dim(out$dist_coeffs), c(1, 5))
+  expect_equal(dim(out$r_vecs), c(4, 3))
+  expect_equal(dim(out$t_vecs), c(4, 3))
+  expect_equal(dim(out$new_ref_points), c(54, 3))
+})

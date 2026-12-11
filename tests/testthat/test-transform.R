@@ -63,3 +63,30 @@ test_that("rotateScale() default center is the center of a non-square image", {
   off_center <- rotateScale(disc, center = c(50, 30), angle = 90)
   expect_gt(mean(abs(as.matrix(off_center) - as.matrix(disc))) / 255, 0.01)
 })
+
+test_that("getAffineTransform() and getPerspectiveTransform() give the known matrices", {
+  from <- matrix(c(1, 1, 2, 5, 6, 5, 5, 1), nrow = 4, byrow = TRUE)
+  to <- matrix(c(1, 1, 1, 5, 5, 5, 5, 1), nrow = 4, byrow = TRUE)
+  affine <- getAffineTransform(from, to, c(1080, 1920))
+  persp <- getPerspectiveTransform(from, to, c(1080, 1920))
+
+  expect_type(affine, "double")
+  expect_equal(
+    affine,
+    rbind(c(1, 0.25, -269.75), c(0, 1, 0)),
+    tolerance = 1e-6
+  )
+  expect_equal(
+    persp,
+    rbind(c(1, 0.25, -269.75), c(0, 1, 0), c(0, 0, 1)),
+    tolerance = 1e-6
+  )
+})
+
+test_that("findHomography() returns a double 3 x 3 matrix", {
+  src <- cbind(x = c(0, 1, 1, 0), y = c(0, 0, 1, 1))
+  h <- findHomography(src, src + 1, c(10, 10))
+
+  expect_type(h, "double")
+  expect_equal(dim(h), c(3, 3))
+})

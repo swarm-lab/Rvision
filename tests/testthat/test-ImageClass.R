@@ -850,3 +850,46 @@ test_that("image() does not change the matrix or array it reads", {
   image(f)
   expect_identical(f, array(c(1, 2, 3, 4, 5, 6, 7, 8), c(2, 2, 2)))
 })
+
+test_that("image() builds a 32S image from an integer matrix", {
+  m <- matrix(1:6, 2)
+  img <- image(m)
+
+  expect_equal(dim(img), c(2, 3, 1))
+  expect_equal(bitdepth(img), "32S")
+  expect_equal(as.array(img)[,, 1], m)
+})
+
+test_that("image() builds a 64F image from a double matrix", {
+  m <- matrix(c(0.5, 1.5, 2.5, 3.5, 4.5, 5.5), 2)
+  img <- image(m)
+
+  expect_equal(dim(img), c(2, 3, 1))
+  expect_equal(bitdepth(img), "64F")
+  expect_equal(as.array(img)[,, 1], m)
+})
+
+test_that("image() builds a 32S image from an integer array", {
+  a <- array(1:18, c(2, 3, 3))
+  img <- image(a)
+
+  expect_equal(dim(img), c(2, 3, 3))
+  expect_equal(bitdepth(img), "32S")
+  expect_equal(as.array(img), a)
+})
+
+test_that("image() builds a 32F image from a double array", {
+  a <- array(0.1 * (1:18), c(2, 3, 3))
+  img <- image(a)
+
+  expect_equal(bitdepth(img), "32F")
+  expect_equal(as.array(img), a, tolerance = 1e-6)
+})
+
+test_that("image() rejects a logical matrix", {
+  expect_error(image(matrix(TRUE, 2, 2)), "no valid constructor")
+})
+
+test_that("image() rejects an array with 4 dimensions", {
+  expect_error(image(array(1L, c(2, 2, 2, 2))))
+})

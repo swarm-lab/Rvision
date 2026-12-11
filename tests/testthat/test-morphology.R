@@ -1,0 +1,15 @@
+dilated_pixels <- function(kernel) {
+  img <- zeros(9, 9, 1, "8U")
+  pset(img, 5, 5, matrix(255, nrow = 1))
+  out <- morph(img, "dilate", kernel = kernel)
+  unname(which(as.array(out)[,, 1] > 0, arr.ind = TRUE))
+}
+
+test_that("morph() applies a custom kernel in one orientation for every numeric type", {
+  kernel <- matrix(c(1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1), nrow = 3)
+  expected <- rbind(c(5, 3), c(6, 3), c(6, 5), c(4, 6), c(5, 6), c(4, 7))
+
+  expect_equal(dilated_pixels(kernel), expected)
+  expect_equal(dilated_pixels(`storage.mode<-`(kernel, "integer")), expected)
+  expect_equal(dilated_pixels(kernel == 1), expected)
+})
