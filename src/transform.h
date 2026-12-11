@@ -25,12 +25,11 @@ double _computeECC(Image &image1, Image &image2, Image &mask) {
   return cv::computeECC(image1.mat(), image2.mat(), mask.mat());
 }
 
-arma::Mat<float> _findTransformECC(Image &image1, Image &image2,
-                                   arma::Mat<float> warpMatrix, int warpMode,
-                                   int count, double eps, Image &mask,
-                                   int gaussFiltSize) {
-  cv::Mat_<float> CVwarpMatrix;
-  arma2cv(warpMatrix, CVwarpMatrix);
+Rcpp::NumericMatrix _findTransformECC(Image &image1, Image &image2,
+                                      Rcpp::NumericMatrix warpMatrix, int warpMode,
+                                      int count, double eps, Image &mask,
+                                      int gaussFiltSize) {
+  cv::Mat_<float> CVwarpMatrix = r2cv< float >(warpMatrix);
 
   if (gaussFiltSize > 0) {
     if (image1.onGPU()) {
@@ -94,14 +93,12 @@ arma::Mat<float> _findTransformECC(Image &image1, Image &image2,
     }
   }
 
-  cv2arma(CVwarpMatrix, warpMatrix);
-  return warpMatrix;
+  return cv2r(CVwarpMatrix);
 }
 
-arma::Mat<float> _findTransformORB(Image &image1, Image &image2, int warpMode,
-                                   int maxFeatures, String descriptorMatcher,
-                                   double matchFrac, int homographyMethod) {
-  arma::Mat<float> out;
+Rcpp::NumericMatrix _findTransformORB(Image &image1, Image &image2, int warpMode,
+                                      int maxFeatures, String descriptorMatcher,
+                                      double matchFrac, int homographyMethod) {
   cv::Mat_<float> warpMatrix;
 
   std::vector<cv::KeyPoint> keypoints1, keypoints2;
@@ -150,17 +147,14 @@ arma::Mat<float> _findTransformORB(Image &image1, Image &image2, int warpMode,
     warpMatrix =
         cv::estimateAffine2D(points1, points2, cv::noArray(), homographyMethod);
 
-  cv2arma(warpMatrix, out);
-  return out;
+  return cv2r(warpMatrix);
 }
 
-arma::Mat<float> _getRotationMatrix2D(arma::fvec center, double angle,
-                                      double scale) {
-  arma::Mat<float> out;
+Rcpp::NumericMatrix _getRotationMatrix2D(Rcpp::NumericVector center, double angle,
+                                         double scale) {
   cv::Mat_<float> warpMatrix =
       getRotationMatrix2D(cv::Point2f(center(0), center(1)), angle, scale);
-  cv2arma(warpMatrix, out);
-  return out;
+  return cv2r(warpMatrix);
 }
 
 void _rotate(Image &image, int rotateCode, Image &target) {
@@ -177,11 +171,10 @@ void _rotate(Image &image, int rotateCode, Image &target) {
   cv::rotate(image.mat(), target.mat(), rotateCode);
 }
 
-void _warpAffine(Image &image, arma::Mat<float> m, int interpMode,
+void _warpAffine(Image &image, Rcpp::NumericMatrix m, int interpMode,
                  int borderType, Rcpp::NumericVector borderColor,
                  Image &target) {
-  cv::Mat_<float> warpMatrix;
-  arma2cv(m, warpMatrix);
+  cv::Mat_<float> warpMatrix = r2cv< float >(m);
 
   if (image.onGPU()) {
     if (target.onGPU())
@@ -231,11 +224,10 @@ Rcpp::NumericMatrix _getAffineTransform(Rcpp::NumericMatrix from,
   return cv2r(affineMatrix);
 }
 
-void _warpPerspective(Image &image, arma::Mat<float> m, int interpMode,
+void _warpPerspective(Image &image, Rcpp::NumericMatrix m, int interpMode,
                       int borderType, Rcpp::NumericVector borderColor,
                       Image &target) {
-  cv::Mat_<float> warpMatrix;
-  arma2cv(m, warpMatrix);
+  cv::Mat_<float> warpMatrix = r2cv< float >(m);
 
   if (image.onGPU()) {
     if (target.onGPU())
