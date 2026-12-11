@@ -63,7 +63,7 @@ image <- function(...) {
 
   if (...length() == 1 && is.numeric(..1) && !(length(dim(..1)) %in% 2:3)) {
     stop(
-      "The numeric argument of image() must be a matrix or an array with 3 dimensions."
+      "The numeric argument of image() must be a matrix or an array with 3 dimensions. Use dim() or array() to set the dimensions."
     )
   }
 

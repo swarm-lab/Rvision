@@ -717,7 +717,7 @@
       image(1:6)
     Condition
       Error in `image()`:
-      ! The numeric argument of image() must be a matrix or an array with 3 dimensions.
+      ! The numeric argument of image() must be a matrix or an array with 3 dimensions. Use dim() or array() to set the dimensions.
 
 ---
 
@@ -725,7 +725,7 @@
       image(array(1:6, 6))
     Condition
       Error in `image()`:
-      ! The numeric argument of image() must be a matrix or an array with 3 dimensions.
+      ! The numeric argument of image() must be a matrix or an array with 3 dimensions. Use dim() or array() to set the dimensions.
 
 ---
 
@@ -733,5 +733,5 @@
       image(array(1L, c(2, 2, 2, 2)))
     Condition
       Error in `image()`:
-      ! The numeric argument of image() must be a matrix or an array with 3 dimensions.
+      ! The numeric argument of image() must be a matrix or an array with 3 dimensions. Use dim() or array() to set the dimensions.
 
