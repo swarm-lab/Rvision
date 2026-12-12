@@ -20,23 +20,27 @@ view, in the calibration pattern coordinate space. Each matrix should have
 the same dimensions as the corresponding matrix in \code{img_points}.}
 
 \item{img_points}{List of matrices of the projections of the calibration
-pattern points in each view. If \code{fixed_point > 0}, the same calibration
-pattern must be used in each view and it must be fully visible. Moreover,
-all matrices must have the same dimensions and all points in the calibration
-pattern should be roughly close to a plane. The calibration target has to be
-rigid, or at least static if the camera (rather than the calibration target)
-is shifted when grabbing views. See \code{\link{findChessboardCorners}} and
+pattern points in each view. With the object-releasing method (see
+\code{fixed_point}), the same calibration pattern must be used in each view
+and it must be fully visible. Moreover, all matrices must have the same
+dimensions and all points in the calibration pattern should be roughly
+close to a plane. The calibration target has to be rigid, or at least
+static if the camera (rather than the calibration target) is shifted when
+grabbing views. See \code{\link{findChessboardCorners}} and
 \code{\link{cornerSubPix}} for more information about generating projection
 matrices from images of the calibration pattern.}
 
 \item{nrow, ncol}{The number of rows and columns of the images used to capture
 different views of the calibration pattern.}
 
-\item{fixed_point}{The index of the reference point in \code{ref_points[[1]]}
-to be fixed (default: 1). Usually the top-right corner point of the
-calibration pattern is recommended to be fixed. If \code{fixed_point = 0},
-then no point is fixed and a less precise calibration algorithm is then
-used.}
+\item{fixed_point}{The index of the point in \code{ref_points[[1]]} to be
+fixed (default: 1). The index starts at 0: \code{fixed_point = 1} fixes the
+second row of \code{ref_points[[1]]}. A value from 1 to
+\code{nrow(ref_points[[1]]) - 2} selects the object-releasing method.
+Usually the top-right corner point of the calibration pattern is
+recommended to be fixed. Any other value, such as \code{-1}, selects the
+standard calibration method. It fixes no point and is less precise when the
+calibration pattern is inaccurate.}
 
 \item{maxit}{The maximum number of iterations of the detection algorithm
 (default: 30).}
@@ -50,19 +54,22 @@ A list of matrices:
   \item{\code{camera_matrix}:}{a 3x3 camera intrinsic matrix.}
   \item{\code{dist_coeffs:}}{a single row matrix with 4, 5, 8, 12 or 14
    elements representing distortion coefficients.}
-  \item{\code{r_vecs:}}{a 3x\code{length(img_points)} matrix of the rotation
-   vectors estimated for each calibration pattern view. Together with the
-   translation vectors below, this is equivalent to the position of the
-   calibration pattern with respect to the camera coordinate space.}
-  \item{\code{t_vecs:}}{a 3x\code{length(img_points)} matrix of the
-   translation vectors estimated for each calibration pattern view. Together
-   with the rotation vectors above, this is equivalent to the position of the
-   calibration pattern with respect to the camera coordinate space.}
-  \item{\code{new_ref_points:}}{If \code{fixed_point > 0}, this is an updated
-   matrix of calibration pattern points. The coordinates might be scaled
-   based on the fixed point defined above. The returned coordinates are
-   accurate only if the above mentioned fixed point is accurate. If
-   \code{fixed_point = 0}, an empty matrix is returned instead.}
+  \item{\code{r_vecs:}}{a \code{length(img_points)}x3 matrix of the rotation
+   vectors estimated for each calibration pattern view. Row \code{i} is the
+   view \code{i}. Together with the translation vectors below, this is
+   equivalent to the position of the calibration pattern with respect to the
+   camera coordinate space.}
+  \item{\code{t_vecs:}}{a \code{length(img_points)}x3 matrix of the
+   translation vectors estimated for each calibration pattern view. Row
+   \code{i} is the view \code{i}. Together with the rotation vectors above,
+   this is equivalent to the position of the calibration pattern with
+   respect to the camera coordinate space.}
+  \item{\code{new_ref_points:}}{With the object-releasing method (see
+   \code{fixed_point}), this is an updated matrix of calibration pattern
+   points. The coordinates might be scaled based on the fixed point defined
+   above. The returned coordinates are accurate only if the above mentioned
+   fixed point is accurate. With the standard method, \code{NaN} is returned
+   instead.}
  }
 }
 \description{
