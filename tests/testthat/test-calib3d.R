@@ -91,3 +91,44 @@ test_that("calibrateCamera() recovers the intrinsics of a non-square image", {
 
   expect_equal(out$camera_matrix, k, tolerance = 1e-3)
 })
+
+test_that("calibrateCamera() returns the poses in the order of the views", {
+  grid <- expand.grid(x = 0:5, y = 0:8)
+  ref <- cbind(grid$x * 25, grid$y * 25, 0)
+  k <- matrix(c(800, 0, 0, 0, 800, 0, 320, 240, 1), 3)
+  rotx <- function(a) {
+    matrix(c(1, 0, 0, 0, cos(a), sin(a), 0, -sin(a), cos(a)), 3)
+  }
+  roty <- function(a) {
+    matrix(c(cos(a), 0, -sin(a), 0, 1, 0, sin(a), 0, cos(a)), 3)
+  }
+  tt <- list(
+    c(-60, -100, 500),
+    c(-80, -90, 550),
+    c(-70, -110, 520),
+    c(-90, -95, 600)
+  )
+  rr <- list(
+    rotx(0.2),
+    roty(0.3),
+    rotx(-0.25) %*% roty(0.15),
+    roty(-0.2) %*% rotx(0.1)
+  )
+  view <- function(r, t) {
+    p <- k %*% (r %*% t(ref) + t)
+    cbind(p[1, ] / p[3, ] + 1, 480 - p[2, ] / p[3, ])
+  }
+  out <- calibrateCamera(
+    rep(list(ref), 4),
+    Map(view, rr, tt),
+    nrow = 480,
+    ncol = 640
+  )
+
+  expect_equal(out$t_vecs, do.call(rbind, tt), tolerance = 1e-3)
+  expect_equal(
+    out$r_vecs[1:2, ],
+    rbind(c(0.2, 0, 0), c(0, 0.3, 0)),
+    tolerance = 1e-3
+  )
+})

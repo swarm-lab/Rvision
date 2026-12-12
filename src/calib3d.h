@@ -74,6 +74,10 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                         iFixedPoint, cameraMatrix, distCoeffs, rvecs, tvecs, newRefPoints,
                         flags, termcrit);
 
+  // cv2r3 puts the last row first. Flip first, so that row i is view i.
+  cv::flip(rvecs, rvecs, 0);
+  cv::flip(tvecs, tvecs, 0);
+
   Rcpp::NumericVector rvecsOut = cv2r3< double >(rvecs);
   rvecsOut.attr("dim") = Rcpp::Dimension(rvecs.rows, 3);
   Rcpp::NumericVector tvecsOut = cv2r3< double >(tvecs);
