@@ -70,7 +70,7 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
     }
   }
 
-  cv::calibrateCameraRO(referencePoints, imagePoints, cv::Size(imgSize(0), imgSize(1)),
+  cv::calibrateCameraRO(referencePoints, imagePoints, cv::Size(imgSize(1), imgSize(0)),
                         iFixedPoint, cameraMatrix, distCoeffs, rvecs, tvecs, newRefPoints,
                         flags, termcrit);
 

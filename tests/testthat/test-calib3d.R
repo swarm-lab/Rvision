@@ -66,3 +66,28 @@ test_that("calibrateCamera() returns the intrinsics and one pose for each view",
   expect_equal(dim(out$t_vecs), c(4, 3))
   expect_equal(dim(out$new_ref_points), c(54, 3))
 })
+
+test_that("calibrateCamera() recovers the intrinsics of a non-square image", {
+  grid <- expand.grid(x = 0:5, y = 0:8)
+  ref <- cbind(grid$x * 25, grid$y * 25, 0)
+  k <- matrix(c(800, 0, 0, 0, 800, 0, 320, 240, 1), 3)
+  rotx <- function(a) {
+    matrix(c(1, 0, 0, 0, cos(a), sin(a), 0, -sin(a), cos(a)), 3)
+  }
+  roty <- function(a) {
+    matrix(c(cos(a), 0, -sin(a), 0, 1, 0, sin(a), 0, cos(a)), 3)
+  }
+  view <- function(r, t) {
+    p <- k %*% (r %*% t(ref) + t)
+    cbind(p[1, ] / p[3, ] + 1, 480 - p[2, ] / p[3, ])
+  }
+  img <- list(
+    view(rotx(0.2), c(-60, -100, 500)),
+    view(roty(0.3), c(-80, -90, 550)),
+    view(rotx(-0.25) %*% roty(0.15), c(-70, -110, 520)),
+    view(roty(-0.2) %*% rotx(0.1), c(-90, -95, 600))
+  )
+  out <- calibrateCamera(rep(list(ref), 4), img, nrow = 480, ncol = 640)
+
+  expect_equal(out$camera_matrix, k, tolerance = 1e-3)
+})
