@@ -6,8 +6,8 @@ public:
   Image(std::string filename);
   Image(cv::Mat inputImage);
   Image(cv::UMat inputImage);
-  Image(arma::icube inputArray);
-  Image(arma::fcube inputArray);
+  Image(Rcpp::IntegerVector inputArray);
+  Image(Rcpp::NumericVector inputArray);
   Image(Rcpp::IntegerMatrix inputArray);
   Image(Rcpp::NumericMatrix inputArray);
   Image(const Image& image);
@@ -64,24 +64,22 @@ Image::Image(cv::UMat inputMat) {
   this->data_.emplace<cv::UMat>(inputMat);
 }
 
-Image::Image(arma::icube inputArray) {
-  arma2cv(inputArray, this->mat());
+Image::Image(Rcpp::IntegerVector inputArray) {
+  this->data_.emplace<cv::Mat>(r2cv3<int, INTSXP>(inputArray));
 }
 
-Image::Image(arma::fcube inputArray) {
-  arma2cv(inputArray, this->mat());
+Image::Image(Rcpp::NumericVector inputArray) {
+  this->data_.emplace<cv::Mat>(r2cv3<float, REALSXP>(inputArray));
 }
 
 Image::Image(Rcpp::IntegerMatrix inputArray) {
-  arma::icube tmp = arma::icube(inputArray.begin(), inputArray.nrow(),
-                                inputArray.ncol(), 1, false);
-  arma2cv(tmp, this->mat());
+  this->data_.emplace<cv::Mat>(
+      r2cv3<int, INTSXP>(inputArray, inputArray.nrow(), inputArray.ncol(), 1));
 }
 
 Image::Image(Rcpp::NumericMatrix inputArray) {
-  arma::cube tmp = arma::cube(inputArray.begin(), inputArray.nrow(),
-                              inputArray.ncol(), 1, false);
-  arma2cv(tmp, this->mat());
+  this->data_.emplace<cv::Mat>(
+      r2cv3<double, REALSXP>(inputArray, inputArray.nrow(), inputArray.ncol(), 1));
 }
 
 // Copy constructor

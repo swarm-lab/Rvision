@@ -900,3 +900,8 @@ test_that("image() rejects an empty matrix and an empty array", {
   expect_error(image(matrix(numeric(0), 0, 0)))
   expect_error(image(array(1L, c(0, 2, 3))))
 })
+
+test_that("the Image class rejects a numeric vector without dimensions", {
+  expect_error(new(Image, 1:6), "3 dimensions")
+  expect_error(new(Image, c(1, 2, 3)), "3 dimensions")
+})

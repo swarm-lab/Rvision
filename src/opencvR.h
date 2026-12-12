@@ -26,16 +26,10 @@ cv::Mat_<T> r2cv(const Rcpp::NumericMatrix &src) {
   return out;
 }
 
-// Copy an R array with 3 dimensions to an OpenCV matrix with one channel for each slice.
+// Copy the values of an R array with nr x nc x ns elements to an OpenCV matrix with one channel for each slice.
 // Row 1 of the R array becomes the last row of the OpenCV matrix, as in arma2cv.
 template <typename T, int RTYPE>
-cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src) {
-  Rcpp::IntegerVector dim = src.attr("dim");
-
-  if (dim.length() != 3)
-    Rcpp::stop("An array with 3 dimensions is required.");
-
-  int nr = dim[0], nc = dim[1], ns = dim[2];
+cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src, int nr, int nc, int ns) {
   std::vector<cv::Mat_<T>> channels(ns);
 
   for (int k = 0; k < ns; k++) {
@@ -51,6 +45,20 @@ cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src) {
   cv::Mat dst;
   cv::merge(channels, dst);
   return dst;
+}
+
+// Copy an R array with 3 dimensions to an OpenCV matrix with one channel for each slice.
+template <typename T, int RTYPE>
+cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src) {
+  if (!src.hasAttribute("dim"))
+    Rcpp::stop("An array with 3 dimensions is required.");
+
+  Rcpp::IntegerVector dim = src.attr("dim");
+
+  if (dim.length() != 3)
+    Rcpp::stop("An array with 3 dimensions is required.");
+
+  return r2cv3<T, RTYPE>(src, dim[0], dim[1], dim[2]);
 }
 
 // Copy an OpenCV matrix with several channels to an R array with one slice for each channel.
