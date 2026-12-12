@@ -895,3 +895,8 @@ test_that("image() rejects a numeric argument without 2 or 3 dimensions", {
   expect_snapshot(error = TRUE, image(array(1:6, 6)))
   expect_snapshot(error = TRUE, image(array(1L, c(2, 2, 2, 2))))
 })
+
+test_that("image() rejects an empty matrix and an empty array", {
+  expect_error(image(matrix(numeric(0), 0, 0)))
+  expect_error(image(array(1L, c(0, 2, 3))))
+})
