@@ -1,13 +1,10 @@
-#include <RcppArmadillo.h>
-
-// [[Rcpp::depends(RcppArmadillo)]]
+#include <Rcpp.h>
 
 using namespace Rcpp;
 
 #include "opencv2/opencv.hpp"
 #include "opencv2/ximgproc.hpp"
 #include "utils.h"
-#include "opencvarma.h"
 #include "opencvR.h"
 #include <queue>
 #include <thread>

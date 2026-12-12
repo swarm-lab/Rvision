@@ -1,4 +1,5 @@
 #include <variant>
+#include <fstream>
 
 class Image {
 public:

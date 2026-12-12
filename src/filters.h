@@ -246,14 +246,6 @@ Rcpp::NumericMatrix _getStructuringElement(int k_shape, int k_width, int k_heigh
   return cv2r(k);
 }
 
-// arma::Mat< float > _getGaussianKernel(int ksize, double sigma) {
-//   arma::Mat< float > out;
-//   cv::Mat_< float > k;
-//   k = cv::getGaussianKernel(ksize, sigma, 6);
-//   cv2arma(k, out);
-//   return out;
-// }
-
 void _pyrDown(Image& image, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())

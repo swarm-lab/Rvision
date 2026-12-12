@@ -23,6 +23,7 @@
 * Require ROpenCVLite 5.10.1 or later.
 * On Windows, Rvision no longer copies the OpenCV DLLs into its install folder. The installed package is about 400 Mb smaller.
 * Installing Rvision from source no longer prints the message "'Rcpp:::CxxFlags' has not been needed since 2013".
+* Rvision no longer depends on RcppArmadillo.
 * Functions that take a single color, such as fillPoly, now give an error when you pass several colors, as in color = c("red", "blue"). They used to accept them and could fail with an unrelated OpenCV error.
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).

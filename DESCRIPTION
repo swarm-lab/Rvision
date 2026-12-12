@@ -18,13 +18,12 @@ Depends:
     R (>= 4.0.0)
 Imports:
     Rcpp (>= 1.0.1),
-    RcppArmadillo,
     ROpenCVLite (>= 5.10.1),
     methods,
     pbapply,
     stats,
     graphics
-LinkingTo: Rcpp, RcppArmadillo
+LinkingTo: Rcpp
 RcppModules: class_Image, class_Capture, class_VideoWriter, 
     methods_Arithmetic, methods_Statistics, methods_Comparisons, methods_Logical, 
     methods_OpticalFlow, methods_Blob, methods_Morphology, methods_Filters, 

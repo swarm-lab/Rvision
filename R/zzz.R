@@ -1,6 +1,5 @@
 #' @useDynLib Rvision, .registration = TRUE
 #' @import Rcpp
-#' @import RcppArmadillo
 #' @import methods
 #' @import pbapply
 #' @import ROpenCVLite

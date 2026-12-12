@@ -27,7 +27,7 @@ cv::Mat_<T> r2cv(const Rcpp::NumericMatrix &src) {
 }
 
 // Copy the values of an R array with nr x nc x ns elements to an OpenCV matrix with one channel for each slice.
-// Row 1 of the R array becomes the last row of the OpenCV matrix, as in arma2cv.
+// Row 1 of the R array becomes the last row of the OpenCV matrix.
 template <typename T, int RTYPE>
 cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src, int nr, int nc, int ns) {
   std::vector<cv::Mat_<T>> channels(ns);
@@ -62,7 +62,7 @@ cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src) {
 }
 
 // Copy an OpenCV matrix with several channels to an R array with one slice for each channel.
-// The last row of the OpenCV matrix becomes row 1 of the R array, as in cv2arma.
+// The last row of the OpenCV matrix becomes row 1 of the R array.
 template <typename T>
 Rcpp::NumericVector cv2r3(const cv::Mat &src) {
   std::vector<cv::Mat> channels;
