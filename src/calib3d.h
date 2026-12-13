@@ -115,9 +115,9 @@ Rcpp::List _getOptimalNewCameraMatrix(Rcpp::NumericMatrix cameraMatrix,
   cv::Rect validPixROI;
 
   newCameraMatrixCV = cv::getOptimalNewCameraMatrix(cameraMatrixCV, distCoeffsCV,
-                                                    cv::Size(imgSize(0), imgSize(1)),
+                                                    cv::Size(imgSize(1), imgSize(0)),
                                                     alpha,
-                                                    cv::Size(imgSize(0), imgSize(1)),
+                                                    cv::Size(imgSize(1), imgSize(0)),
                                                     &validPixROI,
                                                     centerPrincipalPoint);
 

@@ -34,6 +34,14 @@ test_that("getOptimalNewCameraMatrix() returns a camera matrix and a region", {
   expect_named(out$roi, c("x", "y", "width", "height"))
 })
 
+test_that("getOptimalNewCameraMatrix() gives a region with the shape of the image", {
+  k <- matrix(c(800, 0, 0, 0, 800, 0, 320, 240, 1), 3)
+  out <- getOptimalNewCameraMatrix(k, matrix(0, 1, 5), nrow = 480, ncol = 640)
+
+  expect_equal(out$roi$width, 639)
+  expect_equal(out$roi$height, 479)
+})
+
 test_that("calibrateCamera() returns the intrinsics and one pose for each view", {
   grid <- expand.grid(x = 0:5, y = 0:8)
   ref <- cbind(grid$x * 25, grid$y * 25, 0)
