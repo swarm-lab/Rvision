@@ -123,8 +123,8 @@ Rcpp::List _getOptimalNewCameraMatrix(Rcpp::NumericMatrix cameraMatrix,
 
   return Rcpp::List::create(Rcpp::Named("new_camera_matrix") = cv2r(newCameraMatrixCV),
                             Rcpp::Named("roi") =
-                                Rcpp::List::create(Rcpp::Named("x") = validPixROI.x,
-                                                   Rcpp::Named("y") = validPixROI.y,
+                                Rcpp::List::create(Rcpp::Named("x") = validPixROI.x + 1,
+                                                   Rcpp::Named("y") = static_cast<int>(imgSize(0)) - validPixROI.y - validPixROI.height + 1,
                                                    Rcpp::Named("width") = validPixROI.width,
                                                    Rcpp::Named("height") = validPixROI.height));
 }

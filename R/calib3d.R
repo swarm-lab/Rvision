@@ -296,9 +296,12 @@ calibrateCamera <- function(
 #'
 #' @return A list:
 #'  \describe{
-#'   \item{\code{camera_matrix}:}{the new 3x3 camera intrinsic matrix.}
-#'   \item{\code{roi:}}{a 4-element list defining a rectangle that outlines
-#'    the all-valid-pixels region in the undistorted image.}
+#'   \item{\code{new_camera_matrix}:}{the new 3x3 camera intrinsic matrix.}
+#'   \item{\code{roi:}}{a 4-element list (\code{x}, \code{y}, \code{width} and
+#'    \code{height}) defining a rectangle that outlines the all-valid-pixels
+#'    region in the undistorted image. \code{x} and \code{y} are the
+#'    coordinates of the bottom left corner of the rectangle, as in
+#'    \code{\link{subImage}}.}
 #'  }
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}

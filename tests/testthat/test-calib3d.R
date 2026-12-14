@@ -40,6 +40,27 @@ test_that("getOptimalNewCameraMatrix() gives a region with the shape of the imag
 
   expect_equal(out$roi$width, 639)
   expect_equal(out$roi$height, 479)
+  expect_equal(out$roi$x, 1)
+  expect_equal(out$roi$y, 2)
+})
+
+test_that("getOptimalNewCameraMatrix() gives the valid region of undistort()", {
+  k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 72, 1), 3)
+  dist <- matrix(c(-0.3, 0.1, 0, 0, 0), 1, 5)
+  white <- zeros(240, 320, 3, "8U")
+  drawRectangle(white, 1, 1, 320, 240, color = "white", thickness = -1)
+  new <- getOptimalNewCameraMatrix(k, dist, 240, 320, alpha = 1)
+  out <- undistort(white, k, dist, new$new_camera_matrix)
+  roi <- new$roi
+
+  is_black <- function(x, y) colSums(pget(out, x, y)) == 0
+  inside <- expand.grid(
+    x = roi$x + 0:(roi$width - 1),
+    y = roi$y + 0:(roi$height - 1)
+  )
+  expect_equal(sum(is_black(inside$x, inside$y)), 0)
+  expect_gt(sum(is_black(1:320, rep(roi$y - 1, 320))), 0)
+  expect_gt(sum(is_black(1:320, rep(roi$y + roi$height, 320))), 0)
 })
 
 test_that("calibrateCamera() returns the intrinsics and one pose for each view", {

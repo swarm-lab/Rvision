@@ -35,9 +35,12 @@ source image (determined by alpha) to the corrected image.}
 \value{
 A list:
  \describe{
-  \item{\code{camera_matrix}:}{the new 3x3 camera intrinsic matrix.}
-  \item{\code{roi:}}{a 4-element list defining a rectangle that outlines
-   the all-valid-pixels region in the undistorted image.}
+  \item{\code{new_camera_matrix}:}{the new 3x3 camera intrinsic matrix.}
+  \item{\code{roi:}}{a 4-element list (\code{x}, \code{y}, \code{width} and
+   \code{height}) defining a rectangle that outlines the all-valid-pixels
+   region in the undistorted image. \code{x} and \code{y} are the
+   coordinates of the bottom left corner of the rectangle, as in
+   \code{\link{subImage}}.}
  }
 }
 \description{
