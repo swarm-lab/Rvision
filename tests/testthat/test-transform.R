@@ -109,3 +109,27 @@ test_that("findTransformECC() does not change the warp_matrix it reads", {
   expect_gt(max(abs(out - w_before)), 1e-6)
   expect_identical(w, w_before)
 })
+
+test_that("grabCut() reads rect as the bottom-left corner of the rectangle", {
+  img <- zeros(41, 61, 3, "8U")
+  drawCircle(img, 30, 25, 8, color = "white", thickness = -1)
+  drawRectangle(img, 45, 10, 55, 20, color = "red", thickness = -1)
+  expect_equal(img$depth(), "8U")
+
+  mask <- zeros(41, 61, 1, "8U")
+  grabCut(
+    img,
+    mask,
+    c(10, 20, 30, 15),
+    zeros(1, 65, 1, "64F"),
+    zeros(1, 65, 1, "64F"),
+    iter = 1,
+    mode = "RECT"
+  )
+
+  pixels <- expand.grid(x = 1:61, y = 1:41)
+  marked <- pget(mask, pixels$x, pixels$y)[1, ] != 0
+  expect_equal(range(pixels$x[marked]), c(10, 39))
+  expect_equal(range(pixels$y[marked]), c(20, 34))
+  expect_equal(sum(marked), 30 * 15)
+})

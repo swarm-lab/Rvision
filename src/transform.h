@@ -367,7 +367,7 @@ void _grabCut(Image &image, Image &mask, Rcpp::NumericVector rect,
               Image &bgdModel, Image &fgdModel, int iterCount, int mode) {
   cv::Rect r;
   r.x = rect(0) - 1;
-  r.y = -(rect(1) + rect(3)) + image.nrow();
+  r.y = -(rect(1) + rect(3)) + image.nrow() + 1;
   r.width = rect(2);
   r.height = rect(3);
 
