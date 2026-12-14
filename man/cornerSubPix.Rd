@@ -19,14 +19,16 @@ cornerSubPix(
 \item{corners}{A matrix of estimated corner locations as returned by
 \code{\link{findChessboardCorners}}.}
 
-\item{win_size}{A vector of the half of the side length of the search window.
-For example, if \code{win_size = c(5, 5)} , then a (5∗2+1)×(5∗2+1)=11×11
-search window is used (default: \code{c(11, 11)}).}
+\item{win_size}{A vector of 2 numbers. The first is the half-width and the
+second is the half-height of the search window. For example, if
+\code{win_size = c(5, 3)}, then a (5*2+1)x(3*2+1)=11x7 search window is
+used (default: \code{c(11, 11)}).}
 
-\item{zero_zone}{A vector of the half of the size of the dead region in the
-middle of the search zone. It is used sometimes to avoid possible
-singularities in the detection algorithm. The value of \code{c(-1, -1)}
-indicates that there is no such a size (the default).}
+\item{zero_zone}{A vector of 2 numbers. The first is the half-width and the
+second is the half-height of the dead region in the middle of the search
+zone. It is sometimes used to avoid singularities in the detection
+algorithm. The value \code{c(-1, -1)} means that there is no dead region
+(the default).}
 
 \item{maxit}{The maximum number of iterations of the detection algorithm
 (default: 30).}
