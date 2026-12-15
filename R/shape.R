@@ -425,8 +425,10 @@ watershed <- function(image, markers) {
 #'  }
 #'
 #' @return A list containing the height and width (in pixels) of the ellipse,
-#'  the angle (in degrees) of its main axis with respect to the vertical axis,
-#'  and the x and y coordinates of its center.
+#'  the angle (in degrees) of the width axis with respect to the x axis, and
+#'  the x and y coordinates of its center. The angle is counterclockwise, with
+#'  the y axis pointing up, and is defined modulo 180. The height axis is
+#'  perpendicular to the width axis.
 #'
 #' @references Taubin G. Estimation of planar curves, surfaces, and nonplanar
 #'  space curves defined by implicit equations with applications to edge and
@@ -473,9 +475,11 @@ fitEllipse <- function(x, y, method = "original") {
 #'
 #' @param y A vector of y coordinates of the same lenght as \code{x}.
 #'
-#' @return A list containing the height and width (in pixels) of the ellipse,
-#'  the angle (in degrees) of its main axis with respect to the x axis, and the
-#'  x and y coordinates of its center.
+#' @return A list containing the height and width (in pixels) of the rectangle,
+#'  the angle (in degrees) of the width side with respect to the x axis, and
+#'  the x and y coordinates of its center. The angle is counterclockwise, with
+#'  the y axis pointing up, and is defined modulo 180. The height side is
+#'  perpendicular to the width side.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'

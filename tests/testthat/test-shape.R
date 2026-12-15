@@ -65,3 +65,28 @@ test_that("connectedComponents() names the bottom-left corner of each rectangle"
   expect_equal(stats[, "width"], c(61, 5))
   expect_equal(stats[, "height"], c(41, 5))
 })
+
+test_that("minAreaRect() and fitEllipse() return the angle of the width axis", {
+  th <- 30 * pi / 180
+  rot <- matrix(c(cos(th), sin(th), -sin(th), cos(th)), 2)
+  v <- rot %*% rbind(c(4, 4, -4, -4), c(1.5, -1.5, -1.5, 1.5))
+  rect <- minAreaRect(20 + v[1, ], 30 + v[2, ])
+
+  expect_equal(c(rect$height, rect$width), c(8, 3), tolerance = 1e-4)
+  expect_equal(rect$angle %% 180, 120, tolerance = 1e-4)
+
+  t <- seq(0, 2 * pi, length.out = 73)[-73]
+  e <- rot %*% rbind(8 * cos(t), 3 * sin(t))
+
+  for (method in c("original", "ams", "direct")) {
+    ell <- fitEllipse(20 + e[1, ], 30 + e[2, ], method)
+
+    expect_equal(
+      c(ell$height, ell$width),
+      c(16, 6),
+      tolerance = 1e-4,
+      info = method
+    )
+    expect_equal(ell$angle %% 180, 120, tolerance = 1e-4, info = method)
+  }
+})
