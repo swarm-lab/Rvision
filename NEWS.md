@@ -11,6 +11,7 @@
 * adaptiveThreshold, blur, boxFilter, changeBitDepth, filter2D, flip, gaussianBlur, inpaint, invert, laplacian, medianBlur, morph, scharr, sepFilter2D, setTo, sobel, sqrBoxFilter and threshold: remove the deprecated argument in_place. Use target = "self" instead of in_place = TRUE. Leave out the argument, or use target = "new", instead of in_place = FALSE.
 * tile: an Image target is no longer converted to the color space of the input image.
 * plot: an integer image that is not 8U is now scaled by the range of its bit depth (for example 0 to 65535 for 16U). It used to be stretched from its lowest to its highest pixel. Use the new argument range to choose another range.
+* connectedComponents: the column top of the stats matrix is now the column bottom. It holds the y of the bottom row of the bounding box, counted from 1, as in subImage. The column top held the y of the top row. Code that reads the column top now gives an error.
 
 ## New features
 

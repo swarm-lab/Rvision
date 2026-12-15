@@ -143,13 +143,14 @@ Rcpp::List _connectedComponentsWithStatsTAB(Image& image, int connectivity,
 
   Rcpp::NumericMatrix statsTable = Rcpp::NumericMatrix(n, 8);
   colnames(statsTable) = Rcpp::CharacterVector::create("label", """x", "y", "left",
-           "top", "width", "height", "area");
+           "bottom", "width", "height", "area");
   for (int i = 0; i < stats.rows; i++) {
     statsTable(i, 0) = i;
     statsTable(i, 1) = centroids.at<double>(cv::Point(0, i)) + 1;
     statsTable(i, 2) = -centroids.at<double>(cv::Point(1, i)) + image.nrow();
     statsTable(i, 3) = stats.at<int>(cv::Point(0, i)) + 1;
-    statsTable(i, 4) = -stats.at<int>(cv::Point(1, i)) + image.nrow();
+    statsTable(i, 4) = image.nrow() - stats.at<int>(cv::Point(1, i)) -
+                       stats.at<int>(cv::Point(3, i)) + 1;
     statsTable(i, 5) = stats.at<int>(cv::Point(2, i));
     statsTable(i, 6) = stats.at<int>(cv::Point(3, i));
     statsTable(i, 7) = stats.at<int>(cv::Point(4, i));
@@ -190,13 +191,14 @@ Rcpp::List _connectedComponentsWithStatsNOTAB(Image& image, int connectivity,
 
   Rcpp::NumericMatrix statsTable = Rcpp::NumericMatrix(n, 8);
   colnames(statsTable) = Rcpp::CharacterVector::create("label", """x", "y", "left",
-           "top", "width", "height", "area");
+           "bottom", "width", "height", "area");
   for (int i = 0; i < stats.rows; i++) {
     statsTable(i, 0) = i;
     statsTable(i, 1) = centroids.at<double>(cv::Point(0, i)) + 1;
     statsTable(i, 2) = -centroids.at<double>(cv::Point(1, i)) + image.nrow();
     statsTable(i, 3) = stats.at<int>(cv::Point(0, i)) + 1;
-    statsTable(i, 4) = -stats.at<int>(cv::Point(1, i)) + image.nrow();
+    statsTable(i, 4) = image.nrow() - stats.at<int>(cv::Point(1, i)) -
+                       stats.at<int>(cv::Point(3, i)) + 1;
     statsTable(i, 5) = stats.at<int>(cv::Point(2, i));
     statsTable(i, 6) = stats.at<int>(cv::Point(3, i));
     statsTable(i, 7) = stats.at<int>(cv::Point(4, i));

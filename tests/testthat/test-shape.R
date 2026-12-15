@@ -50,3 +50,18 @@ test_that("the shape functions accept integer coordinates", {
     convexHull(c(0, 2, 2, 0, 1), c(0, 0, 2, 2, 1))
   )
 })
+
+test_that("connectedComponents() names the bottom-left corner of each rectangle", {
+  img <- zeros(41, 61, 1, "8U")
+  x <- rep(18:22, each = 5)
+  y <- rep(28:32, times = 5)
+  pset(img, x, y, matrix(255, 1, length(x)))
+
+  stats <- connectedComponents(img)$stats
+
+  expect_equal(stats[, "label"], c(0, 1))
+  expect_equal(stats[, "left"], c(1, 18))
+  expect_equal(stats[, "bottom"], c(1, 28))
+  expect_equal(stats[, "width"], c(61, 5))
+  expect_equal(stats[, "height"], c(41, 5))
+})
