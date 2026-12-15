@@ -31,7 +31,7 @@ int _autothreshIJ(Rcpp::IntegerVector data ) {
     result = (sum1/sum2 + sum3/sum4)/2.0;
     movingIndex++;
   } while ((movingIndex+1)<=result && movingIndex<maxi-1);
-  level = (int) round(result);
+  level = (int) std::round(result);
   return level;
 }
 
@@ -93,18 +93,18 @@ int _autothreshHuang(Rcpp::IntegerVector data) {
     ent = 0.0;
     for ( ih = 0; ih <= it; ih++ ) {
       /* Equation (4) in Ref. 1 */
-      mu_x = 1.0 / ( 1.0 + term * fabs( ih - mu_0[it]) );
+      mu_x = 1.0 / ( 1.0 + term * std::fabs( ih - mu_0[it]) );
       if ( !((mu_x  < 1e-06 ) || ( mu_x > 0.999999))) {
         // Equation (6) & (8) in Ref. 1
-        ent += data[ih] * ( -mu_x * log ( mu_x ) - ( 1.0 - mu_x ) * log ( 1.0 - mu_x ) );
+        ent += data[ih] * ( -mu_x * std::log ( mu_x ) - ( 1.0 - mu_x ) * std::log ( 1.0 - mu_x ) );
       }
     }
     for ( ih = it + 1; ih < data.size(); ih++ ) {
       /* Equation (4) in Ref. 1 */
-      mu_x = 1.0 / ( 1.0 + term * fabs ( ih - mu_1[it] ) );
+      mu_x = 1.0 / ( 1.0 + term * std::fabs ( ih - mu_1[it] ) );
       if ( !((mu_x  < 1e-06 ) || ( mu_x > 0.999999))) {
         /* Equation (6) & (8) in Ref. 1 */
-        ent += data[ih] * ( -mu_x * log ( mu_x ) - ( 1.0 - mu_x ) * log ( 1.0 - mu_x ) );
+        ent += data[ih] * ( -mu_x * std::log ( mu_x ) - ( 1.0 - mu_x ) * std::log ( 1.0 - mu_x ) );
       }
     }
     /* No need to divide by NUM_ROWS * NUM_COLS * LOG(2) ! */
@@ -144,16 +144,16 @@ int _autothreshHuang2(Rcpp::IntegerVector data ) {
   Rcpp::NumericVector Smu(last + 1 - first);
   for (int i = 1; i < Smu.size(); i++) {
     double mu = 1 / (1 + i / C);
-    Smu[i] = -mu * log(mu) - (1 - mu) * log(1 - mu);
+    Smu[i] = -mu * std::log(mu) - (1 - mu) * std::log(1 - mu);
   }
   // calculate the threshold
   int bestThreshold = 0;
   double bestEntropy = std::numeric_limits<double>::max();
   for (int threshold = first; threshold != last; ++threshold) {
     double entropy = 0;
-    int mu = round(W[threshold] / S[threshold]);
+    int mu = std::round(W[threshold] / S[threshold]);
     for (int i = first; i <= threshold; i++)
-      entropy += Smu[abs(i - mu)] * data[i];
+      entropy += Smu[std::abs(i - mu)] * data[i];
     double mu_dbl = std::round((W[last] - W[threshold]) /
                                (S[last] - S[threshold]));
     if (std::isnan(mu_dbl)) {
@@ -165,7 +165,7 @@ int _autothreshHuang2(Rcpp::IntegerVector data ) {
       mu = mu_dbl;
     }
     for (int i = threshold + 1; i <= last; i++)
-      entropy += Smu[abs(i - mu)] * data[i];
+      entropy += Smu[std::abs(i - mu)] * data[i];
     if (bestEntropy > entropy) {
       bestEntropy = entropy;
       bestThreshold = threshold;
@@ -235,7 +235,7 @@ int _autothreshIM(Rcpp::IntegerVector data ) {
       //System.out.println("mode:" +i);
     }
   }
-  threshold = (int) floor(tt/2.0);
+  threshold = (int) std::floor(tt/2.0);
   return threshold;
 }
 
@@ -289,7 +289,7 @@ int _autothreshIsoData(Rcpp::IntegerVector data ) {
     if (totl > 0 && toth > 0){
       l /= totl;
       h /= toth;
-      if (g == (int) round((l + h) / 2.0))
+      if (g == (int) std::round((l + h) / 2.0))
         break;
     }
     g++;
@@ -370,7 +370,7 @@ int _autothreshLi(Rcpp::IntegerVector data) {
   //
   //#define IS_NEG( x ) ( ( x ) < -DBL_EPSILON )
   //DBL_EPSILON = 2.220446049250313E-16
-  temp = ( mean_back - mean_obj ) / ( log ( mean_back ) - log ( mean_obj ) );
+  temp = ( mean_back - mean_obj ) / ( std::log ( mean_back ) - std::log ( mean_obj ) );
 
   if (temp < -2.220446049250313E-16)
     new_thresh = (int) (temp - 0.5);
@@ -379,7 +379,7 @@ int _autothreshLi(Rcpp::IntegerVector data) {
   /*  Stop the iterations when the difference between the
    new and old threshold values is less than the tolerance */
   }
-  while ( fabs ( new_thresh - old_thresh ) > tolerance );
+  while ( std::fabs ( new_thresh - old_thresh ) > tolerance );
   return threshold;
 }
 
@@ -420,7 +420,7 @@ int _autothreshME(Rcpp::IntegerVector data ) {
   /* Determine the first non-zero bin */
   first_bin=0;
   for (ih = 0; ih < data.size(); ih++ ) {
-    if ( !(fabs(P1[ih])<2.220446049250313E-16)) {
+    if ( !(std::fabs(P1[ih])<2.220446049250313E-16)) {
       first_bin = ih;
       break;
     }
@@ -429,7 +429,7 @@ int _autothreshME(Rcpp::IntegerVector data ) {
   /* Determine the last non-zero bin */
   last_bin=data.size() - 1;
   for (ih = data.size() - 1; ih >= first_bin; ih-- ) {
-    if ( !(fabs(P2[ih])<2.220446049250313E-16)) {
+    if ( !(std::fabs(P2[ih])<2.220446049250313E-16)) {
       last_bin = ih;
       break;
     }
@@ -444,7 +444,7 @@ int _autothreshME(Rcpp::IntegerVector data ) {
     ent_back = 0.0;
     for ( ih = 0; ih <= it; ih++ )  {
       if ( data[ih] !=0 ) {
-        ent_back -= ( norm_histo[ih] / P1[it] ) * log ( norm_histo[ih] / P1[it] );
+        ent_back -= ( norm_histo[ih] / P1[it] ) * std::log ( norm_histo[ih] / P1[it] );
       }
     }
 
@@ -452,7 +452,7 @@ int _autothreshME(Rcpp::IntegerVector data ) {
     ent_obj = 0.0;
     for ( ih = it + 1; ih < data.size(); ih++ ){
       if (data[ih]!=0){
-        ent_obj -= ( norm_histo[ih] / P2[it] ) * log ( norm_histo[ih] / P2[it] );
+        ent_obj -= ( norm_histo[ih] / P2[it] ) * std::log ( norm_histo[ih] / P2[it] );
       }
     }
 
@@ -528,7 +528,7 @@ int _autothreshMinErrorI(Rcpp::IntegerVector data ) {
     //The terms of the quadratic equation to be solved.
     w0 = 1.0/sigma2-1.0/tau2;
     w1 = mu/sigma2-nu/tau2;
-    w2 = (mu*mu)/sigma2 - (nu*nu)/tau2 + log10((sigma2*(q*q))/(tau2*(p*p)));
+    w2 = (mu*mu)/sigma2 - (nu*nu)/tau2 + std::log10((sigma2*(q*q))/(tau2*(p*p)));
 
     //If the next threshold would be imaginary, return with the current one.
     sqterm = (w1*w1)-w0*w2;
@@ -539,14 +539,14 @@ int _autothreshMinErrorI(Rcpp::IntegerVector data ) {
 
     //The updated threshold is the integer part of the solution of the quadratic equation.
     Tprev = threshold;
-    temp = (w1+sqrt(sqterm))/w0;
+    temp = (w1+std::sqrt(sqterm))/w0;
 
     if (Rcpp::NumericVector::is_na(temp)) {
       Rcpp::Rcout << "MinError(I): NaN, not converging. Try \'Ignore black/white\' options" << std::endl;
       threshold = Tprev;
     }
     else
-      threshold =(int) floor(temp);
+      threshold =(int) std::floor(temp);
     //System.out.println("Iter: "+ counter+++"  t:"+threshold);
   }
   return threshold;
@@ -638,8 +638,8 @@ int _autothreshMoments(Rcpp::IntegerVector data ) {
     cd = m0 * m2 - m1 * m1;
     c0 = ( -m2 * m2 + m1 * m3 ) / cd;
     c1 = ( m0 * -m3 + m2 * m1 ) / cd;
-    z0 = 0.5 * ( -c1 - sqrt ( c1 * c1 - 4.0 * c0 ) );
-    z1 = 0.5 * ( -c1 + sqrt ( c1 * c1 - 4.0 * c0 ) );
+    z0 = 0.5 * ( -c1 - std::sqrt ( c1 * c1 - 4.0 * c0 ) );
+    z1 = 0.5 * ( -c1 + std::sqrt ( c1 * c1 - 4.0 * c0 ) );
     p0 = ( z1 - m1 ) / ( z1 - z0 );  /* Fraction of the object pixels in the target binary image */
 
     // The threshold is the gray-level closest
@@ -736,7 +736,7 @@ int _autothreshPercentile(Rcpp::IntegerVector data ) {
   double total =partialSum(data, data.size() - 1);
   double temp = 1.0;
   for (int i=0; i<data.size(); i++){
-    avec[i]=fabs((partialSum(data, i)/total)-ptile);
+    avec[i]=std::fabs((partialSum(data, i)/total)-ptile);
     //System.out.println("Ptile["+i+"]:"+ avec[i]);
     if (avec[i]<temp) {
       temp = avec[i];
@@ -791,7 +791,7 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
     /* Determine the first non-zero bin */
     first_bin=0;
     for (ih = 0; ih < data.size(); ih++ ) {
-      if ( !(fabs(P1[ih])<2.220446049250313E-16)) {
+      if ( !(std::fabs(P1[ih])<2.220446049250313E-16)) {
         first_bin = ih;
         break;
       }
@@ -800,7 +800,7 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
     /* Determine the last non-zero bin */
     last_bin=data.size() - 1;
     for (ih = data.size() - 1; ih >= first_bin; ih-- ) {
-      if ( !(fabs(P2[ih])<2.220446049250313E-16)) {
+      if ( !(std::fabs(P2[ih])<2.220446049250313E-16)) {
         last_bin = ih;
         break;
       }
@@ -819,7 +819,7 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
       ent_back = 0.0;
       for ( ih = 0; ih <= it; ih++ )  {
         if ( data[ih] !=0 ) {
-          ent_back -= ( norm_histo[ih] / P1[it] ) * log ( norm_histo[ih] / P1[it] );
+          ent_back -= ( norm_histo[ih] / P1[it] ) * std::log ( norm_histo[ih] / P1[it] );
         }
       }
 
@@ -827,7 +827,7 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
       ent_obj = 0.0;
       for ( ih = it + 1; ih < data.size(); ih++ ){
         if (data[ih]!=0){
-          ent_obj -= ( norm_histo[ih] / P2[it] ) * log ( norm_histo[ih] / P2[it] );
+          ent_obj -= ( norm_histo[ih] / P2[it] ) * std::log ( norm_histo[ih] / P2[it] );
         }
       }
 
@@ -852,15 +852,15 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
       /* Entropy of the background pixels */
       ent_back = 0.0;
       for ( ih = 0; ih <= it; ih++ )
-        ent_back += sqrt ( norm_histo[ih] / P1[it] );
+        ent_back += std::sqrt ( norm_histo[ih] / P1[it] );
 
       /* Entropy of the object pixels */
       ent_obj = 0.0;
       for ( ih = it + 1; ih < data.size(); ih++ )
-        ent_obj += sqrt ( norm_histo[ih] / P2[it] );
+        ent_obj += std::sqrt ( norm_histo[ih] / P2[it] );
 
       /* Total entropy */
-      tot_ent = term * ( ( ent_back * ent_obj ) > 0.0 ? log ( ent_back * ent_obj ) : 0.0);
+      tot_ent = term * ( ( ent_back * ent_obj ) > 0.0 ? std::log ( ent_back * ent_obj ) : 0.0);
 
       if ( tot_ent > max_ent ){
         max_ent = tot_ent;
@@ -886,7 +886,7 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
         ent_obj += ( norm_histo[ih] * norm_histo[ih] ) / ( P2[it] * P2[it] );
 
       /* Total entropy */
-      tot_ent = term *( ( ent_back * ent_obj ) > 0.0 ? log(ent_back * ent_obj ): 0.0 );
+      tot_ent = term *( ( ent_back * ent_obj ) > 0.0 ? std::log(ent_back * ent_obj ): 0.0 );
 
       if ( tot_ent > max_ent ){
         max_ent = tot_ent;
@@ -914,8 +914,8 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
     }
 
     /* Adjust beta values */
-    if ( abs ( t_star1 - t_star2 ) <= 5 )  {
-      if ( abs ( t_star2 - t_star3 ) <= 5 ) {
+    if ( std::abs ( t_star1 - t_star2 ) <= 5 )  {
+      if ( std::abs ( t_star2 - t_star3 ) <= 5 ) {
         beta1 = 1;
         beta2 = 2;
         beta3 = 1;
@@ -927,7 +927,7 @@ int _autothreshRenyiEntropy(Rcpp::IntegerVector data ) {
       }
     }
     else {
-      if ( abs ( t_star2 - t_star3 ) <= 5 ) {
+      if ( std::abs ( t_star2 - t_star3 ) <= 5 ) {
         beta1 = 3;
         beta2 = 1;
         beta3 = 0;
@@ -980,7 +980,7 @@ int _autothreshShanbhag(Rcpp::IntegerVector data ) {
     /* Determine the first non-zero bin */
     first_bin=0;
     for (ih = 0; ih < data.size(); ih++ ) {
-      if ( !(fabs(P1[ih])<2.220446049250313E-16)) {
+      if ( !(std::fabs(P1[ih])<2.220446049250313E-16)) {
         first_bin = ih;
         break;
       }
@@ -989,7 +989,7 @@ int _autothreshShanbhag(Rcpp::IntegerVector data ) {
     /* Determine the last non-zero bin */
     last_bin=data.size() - 1;
     for (ih = data.size() - 1; ih >= first_bin; ih-- ) {
-      if ( !(fabs(P2[ih])<2.220446049250313E-16)) {
+      if ( !(std::fabs(P2[ih])<2.220446049250313E-16)) {
         last_bin = ih;
         break;
       }
@@ -1005,7 +1005,7 @@ int _autothreshShanbhag(Rcpp::IntegerVector data ) {
       ent_back = 0.0;
       term = 0.5 / P1[it];
       for ( ih = 1; ih <= it; ih++ )  { //0+1?
-        ent_back -= norm_histo[ih] * log ( 1.0 - term * P1[ih - 1] );
+        ent_back -= norm_histo[ih] * std::log ( 1.0 - term * P1[ih - 1] );
       }
       ent_back *= term;
 
@@ -1013,12 +1013,12 @@ int _autothreshShanbhag(Rcpp::IntegerVector data ) {
       ent_obj = 0.0;
       term = 0.5 / P2[it];
       for ( ih = it + 1; ih < data.size(); ih++ ){
-        ent_obj -= norm_histo[ih] * log ( 1.0 - term * P2[ih] );
+        ent_obj -= norm_histo[ih] * std::log ( 1.0 - term * P2[ih] );
       }
       ent_obj *= term;
 
       /* Total entropy */
-      tot_ent = fabs ( ent_back - ent_obj );
+      tot_ent = std::fabs ( ent_back - ent_obj );
 
       if ( tot_ent < min_ent ) {
         min_ent = tot_ent;
@@ -1096,7 +1096,7 @@ int _autothreshTriangle(Rcpp::IntegerVector data ) {
   // nx is just the max frequency as the other point has freq=0
   nx = data[max];   //-min; // data[min]; //  lowest value bmin = (p=0)% in the image
   ny = min - max;
-  d = sqrt(nx * nx + ny * ny);
+  d = std::sqrt(nx * nx + ny * ny);
   nx /= d;
   ny /= d;
   d = nx * min + ny * data[min];
@@ -1175,7 +1175,7 @@ int _autothreshYen(Rcpp::IntegerVector data ) {
       threshold = -1;
       max_crit = std::numeric_limits<double>::max();
       for ( it = 0; it < data.size(); it++ ) {
-        crit = -1.0 * (( P1_sq[it] * P2_sq[it] )> 0.0? log( P1_sq[it] * P2_sq[it]):0.0) +  2 * ( ( P1[it] * ( 1.0 - P1[it] ) )>0.0? log( P1[it] * ( 1.0 - P1[it] ) ): 0.0);
+        crit = -1.0 * (( P1_sq[it] * P2_sq[it] )> 0.0? std::log( P1_sq[it] * P2_sq[it]):0.0) +  2 * ( ( P1[it] * ( 1.0 - P1[it] ) )>0.0? std::log( P1[it] * ( 1.0 - P1[it] ) ): 0.0);
         if ( crit > max_crit ) {
           max_crit = crit;
           threshold = it;
