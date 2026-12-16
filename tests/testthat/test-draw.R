@@ -18,3 +18,9 @@ test_that("fillPoly() rejects a color with more than 4 values", {
 
   expect_snapshot(fillPoly(img, poly, color = c("red", "blue")), error = TRUE)
 })
+
+test_that("inpaint() names the valid values of target", {
+  img <- zeros(10, 10, 3, "8U")
+  mask <- zeros(10, 10, 1, "8U")
+  expect_snapshot(error = TRUE, inpaint(img, mask, target = "x"))
+})

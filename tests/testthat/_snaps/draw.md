@@ -6,3 +6,11 @@
       Error:
       ! A color vector cannot have more than 4 numerical values.
 
+# inpaint() names the valid values of target
+
+    Code
+      inpaint(img, mask, target = "x")
+    Condition
+      Error in `inpaint()`:
+      ! 'target' must be an Image object, "self" or "new".
+

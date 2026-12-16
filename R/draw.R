@@ -879,7 +879,7 @@ inpaint <- function(
     `_inpaint`(image, mask, radius, meth, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
