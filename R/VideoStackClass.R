@@ -169,7 +169,7 @@ videoStack <- function(..., api = "ANY") {
   }
 
   if (any(i > (length(x) + 1))) {
-    stop("Subscript out of bound.")
+    stop("'i' must not be greater than length(x) + 1.")
   }
 
   if (length(x@.Data) > 0) {
@@ -245,7 +245,7 @@ videoStack <- function(..., api = "ANY") {
     }
 
     if (any(i > (length(x) + 1))) {
-      stop("Subscript out of bound.")
+      stop("'i' must not be greater than length(x) + 1.")
     }
 
     for (j in 1:length(i)) {
@@ -457,7 +457,7 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
     x[[vid]]$readFrame(pos, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -488,6 +488,6 @@ readNext.VideoStack <- function(x, target = "new") {
     x[[vid]]$readNext(out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
