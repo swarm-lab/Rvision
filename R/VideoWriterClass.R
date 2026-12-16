@@ -204,7 +204,7 @@ writeFrame <- function(x, frame) {
   }
 
   if (!isImage(frame)) {
-    stop("This is not an Image object.")
+    stop("'frame' must be an Image object.")
   }
 
   x$write(frame)
