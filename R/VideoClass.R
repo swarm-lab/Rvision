@@ -253,7 +253,7 @@ readFrame.Rcpp_Video <- function(x, pos, target = "new") {
     x$readFrame(pos, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -272,7 +272,7 @@ readNext.Rcpp_Video <- function(x, target = "new") {
     x$readNext(out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
