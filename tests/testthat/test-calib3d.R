@@ -18,6 +18,15 @@ test_that("undistort() returns the input image when there is no distortion", {
   expect_equal(as.array(undistort(img, k, matrix(0, 1, 5))), as.array(img))
 })
 
+test_that("undistort() names the valid values of target", {
+  img <- zeros(10, 10, 3, "8U")
+  k <- matrix(c(10, 0, 0, 0, 10, 0, 2, 1.5, 1), 3)
+  expect_snapshot(
+    error = TRUE,
+    undistort(img, k, matrix(0, 1, 5), target = "x")
+  )
+})
+
 test_that("undistortPoints() returns the input points when there is no distortion", {
   k <- matrix(c(10, 0, 0, 0, 10, 0, 2, 1.5, 1), 3)
   pts <- cbind(c(1, 2, 3), c(1.5, 2.5, 0.5))
@@ -160,4 +169,16 @@ test_that("calibrateCamera() returns the poses in the order of the views", {
     rbind(c(0.2, 0, 0), c(0, 0.3, 0)),
     tolerance = 1e-3
   )
+})
+
+test_that("remap() names the valid values of border_type", {
+  img <- zeros(10, 10, 1, "8U")
+  map <- zeros(10, 10, 1, "32F")
+  expect_snapshot(error = TRUE, remap(img, map, map, border_type = "x"))
+})
+
+test_that("remap() names the valid values of target", {
+  img <- zeros(10, 10, 1, "8U")
+  map <- zeros(10, 10, 1, "32F")
+  expect_snapshot(error = TRUE, remap(img, map, map, target = "x"))
 })

@@ -429,7 +429,7 @@ undistort <- function(
     `_undistort`(image, camera_matrix, dist_coefs, new_camera_matrix, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -662,7 +662,9 @@ remap <- function(
     wrap = 3,
     reflect_101 = 4,
     transparent = 5,
-    stop("This is not a valid border type.")
+    stop(
+      "'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101, transparent."
+    )
   )
 
   if (isImage(target)) {
@@ -709,6 +711,6 @@ remap <- function(
     )
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
