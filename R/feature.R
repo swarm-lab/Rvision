@@ -60,7 +60,7 @@ canny <- function(
     `_canny`(image, threshold1, threshold2, aperture_size, L2_gradient, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
