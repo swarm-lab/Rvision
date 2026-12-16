@@ -134,7 +134,7 @@ resize <- function(
     `_resize`(image, height, width, fx, fy, interp, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -183,7 +183,7 @@ resize <- function(
 #' @export
 flip <- function(image, type = 0, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -195,6 +195,6 @@ flip <- function(image, type = 0, target = "new") {
     `_flip`(image, type, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
