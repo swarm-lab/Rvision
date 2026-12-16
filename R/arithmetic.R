@@ -188,7 +188,7 @@ addWeighted <- function(e1, e2, weight = c(0.5, 0.5), target = "new") {
     `_addWeighted`(e1, weight[1], e2, weight[2], out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -496,7 +496,7 @@ pow <- function(x, y = 2, target = "new") {
     `_pow`(x, y, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
