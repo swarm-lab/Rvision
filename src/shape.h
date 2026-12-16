@@ -342,7 +342,7 @@ double _matchShapesIMG(Image& image1, Image& image2, int method) {
 Rcpp::List _minAreaRect(Rcpp::NumericMatrix points) {
   cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
-  box = minAreaRect(cvpoints);
+  box = cv::minAreaRect(cvpoints);
 
   return Rcpp::List::create(Rcpp::Named("angle") = box.angle,
                             Rcpp::Named("height") = box.size.height,

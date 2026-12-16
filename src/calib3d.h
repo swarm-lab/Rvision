@@ -179,7 +179,7 @@ Rcpp::List _initUndistortRectifyMap(Rcpp::NumericMatrix cameraMatrix,
 
   cv::Mat map1, map2;
 
-  initUndistortRectifyMap(cameraMatrixCV, distCoeffsCV, RCV, newCameraMatrixCV,
+  cv::initUndistortRectifyMap(cameraMatrixCV, distCoeffsCV, RCV, newCameraMatrixCV,
                           cv::Size(width, height), 5, map1, map2);
 
   return Rcpp::List::create(

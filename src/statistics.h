@@ -28,9 +28,9 @@ Rcpp::NumericVector _meanPxNOMASK(Image& image) {
 
 int _countNonZero(Image& image) {
   if (image.onGPU())
-    return countNonZero(image.umat());
+    return cv::countNonZero(image.umat());
 
-  return countNonZero(image.mat());
+  return cv::countNonZero(image.mat());
 }
 
 Rcpp::NumericMatrix _minMaxLoc(Image& image, Image& mask) {

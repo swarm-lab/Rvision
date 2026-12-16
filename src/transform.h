@@ -153,7 +153,7 @@ Rcpp::NumericMatrix _findTransformORB(Image &image1, Image &image2, int warpMode
 Rcpp::NumericMatrix _getRotationMatrix2D(Rcpp::NumericVector center, double angle,
                                          double scale) {
   cv::Mat_<float> warpMatrix =
-      getRotationMatrix2D(cv::Point2f(center(0), center(1)), angle, scale);
+      cv::getRotationMatrix2D(cv::Point2f(center(0), center(1)), angle, scale);
   return cv2r(warpMatrix);
 }
 

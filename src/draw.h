@@ -32,7 +32,7 @@ void _drawRotatedRectangles(Image& image, Rcpp::NumericVector x, Rcpp::NumericVe
 
       if (thickness(i) > 0) {
         for (int j = 0; j < 4; j++)
-          line(image.umat(), vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
+          cv::line(image.umat(), vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
       } else {
         for(int j = 0; j < 4; ++j){
           verticesFilled[j] = vertices[j];
@@ -50,7 +50,7 @@ void _drawRotatedRectangles(Image& image, Rcpp::NumericVector x, Rcpp::NumericVe
 
     if (thickness(i) > 0) {
       for (int j = 0; j < 4; j++)
-        line(image.mat(), vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
+        cv::line(image.mat(), vertices[j], vertices[(j+1)%4], col2Scalar(color(_,i)), thickness(i));
     } else {
       for(int j = 0; j < 4; ++j){
         verticesFilled[j] = vertices[j];
