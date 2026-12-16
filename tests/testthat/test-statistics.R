@@ -9,3 +9,20 @@ test_that("imhist() counts the pixels of each value", {
   expect_equal(unname(h[11, "C1"]), 2)
   expect_equal(sum(h[, "C1"]), 6)
 })
+
+test_that("min(), max() and mean() on an Image name the Image object they need", {
+  expect_snapshot(error = TRUE, min.Rcpp_Image(1))
+  expect_snapshot(error = TRUE, max.Rcpp_Image(1))
+  expect_snapshot(error = TRUE, mean.Rcpp_Image(1))
+})
+
+test_that("mean() on a list names the valid values of target", {
+  img <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, mean(list(img), target = "x"))
+})
+
+test_that("minMaxLoc(), countNonZero() and imhist() name the Image object", {
+  expect_snapshot(error = TRUE, minMaxLoc(1))
+  expect_snapshot(error = TRUE, countNonZero(1))
+  expect_snapshot(error = TRUE, imhist(1))
+})

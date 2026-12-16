@@ -29,7 +29,7 @@
 #' @export
 min.Rcpp_Image <- function(x, ...) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   mins <- t(sapply(splitChannels(x), `_min`))
@@ -42,7 +42,7 @@ min.Rcpp_Image <- function(x, ...) {
 #' @export
 max.Rcpp_Image <- function(x, ...) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   maxs <- t(sapply(splitChannels(x), `_max`))
@@ -146,7 +146,7 @@ setGeneric("bitMax", function(e1, e2, target) {
 #' @export
 mean.Rcpp_Image <- function(x, ..., mask = NA) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   if (isImage(mask)) {
@@ -224,7 +224,7 @@ mean.list <- function(x, target = "new", ...) {
       divide(out, length(x), "self")
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object or \"new\".")
     }
   } else {
     base::mean(x, ...)
@@ -260,7 +260,7 @@ mean.list <- function(x, target = "new", ...) {
 #' @export
 minMaxLoc <- function(x, mask = NULL) {
   if (!isImage(x)) {
-    stop("This is not an Image object.")
+    stop("'x' must be an Image object.")
   }
 
   if (missing(mask)) {
@@ -305,7 +305,7 @@ minMaxLoc <- function(x, mask = NULL) {
 #' @export
 countNonZero <- function(image) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   `_countNonZero`(image)
@@ -373,7 +373,7 @@ imhist <- function(
   ...
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!is.null(mask)) {
