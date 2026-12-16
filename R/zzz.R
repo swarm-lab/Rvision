@@ -52,7 +52,7 @@ methods::evalqOnLoad({
         `_plus`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -76,7 +76,7 @@ methods::evalqOnLoad({
         `_plusScalar`(e1, rep(e2, length.out = e1$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -100,7 +100,7 @@ methods::evalqOnLoad({
         `_plusScalar`(e2, rep(e1, length.out = e2$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -156,7 +156,7 @@ methods::evalqOnLoad({
         `_minus`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -180,7 +180,7 @@ methods::evalqOnLoad({
         `_minusScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -204,7 +204,7 @@ methods::evalqOnLoad({
         `_minusScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -260,7 +260,7 @@ methods::evalqOnLoad({
         `_multiply`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -284,7 +284,7 @@ methods::evalqOnLoad({
         `_multiplyScalar`(e1, rep(e2, length.out = e1$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -308,7 +308,7 @@ methods::evalqOnLoad({
         `_multiplyScalar`(e2, rep(e1, length.out = e2$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -364,7 +364,7 @@ methods::evalqOnLoad({
         `_divide`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -388,7 +388,7 @@ methods::evalqOnLoad({
         `_divideScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -412,7 +412,7 @@ methods::evalqOnLoad({
         `_divideScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -682,7 +682,7 @@ methods::evalqOnLoad({
         `_absdiff`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -706,7 +706,7 @@ methods::evalqOnLoad({
         `_absdiffScalar`(e1, rep(e2, length.out = e1$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -730,7 +730,7 @@ methods::evalqOnLoad({
         `_absdiffScalar`(e2, rep(e1, length.out = e2$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -839,7 +839,7 @@ methods::evalqOnLoad({
       `_exp`(x, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object, \"self\" or \"new\".")
     }
   })
 
@@ -922,7 +922,7 @@ methods::evalqOnLoad({
       `_log`(x, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object, \"self\" or \"new\".")
     }
   })
 
@@ -1003,7 +1003,7 @@ methods::evalqOnLoad({
       `_sqrt`(x, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object, \"self\" or \"new\".")
     }
   })
 
@@ -1081,7 +1081,7 @@ methods::evalqOnLoad({
         lapply(x, `_plus`, image2 = out, target = out)
         out
       } else {
-        stop("Invalid target.")
+        stop("'target' must be an Image object or \"new\".")
       }
     } else {
       base::sum(x, ...)
@@ -1140,7 +1140,7 @@ methods::evalqOnLoad({
         `_bitMin`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1170,7 +1170,7 @@ methods::evalqOnLoad({
         `_bitMinScalar`(e1, rep(e2, length.out = e1$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1200,7 +1200,7 @@ methods::evalqOnLoad({
         `_bitMinScalar`(e2, rep(e1, length.out = e2$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1280,7 +1280,7 @@ methods::evalqOnLoad({
         `_bitMax`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1310,7 +1310,7 @@ methods::evalqOnLoad({
         `_bitMaxScalar`(e1, rep(e2, length.out = e1$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1340,7 +1340,7 @@ methods::evalqOnLoad({
         `_bitMaxScalar`(e2, rep(e1, length.out = e2$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1417,7 +1417,7 @@ methods::evalqOnLoad({
         `_compare`(e1, e2, comparison(comparison), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1466,7 +1466,7 @@ methods::evalqOnLoad({
         )
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1520,7 +1520,7 @@ methods::evalqOnLoad({
         )
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1878,7 +1878,7 @@ methods::evalqOnLoad({
         `_and`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1902,7 +1902,7 @@ methods::evalqOnLoad({
         `_andScalar`(e1, rep(e2, length.out = e1$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1926,7 +1926,7 @@ methods::evalqOnLoad({
         `_andScalar`(e2, rep(e1, length.out = e2$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -1982,7 +1982,7 @@ methods::evalqOnLoad({
         `_or`(e1, e2, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -2006,7 +2006,7 @@ methods::evalqOnLoad({
         `_orScalar`(e1, rep(e2, length.out = e1$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -2030,7 +2030,7 @@ methods::evalqOnLoad({
         `_orScalar`(e2, rep(e1, length.out = e2$nchan()), out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -2086,7 +2086,7 @@ methods::evalqOnLoad({
         `_not`(e1, out)
         out
       } else {
-        stop("Invalid target")
+        stop("'target' must be an Image object, \"self\" or \"new\".")
       }
     }
   )
@@ -2224,7 +2224,7 @@ methods::evalqOnLoad({
 methods::evalqOnLoad({
   setMethod("show", "Rcpp_Image", function(object) {
     if (!isImage(object)) {
-      stop("This is not an Image object.")
+      stop("'object' must be an Image object.")
     }
 
     width <- object$ncol()
