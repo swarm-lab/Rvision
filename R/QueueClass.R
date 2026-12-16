@@ -313,6 +313,6 @@ readNext.Rcpp_Queue <- function(x, target = "new") {
       out
     }
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
