@@ -74,7 +74,7 @@ anisotropicDiffusion <- function(
     `_anisotropicDiffusion`(image, alpha, K, n_iters, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -160,7 +160,7 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
     `_edgePreservingFilter`(image, d, threshold, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -305,7 +305,7 @@ niBlackThreshold <- function(
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -389,6 +389,6 @@ thinning <- function(image, method = "Zhang-Suen", target = "new") {
     `_thinning`(image, m, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
