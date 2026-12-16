@@ -25,6 +25,10 @@ test_that("createHanningWindow() and phaseCorrelate() name the fix for an image 
   expect_snapshot(error = TRUE, phaseCorrelate(img, cpu))
 })
 
+test_that("createHanningWindow() names the valid values of target", {
+  expect_snapshot(error = TRUE, createHanningWindow(c(8, 8), target = "x"))
+})
+
 test_that("phaseCorrelate() applies the window", {
   file <- system.file("sample_img/dots.jpg", package = "Rvision")
   dots <- changeBitDepth(changeColorSpace(image(file), "BGR", "GRAY"), "32F")

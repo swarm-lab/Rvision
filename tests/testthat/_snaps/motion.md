@@ -14,3 +14,11 @@
       Error in `phaseCorrelate()`:
       ! 'image1' and 'image2' must be on the CPU. Call $fromGPU() on them first.
 
+# createHanningWindow() names the valid values of target
+
+    Code
+      createHanningWindow(c(8, 8), target = "x")
+    Condition
+      Error in `createHanningWindow()`:
+      ! 'target' must be an Image object or "new".
+

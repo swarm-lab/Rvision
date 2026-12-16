@@ -91,7 +91,7 @@ createHanningWindow <- function(
     `_createHanningWindow`(win_size, type, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
