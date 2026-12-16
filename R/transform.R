@@ -531,7 +531,7 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
     `_rotate`(image, code, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -667,7 +667,11 @@ warpAffine <- function(
   )
   border_vals <- 0:5
   if (!(border_type %in% border_types)) {
-    stop("This is not a valid border type.")
+    stop(
+      "'border_type' must be one of: ",
+      toString(border_types),
+      "."
+    )
   }
 
   if (!is.logical(inverse_map)) {
@@ -709,7 +713,7 @@ warpAffine <- function(
     )
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -935,7 +939,11 @@ warpPerspective <- function(
   )
   border_vals <- 0:5
   if (!(border_type %in% border_types)) {
-    stop("This is not a valid border type.")
+    stop(
+      "'border_type' must be one of: ",
+      toString(border_types),
+      "."
+    )
   }
 
   if (!is.logical(inverse_map)) {
@@ -977,7 +985,7 @@ warpPerspective <- function(
     )
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -1106,7 +1114,7 @@ warpPolar <- function(
     `_warpPolar`(image, center, max_radius, flags, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -1217,7 +1225,7 @@ distanceTransform <- function(
     `_distanceTransform`(image, dt, mask_size, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -1413,7 +1421,7 @@ LUT <- function(image, lut, target = "new") {
     `_LUT`(image, im_lut, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -1564,7 +1572,7 @@ histEq <- function(image, target = "new") {
       `_histEqGRAY`(image, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object, \"self\" or \"new\".")
     }
   } else if (image$nchan() >= 3) {
     if (isImage(target)) {
@@ -1576,7 +1584,7 @@ histEq <- function(image, target = "new") {
       `_histEqBGR`(image, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object, \"self\" or \"new\".")
     }
   } else {
     stop("'image' must have 1 or 3 or more channels.")
@@ -1796,7 +1804,7 @@ concatenate <- function(
       `_vconcat`(image1, image2, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object or \"new\".")
     }
   } else if (direction == "horizontal") {
     if (image1$nrow() != image2$nrow()) {
@@ -1835,7 +1843,7 @@ concatenate <- function(
       `_hconcat`(image1, image2, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object or \"new\".")
     }
   } else {
     stop("Invalid direction.")
@@ -1937,7 +1945,7 @@ reduce <- function(image, dim, fun = "sum", target = "new") {
     `_reduce`(image, dim, rtype, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -2025,6 +2033,6 @@ CLAHE <- function(image, clip_limit = 40, n_tiles = c(8, 8), target = "new") {
     `_CLAHE`(image, clip_limit, n_tiles, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }

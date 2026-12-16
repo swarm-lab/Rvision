@@ -12,7 +12,7 @@
       warpPolar(disc, target = "bad")
     Condition
       Error in `warpPolar()`:
-      ! Invalid target.
+      ! 'target' must be an Image object or "new".
 
 ---
 
@@ -21,4 +21,108 @@
     Condition
       Error in `warpPolar()`:
       ! 'image' is not an Image object.
+
+# rotate() names the valid values of target
+
+    Code
+      rotate(img, target = "x")
+    Condition
+      Error in `rotate()`:
+      ! 'target' must be an Image object or "new".
+
+# warpAffine() names the valid values of border_type and target
+
+    Code
+      warpAffine(img, m, border_type = "x")
+    Condition
+      Error in `warpAffine()`:
+      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101, transparent.
+
+---
+
+    Code
+      warpAffine(img, m, target = "x")
+    Condition
+      Error in `warpAffine()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+# warpPerspective() names the valid values of border_type and target
+
+    Code
+      warpPerspective(img, m, border_type = "x")
+    Condition
+      Error in `warpPerspective()`:
+      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101, transparent.
+
+---
+
+    Code
+      warpPerspective(img, m, target = "x")
+    Condition
+      Error in `warpPerspective()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+# distanceTransform() names the valid values of target
+
+    Code
+      distanceTransform(img, target = "x")
+    Condition
+      Error in `distanceTransform()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+# LUT() names the valid values of target
+
+    Code
+      LUT(img, 0:255, target = "x")
+    Condition
+      Error in `LUT()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+# histEq() names the valid values of target
+
+    Code
+      histEq(gray, target = "x")
+    Condition
+      Error in `histEq()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+---
+
+    Code
+      histEq(color, target = "x")
+    Condition
+      Error in `histEq()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+# concatenate() names the valid values of target
+
+    Code
+      concatenate(a, a, "vertical", target = "x")
+    Condition
+      Error in `concatenate()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      concatenate(a, a, "horizontal", target = "x")
+    Condition
+      Error in `concatenate()`:
+      ! 'target' must be an Image object or "new".
+
+# reduce() names the valid values of target
+
+    Code
+      reduce(img, 1, target = "x")
+    Condition
+      Error in `reduce()`:
+      ! 'target' must be an Image object or "new".
+
+# CLAHE() names the valid values of target
+
+    Code
+      CLAHE(img, target = "x")
+    Condition
+      Error in `CLAHE()`:
+      ! 'target' must be an Image object, "self" or "new".
 

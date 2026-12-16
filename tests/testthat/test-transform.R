@@ -133,3 +133,55 @@ test_that("grabCut() reads rect as the bottom-left corner of the rectangle", {
   expect_equal(range(pixels$y[marked]), c(20, 34))
   expect_equal(sum(marked), 30 * 15)
 })
+
+test_that("rotate() names the valid values of target", {
+  img <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, rotate(img, target = "x"))
+})
+
+test_that("warpAffine() names the valid values of border_type and target", {
+  img <- zeros(5, 5, 1, "8U")
+  m <- matrix(0, 2, 3)
+  expect_snapshot(error = TRUE, warpAffine(img, m, border_type = "x"))
+  expect_snapshot(error = TRUE, warpAffine(img, m, target = "x"))
+})
+
+test_that("warpPerspective() names the valid values of border_type and target", {
+  img <- zeros(5, 5, 1, "8U")
+  m <- matrix(0, 3, 3)
+  expect_snapshot(error = TRUE, warpPerspective(img, m, border_type = "x"))
+  expect_snapshot(error = TRUE, warpPerspective(img, m, target = "x"))
+})
+
+test_that("distanceTransform() names the valid values of target", {
+  img <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, distanceTransform(img, target = "x"))
+})
+
+test_that("LUT() names the valid values of target", {
+  img <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, LUT(img, 0:255, target = "x"))
+})
+
+test_that("histEq() names the valid values of target", {
+  gray <- zeros(5, 5, 1, "8U")
+  color <- zeros(5, 5, 3, "8U")
+  expect_snapshot(error = TRUE, histEq(gray, target = "x"))
+  expect_snapshot(error = TRUE, histEq(color, target = "x"))
+})
+
+test_that("concatenate() names the valid values of target", {
+  a <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, concatenate(a, a, "vertical", target = "x"))
+  expect_snapshot(error = TRUE, concatenate(a, a, "horizontal", target = "x"))
+})
+
+test_that("reduce() names the valid values of target", {
+  img <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, reduce(img, 1, target = "x"))
+})
+
+test_that("CLAHE() names the valid values of target", {
+  img <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, CLAHE(img, target = "x"))
+})
