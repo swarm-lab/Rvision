@@ -181,7 +181,7 @@ matchTemplate <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (template$nrow() > image$nrow() | template$ncol() > image$ncol()) {
@@ -273,7 +273,7 @@ matchTemplate <- function(
 
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -341,7 +341,7 @@ inRange <- function(image, low = 0, up = 255, target = "new") {
     `_inRange`(image, low, up, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 

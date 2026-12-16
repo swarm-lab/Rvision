@@ -1,0 +1,14 @@
+test_that("matchTemplate() names the Image object it needs", {
+  expect_snapshot(error = TRUE, matchTemplate("x", "y", "CCORR"))
+})
+
+test_that("matchTemplate() names the valid values of target", {
+  img <- zeros(10, 10, 1, "8U")
+  tpl <- zeros(5, 5, 1, "8U")
+  expect_snapshot(error = TRUE, matchTemplate(img, tpl, "CCORR", target = "x"))
+})
+
+test_that("inRange() names the valid values of target", {
+  img <- zeros(10, 10, 3, "8U")
+  expect_snapshot(error = TRUE, inRange(img, target = "x"))
+})

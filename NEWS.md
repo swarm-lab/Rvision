@@ -28,7 +28,7 @@
 * Functions that take a single color, such as fillPoly, now give an error when you pass several colors, as in color = c("red", "blue"). They used to accept them and could fail with an unrelated OpenCV error.
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
-* addWeighted, bitdepth, border, canny, cloneImage, connectedComponents, createHanningWindow, extractChannel, farneback, flip, inpaint, insertChannel, mergeChannels, morph, not, pget, plot, pow, pset, randn, randu, readMulti, resize, splitChannels, subImage, tile, write.Image, writeMulti and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
+* addWeighted, bitdepth, border, canny, cloneImage, connectedComponents, createHanningWindow, extractChannel, farneback, flip, inpaint, inRange, insertChannel, matchTemplate, mergeChannels, morph, not, pget, plot, pow, pset, randn, randu, readMulti, resize, splitChannels, subImage, tile, write.Image, writeMulti and `[<-` on an Image: an error message now names the invalid argument and says what it must be.
 * border, ones, subImage and zeros: an NA or negative size (and an NA coordinate in subImage) now gives an error that names the argument. It used to give an unclear error from OpenCV or R.
 * border: a call with target = "self", or with the image itself as target, no longer aborts R when the image is on the GPU.
 * border: border_color must now be a single color. A vector of colors, such as c("red", "blue"), gives an error. It used to be accepted without a message.
