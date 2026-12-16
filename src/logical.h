@@ -115,7 +115,7 @@ void _findNonZeroNOVAL(cv::InputArray &_src, Rcpp::NumericMatrix &out)
   cv::Mat src = _src.getMat();
   int n = cv::countNonZero(src);
   out = Rcpp::NumericMatrix(n, 2);
-  colnames(out) = Rcpp::CharacterVector::create("x", "y");
+  Rcpp::colnames(out) = Rcpp::CharacterVector::create("x", "y");
 
   if (n > 0)
   {
@@ -207,7 +207,7 @@ void _findNonZeroVAL(cv::InputArray &_src, Rcpp::NumericMatrix &out)
   cv::Mat src = _src.getMat();
   int n = cv::countNonZero(src);
   out = Rcpp::NumericMatrix(n, 3);
-  colnames(out) = Rcpp::CharacterVector::create("x", "y", "value");
+  Rcpp::colnames(out) = Rcpp::CharacterVector::create("x", "y", "value");
 
   if (n > 0)
   {

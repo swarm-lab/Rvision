@@ -21,7 +21,7 @@ Rcpp::NumericMatrix _houghCircles(Image& image, int method, double dp, double mi
                    minRadius, maxRadius);
 
   Rcpp::NumericMatrix out = Rcpp::NumericMatrix(circles.size(), 5);
-  colnames(out) = Rcpp::CharacterVector::create("id", "x", "y", "radius", "votes");
+  Rcpp::colnames(out) = Rcpp::CharacterVector::create("id", "x", "y", "radius", "votes");
 
   for (uint i = 0; i < circles.size(); i++) {
     out(i, 0) = i;
@@ -40,7 +40,7 @@ Rcpp::NumericMatrix _houghLinesP(Image& image, double rho, double theta, int thr
   cv::HoughLinesP(image.mat(), lines, rho, theta, threshold, minLineLength, maxLineGap);
 
   Rcpp::NumericMatrix out = Rcpp::NumericMatrix(lines.size(), 4);
-  colnames(out) = Rcpp::CharacterVector::create("x1", "y1", "x2", "y2");
+  Rcpp::colnames(out) = Rcpp::CharacterVector::create("x1", "y1", "x2", "y2");
 
   for (uint i = 0; i < lines.size(); i++) {
     out(i, 0) = lines[i][0] + 1;
@@ -78,7 +78,7 @@ Rcpp::NumericMatrix _goodFeaturesToTrack(Image& image, int maxCorners, double qu
                           blockSize, gradientSize, useHarrisDetector, k);
 
   Rcpp::NumericMatrix out = Rcpp::NumericMatrix(corners.size(), 2);
-  colnames(out) = Rcpp::CharacterVector::create("x", "y");
+  Rcpp::colnames(out) = Rcpp::CharacterVector::create("x", "y");
 
   for (uint i = 0; i < corners.size(); i++) {
     out(i, 0) = corners[i].x + 1;
@@ -120,7 +120,7 @@ Rcpp::List _ORBkeypoints(Image& image, Image& mask, int nfeatures, float scaleFa
   }
 
   Rcpp::NumericMatrix keypoints(kpts.size(), 6);
-  colnames(keypoints) = Rcpp::CharacterVector::create("angle", "octave",
+  Rcpp::colnames(keypoints) = Rcpp::CharacterVector::create("angle", "octave",
            "x", "y", "response", "size");
 
   for (uint i = 0; i < kpts.size(); i++) {
@@ -146,7 +146,7 @@ Rcpp::NumericMatrix _matchKeypoints(Image source, Image target,
   matches.erase(matches.begin() + numGoodMatches, matches.end());
 
   Rcpp::NumericMatrix out(matches.size(), 3);
-  colnames(out) = Rcpp::CharacterVector::create("source", "target", "distance");
+  Rcpp::colnames(out) = Rcpp::CharacterVector::create("source", "target", "distance");
 
   for(size_t i = 0; i < matches.size(); i++) {
     out(i, 0) = matches[i].queryIdx + 1;

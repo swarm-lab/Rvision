@@ -362,19 +362,19 @@ void _merge(Rcpp::List& channels, Image& target) {
   if (target.onGPU()) {
     std::vector<cv::UMat> tomerge(channels.size());
     for (int i = 0; i < channels.size(); i++) {
-      if (!as<Image>(channels[i]).onGPU())
+      if (!Rcpp::as<Image>(channels[i]).onGPU())
         Rcpp::stop("All images in x must be on the GPU.");
 
-      tomerge[i] = as<Image>(channels[i]).umat();
+      tomerge[i] = Rcpp::as<Image>(channels[i]).umat();
     }
     cv::merge(tomerge, target.umat());
   } else {
     std::vector<cv::Mat> tomerge(channels.size());
     for (int i = 0; i < channels.size(); i++) {
-      if (as<Image>(channels[i]).onGPU())
+      if (Rcpp::as<Image>(channels[i]).onGPU())
         Rcpp::stop("All images in x must be on the CPU.");
 
-      tomerge[i] = as<Image>(channels[i]).mat();
+      tomerge[i] = Rcpp::as<Image>(channels[i]).mat();
     }
     cv::merge(tomerge, target.mat());
   }
@@ -404,7 +404,7 @@ Rcpp::List _readMulti(std::string file) {
 bool _writeMulti(std::string file, Rcpp::List imgList) {
   std::vector<cv::Mat> mats;
   for (unsigned int i = 0; i < imgList.size(); i++) {
-    mats.push_back(as<Image>(imgList[i]).mat());
+    mats.push_back(Rcpp::as<Image>(imgList[i]).mat());
   }
 
   return cv::imwritemulti(file, mats);
@@ -451,7 +451,7 @@ Image _readHIS(std::string filename) {
   std::ifstream his(filename.c_str(), std::ios::in|std::ios::binary);
 
   if (!his.is_open()) {
-    stop("Error: File cannot be opened.");
+    Rcpp::stop("Error: File cannot be opened.");
   }
 
   int16_t nrow(0);

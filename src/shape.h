@@ -14,9 +14,9 @@ Rcpp::List _findContours(Image& image, int mode, int method, Rcpp::NumericVector
   }
 
   Rcpp::NumericMatrix contours_mat(size, 3);
-  colnames(contours_mat) = Rcpp::CharacterVector::create("id", "x", "y");
+  Rcpp::colnames(contours_mat) = Rcpp::CharacterVector::create("id", "x", "y");
   Rcpp::NumericMatrix hierarchy_mat(contours.size(), 5);
-  colnames(hierarchy_mat) = Rcpp::CharacterVector::create("id", "after", "before", "child", "parent");
+  Rcpp::colnames(hierarchy_mat) = Rcpp::CharacterVector::create("id", "after", "before", "child", "parent");
 
   int counter = 0;
   for (uint i = 0; i < contours.size(); i++) {
@@ -75,7 +75,7 @@ Rcpp::List _connectedComponentsTAB(Image& image, int connectivity, int algorithm
     }
   }
 
-  colnames(table) = Rcpp::CharacterVector::create("x", "y", "label");
+  Rcpp::colnames(table) = Rcpp::CharacterVector::create("x", "y", "label");
 
   return Rcpp::List::create(Rcpp::Named("n") = n - 1,
                             Rcpp::Named("table") = table);
@@ -139,10 +139,10 @@ Rcpp::List _connectedComponentsWithStatsTAB(Image& image, int connectivity,
     }
   }
 
-  colnames(table) = Rcpp::CharacterVector::create("x", "y", "label");
+  Rcpp::colnames(table) = Rcpp::CharacterVector::create("x", "y", "label");
 
   Rcpp::NumericMatrix statsTable = Rcpp::NumericMatrix(n, 8);
-  colnames(statsTable) = Rcpp::CharacterVector::create("label", """x", "y", "left",
+  Rcpp::colnames(statsTable) = Rcpp::CharacterVector::create("label", "x", "y", "left",
            "bottom", "width", "height", "area");
   for (int i = 0; i < stats.rows; i++) {
     statsTable(i, 0) = i;
@@ -190,7 +190,7 @@ Rcpp::List _connectedComponentsWithStatsNOTAB(Image& image, int connectivity,
   }
 
   Rcpp::NumericMatrix statsTable = Rcpp::NumericMatrix(n, 8);
-  colnames(statsTable) = Rcpp::CharacterVector::create("label", """x", "y", "left",
+  Rcpp::colnames(statsTable) = Rcpp::CharacterVector::create("label", "x", "y", "left",
            "bottom", "width", "height", "area");
   for (int i = 0; i < stats.rows; i++) {
     statsTable(i, 0) = i;
@@ -279,7 +279,7 @@ Rcpp::IntegerMatrix _convexityDefects(Rcpp::NumericMatrix contour, std::vector< 
   Rcpp::IntegerVector fixpt_depth(defects.size());
 
   Rcpp::IntegerMatrix defects_mat(defects.size(), 4);
-  colnames(defects_mat) = Rcpp::CharacterVector::create("start_index", "end_index", "farthest_pt_index", "fixpt_depth");
+  Rcpp::colnames(defects_mat) = Rcpp::CharacterVector::create("start_index", "end_index", "farthest_pt_index", "fixpt_depth");
 
   for (uint i = 0; i < defects.size(); i++) {
     defects_mat(i, 0) = defects[i][0];
@@ -372,7 +372,7 @@ Rcpp::NumericMatrix _approxPolyDP(Rcpp::NumericMatrix curve, double epsilon, boo
 
   cv::approxPolyDP(curvepoints, approxpoints, epsilon, closed);
   Rcpp::NumericMatrix out(approxpoints.size(), 2);
-  colnames(out) = Rcpp::CharacterVector::create("x", "y");
+  Rcpp::colnames(out) = Rcpp::CharacterVector::create("x", "y");
 
   for (unsigned int i = 0; i < approxpoints.size(); i++) {
     out(i, 0) = approxpoints[i].x;
