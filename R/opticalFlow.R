@@ -132,7 +132,7 @@ farneback <- function(
     )
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
