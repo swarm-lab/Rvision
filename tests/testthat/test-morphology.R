@@ -13,3 +13,16 @@ test_that("morph() applies a custom kernel in one orientation for every numeric 
   expect_equal(dilated_pixels(`storage.mode<-`(kernel, "integer")), expected)
   expect_equal(dilated_pixels(kernel == 1), expected)
 })
+
+test_that("morph() names the valid values of target (default kernel)", {
+  img <- zeros(10, 10, 1, "8U")
+  expect_snapshot(error = TRUE, morph(img, "erode", target = "x"))
+})
+
+test_that("morph() names the valid values of target (custom kernel)", {
+  img <- zeros(10, 10, 1, "8U")
+  expect_snapshot(
+    error = TRUE,
+    morph(img, "erode", kernel = matrix(1, 3, 3), target = "x")
+  )
+})

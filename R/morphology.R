@@ -125,7 +125,7 @@ morph <- function(
       `_morph`(image, op, sh, k_height, k_width, iterations, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object, \"self\" or \"new\".")
     }
   } else {
     if (!is.matrix(kernel)) {
@@ -141,7 +141,7 @@ morph <- function(
       `_morphCustom`(image, op, kernel, iterations, out)
       out
     } else {
-      stop("Invalid target.")
+      stop("'target' must be an Image object, \"self\" or \"new\".")
     }
   }
 }
