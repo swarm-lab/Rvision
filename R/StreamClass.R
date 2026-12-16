@@ -228,7 +228,7 @@ readNext.Rcpp_Stream <- function(x, target = "new") {
     x$readNext(out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
