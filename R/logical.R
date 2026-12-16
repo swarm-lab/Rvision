@@ -134,7 +134,7 @@ not <- function(image, target = "new") {
     `_not`(image, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
