@@ -24,3 +24,18 @@ test_that("createHanningWindow() and phaseCorrelate() name the fix for an image 
   expect_snapshot(error = TRUE, createHanningWindow(c(8, 8), target = img))
   expect_snapshot(error = TRUE, phaseCorrelate(img, cpu))
 })
+
+test_that("phaseCorrelate() applies the window", {
+  file <- system.file("sample_img/dots.jpg", package = "Rvision")
+  dots <- changeBitDepth(changeColorSpace(image(file), "BGR", "GRAY"), "32F")
+  shifted <- warpAffine(dots, rbind(c(1, 0, 10), c(0, 1, 10)))
+  w <- createHanningWindow(dim(dots)[2:1])
+  w1 <- ones(dim(dots)[1], dim(dots)[2], 1, "32F")
+
+  plain <- phaseCorrelate(dots, shifted)
+  windowed <- phaseCorrelate(dots, shifted, w)
+
+  expect_lt(max(abs(windowed[2:3] - c(-10, -10))), 0.1)
+  expect_false(identical(windowed[1], plain[1]))
+  expect_equal(phaseCorrelate(dots, shifted, w1), plain)
+})

@@ -486,5 +486,5 @@ RCPP_MODULE(methods_Calib3d) {
 RCPP_MODULE(methods_Motion) {
   Rcpp::function("_createHanningWindow", &_createHanningWindow, List::create(_["winSize"], _["type"], _["target"]), "");
   Rcpp::function("_phaseCorrelate", &_phaseCorrelate, List::create(_["image1"], _["image2"]), "");
-  Rcpp::function("_phaseCorrelateWin", &_phaseCorrelate, List::create(_["image1"], _["image2"], _["window"]), "");
+  Rcpp::function("_phaseCorrelateWin", &_phaseCorrelateWin, List::create(_["image1"], _["image2"], _["window"]), "");
 }
