@@ -44,7 +44,7 @@
 #' @export
 filter2D <- function(image, kernel, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!is.matrix(kernel)) {
@@ -60,7 +60,7 @@ filter2D <- function(image, kernel, target = "new") {
     `_filter2D`(image, kernel, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -121,7 +121,7 @@ sepFilter2D <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -133,7 +133,7 @@ sepFilter2D <- function(
     `_sepFilter2D`(image, kernel_x, kernel_y, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -194,7 +194,7 @@ gaussianBlur <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -206,7 +206,7 @@ gaussianBlur <- function(
     `_gaussianBlur`(image, k_height, k_width, sigma_x, sigma_y, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -259,7 +259,7 @@ boxFilter <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -271,7 +271,7 @@ boxFilter <- function(
     `_boxFilter`(image, k_height, k_width, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -324,7 +324,7 @@ blur <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -336,7 +336,7 @@ blur <- function(
     `_blur`(image, k_height, k_width, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -384,7 +384,7 @@ blur <- function(
 #' @export
 medianBlur <- function(image, k_size = 2, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!(k_size %in% c(1, 2))) {
@@ -411,7 +411,7 @@ medianBlur <- function(image, k_size = 2, target = "new") {
     `_medianBlur`(image, k_size, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -468,7 +468,7 @@ sqrBoxFilter <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -480,7 +480,7 @@ sqrBoxFilter <- function(
     `_sqrBoxFilter`(image, k_height, k_width, normalize, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -537,7 +537,7 @@ scharr <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!(dx >= 0 & dy >= 0 & dx + dy == 1)) {
@@ -553,7 +553,7 @@ scharr <- function(
     `_scharr`(image, dx, dy, scale, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -611,7 +611,7 @@ sobel <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -623,7 +623,7 @@ sobel <- function(
     `_sobel`(image, dx, dy, k_size, scale, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -675,7 +675,7 @@ laplacian <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -687,7 +687,7 @@ laplacian <- function(
     `_laplacian`(image, k_size, scale, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -715,7 +715,7 @@ laplacian <- function(
 #' @export
 spatialGradient <- function(image, k_size = 5) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   list(
@@ -801,7 +801,7 @@ bilateralFilter <- function(
     `_bilateralFilter`(image, d, sigma_color, sigma_space, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -874,7 +874,7 @@ adaptiveThreshold <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (image$nchan() != 1 || image$depth() != "8U") {
@@ -930,7 +930,7 @@ adaptiveThreshold <- function(
     )
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -1083,7 +1083,7 @@ threshold <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!(image$depth() %in% c("8U", "32F"))) {
@@ -1149,7 +1149,7 @@ threshold <- function(
     void <- `_threshold`(image, thresh, max_value, t_type, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -1255,7 +1255,7 @@ threshold <- function(
 #' @export
 autothreshold <- function(image, method = "ImageJ", mask = NULL) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (!(image$depth() %in% c("8U", "32F"))) {
@@ -1331,7 +1331,7 @@ autothreshold <- function(image, method = "ImageJ", mask = NULL) {
 #' @export
 invert <- function(image, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -1343,7 +1343,7 @@ invert <- function(image, target = "new") {
     `_not`(image, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -1483,7 +1483,7 @@ getStructuringElement <- function(
 #' @export
 pyrDown <- function(image, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -1497,7 +1497,7 @@ pyrDown <- function(image, target = "new") {
     `_pyrDown`(image, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -1541,7 +1541,7 @@ pyrDown <- function(image, target = "new") {
 #' @export
 pyrUp <- function(image, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (isImage(target)) {
@@ -1560,6 +1560,6 @@ pyrUp <- function(image, target = "new") {
     `_pyrUp`(image, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
