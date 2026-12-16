@@ -36,26 +36,26 @@ RCPP_MODULE(class_Image) {
     .method("depth", &Image::depth)
   ;
 
-  function("_changeBitDepth", &_changeBitDepth, List::create(_["image"], _["depth"],
+  Rcpp::function("_changeBitDepth", &_changeBitDepth, List::create(_["image"], _["depth"],
     _["scale"], _["target"]), "");
-  function("_changeColorSpace", &_changeColorSpace, List::create(_["image"],
+  Rcpp::function("_changeColorSpace", &_changeColorSpace, List::create(_["image"],
     _["from"], _["to"], _["target"]), "");
-  function("_cloneImage", &_cloneImage, List::create(_["image"], _["target"]), "");
-  function("_split", &_split, List::create(_["image"]), "");
-  function("_merge", &_merge, List::create(_["channels"], _["target"]), "");
-  function("_extractChannel", &_extractChannel, List::create(_["image"], _["channel"], _["target"]), "");
-  function("_insertChannel", &_insertChannel, List::create(_["image"], _["channel"], _["target"]), "");
-  function("_readMulti", &_readMulti, List::create(_["file"]), "");
-  function("_writeMulti", &_writeMulti, List::create(_["file"], _["imgList"]), "");
-  function("_subimage", &_subimage, List::create(_["image"], _["x"], _["y"],
+  Rcpp::function("_cloneImage", &_cloneImage, List::create(_["image"], _["target"]), "");
+  Rcpp::function("_split", &_split, List::create(_["image"]), "");
+  Rcpp::function("_merge", &_merge, List::create(_["channels"], _["target"]), "");
+  Rcpp::function("_extractChannel", &_extractChannel, List::create(_["image"], _["channel"], _["target"]), "");
+  Rcpp::function("_insertChannel", &_insertChannel, List::create(_["image"], _["channel"], _["target"]), "");
+  Rcpp::function("_readMulti", &_readMulti, List::create(_["file"]), "");
+  Rcpp::function("_writeMulti", &_writeMulti, List::create(_["file"], _["imgList"]), "");
+  Rcpp::function("_subimage", &_subimage, List::create(_["image"], _["x"], _["y"],
     _["width"], _["height"], _["target"]), "");
-  function("_copyMakeBorder", &_copyMakeBorder, List::create(_["image"], _["top"],
+  Rcpp::function("_copyMakeBorder", &_copyMakeBorder, List::create(_["image"], _["top"],
     _["bottom"], _["left"], _["right"], _["borderType"], _["borderValue"], _["target"]), "");
-  function("_zeros", &_zeros, List::create(_["nrow"], _["ncol"], _["type"]), "");
-  function("_repeat", &_repeat, List::create(_["image"], _["nx"], _["ny"], _["target"]), "");
-  function("_randu", &_randu, List::create(_["image"], _["low"], _["high"]), "");
-  function("_randn", &_randn, List::create(_["image"], _["mean"], _["stddev"]), "");
-  function("_readHIS", &_readHIS, List::create(_["filename"]), "");
+  Rcpp::function("_zeros", &_zeros, List::create(_["nrow"], _["ncol"], _["type"]), "");
+  Rcpp::function("_repeat", &_repeat, List::create(_["image"], _["nx"], _["ny"], _["target"]), "");
+  Rcpp::function("_randu", &_randu, List::create(_["image"], _["low"], _["high"]), "");
+  Rcpp::function("_randn", &_randn, List::create(_["image"], _["mean"], _["stddev"]), "");
+  Rcpp::function("_readHIS", &_readHIS, List::create(_["filename"]), "");
 }
 
 #include "Capture.h"
@@ -138,86 +138,86 @@ RCPP_MODULE(class_VideoWriter) {
   .method("fps", &VideoWriter::fps)
   ;
 
-  function("_fourcc", &_fourcc, List::create(_["c1"], _["c2"], _["c3"], _["c4"]), "");
-  function("_invertFourcc", &_invertFourcc, List::create(_["fourcc"]), "");
+  Rcpp::function("_fourcc", &_fourcc, List::create(_["c1"], _["c2"], _["c3"], _["c4"]), "");
+  Rcpp::function("_invertFourcc", &_invertFourcc, List::create(_["fourcc"]), "");
 }
 
 #include "arithmetic.h"
 RCPP_MODULE(methods_Arithmetic) {
 
-  function("_plus", &_plus, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_plusScalar", &_plusScalar, List::create(_["image"], _["value"], _["target"]), "");
-  function("_minus", &_minus, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_minusScalar", &_minusScalar, List::create(_["image"], _["value"],
+  Rcpp::function("_plus", &_plus, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_plusScalar", &_plusScalar, List::create(_["image"], _["value"], _["target"]), "");
+  Rcpp::function("_minus", &_minus, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_minusScalar", &_minusScalar, List::create(_["image"], _["value"],
     _["order"], _["target"]), "");
-  function("_multiply", &_multiply, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_multiplyScalar", &_multiplyScalar, List::create(_["image"],
+  Rcpp::function("_multiply", &_multiply, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_multiplyScalar", &_multiplyScalar, List::create(_["image"],
     _["value"], _["target"]), "");
-  function("_divide", &_divide, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_divideScalar", &_divideScalar, List::create(_["image"], _["value"],
+  Rcpp::function("_divide", &_divide, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_divideScalar", &_divideScalar, List::create(_["image"], _["value"],
     _["order"], _["target"]), "");
-  function("_absdiff", &_absdiff, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_absdiffScalar", &_absdiffScalar, List::create(_["image"], _["value"], _["target"]), "");
-  function("_addWeighted", &_addWeighted, List::create(_["image1"], _["alpha"],
+  Rcpp::function("_absdiff", &_absdiff, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_absdiffScalar", &_absdiffScalar, List::create(_["image"], _["value"], _["target"]), "");
+  Rcpp::function("_addWeighted", &_addWeighted, List::create(_["image1"], _["alpha"],
     _["image2"], _["beta"], _["target"]), "");
-  function("_cartToPolar", &_cartToPolar, List::create(_["x"], _["y"], _["magnitude"],
+  Rcpp::function("_cartToPolar", &_cartToPolar, List::create(_["x"], _["y"], _["magnitude"],
     _["angle"], _["angleInDegrees"]), "");
-  function("_polarToCart", &_polarToCart, List::create(_["magnitude"], _["angle"],
+  Rcpp::function("_polarToCart", &_polarToCart, List::create(_["magnitude"], _["angle"],
     _["x"], _["y"], _["angleInDegrees"]), "");
-  function("_sqrt", &_sqrt, List::create(_["image1"], _["target"]), "");
-  function("_exp", &_exp, List::create(_["image1"], _["target"]), "");
-  function("_log", &_log, List::create(_["image1"], _["target"]), "");
-  function("_pow", &_pow, List::create(_["image1"], _["power"], _["target"]), "");
+  Rcpp::function("_sqrt", &_sqrt, List::create(_["image1"], _["target"]), "");
+  Rcpp::function("_exp", &_exp, List::create(_["image1"], _["target"]), "");
+  Rcpp::function("_log", &_log, List::create(_["image1"], _["target"]), "");
+  Rcpp::function("_pow", &_pow, List::create(_["image1"], _["power"], _["target"]), "");
 }
 
 #include "statistics.h"
 RCPP_MODULE(methods_Statistics) {
 
-  function("_sumPx", &_sumPx, List::create(_["image"]), "");
-  function("_meanPx", &_meanPx, List::create(_["image"], _["mask"]), "");
-  function("_meanPxNOMASK", &_meanPxNOMASK, List::create(_["image"]), "");
-  function("_countNonZero", &_countNonZero, List::create(_["image"]), "");
-  function("_min", &_min, List::create(_["image"]), "");
-  function("_max", &_max, List::create(_["image"]), "");
-  function("_minMaxLoc", &_minMaxLoc, List::create(_["image"], _["mask"]), "");
-  function("_imhist", &_imhist, List::create(_["image"], _["nbins"],
+  Rcpp::function("_sumPx", &_sumPx, List::create(_["image"]), "");
+  Rcpp::function("_meanPx", &_meanPx, List::create(_["image"], _["mask"]), "");
+  Rcpp::function("_meanPxNOMASK", &_meanPxNOMASK, List::create(_["image"]), "");
+  Rcpp::function("_countNonZero", &_countNonZero, List::create(_["image"]), "");
+  Rcpp::function("_min", &_min, List::create(_["image"]), "");
+  Rcpp::function("_max", &_max, List::create(_["image"]), "");
+  Rcpp::function("_minMaxLoc", &_minMaxLoc, List::create(_["image"], _["mask"]), "");
+  Rcpp::function("_imhist", &_imhist, List::create(_["image"], _["nbins"],
     _["range"], _["mask"]), "");
-  function("_bitMin", &_bitMin, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_bitMax", &_bitMax, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_bitMinScalar", &_bitMinScalar, List::create(_["image"], _["value"], _["target"]), "");
-  function("_bitMaxScalar", &_bitMaxScalar, List::create(_["image"], _["value"], _["target"]), "");
+  Rcpp::function("_bitMin", &_bitMin, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_bitMax", &_bitMax, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_bitMinScalar", &_bitMinScalar, List::create(_["image"], _["value"], _["target"]), "");
+  Rcpp::function("_bitMaxScalar", &_bitMaxScalar, List::create(_["image"], _["value"], _["target"]), "");
 }
 
 #include "comparisons.h"
 RCPP_MODULE(methods_Comparisons) {
 
-  function("_compare", &_compare, List::create(_["image1"], _["image2"], _["comp"],
+  Rcpp::function("_compare", &_compare, List::create(_["image1"], _["image2"], _["comp"],
     _["target"]), "");
-  function("_compareScalar", &_compareScalar, List::create(_["image"], _["value"],
+  Rcpp::function("_compareScalar", &_compareScalar, List::create(_["image"], _["value"],
     _["comp"], _["target"]), "");
-  function("_matchTemplate", &_matchTemplate, List::create(_["image"], _["templ"],
+  Rcpp::function("_matchTemplate", &_matchTemplate, List::create(_["image"], _["templ"],
     _["method"], _["mask"], _["target"]), "");
-  function("_matchTemplateNoMask", &_matchTemplateNoMask, List::create(_["image"],
+  Rcpp::function("_matchTemplateNoMask", &_matchTemplateNoMask, List::create(_["image"],
     _["templ"], _["method"], _["target"]), "");
-  function("_inRange", &_inRange, List::create(_["image"], _["low"], _["up"],
+  Rcpp::function("_inRange", &_inRange, List::create(_["image"], _["low"], _["up"],
     _["target"]), "");
 }
 
 #include "logical.h"
 RCPP_MODULE(methods_Logical) {
 
-  function("_and", &_and, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_andScalar", &_andScalar, List::create(_["image"], _["value"], _["target"]), "");
-  function("_or", &_or, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_orScalar", &_orScalar, List::create(_["image"], _["value"], _["target"]), "");
-  function("_not", &_not, List::create(_["image"], _["target"]), "");
-  function("_findNonZero", &_findNonZero, List::create(_["image"], _["values"]), "");
+  Rcpp::function("_and", &_and, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_andScalar", &_andScalar, List::create(_["image"], _["value"], _["target"]), "");
+  Rcpp::function("_or", &_or, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_orScalar", &_orScalar, List::create(_["image"], _["value"], _["target"]), "");
+  Rcpp::function("_not", &_not, List::create(_["image"], _["target"]), "");
+  Rcpp::function("_findNonZero", &_findNonZero, List::create(_["image"], _["values"]), "");
 }
 
 #include "opticalFlow.h"
 RCPP_MODULE(methods_OpticalFlow) {
 
-  function("_farneback", &_farneback, List::create(_["image1"], _["image2"],
+  Rcpp::function("_farneback", &_farneback, List::create(_["image1"], _["image2"],
     _["pyr_scale"], _["levels"], _["winsize"], _["iterations"], _["poly_n"],
     _["poly_sigma"], _["use_init"], _["Gaussian"], _["target"]), "");
 }
@@ -225,7 +225,7 @@ RCPP_MODULE(methods_OpticalFlow) {
 #include "blob.h"
 RCPP_MODULE(methods_Blob) {
 
-  function("_simpleBlobDetector", &_simpleBlobDetector, List::create(_["image"],
+  Rcpp::function("_simpleBlobDetector", &_simpleBlobDetector, List::create(_["image"],
     _["min_threshold"], _["max_threshold"], _["threshold_step"],
     _["min_repeatability"], _["min_dist_between_blobs"], _["filter_by_area"],
     _["min_area"], _["max_area"], _["filter_by_color"], _["blob_color"],
@@ -237,254 +237,254 @@ RCPP_MODULE(methods_Blob) {
 #include "morphology.h"
 RCPP_MODULE(methods_Morphology) {
 
-  function("_morph", &_morph, List::create(_["image"], _["operation"], _["k_shape"],
+  Rcpp::function("_morph", &_morph, List::create(_["image"], _["operation"], _["k_shape"],
     _["k_height"], _["k_width"], _["iterations"], _["target"]), "");
-  function("_morphCustom", &_morphCustom, List::create(_["image"], _["operation"],
+  Rcpp::function("_morphCustom", &_morphCustom, List::create(_["image"], _["operation"],
     _["kernel"], _["iterations"], _["target"]), "");
 }
 
 #include "filters.h"
 RCPP_MODULE(methods_Filters) {
-  function("_filter2D", &_filter2D, List::create(_["image"], _["kernel"], _["target"]), "");
-  function("_sepFilter2D", &_sepFilter2D, List::create(_["image"], _["kernel_x"],
+  Rcpp::function("_filter2D", &_filter2D, List::create(_["image"], _["kernel"], _["target"]), "");
+  Rcpp::function("_sepFilter2D", &_sepFilter2D, List::create(_["image"], _["kernel_x"],
     _["kernel_y"], _["target"]), "");
-  function("_gaussianBlur", &_gaussianBlur, List::create(_["image"], _["k_height"],
+  Rcpp::function("_gaussianBlur", &_gaussianBlur, List::create(_["image"], _["k_height"],
     _["k_width"], _["sigma_x"], _["sigma_y"], _["target"]), "");
-  // function("_ugaussianBlur", &_ugaussianBlur, List::create(_["image"], _["k_height"],
+  // Rcpp::function("_ugaussianBlur", &_ugaussianBlur, List::create(_["image"], _["k_height"],
   //   _["k_width"], _["sigma_x"], _["sigma_y"], _["target"]), "");
-  function("_boxFilter", &_boxFilter, List::create(_["image"], _["k_height"],
+  Rcpp::function("_boxFilter", &_boxFilter, List::create(_["image"], _["k_height"],
     _["k_width"], _["target"]), "");
-  function("_blur", &_blur, List::create(_["image"], _["k_height"], _["k_width"],
+  Rcpp::function("_blur", &_blur, List::create(_["image"], _["k_height"], _["k_width"],
     _["target"]), "");
-  function("_medianBlur", &_medianBlur, List::create(_["image"], _["k_size"],
+  Rcpp::function("_medianBlur", &_medianBlur, List::create(_["image"], _["k_size"],
     _["target"]), "");
-  function("_sqrBoxFilter", &_sqrBoxFilter, List::create(_["image"], _["k_height"],
+  Rcpp::function("_sqrBoxFilter", &_sqrBoxFilter, List::create(_["image"], _["k_height"],
     _["k_width"], _["normalize"], _["target"]), "");
-  function("_scharr", &_scharr, List::create(_["image"], _["dx"], _["dy"],
+  Rcpp::function("_scharr", &_scharr, List::create(_["image"], _["dx"], _["dy"],
     _["scale"], _["target"]), "");
-  function("_sobel", &_sobel, List::create(_["image"], _["dx"], _["dy"],
+  Rcpp::function("_sobel", &_sobel, List::create(_["image"], _["dx"], _["dy"],
     _["k_size"], _["scale"], _["target"]), "");
-  function("_laplacian", &_laplacian, List::create(_["image"], _["k_size"],
+  Rcpp::function("_laplacian", &_laplacian, List::create(_["image"], _["k_size"],
     _["scale"], _["target"]), "");
-  function("_bilateralFilter", &_bilateralFilter, List::create(_["image"], _["d"],
+  Rcpp::function("_bilateralFilter", &_bilateralFilter, List::create(_["image"], _["d"],
     _["sigma_color"], _["sigma_space"], _["target"]), "");
-  function("_adaptiveThreshold", &_adaptiveThreshold, List::create(_["image"], _["max_value"],
+  Rcpp::function("_adaptiveThreshold", &_adaptiveThreshold, List::create(_["image"], _["max_value"],
     _["method"], _["threshold_type"], _["block_size"], _["C"], _["target"]), "");
-  function("_threshold", &_threshold, List::create(_["image"], _["thresh"], _["max_value"],
+  Rcpp::function("_threshold", &_threshold, List::create(_["image"], _["thresh"], _["max_value"],
     _["threshold_type"], _["target"]), "");
-  function("_getGaborKernel", &_getGaborKernel, List::create(_["width"], _["height"],
+  Rcpp::function("_getGaborKernel", &_getGaborKernel, List::create(_["width"], _["height"],
     _["sigma"], _["theta"], _["lambda"], _["gamma"], _["psi"]), "");
-  function("_getStructuringElement", &_getStructuringElement,
+  Rcpp::function("_getStructuringElement", &_getStructuringElement,
            List::create(_["k_shape"], _["k_width"], _["k_height"],
                         _["anchor_x"], _["anchor_y"]), "");
-  // function("_getGaussianKernel", &_getGaussianKernel, List::create(_["ksize"],
+  // Rcpp::function("_getGaussianKernel", &_getGaussianKernel, List::create(_["ksize"],
   //   _["sigma"]), "");
-  function("_pyrDown", &_pyrDown, List::create(_["image"], _["target"]), "");
-  function("_pyrUp", &_pyrUp, List::create(_["image"], _["target"]), "");
+  Rcpp::function("_pyrDown", &_pyrDown, List::create(_["image"], _["target"]), "");
+  Rcpp::function("_pyrUp", &_pyrUp, List::create(_["image"], _["target"]), "");
 }
 
 #include "display.h"
 RCPP_MODULE(methods_Display) {
-  function("_newDisplay", &_newDisplay, List::create(_["window_name"], _["height"],
+  Rcpp::function("_newDisplay", &_newDisplay, List::create(_["window_name"], _["height"],
     _["width"]), "");
-  function("_display", &_display, List::create(_["image"], _["window_name"],
+  Rcpp::function("_display", &_display, List::create(_["image"], _["window_name"],
     _["delay"], _["height"], _["width"], _["interpolation"]), "");
-  function("_destroyDisplay", &_destroyDisplay, List::create(_["window_name"]), "");
-  function("_destroyAllDisplays", &_destroyAllDisplays, List::create(), "");
-  function("_selectBoundingBoxes", &_selectBoundingBoxes, List::create(_["image"],
+  Rcpp::function("_destroyDisplay", &_destroyDisplay, List::create(_["window_name"]), "");
+  Rcpp::function("_destroyAllDisplays", &_destroyAllDisplays, List::create(), "");
+  Rcpp::function("_selectBoundingBoxes", &_selectBoundingBoxes, List::create(_["image"],
     _["window_name"], _["crosshair"]), "");
-  function("_click", &_click, List::create(_["window_name"]), "");
+  Rcpp::function("_click", &_click, List::create(_["window_name"]), "");
 }
 
 #include "draw.h"
 RCPP_MODULE(methods_Draw) {
-  function("_drawRectangles", &_drawRectangles, List::create(_["image"], _["pt1_x"],
+  Rcpp::function("_drawRectangles", &_drawRectangles, List::create(_["image"], _["pt1_x"],
     _["pt1_y"], _["pt2_x"], _["pt2_y"], _["color"], _["thickness"]), "");
-  function("_drawRotatedRectangles", &_drawRotatedRectangles, List::create(_["image"],
+  Rcpp::function("_drawRotatedRectangles", &_drawRotatedRectangles, List::create(_["image"],
     _["x"], _["y"], _["axis1"], _["axis2"], _["angle"], _["color"], _["thickness"]), "");
-  function("_drawCircles", &_drawCircles, List::create(_["image"], _["x"], _["y"],
+  Rcpp::function("_drawCircles", &_drawCircles, List::create(_["image"], _["x"], _["y"],
     _["radius"], _["color"], _["thickness"]), "");
-  function("_drawEllipses", &_drawEllipses, List::create(_["image"], _["x"], _["y"],
+  Rcpp::function("_drawEllipses", &_drawEllipses, List::create(_["image"], _["x"], _["y"],
     _["axis1"], _["axis2"], _["angle"], _["start_angle"], _["end_angle"],
     _["color"], _["thickness"]), "");
-  function("_drawLines", &_drawLines, List::create(_["image"], _["pt1_x"], _["pt1_y"],
+  Rcpp::function("_drawLines", &_drawLines, List::create(_["image"], _["pt1_x"], _["pt1_y"],
     _["pt2_x"], _["pt2_y"], _["color"], _["thickness"]), "");
-  function("_drawPolyLines", &_drawPolyLines, List::create(_["image"],
+  Rcpp::function("_drawPolyLines", &_drawPolyLines, List::create(_["image"],
     _["line"], _["isClosed"], _["color"], _["thickness"]), "");
-  function("_drawArrows", &_drawArrows, List::create(_["image"], _["pt1_x"], _["pt1_y"],
+  Rcpp::function("_drawArrows", &_drawArrows, List::create(_["image"], _["pt1_x"], _["pt1_y"],
     _["pt2_x"], _["pt2_y"], _["tip_length"], _["color"], _["thickness"]), "");
-  function("_drawTexts", &_drawTexts, List::create(_["image"], _["text"], _["x"], _["y"],
+  Rcpp::function("_drawTexts", &_drawTexts, List::create(_["image"], _["text"], _["x"], _["y"],
     _["font_face"], _["font_scale"], _["color"], _["thickness"], _["bl_orig"]), "");
-  function("_getTextSize", &_getTextSize, List::create(_["text"], _["font_face"],
+  Rcpp::function("_getTextSize", &_getTextSize, List::create(_["text"], _["font_face"],
     _["font_scale"], _["thickness"]), "");
-  function("_fillPoly", &_fillPoly, List::create(_["image"], _["polygon"],
+  Rcpp::function("_fillPoly", &_fillPoly, List::create(_["image"], _["polygon"],
     _["color"]), "");
-  function("_fillConvexPoly", &_fillConvexPoly, List::create(_["image"], _["polygon"],
+  Rcpp::function("_fillConvexPoly", &_fillConvexPoly, List::create(_["image"], _["polygon"],
     _["color"]), "");
-  function("_inpaint", &_inpaint, List::create(_["image"], _["mask"], _["radius"],
+  Rcpp::function("_inpaint", &_inpaint, List::create(_["image"], _["mask"], _["radius"],
     _["method"], _["target"]), "");
-  function("_setTo", &_setTo, List::create(_["image"], _["mask"], _["color"]), "");
+  Rcpp::function("_setTo", &_setTo, List::create(_["image"], _["mask"], _["color"]), "");
 }
 
 #include "geometry.h"
 RCPP_MODULE(methods_Geometry) {
-  function("_resize", &_resize, List::create(_["image"], _["height"], _["width"],
+  Rcpp::function("_resize", &_resize, List::create(_["image"], _["height"], _["width"],
     _["fx"], _["fy"], _["interpolation"], _["target"]), "");
-  function("_flip", &_flip, List::create(_["image"], _["flipCode"], _["target"]), "");
+  Rcpp::function("_flip", &_flip, List::create(_["image"], _["flipCode"], _["target"]), "");
 }
 
 #include "shape.h"
 RCPP_MODULE(methods_Shape) {
-  function("_findContours", &_findContours, List::create(_["image"], _["mode"],
+  Rcpp::function("_findContours", &_findContours, List::create(_["image"], _["mode"],
     _["method"], _["offset"]), "");
-  function("_connectedComponentsTAB", &_connectedComponentsTAB, List::create(_["image"],
+  Rcpp::function("_connectedComponentsTAB", &_connectedComponentsTAB, List::create(_["image"],
     _["connectivity"], _["algorithm"], _["target"]), "");
-  function("_connectedComponentsNOTAB", &_connectedComponentsNOTAB, List::create(_["image"],
+  Rcpp::function("_connectedComponentsNOTAB", &_connectedComponentsNOTAB, List::create(_["image"],
     _["connectivity"], _["algorithm"], _["target"]), "");
-  function("_connectedComponentsWithStatsTAB", &_connectedComponentsWithStatsTAB,
+  Rcpp::function("_connectedComponentsWithStatsTAB", &_connectedComponentsWithStatsTAB,
            List::create(_["image"], _["connectivity"], _["algorithm"], _["target"]), "");
-  function("_connectedComponentsWithStatsNOTAB", &_connectedComponentsWithStatsNOTAB,
+  Rcpp::function("_connectedComponentsWithStatsNOTAB", &_connectedComponentsWithStatsNOTAB,
            List::create(_["image"], _["connectivity"], _["algorithm"], _["target"]), "");
-  function("_watershed", &_watershed, List::create(_["image"], _["markers"]), "");
-  function("_fitEllipse", &_fitEllipse, List::create(_["points"]), "");
-  function("_fitEllipseAMS", &_fitEllipseAMS, List::create(_["points"]), "");
-  function("_fitEllipseDirect", &_fitEllipseDirect, List::create(_["points"]), "");
-  function("_contourArea", &_contourArea, List::create(_["x"], _["y"], _["oriented"]), "");
-  function("_convexHull", &_convexHull, List::create(_["points"], _["clockwise"]), "");
-  function("_convexityDefects", &_convexityDefects, List::create(_["contour"],
+  Rcpp::function("_watershed", &_watershed, List::create(_["image"], _["markers"]), "");
+  Rcpp::function("_fitEllipse", &_fitEllipse, List::create(_["points"]), "");
+  Rcpp::function("_fitEllipseAMS", &_fitEllipseAMS, List::create(_["points"]), "");
+  Rcpp::function("_fitEllipseDirect", &_fitEllipseDirect, List::create(_["points"]), "");
+  Rcpp::function("_contourArea", &_contourArea, List::create(_["x"], _["y"], _["oriented"]), "");
+  Rcpp::function("_convexHull", &_convexHull, List::create(_["points"], _["clockwise"]), "");
+  Rcpp::function("_convexityDefects", &_convexityDefects, List::create(_["contour"],
            _["convexHull"]), "");
-  function("_momentsCT", &_momentsCT, List::create(_["contour"]), "");
-  function("_momentsIMG", &_momentsIMG, List::create(_["image"], _["binary"]), "");
-  function("_matchShapesCT", &_matchShapesCT, List::create(_["contour1"],
+  Rcpp::function("_momentsCT", &_momentsCT, List::create(_["contour"]), "");
+  Rcpp::function("_momentsIMG", &_momentsIMG, List::create(_["image"], _["binary"]), "");
+  Rcpp::function("_matchShapesCT", &_matchShapesCT, List::create(_["contour1"],
             _["contour2"], _["method"]), "");
-  function("_matchShapesIMG", &_matchShapesIMG, List::create(_["image1"],
+  Rcpp::function("_matchShapesIMG", &_matchShapesIMG, List::create(_["image1"],
            _["image2"], _["method"]), "");
-  function("_minAreaRect", &_minAreaRect, List::create(_["points"]), "");
-  function("_arcLength", &_arcLength, List::create(_["curve"], _["closed"]), "");
-  function("_approxPolyDP", &_approxPolyDP, List::create(_["curve"], _["epsilon"], _["closed"]), "");
-  function("_pline", &_pline, List::create(_["image"], _["xi"], _["yi"],
+  Rcpp::function("_minAreaRect", &_minAreaRect, List::create(_["points"]), "");
+  Rcpp::function("_arcLength", &_arcLength, List::create(_["curve"], _["closed"]), "");
+  Rcpp::function("_approxPolyDP", &_approxPolyDP, List::create(_["curve"], _["epsilon"], _["closed"]), "");
+  Rcpp::function("_pline", &_pline, List::create(_["image"], _["xi"], _["yi"],
            _["connectivity"], _["leftToRight"]), "");
 }
 
 #include "transform.h"
 RCPP_MODULE(methods_Transform) {
-  function("_findHomography", &_findHomography, List::create(_["from"], _["to"],
+  Rcpp::function("_findHomography", &_findHomography, List::create(_["from"], _["to"],
     _["method"], _["ransacReprojThreshold"], _["maxIters"], _["confidence"]), "");
-  function("_findTransformECC", &_findTransformECC, List::create(_["image1"], _["image2"],
+  Rcpp::function("_findTransformECC", &_findTransformECC, List::create(_["image1"], _["image2"],
     _["warpMatrix"], _["warpMode"], _["count"], _["eps"],  _["mask"], _["gaussFiltSize"]), "");
-  function("_computeECC", &_computeECC, List::create(_["image1"], _["image2"], _["mask"]), "");
-  function("_findTransformORB", &_findTransformORB, List::create(_["image1"], _["image2"],
+  Rcpp::function("_computeECC", &_computeECC, List::create(_["image1"], _["image2"], _["mask"]), "");
+  Rcpp::function("_findTransformORB", &_findTransformORB, List::create(_["image1"], _["image2"],
     _["warpMode"], _["maxFeatures"], _["descriptorMatcher"], _["matchFrac"],
     _["homographyMethod"]), "");
-  function("_getRotationMatrix2D", &_getRotationMatrix2D, List::create(_["center"],
+  Rcpp::function("_getRotationMatrix2D", &_getRotationMatrix2D, List::create(_["center"],
     _["angle"], _["scale"]), "");
-  function("_rotate", &_rotate, List::create(_["image"], _["rotateCode"], _["target"]), "");
-  function("_getPerspectiveTransform", &_getPerspectiveTransform,
+  Rcpp::function("_rotate", &_rotate, List::create(_["image"], _["rotateCode"], _["target"]), "");
+  Rcpp::function("_getPerspectiveTransform", &_getPerspectiveTransform,
     List::create(_["from"], _["to"]), "");
-  function("_getAffineTransform", &_getAffineTransform,
+  Rcpp::function("_getAffineTransform", &_getAffineTransform,
     List::create(_["from"], _["to"]), "");
-  function("_warpAffine", &_warpAffine, List::create(_["image"], _["m"],
+  Rcpp::function("_warpAffine", &_warpAffine, List::create(_["image"], _["m"],
     _["interpMode"], _["borderType"], _["borderColor"], _["target"]), "");
-  function("_warpPerspective", &_warpPerspective, List::create(_["image"], _["m"],
+  Rcpp::function("_warpPerspective", &_warpPerspective, List::create(_["image"], _["m"],
     _["interpMode"], _["borderType"], _["borderColor"], _["target"]), "");
-  function("_warpPolar", &_warpPolar, List::create(_["image"], _["center"],
+  Rcpp::function("_warpPolar", &_warpPolar, List::create(_["image"], _["center"],
     _["maxRadius"], _["flags"], _["target"]), "");
-  function("_distanceTransform", &_distanceTransform, List::create(_["image"],
+  Rcpp::function("_distanceTransform", &_distanceTransform, List::create(_["image"],
     _["distanceType"], _["maskSize"], _["target"]), "");
-  function("_floodFill", &_floodFill, List::create(_["image"], _["seedPoint"],
+  Rcpp::function("_floodFill", &_floodFill, List::create(_["image"], _["seedPoint"],
     _["newVal"], _["loDiff"], _["upDiff"], _["connectivity"]), "");
-  function("_LUT", &_LUT, List::create(_["image"], _["lut"], _["target"]), "");
-  function("_histEqGRAY", &_histEqGRAY, List::create(_["image"], _["target"]), "");
-  function("_histEqBGR", &_histEqBGR, List::create(_["image"], _["target"]), "");
-  function("_grabCut", &_grabCut, List::create(_["image"], _["mask"], _["rect"],
+  Rcpp::function("_LUT", &_LUT, List::create(_["image"], _["lut"], _["target"]), "");
+  Rcpp::function("_histEqGRAY", &_histEqGRAY, List::create(_["image"], _["target"]), "");
+  Rcpp::function("_histEqBGR", &_histEqBGR, List::create(_["image"], _["target"]), "");
+  Rcpp::function("_grabCut", &_grabCut, List::create(_["image"], _["mask"], _["rect"],
     _["bgdModel"], _["fgdModel"], _["iterCount"], _["mode"]), "");
-  function("_vconcat", &_vconcat, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_hconcat", &_hconcat, List::create(_["image1"], _["image2"], _["target"]), "");
-  function("_reduce", &_reduce, List::create(_["image"], _["dim"], _["rtype"], _["target"]), "");
-  function("_CLAHE", &_CLAHE, List::create(_["image"], _["clipLimit"],
+  Rcpp::function("_vconcat", &_vconcat, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_hconcat", &_hconcat, List::create(_["image1"], _["image2"], _["target"]), "");
+  Rcpp::function("_reduce", &_reduce, List::create(_["image"], _["dim"], _["rtype"], _["target"]), "");
+  Rcpp::function("_CLAHE", &_CLAHE, List::create(_["image"], _["clipLimit"],
     _["nTiles"], _["target"]), "");
 }
 
 #include "feature.h"
 RCPP_MODULE(methods_Feature) {
-  function("_canny", &_canny, List::create(_["image"], _["threshold1"],
+  Rcpp::function("_canny", &_canny, List::create(_["image"], _["threshold1"],
     _["threshold2"], _["apertureSize"], _["L2gradient"], _["target"]), "");
-  function("_houghCircles", &_houghCircles, List::create(_["image"], _["method"],
+  Rcpp::function("_houghCircles", &_houghCircles, List::create(_["image"], _["method"],
     _["dp"], _["minDist"], _["param1"], _["param2"], _["minRadius"], _["maxRadius"]), "");
-  function("_houghLinesP", &_houghLinesP, List::create(_["image"], _["rho"],
+  Rcpp::function("_houghLinesP", &_houghLinesP, List::create(_["image"], _["rho"],
     _["theta"], _["threshold"], _["minLineLength"], _["maxLineGap"]), "");
-  function("_goodFeaturesToTrack", &_goodFeaturesToTrack, List::create(_["image"],
+  Rcpp::function("_goodFeaturesToTrack", &_goodFeaturesToTrack, List::create(_["image"],
   _["maxCorners"], _["qualityLevel"], _["minDistance"], _["mask"],
     _["blockSize"], _["gradientSize"], _["useHarrisDetector"],  _["k"]), "");
-  function("_ORBkeypoints", &_ORBkeypoints, List::create(_["image"], _["mask"],
+  Rcpp::function("_ORBkeypoints", &_ORBkeypoints, List::create(_["image"], _["mask"],
     _["nfeatures"], _["scaleFactor"], _["nlevels"], _["edgeThreshold"],
     _["firstLevel"], _["WTA_K"], _["scoreType"], _["patchSize"], _["fastThreshold"]), "");
-  function("_matchKeypoints", &_matchKeypoints, List::create(_["descriptor1"], _["descriptor2"],
+  Rcpp::function("_matchKeypoints", &_matchKeypoints, List::create(_["descriptor1"], _["descriptor2"],
     _["descriptorMatcher"], _["matchFrac"]), "");
 }
 
 #include "autothresh.h"
 RCPP_MODULE(methods_Autothresh) {
-  function("_autothreshIJ", &_autothreshIJ, List::create(_["data"]), "");
-  function("_autothreshHuang", &_autothreshHuang, List::create(_["data"]), "");
-  function("_autothreshHuang2", &_autothreshHuang2, List::create(_["data"]), "");
-  function("_autothreshIM", &_autothreshIM, List::create(_["data"]), "");
-  function("_autothreshIsoData", &_autothreshIsoData, List::create(_["data"]), "");
-  function("_autothreshLi", &_autothreshLi, List::create(_["data"]), "");
-  function("_autothreshME", &_autothreshME, List::create(_["data"]), "");
-  function("_autothreshMean", &_autothreshMean, List::create(_["data"]), "");
-  function("_autothreshMinErrorI", &_autothreshMinErrorI, List::create(_["data"]), "");
-  function("_autothreshMinimum", &_autothreshMinimum, List::create(_["data"]), "");
-  function("_autothreshMoments", &_autothreshMoments, List::create(_["data"]), "");
-  function("_autothreshOtsu", &_autothreshOtsu, List::create(_["data"]), "");
-  function("_autothreshPercentile", &_autothreshPercentile, List::create(_["data"]), "");
-  function("_autothreshRenyiEntropy", &_autothreshRenyiEntropy, List::create(_["data"]), "");
-  function("_autothreshShanbhag", &_autothreshShanbhag, List::create(_["data"]), "");
-  function("_autothreshTriangle", &_autothreshTriangle, List::create(_["data"]), "");
-  function("_autothreshYen", &_autothreshYen, List::create(_["data"]), "");
+  Rcpp::function("_autothreshIJ", &_autothreshIJ, List::create(_["data"]), "");
+  Rcpp::function("_autothreshHuang", &_autothreshHuang, List::create(_["data"]), "");
+  Rcpp::function("_autothreshHuang2", &_autothreshHuang2, List::create(_["data"]), "");
+  Rcpp::function("_autothreshIM", &_autothreshIM, List::create(_["data"]), "");
+  Rcpp::function("_autothreshIsoData", &_autothreshIsoData, List::create(_["data"]), "");
+  Rcpp::function("_autothreshLi", &_autothreshLi, List::create(_["data"]), "");
+  Rcpp::function("_autothreshME", &_autothreshME, List::create(_["data"]), "");
+  Rcpp::function("_autothreshMean", &_autothreshMean, List::create(_["data"]), "");
+  Rcpp::function("_autothreshMinErrorI", &_autothreshMinErrorI, List::create(_["data"]), "");
+  Rcpp::function("_autothreshMinimum", &_autothreshMinimum, List::create(_["data"]), "");
+  Rcpp::function("_autothreshMoments", &_autothreshMoments, List::create(_["data"]), "");
+  Rcpp::function("_autothreshOtsu", &_autothreshOtsu, List::create(_["data"]), "");
+  Rcpp::function("_autothreshPercentile", &_autothreshPercentile, List::create(_["data"]), "");
+  Rcpp::function("_autothreshRenyiEntropy", &_autothreshRenyiEntropy, List::create(_["data"]), "");
+  Rcpp::function("_autothreshShanbhag", &_autothreshShanbhag, List::create(_["data"]), "");
+  Rcpp::function("_autothreshTriangle", &_autothreshTriangle, List::create(_["data"]), "");
+  Rcpp::function("_autothreshYen", &_autothreshYen, List::create(_["data"]), "");
 }
 
 #include "ximgproc.h"
 RCPP_MODULE(methods_Ximgproc) {
-  function("_anisotropicDiffusion", &_anisotropicDiffusion,
+  Rcpp::function("_anisotropicDiffusion", &_anisotropicDiffusion,
            List::create(_["image"], _["alpha"], _["K"], _["niters"], _["target"]), "");
-  function("_edgePreservingFilter", &_edgePreservingFilter,
+  Rcpp::function("_edgePreservingFilter", &_edgePreservingFilter,
            List::create(_["image"], _["d"], _["threshold"], _["target"]), "");
-  function("_niBlackThreshold", &_niBlackThreshold,
+  Rcpp::function("_niBlackThreshold", &_niBlackThreshold,
            List::create(_["image"], _["maxValue"], _["type"], _["blockSize"],
                         _["k"], _["binarizationMethod"], _["r"], _["target"]), "");
-  function("_thinning", &_thinning,
+  Rcpp::function("_thinning", &_thinning,
            List::create(_["image"], _["thinningType"], _["target"]), "");
 }
 
 #include "calib3d.h"
 RCPP_MODULE(methods_Calib3d) {
-  function("_findChessboardCorners", &_findChessboardCorners,
+  Rcpp::function("_findChessboardCorners", &_findChessboardCorners,
            List::create(_["image"], _["pprow"], _["ppcol"], _["flags"]), "");
-  function("_cornerSubPix", &_cornerSubPix,
+  Rcpp::function("_cornerSubPix", &_cornerSubPix,
            List::create(_["image"], _["corners"], _["winSize"], _["zeroZone"],
                         _["maxit"], _["eps"]), "");
-  function("_calibrateCameraRO", &_calibrateCameraRO,
+  Rcpp::function("_calibrateCameraRO", &_calibrateCameraRO,
            List::create(_["refPoints"], _["imgPoints"], _["imgSize"], _["iFixedPoint"],
                         _["flags"], _["maxit"], _["eps"]), "");
-  function("_getOptimalNewCameraMatrix", &_getOptimalNewCameraMatrix,
+  Rcpp::function("_getOptimalNewCameraMatrix", &_getOptimalNewCameraMatrix,
            List::create(_["cameraMatrix"], _["distCoeffs"], _["imgSize"], _["alpha"],
                         _["centerPrincipalPoint"]), "");
-  function("_undistort", &_undistort, List::create(_["image"], _["cameraMatrix"],
+  Rcpp::function("_undistort", &_undistort, List::create(_["image"], _["cameraMatrix"],
     _["distCoeffs"], _["newCameraMatrix"], _["target"]), "");
-  function("_undistortPoints", &_undistortPoints, List::create(_["points"],
+  Rcpp::function("_undistortPoints", &_undistortPoints, List::create(_["points"],
     _["cameraMatrix"], _["distCoeffs"], _["newCameraMatrix"]), "");
-  function("_initUndistortRectifyMap", &_initUndistortRectifyMap, List::create(
+  Rcpp::function("_initUndistortRectifyMap", &_initUndistortRectifyMap, List::create(
     _["cameraMatrix"], _["distCoeffs"], _["R"], _["newCameraMatrix"],
     _["height"], _["width"]), "");
-  function("_remap", &_remap, List::create(_["image"], _["map1"],
+  Rcpp::function("_remap", &_remap, List::create(_["image"], _["map1"],
     _["map2"], _["interpolation"], _["borderMode"], _["borderColor"],
     _["target"]), "");
 }
 
 #include "motion.h"
 RCPP_MODULE(methods_Motion) {
-  function("_createHanningWindow", &_createHanningWindow, List::create(_["winSize"], _["type"], _["target"]), "");
-  function("_phaseCorrelate", &_phaseCorrelate, List::create(_["image1"], _["image2"]), "");
-  function("_phaseCorrelateWin", &_phaseCorrelate, List::create(_["image1"], _["image2"], _["window"]), "");
+  Rcpp::function("_createHanningWindow", &_createHanningWindow, List::create(_["winSize"], _["type"], _["target"]), "");
+  Rcpp::function("_phaseCorrelate", &_phaseCorrelate, List::create(_["image1"], _["image2"]), "");
+  Rcpp::function("_phaseCorrelateWin", &_phaseCorrelate, List::create(_["image1"], _["image2"], _["window"]), "");
 }
