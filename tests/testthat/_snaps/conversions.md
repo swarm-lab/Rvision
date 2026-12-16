@@ -28,7 +28,7 @@
       changeColorSpace(1, "BGR", "GRAY")
     Condition
       Error in `changeColorSpace()`:
-      ! This is not an Image object.
+      ! 'image' must be an Image object.
 
 ---
 
@@ -36,7 +36,7 @@
       changeColorSpace(img, "BGR", "GRAY", target = "bad")
     Condition
       Error in `changeColorSpace()`:
-      ! Invalid target.
+      ! 'target' must be an Image object, "self" or "new".
 
 # changeColorSpace() reports a conversion that does not exist
 
@@ -45,4 +45,20 @@
     Condition
       Error:
       ! Unknown conversion.
+
+# changeBitDepth() names the argument that is not valid
+
+    Code
+      changeBitDepth(1, "8U")
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      changeBitDepth(img, "8U", target = "bad")
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'target' must be an Image object, "self" or "new".
 

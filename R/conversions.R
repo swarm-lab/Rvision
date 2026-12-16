@@ -65,7 +65,7 @@
 #' @export
 changeColorSpace <- function(image, from, to, target = "new") {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (
@@ -87,7 +87,7 @@ changeColorSpace <- function(image, from, to, target = "new") {
     `_changeColorSpace`(image, from, to, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }
 
@@ -141,7 +141,7 @@ changeBitDepth <- function(
   target = "new"
 ) {
   if (!isImage(image)) {
-    stop("This is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   bitdepth <- switch(
@@ -165,6 +165,6 @@ changeBitDepth <- function(
     `_changeBitDepth`(image, bitdepth, scale, out)
     out
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object, \"self\" or \"new\".")
   }
 }

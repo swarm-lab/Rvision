@@ -56,3 +56,10 @@ test_that("changeColorSpace() reports a conversion that does not exist", {
 
   expect_snapshot(changeColorSpace(img, "BGR", "BGR"), error = TRUE)
 })
+
+test_that("changeBitDepth() names the argument that is not valid", {
+  img <- new_blue()
+
+  expect_snapshot(changeBitDepth(1, "8U"), error = TRUE)
+  expect_snapshot(changeBitDepth(img, "8U", target = "bad"), error = TRUE)
+})
