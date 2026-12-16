@@ -66,6 +66,11 @@ test_that("connectedComponents() names the bottom-left corner of each rectangle"
   expect_equal(stats[, "height"], c(41, 5))
 })
 
+test_that("connectedComponents() names the valid values of target", {
+  img <- zeros(10, 10, 1, "8U")
+  expect_snapshot(error = TRUE, connectedComponents(img, target = "x"))
+})
+
 test_that("minAreaRect() and fitEllipse() return the angle of the width axis", {
   th <- 30 * pi / 180
   rot <- matrix(c(cos(th), sin(th), -sin(th), cos(th)), 2)

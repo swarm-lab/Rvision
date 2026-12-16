@@ -339,7 +339,7 @@ connectedComponents <- function(
     l$labels <- out
     l
   } else {
-    stop("Invalid target.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 
