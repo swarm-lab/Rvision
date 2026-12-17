@@ -440,7 +440,7 @@ undistort <- function(
 #'  representing points in an image to compensate for radial and tangential lens
 #'  distortion.
 #'
-#' @param points A 2xN matrix of X/Y coordinates.
+#' @param points An Nx2 matrix of X/Y coordinates (one row for each point).
 #'
 #' @param camera_matrix A 3x3 camera intrinsic matrix as returned by
 #'  \code{\link{calibrateCamera}}.
@@ -452,7 +452,8 @@ undistort <- function(
 #'  \code{\link{getOptimalNewCameraMatrix}} if you chose to execute this
 #'  optional step (default: \code{camera_matrix}).
 #'
-#' @return A 2xN matrix of transformed X/Y coordinates.
+#' @return An Nx2 matrix of transformed X/Y coordinates (one row for each
+#'  point).
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -519,7 +520,9 @@ undistortPoints <- function(
 #'
 #' @param nrow,ncol The number of rows and columns of the undistorted image.
 #'
-#' @return A 2xN matrix of transformed X/Y coordinates.
+#' @return A list of two 32-bit floating (32F) \code{\link{Image}} objects,
+#'  \code{map1} and \code{map2}. They are the maps to use with
+#'  \code{\link{remap}}.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'

@@ -26,7 +26,9 @@ optional step (default: \code{camera_matrix}).}
 \item{nrow, ncol}{The number of rows and columns of the undistorted image.}
 }
 \value{
-A 2xN matrix of transformed X/Y coordinates.
+A list of two 32-bit floating (32F) \code{\link{Image}} objects,
+ \code{map1} and \code{map2}. They are the maps to use with
+ \code{\link{remap}}.
 }
 \description{
 \code{initUndistortRectifyMap} computes the joint undistortion

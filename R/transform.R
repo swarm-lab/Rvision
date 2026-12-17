@@ -784,7 +784,7 @@ getPerspectiveTransform <- function(from, to, from_dim, to_dim = from_dim) {
 #'  and columns of the destination image. If not specified, \code{from_dim} will
 #'  be used as a default.
 #'
-#' @return A 3x3 matrix.
+#' @return A 2x3 matrix.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'

@@ -22,7 +22,7 @@ and columns of the destination image. If not specified, \code{from_dim} will
 be used as a default.}
 }
 \value{
-A 3x3 matrix.
+A 2x3 matrix.
 }
 \description{
 \code{getAffineTransform} computes the matrix of an affine

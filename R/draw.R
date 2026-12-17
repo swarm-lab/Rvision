@@ -439,10 +439,10 @@ drawArrow <- function(
 #' @param text A character string representing the text to be drawn.
 #'
 #' @param x A numeric value representing the x coordinate of the bottom left
-#'  corner of the text string (or top left if \code{bl_orig == TRUE}).
+#'  corner of the text string (or top left if \code{bl_orig == FALSE}).
 #'
 #' @param y A numeric value representing the y coordinate of the bottom left
-#'  corner of the text string (or top left if \code{bl_orig == TRUE}).
+#'  corner of the text string (or top left if \code{bl_orig == FALSE}).
 #'
 #' @param font_face A character string representing the font type of the text
 #'  (default: "simplex"). See notes for a list of available font types.

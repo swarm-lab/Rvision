@@ -12,7 +12,7 @@ undistortPoints(
 )
 }
 \arguments{
-\item{points}{A 2xN matrix of X/Y coordinates.}
+\item{points}{An Nx2 matrix of X/Y coordinates (one row for each point).}
 
 \item{camera_matrix}{A 3x3 camera intrinsic matrix as returned by
 \code{\link{calibrateCamera}}.}
@@ -25,7 +25,8 @@ returned by \code{\link{calibrateCamera}}.}
 optional step (default: \code{camera_matrix}).}
 }
 \value{
-A 2xN matrix of transformed X/Y coordinates.
+An Nx2 matrix of transformed X/Y coordinates (one row for each
+ point).
 }
 \description{
 \code{undistortPoints} transforms a set of coordinates

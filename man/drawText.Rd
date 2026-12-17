@@ -23,10 +23,10 @@ drawText(
 \item{text}{A character string representing the text to be drawn.}
 
 \item{x}{A numeric value representing the x coordinate of the bottom left
-corner of the text string (or top left if \code{bl_orig == TRUE}).}
+corner of the text string (or top left if \code{bl_orig == FALSE}).}
 
 \item{y}{A numeric value representing the y coordinate of the bottom left
-corner of the text string (or top left if \code{bl_orig == TRUE}).}
+corner of the text string (or top left if \code{bl_orig == FALSE}).}
 
 \item{font_face}{A character string representing the font type of the text
 (default: "simplex"). See notes for a list of available font types.}
