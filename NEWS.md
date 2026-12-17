@@ -61,6 +61,7 @@
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 * `[<-` on an Image: a single index, as in `x[i] <- value`, now sets pixel `i`, counted down each column. It used to read `i` as a row and write the whole row, or give an error when `i` was above the number of rows.
 * `[<-` on an Image: an image on the GPU now gives an error that tells you to call $fromGPU(). It used to lose the write without a message.
+* `[<-` on a VideoStack: assigning a Video, a list of Videos or NULL now works. It used to stop with the error "object 'vid' not found" on every call.
 
 ---
 

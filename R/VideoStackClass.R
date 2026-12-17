@@ -223,7 +223,7 @@ videoStack <- function(..., api = "ANY") {
 #' @method [<- VideoStack
 #' @export
 `[<-.VideoStack` <- function(x, i, value) {
-  if (!all(sapply(c(vid, vid), isVideo)) & !is.null(value)) {
+  if (!is.null(value) && !all(vapply(c(value), isVideo, logical(1)))) {
     stop("This is not a Video or a null object.")
   }
 

@@ -22,3 +22,11 @@
       Error in `readNext.VideoStack()`:
       ! 'target' must be an Image object or "new".
 
+# [<- on a VideoStack names the index that is out of range
+
+    Code
+      `[<-.VideoStack`(s, 3, v)
+    Condition
+      Error in `[<-.VideoStack`:
+      ! 'i' must not be greater than length(x) + 1.
+
