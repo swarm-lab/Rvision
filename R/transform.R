@@ -1488,12 +1488,12 @@ histmatch <- function(image, reference, target = "new") {
     imhist(reference)[, 1:reference$nchan() + 1, drop = FALSE],
     2,
     cumsum
-  )[1:256, ]
+  )
   cdf_image <- apply(
     imhist(image)[, 1:image$nchan() + 1, drop = FALSE],
     2,
     cumsum
-  )[1:256, ]
+  )
 
   map <- matrix(0, nrow = nrow(cdf_target), ncol = image$nchan())
   for (j in 1:reference$nchan()) {

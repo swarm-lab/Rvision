@@ -185,3 +185,18 @@ test_that("CLAHE() names the valid values of target", {
   img <- zeros(5, 5, 1, "8U")
   expect_snapshot(error = TRUE, CLAHE(img, target = "x"))
 })
+
+test_that("histmatch() onto itself keeps the pixels, for 1 and 3 channels", {
+  set.seed(1)
+  for (nch in c(1, 3)) {
+    img <- zeros(10, 10, nch, "8U")
+    pset(
+      img,
+      rep(1:10, each = 10),
+      rep(1:10, 10),
+      matrix(sample(0:255, 100 * nch, TRUE), nrow = nch)
+    )
+
+    expect_equal(as.array(histmatch(img, img)), as.array(img))
+  }
+})

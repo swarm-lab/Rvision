@@ -41,6 +41,7 @@
 * getOptimalNewCameraMatrix: the image size is no longer swapped when it is passed to OpenCV. The roi had the wrong width and height for an image that is not square.
 * getOptimalNewCameraMatrix: the x and y of roi now name the bottom-left corner of the rectangle, counted from 1, as in subImage. They used to be the 0-based top-left corner that OpenCV returns.
 * grabCut: the argument rect now names the bottom-left corner of the rectangle, as the documentation says. The rectangle used to start one row too high.
+* histmatch: an image with 1 channel now works. It used to stop with the error "non-numeric matrix extent".
 * image: creating an Image from a matrix or array no longer changes the matrix or array. A square matrix or array used to be transposed in your R session.
 * image: a numeric argument that is not a matrix or an array with 3 dimensions, such as 1:6, now gives an error. image(1:6) used to abort R.
 * mergeChannels: a list of images on the GPU now gives an image on the GPU. It used to give an error.
