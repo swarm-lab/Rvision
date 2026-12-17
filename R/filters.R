@@ -1100,7 +1100,7 @@ threshold <- function(
 
   if (method != "none") {
     r <- c(floor(min(min(image))), ceiling(max(max(image)) + 1))
-    n <- diff(r) + 1
+    n <- diff(r)
     m <- imhist(image, mask = mask, nbins = n, range = r)
     dt <- apply(m[, 2:ncol(m), drop = FALSE], 1, sum)
     minimum <- m[min(which(dt != 0)), 1]
@@ -1263,7 +1263,7 @@ autothreshold <- function(image, method = "ImageJ", mask = NULL) {
   }
 
   r <- c(floor(min(min(image))), ceiling(max(max(image)) + 1))
-  n <- diff(r) + 1
+  n <- diff(r)
   m <- imhist(image, mask = mask, nbins = n, range = r)
   dt <- apply(m[, 2:ncol(m), drop = FALSE], 1, sum)
   minimum <- m[min(which(dt != 0)), 1]

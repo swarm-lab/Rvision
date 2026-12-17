@@ -12,6 +12,8 @@
 * tile: an Image target is no longer converted to the color space of the input image.
 * plot: an integer image that is not 8U is now scaled by the range of its bit depth (for example 0 to 65535 for 16U). It used to be stretched from its lowest to its highest pixel. Use the new argument range to choose another range.
 * connectedComponents: the column top of the stats matrix is now the column bottom. It holds the y of the bottom row of the bounding box, counted from 1, as in subImage. The column top held the y of the top row. Code that reads the column top now gives an error.
+* imhist: the default of nbins is now 256 (it was 257). The first column of the result now holds the lower boundary of each bin (0 to 255 for an 8U image). It used to hold nbins evenly spaced values from the lower to the upper end of range. These matched the bins only when nbins was equal to range[2] - range[1] + 1. An image that is not 8U, 16U or 32F now gives an error that names image.
+* autothreshold and threshold: the histogram now has one bin of width 1 for each integer value of the pixel range. On a 32F image with non-integer pixel values, the threshold can differ from earlier versions (seen with method = "Triangle"). Results for 8U images are the same.
 
 ## New features
 

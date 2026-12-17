@@ -6,7 +6,7 @@
 \usage{
 imhist(
   image,
-  nbins = 257,
+  nbins = 256,
   range = c(0, 256),
   mask = NULL,
   plot = FALSE,
@@ -18,7 +18,8 @@ imhist(
 )
 }
 \arguments{
-\item{image}{An \code{\link{Image}} object.}
+\item{image}{An 8-bit (8U), 16-bit (16U) or 32-bit floating (32F)
+\code{\link{Image}} object.}
 
 \item{nbins}{An integer indicating the number of bins of the histogram
 (default: 256).}
@@ -49,9 +50,9 @@ value" for the x axis and "Counts" for the y axis).}
 \value{
 If \code{plot=FALSE}, the function returns a \code{m x n} matrix,
  with \code{m = nbins} and \code{n} equal to the number of channels in the
- image + 1. The first column corresponds to the bin values. If
- \code{plot=TRUE}, the function plots the histogram and returned the
- aforementioned matrix silently.
+ image + 1. The first column holds the lower (inclusive) boundary of each
+ bin. If \code{plot=TRUE}, the function plots the histogram and returned
+ the aforementioned matrix silently.
 }
 \description{
 \code{imhist} computes (or plots) the multichannel histogram of

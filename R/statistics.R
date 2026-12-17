@@ -317,7 +317,8 @@ countNonZero <- function(image) {
 #' @description \code{imhist} computes (or plots) the multichannel histogram of
 #'  an \code{\link{Image}} object.
 #'
-#' @param image An \code{\link{Image}} object.
+#' @param image An 8-bit (8U), 16-bit (16U) or 32-bit floating (32F)
+#'  \code{\link{Image}} object.
 #'
 #' @param nbins An integer indicating the number of bins of the histogram
 #'  (default: 256).
@@ -347,9 +348,9 @@ countNonZero <- function(image) {
 #'
 #' @return If \code{plot=FALSE}, the function returns a \code{m x n} matrix,
 #'  with \code{m = nbins} and \code{n} equal to the number of channels in the
-#'  image + 1. The first column corresponds to the bin values. If
-#'  \code{plot=TRUE}, the function plots the histogram and returned the
-#'  aforementioned matrix silently.
+#'  image + 1. The first column holds the lower (inclusive) boundary of each
+#'  bin. If \code{plot=TRUE}, the function plots the histogram and returned
+#'  the aforementioned matrix silently.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -362,7 +363,7 @@ countNonZero <- function(image) {
 #' @export
 imhist <- function(
   image,
-  nbins = 257,
+  nbins = 256,
   range = c(0, 256),
   mask = NULL,
   plot = FALSE,
@@ -376,6 +377,12 @@ imhist <- function(
     stop("'image' must be an Image object.")
   }
 
+  if (!(image$depth() %in% c("8U", "16U", "32F"))) {
+    stop(
+      "'image' must be an 8-bit (8U), 16-bit (16U) or 32-bit floating (32F) Image object."
+    )
+  }
+
   if (!is.null(mask)) {
     if (!isImage(mask)) {
       stop("mask is not an Image object.")
@@ -385,7 +392,7 @@ imhist <- function(
   }
 
   h <- cbind(
-    seq(range[1], range[2], length.out = nbins),
+    seq(range[1], range[2], length.out = nbins + 1)[seq_len(nbins)],
     `_imhist`(image, nbins, range, mask)
   )
   colnames(h) <- c("value", paste0("C", 1:(ncol(h) - 1)))

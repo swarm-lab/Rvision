@@ -54,3 +54,11 @@
       Error in `imhist()`:
       ! 'image' must be an Image object.
 
+# imhist() names the depths it accepts
+
+    Code
+      imhist(zeros(2, 2, 1, "8S"))
+    Condition
+      Error in `imhist()`:
+      ! 'image' must be an 8-bit (8U), 16-bit (16U) or 32-bit floating (32F) Image object.
+

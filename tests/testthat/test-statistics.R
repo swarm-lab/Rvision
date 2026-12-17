@@ -10,6 +10,25 @@ test_that("imhist() counts the pixels of each value", {
   expect_equal(sum(h[, "C1"]), 6)
 })
 
+test_that("imhist() labels each bin with its lower edge", {
+  img <- zeros(2, 3, 1, "8U")
+  pset(img, 1:3, c(1, 1, 1), matrix(c(0, 10, 10), nrow = 1))
+
+  h <- imhist(img)
+  expect_equal(dim(h), c(256, 2))
+  expect_equal(unname(h[, "value"]), 0:255)
+
+  h4 <- imhist(img, nbins = 4, range = c(0, 8))
+  expect_equal(unname(h4[, "value"]), c(0, 2, 4, 6))
+  expect_equal(unname(h4[, "C1"]), c(4, 0, 0, 0))
+
+  img16 <- zeros(2, 3, 1, "16U")
+  pset(img16, 1:3, c(1, 1, 1), matrix(c(0, 1000, 65535), nrow = 1))
+  h16 <- imhist(img16, nbins = 65536, range = c(0, 65536))
+  expect_equal(unname(h16[, "value"]), 0:65535)
+  expect_equal(unname(h16[c(1, 1001, 65536), "C1"]), c(4, 1, 1))
+})
+
 test_that("min(), max() and mean() on an Image name the Image object they need", {
   expect_snapshot(error = TRUE, min.Rcpp_Image(1))
   expect_snapshot(error = TRUE, max.Rcpp_Image(1))
@@ -25,4 +44,8 @@ test_that("minMaxLoc(), countNonZero() and imhist() name the Image object", {
   expect_snapshot(error = TRUE, minMaxLoc(1))
   expect_snapshot(error = TRUE, countNonZero(1))
   expect_snapshot(error = TRUE, imhist(1))
+})
+
+test_that("imhist() names the depths it accepts", {
+  expect_snapshot(error = TRUE, imhist(zeros(2, 2, 1, "8S")))
 })
