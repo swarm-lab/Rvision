@@ -8,7 +8,7 @@
 \usage{
 nrow.VideoStack(x)
 
-nrow.VideoStack(x)
+ncol.VideoStack(x)
 
 \method{nframes}{VideoStack}(x)
 }

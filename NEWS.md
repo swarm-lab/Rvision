@@ -47,6 +47,7 @@
 * image: a numeric argument that is not a matrix or an array with 3 dimensions, such as 1:6, now gives an error. image(1:6) used to abort R.
 * mergeChannels: a list of images on the GPU now gives an image on the GPU. It used to give an error.
 * mergeChannels: a list with more than 4 channels in total, or with images of different bit depths, now gives an error that names 'x'. It used to give an unclear error from OpenCV or R, or an image with 6 channels that as.array() could not read.
+* nrow.VideoStack and ncol.VideoStack: nrow.VideoStack() now returns the number of rows. It used to return the number of columns. The function ncol.VideoStack() now exists. nrow(x) and ncol(x) on a VideoStack gave the right values before and are not changed.
 * pget and pset: NA and fractional coordinates now give an error that names the argument. Fractional coordinates used to be truncated without a message.
 * pget and pset: reading or writing 10,000 pixels of a 1000 x 1000 image is 4 to 9 times faster (1.0 to 2.6 ms before, 0.26 to 0.32 ms after, measured on 8U images with 1 or 3 channels and on 64F images with 3 or 4 channels).
 * plot: the graphical margins are restored when drawing an Image fails.
@@ -58,6 +59,7 @@
 * readMulti: a page with 4 channels now keeps all 4 channels. The alpha channel used to be dropped, so the page had 3 channels.
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
 * show: the output for an Image no longer prints the color space label.
+* videoStack, `[[<-` on a VideoStack and `[<-` on a VideoStack: the error for videos of different dimensions now reads "All videos should have the same dimensions." The word "same" was missing.
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 * `[<-` on an Image: a single index, as in `x[i] <- value`, now sets pixel `i`, counted down each column. It used to read `i` as a row and write the whole row, or give an error when `i` was above the number of rows.
 * `[<-` on an Image: an image on the GPU now gives an error that tells you to call $fromGPU(). It used to lose the write without a message.

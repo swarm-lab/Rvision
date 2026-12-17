@@ -30,3 +30,51 @@
       Error in `[<-.VideoStack`:
       ! 'i' must not be greater than length(x) + 1.
 
+# videoStack() and the assignment methods name videos of different dimensions
+
+    Code
+      videoStack(path, tmp)
+    Condition
+      Error in `videoStack()`:
+      ! All videos should have the same dimensions.
+
+---
+
+    Code
+      `[[<-.VideoStack`(s, 2, v)
+    Condition
+      Error in `[[<-.VideoStack`:
+      ! All videos should have the same dimensions.
+
+---
+
+    Code
+      `[<-.VideoStack`(s, 2, v)
+    Condition
+      Error in `[<-.VideoStack`:
+      ! All videos should have the same dimensions.
+
+# videoStack() and the assignment methods name videos of different widths
+
+    Code
+      videoStack(wide, narrow)
+    Condition
+      Error in `videoStack()`:
+      ! All videos should have the same dimensions.
+
+---
+
+    Code
+      `[[<-.VideoStack`(s, 2, v)
+    Condition
+      Error in `[[<-.VideoStack`:
+      ! All videos should have the same dimensions.
+
+---
+
+    Code
+      `[<-.VideoStack`(s, 2, v)
+    Condition
+      Error in `[<-.VideoStack`:
+      ! All videos should have the same dimensions.
+

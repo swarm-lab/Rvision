@@ -100,11 +100,11 @@ videoStack <- function(..., api = "ANY") {
   #   stop("All videos should have the same frame rate.")
 
   if (length(unique(lapply(stack, nrow))) > 1) {
-    stop("All videos should have the dimensions.")
+    stop("All videos should have the same dimensions.")
   }
 
-  if (length(unique(lapply(stack, col))) > 1) {
-    stop("All videos should have the dimensions.")
+  if (length(unique(lapply(stack, ncol))) > 1) {
+    stop("All videos should have the same dimensions.")
   }
 
   new(
@@ -184,11 +184,11 @@ videoStack <- function(..., api = "ANY") {
   #   stop("All videos should have the same frame rate.")
 
   if (length(unique(lapply(x, nrow))) > 1) {
-    stop("All videos should have the dimensions.")
+    stop("All videos should have the same dimensions.")
   }
 
-  if (length(unique(lapply(x, col))) > 1) {
-    stop("All videos should have the dimensions.")
+  if (length(unique(lapply(x, ncol))) > 1) {
+    stop("All videos should have the same dimensions.")
   }
 
   nf <- sapply(x, function(x) x$nframes())
@@ -257,11 +257,11 @@ videoStack <- function(..., api = "ANY") {
   #   stop("All videos should have the same frame rate.")
 
   if (length(unique(lapply(x, nrow))) > 1) {
-    stop("All videos should have the dimensions.")
+    stop("All videos should have the same dimensions.")
   }
 
-  if (length(unique(lapply(x, col))) > 1) {
-    stop("All videos should have the dimensions.")
+  if (length(unique(lapply(x, ncol))) > 1) {
+    stop("All videos should have the same dimensions.")
   }
 
   nf <- sapply(x, function(x) x$nframes())
@@ -364,7 +364,7 @@ nrow.VideoStack <- function(x) {
 
 #' @export
 #' @rdname videostack_dimensions
-nrow.VideoStack <- function(x) {
+ncol.VideoStack <- function(x) {
   x[[1]]$ncol()
 }
 

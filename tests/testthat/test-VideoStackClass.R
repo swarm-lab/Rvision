@@ -52,3 +52,62 @@ test_that("[<- on a VideoStack names the index that is out of range", {
 
   expect_snapshot(error = TRUE, `[<-.VideoStack`(s, 3, v))
 })
+
+test_that("nrow.VideoStack() and ncol.VideoStack() give the rows and the columns", {
+  path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
+  s <- videoStack(path)
+  v <- video(path)
+  withr::defer(v$release())
+
+  expect_equal(nrow.VideoStack(s), nrow(v))
+  expect_equal(ncol.VideoStack(s), ncol(v))
+})
+
+test_that("videoStack() and the assignment methods name videos of different dimensions", {
+  tmp <- withr::local_tempfile(fileext = ".mp4")
+  w <- tryCatch(
+    videoWriter(tmp, "avc1", 10, 100, 100, api = "AVFOUNDATION"),
+    error = function(e) NULL
+  )
+  skip_if(is.null(w), "No AVFoundation video writer is available.")
+  img <- zeros(100, 100, 3, "8U")
+  writeFrame(w, img)
+  writeFrame(w, img)
+  invisible(capture.output(release(w)))
+
+  path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
+  s <- videoStack(path)
+  v <- video(tmp)
+  withr::defer(v$release())
+
+  expect_snapshot(error = TRUE, videoStack(path, tmp))
+  expect_snapshot(error = TRUE, `[[<-.VideoStack`(s, 2, v))
+  expect_snapshot(error = TRUE, `[<-.VideoStack`(s, 2, v))
+})
+
+test_that("videoStack() and the assignment methods name videos of different widths", {
+  write_clip <- function(path, height, width) {
+    w <- tryCatch(
+      videoWriter(path, "avc1", 10, height, width, api = "AVFOUNDATION"),
+      error = function(e) NULL
+    )
+    skip_if(is.null(w), "No AVFoundation video writer is available.")
+    img <- zeros(height, width, 3, "8U")
+    writeFrame(w, img)
+    writeFrame(w, img)
+    invisible(capture.output(release(w)))
+  }
+
+  wide <- withr::local_tempfile(fileext = ".mp4")
+  narrow <- withr::local_tempfile(fileext = ".mp4")
+  write_clip(wide, 100, 100)
+  write_clip(narrow, 100, 50)
+
+  s <- videoStack(wide)
+  v <- video(narrow)
+  withr::defer(v$release())
+
+  expect_snapshot(error = TRUE, videoStack(wide, narrow))
+  expect_snapshot(error = TRUE, `[[<-.VideoStack`(s, 2, v))
+  expect_snapshot(error = TRUE, `[<-.VideoStack`(s, 2, v))
+})
