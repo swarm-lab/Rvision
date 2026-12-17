@@ -442,7 +442,9 @@ drawArrow <- function(
 #'  corner of the text string (or top left if \code{bl_orig == FALSE}).
 #'
 #' @param y A numeric value representing the y coordinate of the bottom left
-#'  corner of the text string (or top left if \code{bl_orig == FALSE}).
+#'  corner of the text string (or top left if \code{bl_orig == FALSE}). The
+#'  lowest row of a letter without a descender is row \code{y} (the highest
+#'  row if \code{bl_orig == FALSE}).
 #'
 #' @param font_face A character string representing the font type of the text
 #'  (default: "simplex"). See notes for a list of available font types.
@@ -515,7 +517,7 @@ drawText <- function(
     stop("text, x and y must have the same length.")
   }
 
-  y <- -y + nrow(image)
+  y <- -y + nrow(image) + ifelse(rep_len(bl_orig, l[1]), 1, -1)
   `_drawTexts`(
     image,
     text,

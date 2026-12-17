@@ -26,7 +26,9 @@ drawText(
 corner of the text string (or top left if \code{bl_orig == FALSE}).}
 
 \item{y}{A numeric value representing the y coordinate of the bottom left
-corner of the text string (or top left if \code{bl_orig == FALSE}).}
+corner of the text string (or top left if \code{bl_orig == FALSE}). The
+lowest row of a letter without a descender is row \code{y} (the highest
+row if \code{bl_orig == FALSE}).}
 
 \item{font_face}{A character string representing the font type of the text
 (default: "simplex"). See notes for a list of available font types.}
