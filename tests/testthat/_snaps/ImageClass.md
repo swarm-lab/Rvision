@@ -767,6 +767,30 @@
       Error in `tile()`:
       ! 'image' and 'target' cannot be the same Image object.
 
+# as.array(), as.matrix() and `[` name the fix when the image is on the GPU
+
+    Code
+      as.array(img)
+    Condition
+      Error in `as.array.Rcpp_Image()`:
+      ! 'as.array' is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+
+---
+
+    Code
+      as.matrix(img)
+    Condition
+      Error in `as.matrix.Rcpp_Image()`:
+      ! 'as.matrix' is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+
+---
+
+    Code
+      img[1]
+    Condition
+      Error in `[.Rcpp_Image`:
+      ! '[' is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+
 # nchan() names the argument when x is not an Image
 
     Code

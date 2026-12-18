@@ -926,6 +926,14 @@ test_that("tile() refuses the image itself as target", {
   expect_snapshot(error = TRUE, tile(img, 2, 2, target = img))
 })
 
+test_that("as.array(), as.matrix() and `[` name the fix when the image is on the GPU", {
+  img <- on_device(sample_image(), TRUE)
+
+  expect_snapshot(error = TRUE, as.array(img))
+  expect_snapshot(error = TRUE, as.matrix(img))
+  expect_snapshot(error = TRUE, img[1])
+})
+
 test_that("the Image class rejects a numeric vector without dimensions", {
   expect_error(new(Image, 1:6), "3 dimensions")
   expect_error(new(Image, c(1, 2, 3)), "3 dimensions")

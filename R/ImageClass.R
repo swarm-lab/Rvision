@@ -420,11 +420,25 @@ bitdepth <- function(x) {
 #'
 #' @export
 as.array.Rcpp_Image <- function(x, ...) {
+  if (x$GPU) {
+    stop(
+      "'as.array' is not available when 'x' is on the GPU. ",
+      "Call $fromGPU() on 'x' first."
+    )
+  }
+
   x$toR()
 }
 
 #' @export
 as.matrix.Rcpp_Image <- function(x, ...) {
+  if (x$GPU) {
+    stop(
+      "'as.matrix' is not available when 'x' is on the GPU. ",
+      "Call $fromGPU() on 'x' first."
+    )
+  }
+
   x$toR()
 }
 
@@ -1021,6 +1035,13 @@ pset <- function(image, x, y, color) {
 #'
 #' @export
 `[.Rcpp_Image` <- function(x, ...) {
+  if (x$GPU) {
+    stop(
+      "'[' is not available when 'x' is on the GPU. ",
+      "Call $fromGPU() on 'x' first."
+    )
+  }
+
   x$toR()[...]
 }
 
