@@ -16,8 +16,8 @@ whole numbers and must not be \code{NA}.}
 whole numbers and must not be \code{NA}.}
 }
 \value{
-A matrix. The number of columns of the matrix depends on the number
- of channels in the image. Each row corresponds to a pair of x/y coordinates.
+A matrix with one row for each channel of the image (for example
+ blue, green and red) and one column for each pair of x/y coordinates.
 }
 \description{
 \code{pget} returns the values of the pixels at the specified x

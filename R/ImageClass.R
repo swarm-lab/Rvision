@@ -838,8 +838,8 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 #' @param y A vector of y locations (rows) in the image. The values must be
 #'  whole numbers and must not be \code{NA}.
 #'
-#' @return A matrix. The number of columns of the matrix depends on the number
-#'  of channels in the image. Each row corresponds to a pair of x/y coordinates.
+#' @return A matrix with one row for each channel of the image (for example
+#'  blue, green and red) and one column for each pair of x/y coordinates.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
