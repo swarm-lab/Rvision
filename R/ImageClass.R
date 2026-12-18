@@ -345,6 +345,10 @@ ncol.Rcpp_Image <- function(x) {
 
 #' @export
 nchan <- function(x) {
+  if (!isImage(x)) {
+    stop("'x' must be an Image object.")
+  }
+
   x$nchan()
 }
 

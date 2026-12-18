@@ -735,3 +735,11 @@
       Error in `image()`:
       ! The numeric argument of image() must be a matrix or an array with 3 dimensions. Use dim() or array() to set the dimensions.
 
+# nchan() names the argument when x is not an Image
+
+    Code
+      nchan(1)
+    Condition
+      Error in `nchan()`:
+      ! 'x' must be an Image object.
+

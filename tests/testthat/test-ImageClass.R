@@ -905,3 +905,7 @@ test_that("the Image class rejects a numeric vector without dimensions", {
   expect_error(new(Image, 1:6), "3 dimensions")
   expect_error(new(Image, c(1, 2, 3)), "3 dimensions")
 })
+
+test_that("nchan() names the argument when x is not an Image", {
+  expect_snapshot(error = TRUE, nchan(1))
+})
