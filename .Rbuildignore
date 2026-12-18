@@ -18,3 +18,5 @@ ci_script
 ^doc$
 ^Meta$
 .vscode
+^REVIEW\.md$
+^TODO\.md$
