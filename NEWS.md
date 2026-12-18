@@ -60,6 +60,7 @@
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.
 * readMulti: a file that cannot be read as an image gives an error.
 * readMulti: a page with 4 channels now keeps all 4 channels. The alpha channel used to be dropped, so the page had 3 channels.
+* readMulti: a JPEG file with an EXIF orientation is no longer rotated, so the result is the same as image(). It used to be rotated. A TIFF file is still rotated by its orientation tag, because OpenCV applies it whatever the flags.
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
 * show: the output for an Image no longer prints the color space label.
 * videoStack, `[[<-` on a VideoStack and `[<-` on a VideoStack: the error for videos of different dimensions now reads "All videos should have the same dimensions." The word "same" was missing.
