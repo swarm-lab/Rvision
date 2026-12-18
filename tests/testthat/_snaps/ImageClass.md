@@ -903,3 +903,19 @@
       Error in `tile()`:
       ! 'target' must be an Image object or "new".
 
+# image() rejects an array with more than 4 channels
+
+    Code
+      image(array(0L, c(4, 4, 5)))
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must have 4 channels or fewer. Its third dimension cannot be greater than 4.
+
+---
+
+    Code
+      image(array(0, c(4, 4, 8)))
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must have 4 channels or fewer. Its third dimension cannot be greater than 4.
+

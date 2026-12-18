@@ -14,6 +14,8 @@
 * connectedComponents: the column top of the stats matrix is now the column bottom. It holds the y of the bottom row of the bounding box, counted from 1, as in subImage. The column top held the y of the top row. Code that reads the column top now gives an error.
 * imhist: the default of nbins is now 256 (it was 257). The first column of the result now holds the lower boundary of each bin (0 to 255 for an 8U image). It used to hold nbins evenly spaced values from the lower to the upper end of range. These matched the bins only when nbins was equal to range[2] - range[1] + 1. An image that is not 8U, 16U or 32F now gives an error that names image.
 * autothreshold and threshold: the histogram now has one bin of width 1 for each integer value of the pixel range. On a 32F image with non-integer pixel values, the threshold can differ from earlier versions (seen with method = "Triangle"). Results for 8U images are the same.
+* image: an array with more than 4 channels now gives an error that names the argument. It used to build an image that most functions could not use, with unclear errors such as "Unknown image type". splitChannels() and extractChannel() worked on such an image. Split the array in R before you call image().
+* border: on an image with 4 channels, the border is now opaque by default, and the color can have an alpha value, such as "transparent" or "#FF000080". It used to be always transparent, whatever the color.
 
 ## New features
 
@@ -37,7 +39,6 @@
 * border, ones, subImage and zeros: an NA or negative size (and an NA coordinate in subImage) now gives an error that names the argument. It used to give an unclear error from OpenCV or R.
 * border: a call with target = "self", or with the image itself as target, no longer aborts R when the image is on the GPU.
 * border: border_color must now be a single color. A vector of colors, such as c("red", "blue"), gives an error. It used to be accepted without a message.
-* border: on an image with 4 channels, the border is now opaque by default, and the color can have an alpha value, such as "transparent" or "#FF000080". It used to be always transparent, whatever the color.
 * calibrateCamera: the image size is no longer swapped when it is passed to OpenCV. The camera matrix could be wrong, for example with the default fixed_point = 1.
 * calibrateCamera: r_vecs and t_vecs now have one row for each view, in the order of img_points. They were in reverse order.
 * computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.

@@ -981,3 +981,9 @@ test_that("border() gives an opaque border on an image with 4 channels", {
   b <- border(img, 2, border_color = "#FF000080")
   expect_equal(c(pget(b, 1, 1)), c(0, 0, 255, 128))
 })
+
+test_that("image() rejects an array with more than 4 channels", {
+  expect_snapshot(error = TRUE, image(array(0L, c(4, 4, 5))))
+  expect_snapshot(error = TRUE, image(array(0, c(4, 4, 8))))
+  expect_equal(nchan(image(array(0L, c(4, 4, 4)))), 4)
+})
