@@ -114,7 +114,7 @@ pget(my_image, x = c(110, 200), y = c(190, 100))
 
 This function returns a matrix where each column corresponds to one of the 
 desired pixels and each row to the value of the pixels in each of the channels 
-of the image (e.g. Blue, Red, Green).
+of the image (e.g. Blue, Green, Red).
 
 ---
 
