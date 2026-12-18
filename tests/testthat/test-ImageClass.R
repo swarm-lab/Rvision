@@ -896,9 +896,10 @@ test_that("image() rejects a numeric argument without 2 or 3 dimensions", {
   expect_snapshot(error = TRUE, image(array(1L, c(2, 2, 2, 2))))
 })
 
-test_that("image() rejects an empty matrix and an empty array", {
-  expect_error(image(matrix(numeric(0), 0, 0)))
-  expect_error(image(array(1L, c(0, 2, 3))))
+test_that("image() names the problem when the matrix or array is empty", {
+  expect_snapshot(error = TRUE, image(matrix(numeric(0), 0, 0)))
+  expect_snapshot(error = TRUE, image(array(1L, c(0, 2, 3))))
+  expect_snapshot(error = TRUE, image(array(1L, c(2, 2, 0))))
 })
 
 test_that("the Image class rejects a numeric vector without dimensions", {

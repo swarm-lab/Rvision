@@ -67,6 +67,12 @@ image <- function(...) {
     )
   }
 
+  if (...length() == 1 && is.numeric(..1) && any(dim(..1) == 0)) {
+    stop(
+      "The numeric argument of image() must not be empty. All its dimensions must be greater than 0."
+    )
+  }
+
   new(Image, ...)
 }
 

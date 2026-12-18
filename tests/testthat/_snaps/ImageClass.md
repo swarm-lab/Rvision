@@ -735,6 +735,30 @@
       Error in `image()`:
       ! The numeric argument of image() must be a matrix or an array with 3 dimensions. Use dim() or array() to set the dimensions.
 
+# image() names the problem when the matrix or array is empty
+
+    Code
+      image(matrix(numeric(0), 0, 0))
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must not be empty. All its dimensions must be greater than 0.
+
+---
+
+    Code
+      image(array(1L, c(0, 2, 3)))
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must not be empty. All its dimensions must be greater than 0.
+
+---
+
+    Code
+      image(array(1L, c(2, 2, 0)))
+    Condition
+      Error in `image()`:
+      ! The numeric argument of image() must not be empty. All its dimensions must be greater than 0.
+
 # nchan() names the argument when x is not an Image
 
     Code
