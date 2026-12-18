@@ -87,11 +87,8 @@ jobs:
         if: steps.opencv-cache.outputs.cache-hit != 'true'
         shell: Rscript {0}
         run: |
-          pv <- package_version(ROpenCVLite:::.opencv_version)
-          if (!ROpenCVLite::isOpenCVInstalled() || {
-            iv <- package_version(gsub("Version ", "", ROpenCVLite::opencvVersion()))
-            iv$major != pv$major || iv$minor != pv$minor
-          }) ROpenCVLite::installOpenCV(batch = TRUE)
+          unlink(ROpenCVLite::defaultOpenCVPath(), recursive = TRUE)
+          ROpenCVLite::installOpenCV(batch = TRUE)
 
       - name: Save OpenCV cache
         if: steps.opencv-cache.outputs.cache-hit != 'true'
