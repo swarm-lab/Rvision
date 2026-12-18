@@ -961,3 +961,23 @@ test_that("the functions with a target name 'target' when it is not valid", {
   expect_snapshot(error = TRUE, tile(img, 2, 2, target = NULL))
   expect_snapshot(error = TRUE, tile(img, 2, 2, target = NA))
 })
+
+test_that("border() gives an opaque border on an image with 4 channels", {
+  for (nch in c(3, 4)) {
+    img <- zeros(6, 6, nch, "8U")
+    b <- border(img, 2, border_color = "red")
+
+    expect_equal(
+      c(pget(b, 1, 1)),
+      c(0, 0, 255, if (nch == 4) 255),
+      info = paste(nch, "channels")
+    )
+  }
+
+  img <- zeros(6, 6, 4, "8U")
+  b <- border(img, 2, border_color = "transparent")
+  expect_equal(c(pget(b, 1, 1)), c(255, 255, 255, 0))
+
+  b <- border(img, 2, border_color = "#FF000080")
+  expect_equal(c(pget(b, 1, 1)), c(0, 0, 255, 128))
+})

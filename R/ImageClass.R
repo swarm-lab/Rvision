@@ -1141,7 +1141,8 @@ pset <- function(image, x, y, color) {
 #'
 #' @param border_color A single R color specification compatible with
 #'  \code{\link{col2bgr}} representing the color of the border (default:
-#'  "black").
+#'  "black"). For an image with 4 channels, the border is opaque, unless the
+#'  color has an alpha value (for example "transparent" or "#FF000080").
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -1231,7 +1232,7 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = image$nchan() == 4),
       target
     )
   } else if (identical(target, "self")) {
@@ -1242,7 +1243,7 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = image$nchan() == 4),
       image
     )
   } else if (identical(target, "new")) {
@@ -1261,7 +1262,7 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = image$nchan() == 4),
       out
     )
     out

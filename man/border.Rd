@@ -38,7 +38,8 @@ any of the following:
 
 \item{border_color}{A single R color specification compatible with
 \code{\link{col2bgr}} representing the color of the border (default:
-"black").}
+"black"). For an image with 4 channels, the border is opaque, unless the
+color has an alpha value (for example "transparent" or "#FF000080").}
 
 \item{target}{The location where the results should be stored. It can take 3
 values:
