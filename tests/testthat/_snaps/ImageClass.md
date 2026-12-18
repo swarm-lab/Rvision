@@ -743,3 +743,107 @@
       Error in `nchan()`:
       ! 'x' must be an Image object.
 
+# the functions with a target name 'target' when it is not valid
+
+    Code
+      cloneImage(img, target = NULL)
+    Condition
+      Error in `cloneImage()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      cloneImage(img, target = NA)
+    Condition
+      Error in `cloneImage()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      cloneImage(img, target = c("new", "x"))
+    Condition
+      Error in `cloneImage()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      mergeChannels(list(ch, ch, ch), target = NULL)
+    Condition
+      Error in `mergeChannels()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      mergeChannels(list(ch, ch, ch), target = NA)
+    Condition
+      Error in `mergeChannels()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      extractChannel(img, 1, target = NULL)
+    Condition
+      Error in `extractChannel()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      extractChannel(img, 1, target = NA)
+    Condition
+      Error in `extractChannel()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      border(img, 1, target = NULL)
+    Condition
+      Error in `border()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+---
+
+    Code
+      border(img, 1, target = NA)
+    Condition
+      Error in `border()`:
+      ! 'target' must be an Image object, "self" or "new".
+
+---
+
+    Code
+      subImage(img, 1, 1, 4, 4, target = NULL)
+    Condition
+      Error in `subImage()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      subImage(img, 1, 1, 4, 4, target = NA)
+    Condition
+      Error in `subImage()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      tile(img, 2, 2, target = NULL)
+    Condition
+      Error in `tile()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      tile(img, 2, 2, target = NA)
+    Condition
+      Error in `tile()`:
+      ! 'target' must be an Image object or "new".
+

@@ -909,3 +909,22 @@ test_that("the Image class rejects a numeric vector without dimensions", {
 test_that("nchan() names the argument when x is not an Image", {
   expect_snapshot(error = TRUE, nchan(1))
 })
+
+test_that("the functions with a target name 'target' when it is not valid", {
+  img <- zeros(8, 8, 3, "8U")
+  ch <- zeros(8, 8, 1, "8U")
+
+  expect_snapshot(error = TRUE, cloneImage(img, target = NULL))
+  expect_snapshot(error = TRUE, cloneImage(img, target = NA))
+  expect_snapshot(error = TRUE, cloneImage(img, target = c("new", "x")))
+  expect_snapshot(error = TRUE, mergeChannels(list(ch, ch, ch), target = NULL))
+  expect_snapshot(error = TRUE, mergeChannels(list(ch, ch, ch), target = NA))
+  expect_snapshot(error = TRUE, extractChannel(img, 1, target = NULL))
+  expect_snapshot(error = TRUE, extractChannel(img, 1, target = NA))
+  expect_snapshot(error = TRUE, border(img, 1, target = NULL))
+  expect_snapshot(error = TRUE, border(img, 1, target = NA))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 4, 4, target = NULL))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 4, 4, target = NA))
+  expect_snapshot(error = TRUE, tile(img, 2, 2, target = NULL))
+  expect_snapshot(error = TRUE, tile(img, 2, 2, target = NA))
+})

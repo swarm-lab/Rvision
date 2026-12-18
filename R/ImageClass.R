@@ -466,7 +466,7 @@ cloneImage <- function(x, target = "new") {
 
   if (isImage(target)) {
     `_cloneImage`(x, target)
-  } else if (target == "new") {
+  } else if (identical(target, "new")) {
     out <- `_zeros`(
       x$nrow(),
       x$ncol(),
@@ -589,7 +589,7 @@ mergeChannels <- function(x, target = "new") {
 
   if (isImage(target)) {
     `_merge`(x, target)
-  } else if (target == "new") {
+  } else if (identical(target, "new")) {
     out <- zeros(x[[1]]$nrow(), x[[1]]$ncol(), length(x), x[[1]]$depth())
     if (x[[1]]$GPU) {
       out$toGPU()
@@ -660,7 +660,7 @@ extractChannel <- function(image, channel, target = "new") {
     }
 
     `_extractChannel`(image, channel - 1L, target)
-  } else if (target == "new") {
+  } else if (identical(target, "new")) {
     out <- zeros(image$nrow(), image$ncol(), 1, image$depth())
     `_extractChannel`(image, channel - 1L, out)
     out
@@ -1204,7 +1204,7 @@ border <- function(
       col2bgr(border_color),
       target
     )
-  } else if (target == "self") {
+  } else if (identical(target, "self")) {
     `_copyMakeBorder`(
       image,
       top,
@@ -1215,7 +1215,7 @@ border <- function(
       col2bgr(border_color),
       image
     )
-  } else if (target == "new") {
+  } else if (identical(target, "new")) {
     out <- `_zeros`(
       image$nrow() + top + bottom,
       image$ncol() + left + right,
@@ -1317,7 +1317,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
     }
 
     `_subimage`(image, x, y, width, height, target)
-  } else if (target == "new") {
+  } else if (identical(target, "new")) {
     out <- `_zeros`(
       height,
       width,
@@ -1461,7 +1461,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
 
   if (isImage(target)) {
     `_repeat`(image, ny, nx, target)
-  } else if (target == "new") {
+  } else if (identical(target, "new")) {
     out <- zeros(
       image$nrow() * ny,
       image$ncol() * nx,
