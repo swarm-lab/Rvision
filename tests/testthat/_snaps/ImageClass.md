@@ -645,7 +645,15 @@
       border(img, 1, 1, 1, 1, border_type = "nope")
     Condition
       Error in `border()`:
-      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101, transparent.
+      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101.
+
+---
+
+    Code
+      border(img, 1, 1, 1, 1, border_type = "transparent")
+    Condition
+      Error in `border()`:
+      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101.
 
 # border() rejects a border_color that is not a single color
 

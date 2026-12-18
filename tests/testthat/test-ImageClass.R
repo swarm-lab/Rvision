@@ -595,6 +595,10 @@ test_that("border() rejects an unknown border type", {
   img <- zeros(5, 5, 1, "8U")
 
   expect_snapshot(border(img, 1, 1, 1, 1, border_type = "nope"), error = TRUE)
+  expect_snapshot(
+    border(img, 1, 1, 1, 1, border_type = "transparent"),
+    error = TRUE
+  )
 })
 
 test_that("border() rejects a border_color that is not a single color", {

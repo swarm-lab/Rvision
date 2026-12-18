@@ -33,7 +33,6 @@ any of the following:
  \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}
  \item{"wrap":}{\code{cdefgh|abcdefgh|abcdef}.}
  \item{"reflect_101":}{\code{gfedcb|abcdefgh|gfedcb}.}
- \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 }}
 
 \item{border_color}{A single R color specification compatible with

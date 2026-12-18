@@ -39,6 +39,7 @@
 * border, ones, subImage and zeros: an NA or negative size (and an NA coordinate in subImage) now gives an error that names the argument. It used to give an unclear error from OpenCV or R.
 * border: a call with target = "self", or with the image itself as target, no longer aborts R when the image is on the GPU.
 * border: border_color must now be a single color. A vector of colors, such as c("red", "blue"), gives an error. It used to be accepted without a message.
+* border: border_type = "transparent" now gives an error that names the argument and lists the valid types. It used to give an error from OpenCV, and the documentation listed the type as valid.
 * calibrateCamera: the image size is no longer swapped when it is passed to OpenCV. The camera matrix could be wrong, for example with the default fixed_point = 1.
 * calibrateCamera: r_vecs and t_vecs now have one row for each view, in the order of img_points. They were in reverse order.
 * computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.

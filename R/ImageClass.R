@@ -1148,7 +1148,6 @@ pset <- function(image, x, y, color) {
 #'   \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}
 #'   \item{"wrap":}{\code{cdefgh|abcdefgh|abcdef}.}
 #'   \item{"reflect_101":}{\code{gfedcb|abcdefgh|gfedcb}.}
-#'   \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 #'  }
 #'
 #' @param border_color A single R color specification compatible with
@@ -1205,10 +1204,9 @@ border <- function(
     "replicate",
     "reflect",
     "wrap",
-    "reflect_101",
-    "transparent"
+    "reflect_101"
   )
-  border_vals <- 0:5
+  border_vals <- 0:4
   if (!(border_type %in% border_types)) {
     stop(
       "'border_type' must be one of: ",
