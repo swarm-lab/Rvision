@@ -1477,6 +1477,10 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
   }
 
   if (isImage(target)) {
+    if (identical(image, target)) {
+      stop("'image' and 'target' cannot be the same Image object.")
+    }
+
     `_repeat`(image, ny, nx, target)
   } else if (identical(target, "new")) {
     out <- zeros(

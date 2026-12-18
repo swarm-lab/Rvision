@@ -920,6 +920,12 @@ test_that("image() names the problem when the matrix or array is empty", {
   expect_snapshot(error = TRUE, image(array(1L, c(2, 2, 0))))
 })
 
+test_that("tile() refuses the image itself as target", {
+  img <- zeros(2, 2, 3, "8U")
+
+  expect_snapshot(error = TRUE, tile(img, 2, 2, target = img))
+})
+
 test_that("the Image class rejects a numeric vector without dimensions", {
   expect_error(new(Image, 1:6), "3 dimensions")
   expect_error(new(Image, c(1, 2, 3)), "3 dimensions")

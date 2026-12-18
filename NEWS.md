@@ -63,6 +63,7 @@
 * readMulti: a JPEG file with an EXIF orientation is no longer rotated, so the result is the same as image(). It used to be rotated. A TIFF file is still rotated by its orientation tag, because OpenCV applies it whatever the flags.
 * rotateScale: the default center of the rotation is now the exact center of the image (it was off by 1 pixel in x and in y).
 * show: the output for an Image no longer prints the color space label.
+* tile: using the image itself as target now gives an error that names 'image' and 'target'. It used to give an assertion from OpenCV.
 * videoStack, `[[<-` on a VideoStack and `[<-` on a VideoStack: the error for videos of different dimensions now reads "All videos should have the same dimensions." The word "same" was missing.
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 * `[<-` on an Image: a single index, as in `x[i] <- value`, now sets pixel `i`, counted down each column. It used to read `i` as a row and write the whole row, or give an error when `i` was above the number of rows.

@@ -759,6 +759,14 @@
       Error in `image()`:
       ! The numeric argument of image() must not be empty. All its dimensions must be greater than 0.
 
+# tile() refuses the image itself as target
+
+    Code
+      tile(img, 2, 2, target = img)
+    Condition
+      Error in `tile()`:
+      ! 'image' and 'target' cannot be the same Image object.
+
 # nchan() names the argument when x is not an Image
 
     Code
