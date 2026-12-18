@@ -631,9 +631,9 @@ mergeChannels <- function(x, target = "new") {
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns a single-channel
-#'  \code{\link{Image}} object. If \code{target} is an \code{\link{Image}}
-#'  object, the function returns nothing and modifies that \code{\link{Image}}
-#'  object in place.
+#'  \code{\link{Image}} object. It is on the GPU if \code{image} is on the GPU.
+#'  If \code{target} is an \code{\link{Image}} object, the function returns
+#'  nothing and modifies that \code{\link{Image}} object in place.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -668,6 +668,9 @@ extractChannel <- function(image, channel, target = "new") {
     `_extractChannel`(image, channel - 1L, target)
   } else if (identical(target, "new")) {
     out <- zeros(image$nrow(), image$ncol(), 1, image$depth())
+    if (image$GPU) {
+      out$toGPU()
+    }
     `_extractChannel`(image, channel - 1L, out)
     out
   } else {
@@ -1135,10 +1138,10 @@ pset <- function(image, x, y, color) {
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
-#'  object. If \code{target="self"}, the function returns nothing and modifies
-#'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
-#'  the function returns nothing and modifies that \code{\link{Image}} object in
-#'  place.
+#'  object. It is on the GPU if \code{image} is on the GPU. If
+#'  \code{target="self"}, the function returns nothing and modifies \code{image}
+#'  in place. If \code{target} is an \code{\link{Image}} object, the function
+#'  returns nothing and modifies that \code{\link{Image}} object in place.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -1227,6 +1230,9 @@ border <- function(
       image$ncol() + left + right,
       paste0(image$depth(), "C", image$nchan())
     )
+    if (image$GPU) {
+      out$toGPU()
+    }
     `_copyMakeBorder`(
       image,
       top,
@@ -1273,8 +1279,9 @@ border <- function(
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
-#'  object. If \code{target} is an \code{\link{Image}} object, the function
-#'  returns nothing and modifies that \code{\link{Image}} object in place.
+#'  object. It is on the GPU if \code{image} is on the GPU. If \code{target} is
+#'  an \code{\link{Image}} object, the function returns nothing and modifies
+#'  that \code{\link{Image}} object in place.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -1329,6 +1336,9 @@ subImage <- function(image, x, y, width, height, target = "new") {
       width,
       paste0(image$depth(), "C", image$nchan())
     )
+    if (image$GPU) {
+      out$toGPU()
+    }
     `_subimage`(image, x, y, width, height, out)
     out
   } else {
@@ -1443,8 +1453,9 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
-#'  object. If \code{target} is an \code{\link{Image}} object, the function
-#'  returns nothing and modifies that \code{\link{Image}} object in place.
+#'  object. It is on the GPU if \code{image} is on the GPU. If \code{target} is
+#'  an \code{\link{Image}} object, the function returns nothing and modifies
+#'  that \code{\link{Image}} object in place.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -1474,6 +1485,9 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
       image$nchan(),
       image$depth()
     )
+    if (image$GPU) {
+      out$toGPU()
+    }
     `_repeat`(image, ny, nx, out)
     out
   } else {

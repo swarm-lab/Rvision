@@ -57,10 +57,10 @@ values:
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}
- object. If \code{target="self"}, the function returns nothing and modifies
- \code{image} in place. If \code{target} is an \code{\link{Image}} object,
- the function returns nothing and modifies that \code{\link{Image}} object in
- place.
+ object. It is on the GPU if \code{image} is on the GPU. If
+ \code{target="self"}, the function returns nothing and modifies \code{image}
+ in place. If \code{target} is an \code{\link{Image}} object, the function
+ returns nothing and modifies that \code{\link{Image}} object in place.
 }
 \description{
 \code{border} adds a border to an image.

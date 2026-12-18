@@ -404,6 +404,24 @@ test_that("mergeChannels() keeps the images on the GPU", {
   expect_equal(device_array(merged), as.array(sample_image()))
 })
 
+test_that("subImage(), border(), tile() and extractChannel() keep a GPU image on the GPU", {
+  calls <- list(
+    subImage = function(x) subImage(x, 2, 1, 3, 2),
+    border = function(x) border(x, 1, 2, 1, 2),
+    tile = function(x) tile(x, 2, 3),
+    extractChannel = function(x) extractChannel(x, 2)
+  )
+
+  for (n in names(calls)) {
+    cpu <- calls[[n]](sample_image())
+    gpu <- calls[[n]](on_device(sample_image(), TRUE))
+
+    expect_identical(cpu$GPU, FALSE, info = n)
+    expect_identical(gpu$GPU, TRUE, info = n)
+    expect_equal(device_array(gpu), as.array(cpu), info = n)
+  }
+})
+
 test_that("as.matrix() keeps the full precision of 64F and 32S images", {
   img64 <- zeros(1, 1, 1, "64F")
   pset(img64, 1, 1, matrix(0.1))
