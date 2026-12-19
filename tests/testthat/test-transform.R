@@ -204,6 +204,20 @@ test_that("CLAHE() names the valid bit depths", {
   expect_snapshot(error = TRUE, CLAHE(img))
 })
 
+test_that("CLAHE() writes to a new GPU image without changing the input", {
+  m <- matrix(rep(seq(0, 1, length.out = 64), 64), 64, 64, byrow = TRUE)
+  img <- changeBitDepth(image(m), "16U", scale = 65535)
+  before <- as.array(img)
+  expected <- as.array(CLAHE(img))
+  gpu <- on_device(img, TRUE)
+
+  out <- CLAHE(gpu)
+
+  expect_identical(out$GPU, TRUE)
+  expect_equal(device_array(out), expected)
+  expect_equal(device_array(gpu), before)
+})
+
 test_that("histmatch() onto itself keeps the pixels, for 1 and 3 channels", {
   set.seed(1)
   for (nch in c(1, 3)) {

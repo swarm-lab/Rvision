@@ -43,6 +43,7 @@
 * calibrateCamera: the image size is no longer swapped when it is passed to OpenCV. The camera matrix could be wrong, for example with the default fixed_point = 1.
 * calibrateCamera: r_vecs and t_vecs now have one row for each view, in the order of img_points. They were in reverse order.
 * CLAHE: a 16U image now works. It used to stop with the error "'image' is not an 8U or a 16U 'Image' object".
+* CLAHE: with a GPU image and target = "new", the result now contains the equalized pixels and the input is not changed.
 * computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.
 * drawArrow: fix the drawing of arrows on an image that is on the CPU. The function used the GPU buffer of the image.
 * drawText: the lowest row of a letter without a descender, such as A, is now row y (the highest row with bl_orig = FALSE), as the documentation says. The text used to be one row above y (one row below with bl_orig = FALSE).

@@ -421,7 +421,7 @@ void _CLAHE(Image &image, double clipLimit, Rcpp::IntegerVector nTiles,
 
   if (image.onGPU()) {
     if (target.onGPU())
-      return clahe->apply(image.umat(), image.umat());
+      return clahe->apply(image.umat(), target.umat());
 
     return clahe->apply(image.umat(), target.mat());
   }
