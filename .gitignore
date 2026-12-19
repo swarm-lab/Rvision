@@ -7,12 +7,9 @@ src/*.so
 src/*.dll
 src-*
 scripts
-vignettes/old
-src/.DS_Store
 .DS_Store
-tmp.def
 *.insyncdl
 docs
 /doc/
-/Meta/
-.vscode
+/.quarto/
+**/*.quarto_ipynb

@@ -3,7 +3,6 @@
 helpers
 LICENSE
 scripts
-vignettes/old
 _pkgdown.yaml
 pkgdown
 docs
@@ -12,11 +11,7 @@ logo.*
 ci_script
 ^\.github$
 ^_pkgdown\.yml$
-^docs$
-^pkgdown$
 ^codecov\.yml$
 ^doc$
-^Meta$
-.vscode
 ^REVIEW\.md$
 ^TODO\.md$
