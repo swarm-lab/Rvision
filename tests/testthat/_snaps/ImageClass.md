@@ -294,6 +294,78 @@
       Error in `subImage()`:
       ! 'width' and 'height' must not be negative.
 
+# border() requires whole sides and representable dimensions
+
+    Code
+      border(img, 1.5)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers no greater than 2147483647.
+
+---
+
+    Code
+      border(img, Inf)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers no greater than 2147483647.
+
+---
+
+    Code
+      border(img, .Machine$integer.max + 1)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers no greater than 2147483647.
+
+---
+
+    Code
+      border(img, .Machine$integer.max, 0, 0, 0)
+    Condition
+      Error in `border()`:
+      ! The dimensions of the bordered image must not exceed 2147483647.
+
+# subImage() requires positive whole dimensions
+
+    Code
+      subImage(img, 1, 1, 0, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      subImage(img, 1, 1, 2, 0)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      subImage(img, 1, 1, 1.5, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      subImage(img, 1, 1, 2, Inf)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      subImage(img, 1, 1, .Machine$integer.max + 1, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
+
 # functions that take an Image name 'x' in their error
 
     Code

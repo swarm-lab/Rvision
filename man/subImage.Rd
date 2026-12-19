@@ -13,10 +13,12 @@ subImage(image, x, y, width, height, target = "new")
 the original image. The values must not be \code{NA}.}
 
 \item{width}{The width of the subimage. Ignored if \code{target} is an
-\code{\link{Image}} object. The value must not be \code{NA} or negative.}
+\code{\link{Image}} object. Otherwise, it must be a finite whole number
+from 1 to 2147483647.}
 
 \item{height}{The height of the subimage. Ignored if \code{target} is an
-\code{\link{Image}} object. The value must not be \code{NA} or negative.}
+\code{\link{Image}} object. Otherwise, it must be a finite whole number
+from 1 to 2147483647.}
 
 \item{target}{The location where the results should be stored. It can take 2
 values:

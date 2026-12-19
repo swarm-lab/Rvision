@@ -252,6 +252,34 @@ test_that("subImage() rejects NA coordinates and NA or negative sizes", {
   expect_snapshot(subImage(img, 1, 1, 2, -1), error = TRUE)
 })
 
+test_that("border() requires whole sides and representable dimensions", {
+  img <- zeros(3, 3, 1, "8U")
+
+  expect_equal(dim(border(img, 0)), dim(img))
+  expect_snapshot(error = TRUE, border(img, 1.5))
+  expect_snapshot(error = TRUE, border(img, Inf))
+  expect_snapshot(error = TRUE, border(img, .Machine$integer.max + 1))
+  expect_snapshot(error = TRUE, border(img, .Machine$integer.max, 0, 0, 0))
+})
+
+test_that("subImage() requires positive whole dimensions", {
+  img <- zeros(3, 3, 1, "8U")
+  source <- ones(3, 3, 1, "8U")
+  target <- zeros(2, 2, 1, "8U")
+
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 0, 2))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 2, 0))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 1.5, 2))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 2, Inf))
+  expect_snapshot(
+    error = TRUE,
+    subImage(img, 1, 1, .Machine$integer.max + 1, 2)
+  )
+
+  subImage(source, 1, 1, 0, 0, target = target)
+  expect_equal(as.array(target), array(1L, c(2, 2, 1)))
+})
+
 test_that("functions that take an Image name 'x' in their error", {
   expect_snapshot(plot(new(Image)), error = TRUE)
   expect_snapshot(write.Image(1, "x.png"), error = TRUE)

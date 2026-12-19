@@ -1134,9 +1134,10 @@ pset <- function(image, x, y, color) {
 #' @param image An \code{\link{Image}} object.
 #'
 #' @param top,bottom,left,right The width in pixels of the border on each side
-#'  of the image. By default, \code{bottom}, \code{left} and \code{right} are
-#'  set to the same value as \code{top}. The values must not be \code{NA} or
-#'  negative.
+#'  of the image. Each value must be a finite whole number from 0 to
+#'  2147483647. By default, \code{bottom}, \code{left} and \code{right} are
+#'  set to the same value as \code{top}. The resulting image dimensions must
+#'  not exceed 2147483647.
 #'
 #' @param border_type A character string indicating the extrapolation method to
 #'  use when filling empty pixels created during the transformation. It can be
@@ -1224,6 +1225,20 @@ border <- function(
     stop("'top', 'bottom', 'left' and 'right' must not be negative.")
   }
 
+  if (any(!is.finite(sides) | sides %% 1 != 0 | sides > .Machine$integer.max)) {
+    stop(
+      "'top', 'bottom', 'left' and 'right' must be finite whole numbers ",
+      "no greater than 2147483647."
+    )
+  }
+
+  if (
+    as.double(image$nrow()) + top + bottom > .Machine$integer.max ||
+      as.double(image$ncol()) + left + right > .Machine$integer.max
+  ) {
+    stop("The dimensions of the bordered image must not exceed 2147483647.")
+  }
+
   if (length(border_color) != 1) {
     stop("'border_color' must be a single color.")
   }
@@ -1293,10 +1308,12 @@ border <- function(
 #'  the original image. The values must not be \code{NA}.
 #'
 #' @param width The width of the subimage. Ignored if \code{target} is an
-#'  \code{\link{Image}} object. The value must not be \code{NA} or negative.
+#'  \code{\link{Image}} object. Otherwise, it must be a finite whole number
+#'  from 1 to 2147483647.
 #'
 #' @param height The height of the subimage. Ignored if \code{target} is an
-#'  \code{\link{Image}} object. The value must not be \code{NA} or negative.
+#'  \code{\link{Image}} object. Otherwise, it must be a finite whole number
+#'  from 1 to 2147483647.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -1340,6 +1357,21 @@ subImage <- function(image, x, y, width, height, target = "new") {
 
   if (any(c(width, height) < 0)) {
     stop("'width' and 'height' must not be negative.")
+  }
+
+  sizes <- c(width, height)
+  if (
+    any(
+      !is.finite(sizes) |
+        sizes %% 1 != 0 |
+        sizes < 1 |
+        sizes > .Machine$integer.max
+    )
+  ) {
+    stop(
+      "'width' and 'height' must be finite whole numbers ",
+      "between 1 and 2147483647."
+    )
   }
 
   if (

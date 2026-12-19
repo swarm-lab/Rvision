@@ -37,6 +37,7 @@
 * border, cloneImage, extractChannel, mergeChannels, subImage and tile: a target that is NULL, NA or a vector of several values now gives an error that names 'target'. It used to give an unclear error from R, such as "argument is of length zero".
 * border, extractChannel, subImage and tile: with target = "new", an image on the GPU now gives a new image on the GPU. It used to give an image on the CPU.
 * border, ones, subImage and zeros: an NA or negative size (and an NA coordinate in subImage) now gives an error that names the argument. It used to give an unclear error from OpenCV or R.
+* border and subImage: fractional, non-finite and oversized border or subimage sizes now give an error. A subImage width or height of 0 also gives an error.
 * border: a call with target = "self", or with the image itself as target, no longer aborts R when the image is on the GPU.
 * border: border_color must now be a single color. A vector of colors, such as c("red", "blue"), gives an error. It used to be accepted without a message.
 * border: border_type = "transparent" now gives an error that names the argument and lists the valid types. It used to give an error from OpenCV, and the documentation listed the type as valid.

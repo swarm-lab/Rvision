@@ -19,9 +19,10 @@ border(
 \item{image}{An \code{\link{Image}} object.}
 
 \item{top, bottom, left, right}{The width in pixels of the border on each side
-of the image. By default, \code{bottom}, \code{left} and \code{right} are
-set to the same value as \code{top}. The values must not be \code{NA} or
-negative.}
+of the image. Each value must be a finite whole number from 0 to
+2147483647. By default, \code{bottom}, \code{left} and \code{right} are
+set to the same value as \code{top}. The resulting image dimensions must
+not exceed 2147483647.}
 
 \item{border_type}{A character string indicating the extrapolation method to
 use when filling empty pixels created during the transformation. It can be
