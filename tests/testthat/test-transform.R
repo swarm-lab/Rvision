@@ -186,6 +186,24 @@ test_that("CLAHE() names the valid values of target", {
   expect_snapshot(error = TRUE, CLAHE(img, target = "x"))
 })
 
+test_that("CLAHE() equalizes 8U and 16U images and keeps the bit depth", {
+  m <- matrix(rep(seq(0, 1, length.out = 64), 64), 64, 64, byrow = TRUE)
+  max_value <- c("8U" = 255, "16U" = 65535)
+
+  for (d in names(max_value)) {
+    img <- changeBitDepth(image(m), d, scale = max_value[[d]])
+    out <- CLAHE(img)
+    expect_identical(out$depth(), d)
+    expect_identical(dim(out), dim(img))
+    expect_gt(sum(as.array(out) != as.array(img)), 0)
+  }
+})
+
+test_that("CLAHE() names the valid bit depths", {
+  img <- zeros(5, 5, 1, "32F")
+  expect_snapshot(error = TRUE, CLAHE(img))
+})
+
 test_that("histmatch() onto itself keeps the pixels, for 1 and 3 channels", {
   set.seed(1)
   for (nch in c(1, 3)) {

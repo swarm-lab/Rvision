@@ -7,7 +7,8 @@
 CLAHE(image, clip_limit = 40, n_tiles = c(8, 8), target = "new")
 }
 \arguments{
-\item{image}{An \code{\link{Image}} object.}
+\item{image}{A single-channel \code{\link{Image}} object with a bit depth of
+8U or 16U.}
 
 \item{clip_limit}{A numeric value representing the contrast limit above which
 pixels are clipped and distributed uniformly to other bins before applying

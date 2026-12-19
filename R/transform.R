@@ -1961,7 +1961,8 @@ reduce <- function(image, dim, fun = "sum", target = "new") {
 #'  equalization. After equalization, to remove artifacts in tile borders,
 #'  bilinear interpolation is applied.
 #'
-#' @param image An \code{\link{Image}} object.
+#' @param image A single-channel \code{\link{Image}} object with a bit depth of
+#'  8U or 16U.
 #'
 #' @param clip_limit A numeric value representing the contrast limit above which
 #'  pixels are clipped and distributed uniformly to other bins before applying
@@ -2008,8 +2009,8 @@ CLAHE <- function(image, clip_limit = 40, n_tiles = c(8, 8), target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  if (image$depth() != "8U" | image$depth() != "8U") {
-    stop("'image' is not an 8U or a 16U 'Image' object")
+  if (!(image$depth() %in% c("8U", "16U"))) {
+    stop("'image' must be an 8U or 16U Image object.")
   }
 
   if (image$nchan() != 1) {

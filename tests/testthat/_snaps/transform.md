@@ -126,3 +126,11 @@
       Error in `CLAHE()`:
       ! 'target' must be an Image object, "self" or "new".
 
+# CLAHE() names the valid bit depths
+
+    Code
+      CLAHE(img)
+    Condition
+      Error in `CLAHE()`:
+      ! 'image' must be an 8U or 16U Image object.
+
