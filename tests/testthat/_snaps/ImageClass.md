@@ -326,6 +326,46 @@
       Error in `border()`:
       ! The dimensions of the bordered image must not exceed 2147483647.
 
+# zeros() and ones() name 'nchan' and 'bitdepth' when they are not valid
+
+    Code
+      zeros(2, 2, 5)
+    Condition
+      Error in `zeros()`:
+      ! 'nchan' must be 1, 2, 3 or 4.
+
+---
+
+    Code
+      zeros(2, 2, c(1, 3))
+    Condition
+      Error in `zeros()`:
+      ! 'nchan' must be 1, 2, 3 or 4.
+
+---
+
+    Code
+      zeros(2, 2, 3, "8u")
+    Condition
+      Error in `zeros()`:
+      ! 'bitdepth' must be one of: 8U, 8S, 16U, 16S, 32S, 32F, 64F.
+
+---
+
+    Code
+      ones(2, 2, 0)
+    Condition
+      Error in `ones()`:
+      ! 'nchan' must be 1, 2, 3 or 4.
+
+---
+
+    Code
+      ones(2, 2, 3, c("8U", "16U"))
+    Condition
+      Error in `ones()`:
+      ! 'bitdepth' must be one of: 8U, 8S, 16U, 16S, 32S, 32F, 64F.
+
 # subImage() names its arguments when one is not a single value
 
     Code

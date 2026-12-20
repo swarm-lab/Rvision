@@ -1462,6 +1462,15 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     stop("'nrow' and 'ncol' must not be negative.")
   }
 
+  if (!(length(nchan) == 1 && nchan %in% 1:4)) {
+    stop("'nchan' must be 1, 2, 3 or 4.")
+  }
+
+  bitdepths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
+  if (!(length(bitdepth) == 1 && bitdepth %in% bitdepths)) {
+    stop("'bitdepth' must be one of: ", toString(bitdepths), ".")
+  }
+
   `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
 }
 
@@ -1499,6 +1508,15 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 
   if (any(nrow < 0) || any(ncol < 0)) {
     stop("'nrow' and 'ncol' must not be negative.")
+  }
+
+  if (!(length(nchan) == 1 && nchan %in% 1:4)) {
+    stop("'nchan' must be 1, 2, 3 or 4.")
+  }
+
+  bitdepths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
+  if (!(length(bitdepth) == 1 && bitdepth %in% bitdepths)) {
+    stop("'bitdepth' must be one of: ", toString(bitdepths), ".")
   }
 
   out <- `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))

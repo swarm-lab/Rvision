@@ -262,6 +262,14 @@ test_that("border() requires whole sides and representable dimensions", {
   expect_snapshot(error = TRUE, border(img, .Machine$integer.max, 0, 0, 0))
 })
 
+test_that("zeros() and ones() name 'nchan' and 'bitdepth' when they are not valid", {
+  expect_snapshot(error = TRUE, zeros(2, 2, 5))
+  expect_snapshot(error = TRUE, zeros(2, 2, c(1, 3)))
+  expect_snapshot(error = TRUE, zeros(2, 2, 3, "8u"))
+  expect_snapshot(error = TRUE, ones(2, 2, 0))
+  expect_snapshot(error = TRUE, ones(2, 2, 3, c("8U", "16U")))
+})
+
 test_that("subImage() names its arguments when one is not a single value", {
   img <- zeros(3, 4, 1, "8U")
 
