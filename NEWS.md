@@ -56,6 +56,7 @@
 * image: creating an Image from a matrix or array no longer changes the matrix or array. A square matrix or array used to be transposed in your R session.
 * image: a numeric argument that is not a matrix or an array with 3 dimensions, such as 1:6, now gives an error. image(1:6) used to abort R.
 * image: an empty matrix or array, with a dimension of length 0, now gives an error that names the argument. It used to give an error from OpenCV.
+* insertChannel: an insert with other dimensions than image now gives an error that names 'insert' and 'image'. It used to give an assertion from OpenCV.
 * mergeChannels: a list of images on the GPU now gives an image on the GPU. It used to give an error.
 * mergeChannels: a list with more than 4 channels in total, or with images of different bit depths, now gives an error that names 'x'. It used to give an unclear error from OpenCV or R, or an image with 6 channels that as.array() could not read.
 * nrow.VideoStack and ncol.VideoStack: nrow.VideoStack() now returns the number of rows. It used to return the number of columns. The function ncol.VideoStack() now exists. nrow(x) and ncol(x) on a VideoStack gave the right values before and are not changed.

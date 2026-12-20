@@ -262,6 +262,13 @@ test_that("border() requires whole sides and representable dimensions", {
   expect_snapshot(error = TRUE, border(img, .Machine$integer.max, 0, 0, 0))
 })
 
+test_that("insertChannel() names 'insert' when its dimensions differ from 'image'", {
+  img <- zeros(3, 4, 3, "8U")
+
+  expect_snapshot(error = TRUE, insertChannel(img, 1, zeros(2, 2, 1, "8U")))
+  expect_snapshot(error = TRUE, insertChannel(img, 1, zeros(3, 5, 1, "8U")))
+})
+
 test_that("pget() and pset() accept zero-length coordinates without a warning", {
   img <- zeros(3, 4, 3, "8U")
 

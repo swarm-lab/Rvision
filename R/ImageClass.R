@@ -747,6 +747,10 @@ insertChannel <- function(image, channel, insert) {
       stop("insert must have the same bitdepth as image.")
     }
 
+    if (insert$nrow() != image$nrow() || insert$ncol() != image$ncol()) {
+      stop("'insert' must have the same dimensions as 'image'.")
+    }
+
     `_insertChannel`(image, channel - 1L, insert)
   } else {
     stop("'insert' must be an Image object.")

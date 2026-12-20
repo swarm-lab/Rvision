@@ -326,6 +326,22 @@
       Error in `border()`:
       ! The dimensions of the bordered image must not exceed 2147483647.
 
+# insertChannel() names 'insert' when its dimensions differ from 'image'
+
+    Code
+      insertChannel(img, 1, zeros(2, 2, 1, "8U"))
+    Condition
+      Error in `insertChannel()`:
+      ! 'insert' must have the same dimensions as 'image'.
+
+---
+
+    Code
+      insertChannel(img, 1, zeros(3, 5, 1, "8U"))
+    Condition
+      Error in `insertChannel()`:
+      ! 'insert' must have the same dimensions as 'image'.
+
 # zeros() and ones() name 'nchan' and 'bitdepth' when they are not valid
 
     Code
