@@ -1076,8 +1076,19 @@ pset <- function(image, x, y, color) {
       j <- 1:ncol(x)
       pixel <- expand.grid(row = i, column = j)
     } else {
+      if (is.matrix(i) && !is.logical(i) && ncol(i) > 1) {
+        stop(
+          "'i' must be a vector or a matrix with 1 column of linear indices. ",
+          "Use x[i, j] to give rows and columns."
+        )
+      }
+
       if (is.logical(i)) {
         i <- which(rep_len(i, nrow(x) * ncol(x)))
+      }
+
+      if (anyNA(i)) {
+        stop("'i' must not contain NA.")
       }
 
       if (any(i < 1 | i > nrow(x) * ncol(x))) {

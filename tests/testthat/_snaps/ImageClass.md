@@ -679,6 +679,22 @@
       Error in `pset()`:
       ! 'x' must be between 1 and ncol('image'). 'y' must be between 1 and nrow('image').
 
+# [<- rejects an NA or a matrix with several columns as the single index
+
+    Code
+      img[NA_integer_] <- 1
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' must not contain NA.
+
+---
+
+    Code
+      img[cbind(1, 2)] <- 1
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' must be a vector or a matrix with 1 column of linear indices. Use x[i, j] to give rows and columns.
+
 # [<- rejects indices outside the image
 
     Code

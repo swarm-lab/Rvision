@@ -610,6 +610,23 @@ test_that("pget() and pset() reject coordinates outside the image", {
   expect_snapshot(pset(img, 1, 0, "white"), error = TRUE)
 })
 
+test_that("[<- rejects an NA or a matrix with several columns as the single index", {
+  img <- zeros(3, 4, 1, "8U")
+
+  expect_snapshot(img[NA_integer_] <- 1, error = TRUE)
+  expect_snapshot(img[cbind(1, 2)] <- 1, error = TRUE)
+})
+
+test_that("[<- accepts a logical matrix or a one-column matrix as the single index", {
+  img <- zeros(3, 4, 1, "8U")
+  img[matrix(c(TRUE, rep(FALSE, 11)), 3, 4)] <- 1
+  expect_equal(sum(as.array(img)), 1)
+
+  img <- zeros(3, 4, 1, "8U")
+  img[matrix(c(2, 5))] <- 1
+  expect_equal(sum(as.array(img)), 2)
+})
+
 test_that("[<- rejects indices outside the image", {
   img <- zeros(3, 4, 1, "8U")
 
