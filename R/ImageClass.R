@@ -499,11 +499,7 @@ cloneImage <- function(x, target = "new") {
   if (isImage(target)) {
     `_cloneImage`(x, target)
   } else if (identical(target, "new")) {
-    out <- `_zeros`(
-      x$nrow(),
-      x$ncol(),
-      paste0(x$depth(), "C", x$nchan())
-    )
+    out <- new(Image)
     `_cloneImage`(x, out)
     out
   } else {

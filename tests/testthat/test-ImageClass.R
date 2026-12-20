@@ -869,6 +869,20 @@ test_that("cloneImage() of a GPU image keeps it on the GPU with the same pixels"
   expect_equal(device_array(copy), as.array(sample_image()))
 })
 
+test_that("cloneImage() keeps the depth and channels and does not share memory", {
+  for (cfg in list(c(3, "8U"), c(3, "16U"), c(4, "64F"))) {
+    nch <- as.integer(cfg[1])
+    img <- zeros(3, 4, nch, cfg[2])
+    copy <- cloneImage(img)
+    expect_identical(copy$depth(), cfg[2])
+    expect_equal(copy$nchan(), nch)
+    expect_equal(dim(copy), dim(img))
+    pset(copy, 1, 1, "white")
+    expect_gt(sum(as.array(copy)), 0)
+    expect_equal(sum(as.array(img)), 0)
+  }
+})
+
 test_that("pixel access on a GPU image gives an error that names fromGPU()", {
   img <- on_device(sample_image(), TRUE)
   expect_error(img[1] <- 255, "fromGPU")
