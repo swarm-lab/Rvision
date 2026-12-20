@@ -330,10 +330,6 @@ void _changeColorSpace(Image& image, std::string from, std::string to, Image& ta
   cv::cvtColor(inArr(image), outArr(target), string2conv(from + "2" + to));
 }
 
-// Image _cloneImage(Image& image) {
-//   return Image(image);
-// }
-
 void _cloneImage(Image& image, Image& target) {
   image.cloneTo(target);
 }
