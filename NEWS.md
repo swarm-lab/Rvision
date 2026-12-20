@@ -60,6 +60,7 @@
 * mergeChannels: a list with more than 4 channels in total, or with images of different bit depths, now gives an error that names 'x'. It used to give an unclear error from OpenCV or R, or an image with 6 channels that as.array() could not read.
 * nrow.VideoStack and ncol.VideoStack: nrow.VideoStack() now returns the number of rows. It used to return the number of columns. The function ncol.VideoStack() now exists. nrow(x) and ncol(x) on a VideoStack gave the right values before and are not changed.
 * ones and zeros: an nchan that is not 1, 2, 3 or 4, or a bitdepth that is not one of the listed bit depths, now gives an error that names the argument. It used to give the error "Unknown image type." from C++.
+* pget and pset: zero-length x and y no longer give 4 warnings from max() and min(). pget returns a matrix with no columns, and pset changes nothing.
 * pget and pset: NA and fractional coordinates now give an error that names the argument. Fractional coordinates used to be truncated without a message.
 * pget and pset: reading or writing 10,000 pixels of a 1000 x 1000 image is 4 to 9 times faster (1.0 to 2.6 ms before, 0.26 to 0.32 ms after, measured on 8U images with 1 or 3 channels and on 64F images with 3 or 4 channels).
 * plot: the graphical margins are restored when drawing an Image fails.

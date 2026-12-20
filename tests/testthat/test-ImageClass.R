@@ -262,6 +262,15 @@ test_that("border() requires whole sides and representable dimensions", {
   expect_snapshot(error = TRUE, border(img, .Machine$integer.max, 0, 0, 0))
 })
 
+test_that("pget() and pset() accept zero-length coordinates without a warning", {
+  img <- zeros(3, 4, 3, "8U")
+
+  expect_silent(out <- pget(img, integer(0), integer(0)))
+  expect_equal(dim(out), c(3L, 0L))
+  expect_silent(pset(img, integer(0), integer(0), "red"))
+  expect_equal(sum(as.array(img)), 0)
+})
+
 test_that("zeros() and ones() name 'nchan' and 'bitdepth' when they are not valid", {
   expect_snapshot(error = TRUE, zeros(2, 2, 5))
   expect_snapshot(error = TRUE, zeros(2, 2, c(1, 3)))

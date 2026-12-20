@@ -897,7 +897,11 @@ pget <- function(image, x, y) {
   }
 
   if (
-    max(x) > ncol(image) || max(y) > nrow(image) || min(x) < 1 || min(y) < 1
+    length(x) > 0 &&
+      (max(x) > ncol(image) ||
+        max(y) > nrow(image) ||
+        min(x) < 1 ||
+        min(y) < 1)
   ) {
     stop(
       "'x' must be between 1 and ncol('image'). ",
@@ -974,7 +978,11 @@ pset <- function(image, x, y, color) {
     }
 
     if (
-      max(x) > ncol(image) || max(y) > nrow(image) || min(x) < 1 || min(y) < 1
+      length(x) > 0 &&
+        (max(x) > ncol(image) ||
+          max(y) > nrow(image) ||
+          min(x) < 1 ||
+          min(y) < 1)
     ) {
       stop(
         "'x' must be between 1 and ncol('image'). ",
