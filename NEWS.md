@@ -48,6 +48,7 @@
 * computeECC, distanceTransform, findTransformECC, findTransformORB, mean, simpleBlobDetector and watershed: the checks on an input Image now use the number of channels, not the color space label. simpleBlobDetector treats a 4-channel image as BGRA.
 * drawArrow: fix the drawing of arrows on an image that is on the CPU. The function used the GPU buffer of the image.
 * drawText: the lowest row of a letter without a descender, such as A, is now row y (the highest row with bl_orig = FALSE), as the documentation says. The text used to be one row above y (one row below with bl_orig = FALSE).
+* extractChannel, insertChannel and subImage: a channel, x, y, width or height that is not a single value now gives an error that names the argument. It used to give an unclear error from R, such as "the condition has length > 1" or "'length = 2' in coercion to 'logical(1)'".
 * getOptimalNewCameraMatrix: the image size is no longer swapped when it is passed to OpenCV. The roi had the wrong width and height for an image that is not square.
 * getOptimalNewCameraMatrix: the x and y of roi now name the bottom-left corner of the rectangle, counted from 1, as in subImage. They used to be the 0-based top-left corner that OpenCV returns.
 * grabCut: the argument rect now names the bottom-left corner of the rectangle, as the documentation says. The rectangle used to start one row too high.

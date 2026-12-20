@@ -326,6 +326,46 @@
       Error in `border()`:
       ! The dimensions of the bordered image must not exceed 2147483647.
 
+# subImage() names its arguments when one is not a single value
+
+    Code
+      subImage(img, c(1, 2), 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must have length 1.
+
+---
+
+    Code
+      subImage(img, 1, c(1, 2), 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must have length 1.
+
+---
+
+    Code
+      subImage(img, 1, 1, c(1, 2), 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must have length 1.
+
+---
+
+    Code
+      subImage(img, 1, 1, 2, c(1, 2))
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must have length 1.
+
+---
+
+    Code
+      subImage(img, numeric(0), 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x', 'y', 'width' and 'height' must have length 1.
+
 # subImage() requires positive whole dimensions
 
     Code
@@ -542,6 +582,30 @@
     Condition
       Error in `insertChannel()`:
       ! 'insert' must be an Image object.
+
+---
+
+    Code
+      extractChannel(img, c(1, 2))
+    Condition
+      Error in `extractChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
+---
+
+    Code
+      extractChannel(img, integer(0))
+    Condition
+      Error in `extractChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
+---
+
+    Code
+      insertChannel(img, c(1, 2), img)
+    Condition
+      Error in `insertChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
 
 # writeMulti() rejects images on the GPU
 

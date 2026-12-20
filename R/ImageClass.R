@@ -672,7 +672,7 @@ extractChannel <- function(image, channel, target = "new") {
     stop("'image' must be an Image object.")
   }
 
-  if (!(channel %in% 1:image$nchan())) {
+  if (length(channel) != 1 || !(channel %in% 1:image$nchan())) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )
@@ -732,7 +732,7 @@ insertChannel <- function(image, channel, insert) {
     stop("'image' must be an Image object.")
   }
 
-  if (!(channel %in% 1:image$nchan())) {
+  if (length(channel) != 1 || !(channel %in% 1:image$nchan())) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )
@@ -1356,6 +1356,15 @@ subImage <- function(image, x, y, width, height, target = "new") {
   if (isImage(target)) {
     width <- target$ncol()
     height <- target$nrow()
+  }
+
+  if (
+    length(x) != 1 ||
+      length(y) != 1 ||
+      length(width) != 1 ||
+      length(height) != 1
+  ) {
+    stop("'x', 'y', 'width' and 'height' must have length 1.")
   }
 
   if (anyNA(c(x, y, width, height))) {

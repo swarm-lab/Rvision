@@ -262,6 +262,16 @@ test_that("border() requires whole sides and representable dimensions", {
   expect_snapshot(error = TRUE, border(img, .Machine$integer.max, 0, 0, 0))
 })
 
+test_that("subImage() names its arguments when one is not a single value", {
+  img <- zeros(3, 4, 1, "8U")
+
+  expect_snapshot(error = TRUE, subImage(img, c(1, 2), 1, 2, 2))
+  expect_snapshot(error = TRUE, subImage(img, 1, c(1, 2), 2, 2))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, c(1, 2), 2))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 2, c(1, 2)))
+  expect_snapshot(error = TRUE, subImage(img, numeric(0), 1, 2, 2))
+})
+
 test_that("subImage() requires positive whole dimensions", {
   img <- zeros(3, 3, 1, "8U")
   source <- ones(3, 3, 1, "8U")
@@ -320,6 +330,9 @@ test_that("extractChannel() and insertChannel() name 'channel' and 'insert'", {
   expect_snapshot(extractChannel(img, 5), error = TRUE)
   expect_snapshot(insertChannel(img, 5, img), error = TRUE)
   expect_snapshot(insertChannel(img, 1, "bad"), error = TRUE)
+  expect_snapshot(extractChannel(img, c(1, 2)), error = TRUE)
+  expect_snapshot(extractChannel(img, integer(0)), error = TRUE)
+  expect_snapshot(insertChannel(img, c(1, 2), img), error = TRUE)
 })
 
 test_that("an empty Image is created on the CPU", {
