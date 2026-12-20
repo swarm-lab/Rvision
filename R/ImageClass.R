@@ -1543,8 +1543,17 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  if ((ny %% 1) != 0 || (nx %% 1) != 0 || ny < 1 || nx < 1) {
-    stop("'ny' and 'nx' must strictly positive integer numbers.")
+  if (
+    length(ny) != 1 ||
+      length(nx) != 1 ||
+      !is.finite(ny) ||
+      !is.finite(nx) ||
+      (ny %% 1) != 0 ||
+      (nx %% 1) != 0 ||
+      ny < 1 ||
+      nx < 1
+  ) {
+    stop("'ny' and 'nx' must be single, finite, positive whole numbers.")
   }
 
   if (isImage(target)) {

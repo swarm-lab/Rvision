@@ -855,6 +855,46 @@
       Error in `image()`:
       ! The numeric argument of image() must not be empty. All its dimensions must be greater than 0.
 
+# tile() names 'ny' and 'nx' when they are not single positive whole numbers
+
+    Code
+      tile(img, NA)
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' must be single, finite, positive whole numbers.
+
+---
+
+    Code
+      tile(img, 2, Inf)
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' must be single, finite, positive whole numbers.
+
+---
+
+    Code
+      tile(img, c(1, 2))
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' must be single, finite, positive whole numbers.
+
+---
+
+    Code
+      tile(img, 1.5)
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' must be single, finite, positive whole numbers.
+
+---
+
+    Code
+      tile(img, 0)
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' must be single, finite, positive whole numbers.
+
 # tile() refuses the image itself as target
 
     Code
