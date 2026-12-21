@@ -2,6 +2,8 @@
 
 ## Breaking changes
 
+* Video, Stream and VideoWriter objects no longer have the methods $open(), $openStr() and $openInt(). Create a new object with video(), stream() or videoWriter() instead.
+
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.
 
 * Remove linearPolar and logPolar (removed from OpenCV 5). Use the new warpPolar function with mode = "linear" or mode = "log". The default center of the transformation is the exact center of the image, including for non-square images.

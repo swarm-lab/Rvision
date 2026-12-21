@@ -1,7 +1,6 @@
 class Video : public Capture {
 public:
   Video(std::string filename, std::string api);
-  bool open(std::string filename, std::string api);
   void readFrame(int frameId, Image& target);
   int nframes(), frame();
   double fps();
@@ -17,16 +16,6 @@ Video::Video(std::string filename, std::string api) : Capture() {
   } else {
     this->_nf = -1;
   }
-}
-
-bool Video::open(std::string filename, std::string api) {
-  if (!this->cap.open(filename, getAPIId(api))) {
-    Rcpp::stop("Could not open the video."); }
-  else {
-    this->_nf = -1;
-  }
-
-  return true;
 }
 
 int Video::nframes() {

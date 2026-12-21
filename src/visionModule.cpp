@@ -82,7 +82,6 @@ RCPP_MODULE(class_Capture) {
   Rcpp::class_<Video>("Video")
     .derives<Capture>("Capture")
     .constructor<std::string, std::string>()
-    .method("open", &Video::open)
     .method("nframes", &Video::nframes)
     .method("frame", &Video::frame)
     .method("fps", &Video::fps)
@@ -94,8 +93,6 @@ RCPP_MODULE(class_Capture) {
     .derives<Capture>("Capture")
     .constructor< int, std::string > ("", &StreamConst1)
     .constructor< std::string, std::string > ("", &StreamConst2)
-    .method("open", &Stream::open)
-    .method("openStr", &Stream::openStr)
   ;
 
   Rcpp::class_<Queue>("Queue")
@@ -122,8 +119,6 @@ RCPP_MODULE(class_VideoWriter) {
   .constructor()
   .constructor<std::string, std::string, double, int, int, bool, std::string> ("", &VideoWriterConst1)
   .constructor<std::string, int, double, int, int, bool, std::string> ("", &VideoWriterConst2)
-  .method("open", &VideoWriter::open)
-  .method("openInt", &VideoWriter::openInt)
   .method("isOpened", &VideoWriter::isOpened)
   .method("release", &VideoWriter::release)
   .method("get", &VideoWriter::get)

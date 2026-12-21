@@ -65,8 +65,7 @@ Function for creating \code{\link{VideoWriter}} objects.
 
 \item{\code{get,set}}{Functions to access and set internal properties of the object.}
 
-\item{\code{open,isOpened}}{Functions to open a new video write or check the status
-of the video writer.}
+\item{\code{isOpened}}{Function to check the status of the video writer.}
 
 \item{\code{write}}{Function to write a frame to the output file.}
 
