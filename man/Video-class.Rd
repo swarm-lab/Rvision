@@ -39,12 +39,7 @@ Function for creating \code{\link{Video}} objects from video
 
 \item{\code{frame}}{Function returning the index of the frame to be read next.}
 
-\item{\code{get,set}}{Functions to access and set internal properties of the object.}
-
 \item{\code{isOpened}}{Function to check the status of the video stream.}
-
-\item{\code{readNext,readFrame}}{Functions to access the next or an arbitrary frame
-in the stream.}
 
 \item{\code{release}}{Function to release the object from memory.}
 }}

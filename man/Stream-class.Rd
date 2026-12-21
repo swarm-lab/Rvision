@@ -42,11 +42,7 @@ Function for creating \code{\link{Stream}} objects from video
 \describe{
 \item{\code{dim,ncol,nrow}}{Functions returning the dimensions of the object.}
 
-\item{\code{get,set}}{Functions to access and set internal properties of the object.}
-
 \item{\code{isOpened}}{Function to check the status of the camera stream.}
-
-\item{\code{readNext}}{Functions to access the next frame in the stream.}
 
 \item{\code{release}}{Function to release the object from memory.}
 }}

@@ -19,12 +19,7 @@
 #'
 #' @slot frame Function returning the index of the frame to be read next.
 #'
-#' @slot get,set Functions to access and set internal properties of the object.
-#'
 #' @slot isOpened Function to check the status of the video stream.
-#'
-#' @slot readNext,readFrame Functions to access the next or an arbitrary frame
-#'  in the stream.
 #'
 #' @slot release Function to release the object from memory.
 #'
@@ -246,11 +241,22 @@ readFrame.Rcpp_Video <- function(x, pos, target = "new") {
     stop("This is not a Video object.")
   }
 
+  if (
+    !is.numeric(pos) ||
+      length(pos) != 1 ||
+      is.na(pos) ||
+      pos < 1 ||
+      pos > .Machine$integer.max ||
+      pos != round(pos)
+  ) {
+    stop("'pos' must be one whole number between 1 and 2147483647.")
+  }
+
   if (isImage(target)) {
-    x$readFrame(pos, target)
+    `_readFrame`(x, pos, target)
   } else if (target == "new") {
     out <- zeros(nrow(x), ncol(x), 3)
-    x$readFrame(pos, out)
+    `_readFrame`(x, pos, out)
     out
   } else {
     stop("'target' must be an Image object or \"new\".")
@@ -266,10 +272,10 @@ readNext.Rcpp_Video <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    x$readNext(target)
+    `_readNextVideo`(x, target)
   } else if (target == "new") {
     out <- zeros(nrow(x), ncol(x), 3)
-    x$readNext(out)
+    `_readNextVideo`(x, out)
     out
   } else {
     stop("'target' must be an Image object or \"new\".")
@@ -284,9 +290,17 @@ setProp.Rcpp_Video <- function(x, property, value) {
     stop("This is not a Video object.")
   }
 
+  if (!is.character(property) || length(property) != 1 || is.na(property)) {
+    stop("'property' must be one character string that is not NA.")
+  }
+
+  if (!is.numeric(value) || length(value) != 1 || is.na(value)) {
+    stop("'value' must be one number that is not NA.")
+  }
+
   tryCatch(
     {
-      x$set(property, value)
+      `_setVideo`(x, property, value)
       TRUE
     },
     finally = FALSE
@@ -301,5 +315,9 @@ getProp.Rcpp_Video <- function(x, property) {
     stop("This is not a Video object.")
   }
 
-  x$get(property)
+  if (!is.character(property) || length(property) != 1 || is.na(property)) {
+    stop("'property' must be one character string that is not NA.")
+  }
+
+  `_getVideo`(x, property)
 }

@@ -5,3 +5,43 @@ test_that("readFrame() and readNext() on a video name the valid values of target
   expect_snapshot(error = TRUE, readFrame(v, 1, target = "x"))
   expect_snapshot(error = TRUE, readNext(v, target = "x"))
 })
+
+test_that("readFrame() and readNext() return a frame of the size of the video", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(v$release())
+
+  expect_equal(dim(readFrame(v, 1)), c(dim(v), 3))
+  expect_equal(dim(readNext(v)), c(dim(v), 3))
+})
+
+test_that("readFrame() and readNext() write the frame into an Image target", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(v$release())
+
+  target <- zeros(nrow(v), ncol(v), 3)
+  readFrame(v, 1, target = target)
+  expect_gt(sum(as.array(target)), 0)
+
+  target <- zeros(nrow(v), ncol(v), 3)
+  readNext(v, target = target)
+  expect_gt(sum(as.array(target)), 0)
+})
+
+test_that("setProp() and getProp() round-trip POS_FRAMES on a video", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(v$release())
+
+  setProp(v, "POS_FRAMES", 5)
+  expect_equal(getProp(v, "POS_FRAMES"), 5)
+})
+
+test_that("readFrame(), getProp() and setProp() on a video check their arguments", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(v$release())
+
+  expect_snapshot(error = TRUE, readFrame(v, "a"))
+  expect_snapshot(error = TRUE, readFrame(v, 0))
+  expect_snapshot(error = TRUE, readFrame(v, 1.5))
+  expect_snapshot(error = TRUE, getProp(v, 1))
+  expect_snapshot(error = TRUE, setProp(v, "POS_FRAMES", "a"))
+})

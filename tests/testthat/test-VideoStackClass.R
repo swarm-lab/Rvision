@@ -14,6 +14,20 @@ test_that("readFrame() and readNext() on a VideoStack name the valid values of t
   expect_snapshot(error = TRUE, readNext(s, target = "x"))
 })
 
+test_that("readFrame() and readNext() on a VideoStack return a frame of the size of the stack", {
+  s <- videoStack(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+
+  expect_equal(dim(readFrame(s, 1)), c(nrow(s), ncol(s), 3))
+  expect_equal(dim(readNext(s)), c(nrow(s), ncol(s), 3))
+})
+
+test_that("readFrame() on a VideoStack checks pos", {
+  s <- videoStack(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+
+  expect_snapshot(error = TRUE, readFrame(s, "a"))
+  expect_snapshot(error = TRUE, readFrame(s, 0))
+})
+
 test_that("[<- on a VideoStack assigns a Video, a list of Videos or NULL", {
   path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
   s <- videoStack(path)

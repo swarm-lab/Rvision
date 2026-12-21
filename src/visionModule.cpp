@@ -65,18 +65,27 @@ RCPP_MODULE(class_Image) {
 RCPP_EXPOSED_CLASS(Video)
 RCPP_EXPOSED_CLASS(Stream)
 RCPP_EXPOSED_CLASS(Queue)
+
+template <class T>
+double _getProp(T& capture, std::string property) { return capture.get(property); }
+
+template <class T>
+bool _setProp(T& capture, std::string property, double value) { return capture.set(property, value); }
+
+template <class T>
+void _readNext(T& capture, Image& target) { capture.readNext(target); }
+
+void _readFrame(Video& video, int frameId, Image& target) { video.readFrame(frameId, target); }
+
 RCPP_MODULE(class_Capture) {
 
   Rcpp::class_<Capture>("Capture")
     .constructor()
     .method("isOpened", &Capture::isOpened)
     .method("release", &Capture::release)
-    .method("get", &Capture::get)
-    .method("set", &Capture::set)
     .method("dim", &Capture::dim)
     .method("nrow", &Capture::nrow)
     .method("ncol", &Capture::ncol)
-    .method("readNext", &Capture::readNext)
   ;
 
   Rcpp::class_<Video>("Video")
@@ -86,7 +95,6 @@ RCPP_MODULE(class_Capture) {
     .method("frame", &Video::frame)
     .method("fps", &Video::fps)
     .method("codec", &Video::codec)
-    .method("readFrame", &Video::readFrame)
   ;
 
   Rcpp::class_<Stream>("Stream")
@@ -109,6 +117,14 @@ RCPP_MODULE(class_Capture) {
     .method("frame", &Queue::frame)
     .method("readNext", &Queue::readNext)
   ;
+
+  Rcpp::function("_getVideo", &_getProp<Video>, List::create(_["video"], _["property"]), "");
+  Rcpp::function("_setVideo", &_setProp<Video>, List::create(_["video"], _["property"], _["value"]), "");
+  Rcpp::function("_readNextVideo", &_readNext<Video>, List::create(_["video"], _["target"]), "");
+  Rcpp::function("_readFrame", &_readFrame, List::create(_["video"], _["frameId"], _["target"]), "");
+  Rcpp::function("_getStream", &_getProp<Stream>, List::create(_["stream"], _["property"]), "");
+  Rcpp::function("_setStream", &_setProp<Stream>, List::create(_["stream"], _["property"], _["value"]), "");
+  Rcpp::function("_readNextStream", &_readNext<Stream>, List::create(_["stream"], _["target"]), "");
 }
 
 #include "VideoWriter.h"

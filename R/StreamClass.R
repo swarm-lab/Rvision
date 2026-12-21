@@ -11,11 +11,7 @@
 #'
 #' @slot dim,ncol,nrow Functions returning the dimensions of the object.
 #'
-#' @slot get,set Functions to access and set internal properties of the object.
-#'
 #' @slot isOpened Function to check the status of the camera stream.
-#'
-#' @slot readNext Functions to access the next frame in the stream.
 #'
 #' @slot release Function to release the object from memory.
 #'
@@ -222,10 +218,10 @@ readNext.Rcpp_Stream <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    x$readNext(target)
+    `_readNextStream`(x, target)
   } else if (target == "new") {
     out <- zeros(nrow(x), ncol(x), 3)
-    x$readNext(out)
+    `_readNextStream`(x, out)
     out
   } else {
     stop("'target' must be an Image object or \"new\".")
@@ -240,7 +236,15 @@ setProp.Rcpp_Stream <- function(x, property, value) {
     stop("This is not a Stream object.")
   }
 
-  x$set(property, value)
+  if (!is.character(property) || length(property) != 1 || is.na(property)) {
+    stop("'property' must be one character string that is not NA.")
+  }
+
+  if (!is.numeric(value) || length(value) != 1 || is.na(value)) {
+    stop("'value' must be one number that is not NA.")
+  }
+
+  `_setStream`(x, property, value)
 }
 
 #' @export
@@ -250,7 +254,11 @@ getProp.Rcpp_Stream <- function(x, property) {
     stop("This is not a Stream object.")
   }
 
-  x$get(property)
+  if (!is.character(property) || length(property) != 1 || is.na(property)) {
+    stop("'property' must be one character string that is not NA.")
+  }
+
+  `_getStream`(x, property)
 }
 
 

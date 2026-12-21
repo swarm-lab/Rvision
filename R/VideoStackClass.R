@@ -438,6 +438,17 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
     stop("This is not a VideoStack object.")
   }
 
+  if (
+    !is.numeric(pos) ||
+      length(pos) != 1 ||
+      is.na(pos) ||
+      pos < 1 ||
+      pos > .Machine$integer.max ||
+      pos != round(pos)
+  ) {
+    stop("'pos' must be one whole number between 1 and 2147483647.")
+  }
+
   if (pos > sum(x@nframes)) {
     stop("No more frames available.")
   }
@@ -451,10 +462,10 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
   void <- lapply(x[after], function(x) setProp(x, "POS_FRAMES", 0))
 
   if (isImage(target)) {
-    x[[vid]]$readFrame(pos, target)
+    `_readFrame`(x[[vid]], pos, target)
   } else if (target == "new") {
     out <- zeros(nrow(x), ncol(x), 3)
-    x[[vid]]$readFrame(pos, out)
+    `_readFrame`(x[[vid]], pos, out)
     out
   } else {
     stop("'target' must be an Image object or \"new\".")
@@ -482,10 +493,10 @@ readNext.VideoStack <- function(x, target = "new") {
   void <- lapply(x[repos], function(x) setProp(x, "POS_FRAMES", 0))
 
   if (isImage(target)) {
-    x[[vid]]$readNext(target)
+    `_readNextVideo`(x[[vid]], target)
   } else if (target == "new") {
     out <- zeros(nrow(x), ncol(x), 3)
-    x[[vid]]$readNext(out)
+    `_readNextVideo`(x[[vid]], out)
     out
   } else {
     stop("'target' must be an Image object or \"new\".")

@@ -22,6 +22,22 @@
       Error in `readNext.VideoStack()`:
       ! 'target' must be an Image object or "new".
 
+# readFrame() on a VideoStack checks pos
+
+    Code
+      readFrame(s, "a")
+    Condition
+      Error in `readFrame.VideoStack()`:
+      ! 'pos' must be one whole number between 1 and 2147483647.
+
+---
+
+    Code
+      readFrame(s, 0)
+    Condition
+      Error in `readFrame.VideoStack()`:
+      ! 'pos' must be one whole number between 1 and 2147483647.
+
 # [<- on a VideoStack names the index that is out of range
 
     Code

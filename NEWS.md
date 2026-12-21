@@ -4,6 +4,7 @@
 
 * Video, Stream and VideoWriter objects no longer have the methods $open(), $openStr() and $openInt(). Create a new object with video(), stream() or videoWriter() instead.
 * Image objects no longer have the methods $pget(), $pset() and $write(). Use pget(), pset() and write.Image() instead.
+* Video and Stream objects no longer have the methods $get(), $set() and $readNext(), and Video objects no longer have the method $readFrame(). Use getProp(), setProp(), readNext() and readFrame() instead.
 
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.
 
@@ -36,6 +37,7 @@
 * Rvision no longer depends on RcppArmadillo.
 * Functions that take a single color, such as fillPoly, now give an error when you pass several colors, as in color = c("red", "blue"). They used to accept them and could fail with an unrelated OpenCV error.
 * pset and [<- now give an error when color or value is not numeric or logical, as in pset(x, 1, 1, matrix("a")). They used to abort R.
+* readFrame, getProp and setProp now give an error that names the argument when pos, property or value has the wrong type. readFrame with a character pos and setProp with a character value used to abort R.
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
 * as.array, as.matrix and `[` on an Image: an image on the GPU now gives an error that names the function and says to call $fromGPU() on the image. It used to give an error that did not say what to do.
