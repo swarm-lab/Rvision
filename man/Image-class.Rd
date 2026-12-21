@@ -37,8 +37,6 @@ Function for creating \code{\link{Image}} objects from arrays
 
 \item{\code{dim,ncol,nrow,nchan}}{Functions returning the dimensions of the object.}
 
-\item{\code{pget,pset}}{Functions to get and set single pixel values.}
-
 \item{\code{toR}}{A function to convert the object to an R array.}
 
 \item{\code{fromGPU}}{A function retrieving the object from GPU memory.}
@@ -46,8 +44,6 @@ Function for creating \code{\link{Image}} objects from arrays
 \item{\code{toGPU}}{A function sending the object to GPU memory.}
 
 \item{\code{GPU}}{A boolean indicating whether the object is in GPU memory.}
-
-\item{\code{write}}{A function to write the object to a file.}
 }}
 
 \note{

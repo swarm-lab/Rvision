@@ -16,8 +16,6 @@
 #'
 #' @slot dim,ncol,nrow,nchan Functions returning the dimensions of the object.
 #'
-#' @slot pget,pset Functions to get and set single pixel values.
-#'
 #' @slot toR A function to convert the object to an R array.
 #'
 #' @slot fromGPU A function retrieving the object from GPU memory.
@@ -25,8 +23,6 @@
 #' @slot toGPU A function sending the object to GPU memory.
 #'
 #' @slot GPU A boolean indicating whether the object is in GPU memory.
-#'
-#' @slot write A function to write the object to a file.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -294,7 +290,7 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("'file' already exists. Set 'overwrite = TRUE' to replace it.")
   }
 
-  if (x$write(file)) {
+  if (`_write`(x, file)) {
     message("Image saved successfully.")
   } else {
     stop("The image could not be saved.")
@@ -913,7 +909,7 @@ pget <- function(image, x, y) {
     )
   }
 
-  out <- image$pget(x, y)
+  out <- `_pget`(image, x, y)
   rownames(out) <- switch(
     image$nchan(),
     "I",
@@ -995,6 +991,10 @@ pset <- function(image, x, y, color) {
     }
 
     if (is.matrix(color)) {
+      if (!(is.numeric(color) || is.logical(color))) {
+        stop("'color' must be numeric or logical when it is a matrix.")
+      }
+
       if (ncol(color) != length(x)) {
         stop(
           "The number of columns of 'color' should be equal to the length of 'x'."
@@ -1015,7 +1015,7 @@ pset <- function(image, x, y, color) {
       ]
     }
 
-    image$pset(x, y, color)
+    `_pset`(image, x, y, color)
   })
 }
 
@@ -1139,9 +1139,13 @@ pset <- function(image, x, y, color) {
     pixel <- expand.grid(row = i, column = j)
   }
 
+  if (!(is.numeric(value) || is.logical(value))) {
+    stop("'value' must be numeric or logical.")
+  }
+
   color <- matrix(value, nrow = x$nchan(), ncol = nrow(pixel))
 
-  x$pset(pixel$column, pixel$row, color)
+  `_pset`(x, pixel$column, pixel$row, color)
   x
 }
 

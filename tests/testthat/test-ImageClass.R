@@ -964,11 +964,15 @@ test_that("cloneImage() keeps the depth and channels and does not share memory",
   }
 })
 
+test_that("pset() and [<- reject a character color", {
+  img <- zeros(2, 2, 1)
+  expect_snapshot(error = TRUE, pset(img, 1, 1, matrix("a", 1, 1)))
+  expect_snapshot(error = TRUE, img[1] <- "a")
+})
+
 test_that("pixel access on a GPU image gives an error that names fromGPU()", {
   img <- on_device(sample_image(), TRUE)
   expect_error(img[1] <- 255, "fromGPU")
-  expect_error(img$pget(1L, 1L), "fromGPU")
-  expect_error(img$pset(1L, 1L, matrix(255, nrow = 3, ncol = 1)), "fromGPU")
 })
 
 test_that("pget(), pset() and [<- name the fix for an image on the GPU", {

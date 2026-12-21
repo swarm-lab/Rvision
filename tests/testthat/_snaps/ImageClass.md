@@ -1063,6 +1063,22 @@
       Error in `subImage()`:
       ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
 
+# pset() and [<- reject a character color
+
+    Code
+      pset(img, 1, 1, matrix("a", 1, 1))
+    Condition
+      Error in `pset()`:
+      ! 'color' must be numeric or logical when it is a matrix.
+
+---
+
+    Code
+      img[1] <- "a"
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'value' must be numeric or logical.
+
 # pget(), pset() and [<- name the fix for an image on the GPU
 
     Code

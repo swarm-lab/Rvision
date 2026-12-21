@@ -334,6 +334,18 @@ void _cloneImage(Image& image, Image& target) {
   image.cloneTo(target);
 }
 
+bool _write(Image& image, std::string outputFile) {
+  return image.write(outputFile);
+}
+
+Rcpp::NumericMatrix _pget(Image& image, Rcpp::IntegerVector x, Rcpp::IntegerVector y) {
+  return image.pget(x, y);
+}
+
+void _pset(Image& image, Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color) {
+  image.pset(x, y, color);
+}
+
 Rcpp::List _split(Image& image) {
   Rcpp::List out(image.nchan());
 

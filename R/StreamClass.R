@@ -312,7 +312,7 @@ timelapse <- function(
 
   while (.now() < end) {
     img <- readNext(x)
-    img$write(paste0(outputFolder, "/", counter, ".", format))
+    `_write`(img, paste0(outputFolder, "/", counter, ".", format))
     counter <- counter + 1
     print(paste0("Last picture taken at: ", Sys.time()))
 
