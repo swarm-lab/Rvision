@@ -164,6 +164,25 @@ test_that("grabCut() reads rect as the bottom-left corner of the rectangle", {
   expect_equal(sum(marked), 30 * 15)
 })
 
+test_that("grabCut() stops when 'mask' is not on the device of 'image'", {
+  img <- zeros(41, 61, 3, "8U")
+  mask <- zeros(41, 61, 1, "8U")
+  bgd <- zeros(1, 65, 1, "64F")
+  fgd <- zeros(1, 65, 1, "64F")
+  rect <- c(10, 20, 30, 15)
+
+  expect_error(
+    grabCut(img, on_device(mask, TRUE), rect, bgd, fgd),
+    "'image' is on the CPU",
+    fixed = TRUE
+  )
+  expect_error(
+    grabCut(on_device(img, TRUE), mask, rect, bgd, fgd),
+    "'image' is on the GPU",
+    fixed = TRUE
+  )
+})
+
 test_that("rotate() names the valid values of target", {
   img <- zeros(5, 5, 1, "8U")
   expect_snapshot(error = TRUE, rotate(img, target = "x"))

@@ -372,14 +372,14 @@ void _grabCut(Image &image, Image &mask, Rcpp::NumericVector rect,
   r.height = rect(3);
 
   if (image.onGPU()) {
-    if (!mask.onGPU() | !bgdModel.onGPU() | !fgdModel.onGPU())
+    if (!mask.onGPU() || !bgdModel.onGPU() || !fgdModel.onGPU())
       Rcpp::stop("'image' is on the GPU. 'mask', 'bgdModel', and 'fgdModel' "
                  "should be as well.");
 
     cv::grabCut(image.umat(), mask.umat(), r, bgdModel.umat(), fgdModel.umat(),
                 iterCount, mode);
   } else {
-    if (mask.onGPU() | bgdModel.onGPU() | fgdModel.onGPU())
+    if (mask.onGPU() || bgdModel.onGPU() || fgdModel.onGPU())
       Rcpp::stop("'image' is on the CPU. 'mask', 'bgdModel', and 'fgdModel' "
                  "should be as well.");
 
