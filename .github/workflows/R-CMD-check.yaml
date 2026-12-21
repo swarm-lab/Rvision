@@ -78,7 +78,7 @@ jobs:
 
       - name: Restore OpenCV cache
         id: opencv-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ steps.opencv.outputs.path }}
           key: opencv-${{ runner.os }}-${{ runner.arch }}-${{ steps.opencv.outputs.version }}-${{ steps.opencv.outputs.system }}
@@ -92,7 +92,7 @@ jobs:
 
       - name: Save OpenCV cache
         if: steps.opencv-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ steps.opencv.outputs.path }}
           key: ${{ steps.opencv-cache.outputs.cache-primary-key }}
