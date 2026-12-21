@@ -1,3 +1,67 @@
+# warp functions reject fractional and zero output sizes
+
+    Code
+      warpAffine(img, affine, output_size = c(3.5, 4))
+    Condition
+      Error in `warpAffine()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warpAffine(img, affine, output_size = c(0, 4))
+    Condition
+      Error in `warpAffine()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warpAffine(img, affine, output_size = c(NA, 4))
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not contain NA.
+
+---
+
+    Code
+      warpAffine(img, affine, output_size = c(-1, 4))
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not be negative.
+
+---
+
+    Code
+      warpPerspective(img, diag(3), output_size = c(3.5, 4))
+    Condition
+      Error in `warpPerspective()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warpPerspective(img, diag(3), output_size = c(0, 4))
+    Condition
+      Error in `warpPerspective()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warpPerspective(img, diag(3), output_size = c(NA, 4))
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not contain NA.
+
+---
+
+    Code
+      warpPerspective(img, diag(3), output_size = c(-1, 4))
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must not be negative.
+
 # warpPolar() validates its arguments
 
     Code

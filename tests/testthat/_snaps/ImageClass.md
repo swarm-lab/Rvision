@@ -182,6 +182,166 @@
       Error in `ones()`:
       ! 'nrow' and 'ncol' must not be negative.
 
+# zeros() and ones() require single positive whole dimensions
+
+    Code
+      zeros(0, 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      zeros(3, 0)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      zeros(1.5, 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      zeros(3, 1.5)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      zeros(Inf, 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      zeros(.Machine$integer.max + 1, 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      zeros(numeric(), 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
+---
+
+    Code
+      zeros(c(1, 2), 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
+---
+
+    Code
+      zeros("2", 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
+---
+
+    Code
+      zeros(1 + 0+1i, 3)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
+---
+
+    Code
+      ones(0, 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      ones(3, 0)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      ones(1.5, 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      ones(3, 1.5)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      ones(Inf, 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      ones(.Machine$integer.max + 1, 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must be finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      ones(numeric(), 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
+---
+
+    Code
+      ones(c(1, 2), 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
+---
+
+    Code
+      ones("2", 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
+---
+
+    Code
+      ones(1 + 0+1i, 3)
+    Condition
+      Error in `ones()`:
+      ! 'nrow' and 'ncol' must each be a single real number.
+
 # border() rejects NA and negative sizes
 
     Code

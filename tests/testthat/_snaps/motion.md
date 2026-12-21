@@ -1,3 +1,11 @@
+# createHanningWindow() rejects fractional new window sizes
+
+    Code
+      createHanningWindow(c(3.5, 4.5))
+    Condition
+      Error in `createHanningWindow()`:
+      ! 'win_size' must contain two finite whole numbers between 2 and 2147483647.
+
 # createHanningWindow() and phaseCorrelate() name the fix for an image on the GPU
 
     Code

@@ -7,10 +7,10 @@
 createHanningWindow(win_size = c(10, 10), target = "new", bitdepth = "32F")
 }
 \arguments{
-\item{win_size}{A numeric vector of length 2 with the width and the height
-of the window in pixels (default: c(10, 10)). Both values must be larger
-than 1. This parameter is ignored if \code{target} is an \code{\link{Image}}
-object.}
+\item{win_size}{A numeric vector of length 2 giving the width and height
+in pixels (default: c(10, 10)). Both values must be larger than 1. If
+\code{target="new"}, both must also be finite whole numbers no greater
+than 2147483647. An Image target determines the window size.}
 
 \item{target}{The location where the results should be stored. It can take 2
 values:

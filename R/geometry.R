@@ -66,14 +66,12 @@ resize <- function(
   }
 
   test <- !c(is.null(height), is.null(width), is.null(fx), is.null(fy))
-  new_dims <- c(NA, NA)
 
   if (sum(test[1:2]) == 2) {
     if (sum(test[3:4]) > 0) {
       warning("When 'height' and 'width' are set 'fx' and 'fy' are ignored.")
     }
 
-    new_dims <- c(height, width)
     fx <- 0
     fy <- 0
   } else if (sum(test[1:2]) == 1) {
@@ -102,11 +100,9 @@ resize <- function(
       height <- nrow(image) * fy
       fy <- 0
     }
-    new_dims <- c(height, width)
   } else if (sum(test[3:4]) == 2) {
     height <- 0
     width <- 0
-    new_dims <- c(image$nrow() * fy, image$ncol() * fx)
   } else {
     stop("At least two of 'height', 'width', 'fx' and 'fy' must be set.")
   }
@@ -125,12 +121,7 @@ resize <- function(
   if (isImage(target)) {
     `_resize`(image, height, width, fx, fy, interp, target)
   } else if (target == "new") {
-    out <- zeros(
-      new_dims[1],
-      new_dims[2],
-      bitdepth = image$depth(),
-      nchan = image$nchan()
-    )
+    out <- zeros(1, 1, bitdepth = image$depth(), nchan = image$nchan())
     `_resize`(image, height, width, fx, fy, interp, out)
     out
   } else {

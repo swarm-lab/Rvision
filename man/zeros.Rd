@@ -7,11 +7,11 @@
 zeros(nrow, ncol, nchan = 3, bitdepth = "8U")
 }
 \arguments{
-\item{nrow}{An integer indicating the desired number of rows for the image.
-It must not be \code{NA} or negative.}
+\item{nrow}{A single finite whole number between 1 and 2147483647,
+giving the number of rows.}
 
-\item{ncol}{An integer indicating the desired number of columns for the image.
-It must not be \code{NA} or negative.}
+\item{ncol}{A single finite whole number between 1 and 2147483647,
+giving the number of columns.}
 
 \item{nchan}{An integer indicating the desired number of channels for the image.}
 

@@ -228,6 +228,33 @@ test_that("zeros() and ones() reject NA and negative sizes", {
   expect_snapshot(ones(3, -1), error = TRUE)
 })
 
+test_that("zeros() and ones() require single positive whole dimensions", {
+  expect_snapshot(error = TRUE, zeros(0, 3))
+  expect_snapshot(error = TRUE, zeros(3, 0))
+  expect_snapshot(error = TRUE, zeros(1.5, 3))
+  expect_snapshot(error = TRUE, zeros(3, 1.5))
+  expect_snapshot(error = TRUE, zeros(Inf, 3))
+  expect_snapshot(error = TRUE, zeros(.Machine$integer.max + 1, 3))
+  expect_snapshot(error = TRUE, zeros(numeric(), 3))
+  expect_snapshot(error = TRUE, zeros(c(1, 2), 3))
+  expect_snapshot(error = TRUE, zeros("2", 3))
+  expect_snapshot(error = TRUE, zeros(1 + 1i, 3))
+
+  expect_snapshot(error = TRUE, ones(0, 3))
+  expect_snapshot(error = TRUE, ones(3, 0))
+  expect_snapshot(error = TRUE, ones(1.5, 3))
+  expect_snapshot(error = TRUE, ones(3, 1.5))
+  expect_snapshot(error = TRUE, ones(Inf, 3))
+  expect_snapshot(error = TRUE, ones(.Machine$integer.max + 1, 3))
+  expect_snapshot(error = TRUE, ones(numeric(), 3))
+  expect_snapshot(error = TRUE, ones(c(1, 2), 3))
+  expect_snapshot(error = TRUE, ones("2", 3))
+  expect_snapshot(error = TRUE, ones(1 + 1i, 3))
+
+  expect_equal(dim(zeros(2, 3, 1)), c(2, 3, 1))
+  expect_equal(dim(ones(2, 3, 1)), c(2, 3, 1))
+})
+
 test_that("border() rejects NA and negative sizes", {
   img <- zeros(5, 5, 1, "8U")
 

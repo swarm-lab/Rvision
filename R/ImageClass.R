@@ -1444,11 +1444,11 @@ subImage <- function(image, x, y, width, height, target = "new") {
 #' @description \code{zeros} creates an \code{\link{Image}} object filled with
 #'  zeros.
 #'
-#' @param nrow An integer indicating the desired number of rows for the image.
-#'  It must not be \code{NA} or negative.
+#' @param nrow A single finite whole number between 1 and 2147483647,
+#'  giving the number of rows.
 #'
-#' @param ncol An integer indicating the desired number of columns for the image.
-#'  It must not be \code{NA} or negative.
+#' @param ncol A single finite whole number between 1 and 2147483647,
+#'  giving the number of columns.
 #'
 #' @param nchan An integer indicating the desired number of channels for the image.
 #'
@@ -1470,8 +1470,34 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     stop("'nrow' and 'ncol' must not contain NA.")
   }
 
+  if (
+    length(nrow) != 1 ||
+      length(ncol) != 1 ||
+      !is.numeric(nrow) ||
+      !is.numeric(ncol) ||
+      is.complex(nrow) ||
+      is.complex(ncol)
+  ) {
+    stop("'nrow' and 'ncol' must each be a single real number.")
+  }
+
   if (any(nrow < 0) || any(ncol < 0)) {
     stop("'nrow' and 'ncol' must not be negative.")
+  }
+
+  sizes <- c(nrow, ncol)
+  if (
+    any(
+      !is.finite(sizes) |
+        sizes %% 1 != 0 |
+        sizes < 1 |
+        sizes > .Machine$integer.max
+    )
+  ) {
+    stop(
+      "'nrow' and 'ncol' must be finite whole numbers ",
+      "between 1 and 2147483647."
+    )
   }
 
   if (!(length(nchan) == 1 && nchan %in% 1:4)) {
@@ -1492,11 +1518,11 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #' @description \code{ones} creates an \code{\link{Image}} object filled with
 #'  ones.
 #'
-#' @param nrow An integer indicating desired the number of rows for the image.
-#'  It must not be \code{NA} or negative.
+#' @param nrow A single finite whole number between 1 and 2147483647,
+#'  giving the number of rows.
 #'
-#' @param ncol An integer indicating desired the number of columns for the image.
-#'  It must not be \code{NA} or negative.
+#' @param ncol A single finite whole number between 1 and 2147483647,
+#'  giving the number of columns.
 #'
 #' @param nchan An integer indicating the desired number of channels for the image.
 #'
@@ -1518,8 +1544,34 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     stop("'nrow' and 'ncol' must not contain NA.")
   }
 
+  if (
+    length(nrow) != 1 ||
+      length(ncol) != 1 ||
+      !is.numeric(nrow) ||
+      !is.numeric(ncol) ||
+      is.complex(nrow) ||
+      is.complex(ncol)
+  ) {
+    stop("'nrow' and 'ncol' must each be a single real number.")
+  }
+
   if (any(nrow < 0) || any(ncol < 0)) {
     stop("'nrow' and 'ncol' must not be negative.")
+  }
+
+  sizes <- c(nrow, ncol)
+  if (
+    any(
+      !is.finite(sizes) |
+        sizes %% 1 != 0 |
+        sizes < 1 |
+        sizes > .Machine$integer.max
+    )
+  ) {
+    stop(
+      "'nrow' and 'ncol' must be finite whole numbers ",
+      "between 1 and 2147483647."
+    )
   }
 
   if (!(length(nchan) == 1 && nchan %in% 1:4)) {

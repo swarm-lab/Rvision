@@ -73,9 +73,9 @@ values:
   \code{image} but can have different dimensions.}
 }}
 
-\item{output_size}{If \code{target="new"}, a 2-elements vector indicating the
-number of rows and columns of the output image (defaults to the dimensions
-of \code{image}).}
+\item{output_size}{If \code{target="new"}, a vector of two finite whole
+numbers between 1 and 2147483647, giving the rows and columns of the output
+image. Defaults to the dimensions of \code{image}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

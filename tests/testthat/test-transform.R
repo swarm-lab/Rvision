@@ -4,6 +4,36 @@ make_disc <- function() {
   img
 }
 
+test_that("warp functions reject fractional and zero output sizes", {
+  img <- zeros(3, 5, 1, "8U")
+  affine <- matrix(c(1, 0, 0, 1, 0, 0), 2, 3)
+
+  expect_snapshot(
+    error = TRUE,
+    warpAffine(img, affine, output_size = c(3.5, 4))
+  )
+  expect_snapshot(error = TRUE, warpAffine(img, affine, output_size = c(0, 4)))
+  expect_snapshot(error = TRUE, warpAffine(img, affine, output_size = c(NA, 4)))
+  expect_snapshot(error = TRUE, warpAffine(img, affine, output_size = c(-1, 4)))
+
+  expect_snapshot(
+    error = TRUE,
+    warpPerspective(img, diag(3), output_size = c(3.5, 4))
+  )
+  expect_snapshot(
+    error = TRUE,
+    warpPerspective(img, diag(3), output_size = c(0, 4))
+  )
+  expect_snapshot(
+    error = TRUE,
+    warpPerspective(img, diag(3), output_size = c(NA, 4))
+  )
+  expect_snapshot(
+    error = TRUE,
+    warpPerspective(img, diag(3), output_size = c(-1, 4))
+  )
+})
+
 test_that("warpPolar() default center is the center of a non-square image", {
   disc <- make_disc()
 

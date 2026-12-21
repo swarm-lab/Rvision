@@ -4,10 +4,10 @@
 #'  window contains windowing coefficients that reduce edge effects in
 #'  frequency-domain computations, for example in \code{\link{phaseCorrelate}}.
 #'
-#' @param win_size A numeric vector of length 2 with the width and the height
-#'  of the window in pixels (default: c(10, 10)). Both values must be larger
-#'  than 1. This parameter is ignored if \code{target} is an \code{\link{Image}}
-#'  object.
+#' @param win_size A numeric vector of length 2 giving the width and height
+#'  in pixels (default: c(10, 10)). Both values must be larger than 1. If
+#'  \code{target="new"}, both must also be finite whole numbers no greater
+#'  than 2147483647. An Image target determines the window size.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -86,6 +86,19 @@ createHanningWindow <- function(
       "64F" = 6L,
       stop("Invalid bit depth.")
     )
+
+    if (
+      any(
+        !is.finite(win_size) |
+          win_size %% 1 != 0 |
+          win_size > .Machine$integer.max
+      )
+    ) {
+      stop(
+        "'win_size' must contain two finite whole numbers ",
+        "between 2 and 2147483647."
+      )
+    }
 
     out <- zeros(win_size[2], win_size[1], 1, bitdepth)
     `_createHanningWindow`(win_size, type, out)

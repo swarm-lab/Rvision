@@ -597,9 +597,9 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #'    \code{image} but can have different dimensions.}
 #'  }
 #'
-#' @param output_size If \code{target="new"}, a 2-elements vector indicating the
-#'  number of rows and columns of the output image (defaults to the dimensions
-#'  of \code{image}).
+#' @param output_size If \code{target="new"}, a vector of two finite whole
+#'  numbers between 1 and 2147483647, giving the rows and columns of the output
+#'  image. Defaults to the dimensions of \code{image}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
@@ -697,6 +697,25 @@ warpAffine <- function(
       image
     )
   } else if (target == "new") {
+    if (
+      length(output_size) == 2 &&
+        is.numeric(output_size) &&
+        !is.complex(output_size) &&
+        !anyNA(output_size) &&
+        all(output_size >= 0) &&
+        any(
+          !is.finite(output_size) |
+            output_size %% 1 != 0 |
+            output_size < 1 |
+            output_size > .Machine$integer.max
+        )
+    ) {
+      stop(
+        "'output_size' must contain two finite whole numbers ",
+        "between 1 and 2147483647."
+      )
+    }
+
     out <- zeros(
       output_size[1],
       output_size[2],
@@ -872,9 +891,9 @@ getAffineTransform <- function(from, to, from_dim, to_dim = from_dim) {
 #'    \code{image} but can have different dimensions.}
 #'  }
 #'
-#' @param output_size If \code{target="new"}, a 2-elements vector indicating the
-#'  number of rows and columns of the output image (defaults to the dimensions
-#'  of \code{image}).
+#' @param output_size If \code{target="new"}, a vector of two finite whole
+#'  numbers between 1 and 2147483647, giving the rows and columns of the output
+#'  image. Defaults to the dimensions of \code{image}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
@@ -969,6 +988,25 @@ warpPerspective <- function(
       image
     )
   } else if (target == "new") {
+    if (
+      length(output_size) == 2 &&
+        is.numeric(output_size) &&
+        !is.complex(output_size) &&
+        !anyNA(output_size) &&
+        all(output_size >= 0) &&
+        any(
+          !is.finite(output_size) |
+            output_size %% 1 != 0 |
+            output_size < 1 |
+            output_size > .Machine$integer.max
+        )
+    ) {
+      stop(
+        "'output_size' must contain two finite whole numbers ",
+        "between 1 and 2147483647."
+      )
+    }
+
     out <- zeros(
       output_size[1],
       output_size[2],
