@@ -5,6 +5,7 @@
 * Video, Stream and VideoWriter objects no longer have the methods $open(), $openStr() and $openInt(). Create a new object with video(), stream() or videoWriter() instead.
 * Image objects no longer have the methods $pget(), $pset() and $write(). Use pget(), pset() and write.Image() instead.
 * Video and Stream objects no longer have the methods $get(), $set() and $readNext(), and Video objects no longer have the method $readFrame(). Use getProp(), setProp(), readNext() and readFrame() instead.
+* Queue objects no longer have the method $readNext(), and VideoWriter objects no longer have the methods $write(), $get() and $set(). Use readNext(), writeFrame(), getProp() and setProp() instead.
 
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.
 

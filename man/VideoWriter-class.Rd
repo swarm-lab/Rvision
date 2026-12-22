@@ -63,11 +63,7 @@ Function for creating \code{\link{VideoWriter}} objects.
 
 \item{\code{output}}{Function returning the path to the output file.}
 
-\item{\code{get,set}}{Functions to access and set internal properties of the object.}
-
 \item{\code{isOpened}}{Function to check the status of the video writer.}
-
-\item{\code{write}}{Function to write a frame to the output file.}
 
 \item{\code{release}}{Function to release the object from memory.}
 }}

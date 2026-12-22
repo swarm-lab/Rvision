@@ -77,6 +77,8 @@ void _readNext(T& capture, Image& target) { capture.readNext(target); }
 
 void _readFrame(Video& video, int frameId, Image& target) { video.readFrame(frameId, target); }
 
+int _readNextQueue(Queue& queue, Image& target) { return queue.readNext(target); }
+
 RCPP_MODULE(class_Capture) {
 
   Rcpp::class_<Capture>("Capture")
@@ -115,7 +117,6 @@ RCPP_MODULE(class_Capture) {
     .method("ncol", &Queue::ncol)
     .method("reset", &Queue::reset)
     .method("frame", &Queue::frame)
-    .method("readNext", &Queue::readNext)
   ;
 
   Rcpp::function("_getVideo", &_getProp<Video>, List::create(_["video"], _["property"]), "");
@@ -125,10 +126,14 @@ RCPP_MODULE(class_Capture) {
   Rcpp::function("_getStream", &_getProp<Stream>, List::create(_["stream"], _["property"]), "");
   Rcpp::function("_setStream", &_setProp<Stream>, List::create(_["stream"], _["property"], _["value"]), "");
   Rcpp::function("_readNextStream", &_readNext<Stream>, List::create(_["stream"], _["target"]), "");
+  Rcpp::function("_readNextQueue", &_readNextQueue, List::create(_["queue"], _["target"]), "");
 }
 
 #include "VideoWriter.h"
 RCPP_EXPOSED_CLASS(VideoWriter)
+
+void _writeFrame(VideoWriter& writer, Image& image) { writer.write(image); }
+
 RCPP_MODULE(class_VideoWriter) {
 
   Rcpp::class_<VideoWriter>("VideoWriter")
@@ -137,9 +142,6 @@ RCPP_MODULE(class_VideoWriter) {
   .constructor<std::string, int, double, int, int, bool, std::string> ("", &VideoWriterConst2)
   .method("isOpened", &VideoWriter::isOpened)
   .method("release", &VideoWriter::release)
-  .method("get", &VideoWriter::get)
-  .method("set", &VideoWriter::set)
-  .method("write", &VideoWriter::write)
   .method("nrow", &VideoWriter::nrow)
   .method("ncol", &VideoWriter::ncol)
   .method("dim", &VideoWriter::dim)
@@ -148,6 +150,10 @@ RCPP_MODULE(class_VideoWriter) {
   .method("output", &VideoWriter::output)
   .method("fps", &VideoWriter::fps)
   ;
+
+  Rcpp::function("_getVideoWriter", &_getProp<VideoWriter>, List::create(_["writer"], _["property"]), "");
+  Rcpp::function("_setVideoWriter", &_setProp<VideoWriter>, List::create(_["writer"], _["property"], _["value"]), "");
+  Rcpp::function("_writeFrame", &_writeFrame, List::create(_["writer"], _["image"]), "");
 
   Rcpp::function("_fourcc", &_fourcc, List::create(_["c1"], _["c2"], _["c3"], _["c4"]), "");
   Rcpp::function("_invertFourcc", &_invertFourcc, List::create(_["fourcc"]), "");

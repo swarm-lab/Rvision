@@ -31,8 +31,6 @@
 #' @slot full,empty Function returning the state of the queue (full or empty or
 #'  neither).
 #'
-#' @slot readNext Function to access the next frame in the queue.
-#'
 #' @slot reset Function to empty the queue and start collecting new frames.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
@@ -296,7 +294,7 @@ empty <- function(x) {
 #' @rdname readNext
 readNext.Rcpp_Queue <- function(x, target = "new") {
   if (isImage(target)) {
-    check <- x$readNext(target)
+    check <- `_readNextQueue`(x, target)
     if (check == 1) {
       stop("No more frames available.")
     } else if (check == 2) {
@@ -304,7 +302,7 @@ readNext.Rcpp_Queue <- function(x, target = "new") {
     }
   } else if (target == "new") {
     out <- zeros(nrow(x), ncol(x), 3)
-    check <- x$readNext(out)
+    check <- `_readNextQueue`(x, out)
     if (check == 1) {
       stop("No more frames available.")
     } else if (check == 2) {

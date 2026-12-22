@@ -19,11 +19,7 @@
 #'
 #' @slot output Function returning the path to the output file.
 #'
-#' @slot get,set Functions to access and set internal properties of the object.
-#'
 #' @slot isOpened Function to check the status of the video writer.
-#'
-#' @slot write Function to write a frame to the output file.
 #'
 #' @slot release Function to release the object from memory.
 #'
@@ -206,7 +202,7 @@ writeFrame <- function(x, frame) {
     stop("'frame' must be an Image object.")
   }
 
-  x$write(frame)
+  `_writeFrame`(x, frame)
 }
 
 
@@ -217,7 +213,15 @@ setProp.Rcpp_VideoWriter <- function(x, property, value) {
     stop("This is not a VideoWriter object.")
   }
 
-  x$set(property, value)
+  if (!is.character(property) || length(property) != 1 || is.na(property)) {
+    stop("'property' must be one character string that is not NA.")
+  }
+
+  if (!is.numeric(value) || length(value) != 1 || is.na(value)) {
+    stop("'value' must be one number that is not NA.")
+  }
+
+  `_setVideoWriter`(x, property, value)
 }
 
 
@@ -228,7 +232,11 @@ getProp.Rcpp_VideoWriter <- function(x, property) {
     stop("This is not a VideoWriter object.")
   }
 
-  x$get(property)
+  if (!is.character(property) || length(property) != 1 || is.na(property)) {
+    stop("'property' must be one character string that is not NA.")
+  }
+
+  `_getVideoWriter`(x, property)
 }
 
 

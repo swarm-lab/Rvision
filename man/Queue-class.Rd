@@ -70,8 +70,6 @@ can hold at any one time.}
 \item{\code{full,empty}}{Function returning the state of the queue (full or empty or
 neither).}
 
-\item{\code{readNext}}{Function to access the next frame in the queue.}
-
 \item{\code{reset}}{Function to empty the queue and start collecting new frames.}
 }}
 
