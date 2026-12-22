@@ -23,8 +23,6 @@ RCPP_MODULE(class_Image) {
     .constructor< Rcpp::IntegerMatrix > ("", &ImageConst4)
     .constructor< Rcpp::NumericMatrix > ("", &ImageConst5)
     .property("GPU", &Image::onGPU)
-    .method("toGPU", &Image::toGPU)
-    .method("fromGPU", &Image::fromGPU)
     .method("toR", &Image::toR)
     .method("dim", &Image::dim)
     .method("nrow", &Image::nrow)
@@ -41,6 +39,8 @@ RCPP_MODULE(class_Image) {
   Rcpp::function("_write", &_write, List::create(_["image"], _["outputFile"]), "");
   Rcpp::function("_pget", &_pget, List::create(_["image"], _["x"], _["y"]), "");
   Rcpp::function("_pset", &_pset, List::create(_["image"], _["x"], _["y"], _["color"]), "");
+  Rcpp::function("_toGPU", &_toGPU, List::create(_["image"]), "");
+  Rcpp::function("_fromGPU", &_fromGPU, List::create(_["image"]), "");
   Rcpp::function("_split", &_split, List::create(_["image"]), "");
   Rcpp::function("_merge", &_merge, List::create(_["channels"], _["target"]), "");
   Rcpp::function("_extractChannel", &_extractChannel, List::create(_["image"], _["channel"], _["target"]), "");

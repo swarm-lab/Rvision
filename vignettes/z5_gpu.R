@@ -6,9 +6,9 @@
 #  my_image <- image(filename = path_to_image)
 #
 #  # Copy the image to GPU memory
-#  my_image$toGPU()
+#  toGPU(my_image)
 
 ## ----eval=FALSE, echo=TRUE-----------------------------------------------------------------------------------------------------------------------
 #  # Copy the image back to CPU memory
-#  my_image$fromGPU()
+#  fromGPU(my_image)
 

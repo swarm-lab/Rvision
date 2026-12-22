@@ -346,6 +346,10 @@ void _pset(Image& image, Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::Num
   image.pset(x, y, color);
 }
 
+void _toGPU(Image& image) { image.toGPU(); }
+
+void _fromGPU(Image& image) { image.fromGPU(); }
+
 Rcpp::List _split(Image& image) {
   Rcpp::List out(image.nchan());
 

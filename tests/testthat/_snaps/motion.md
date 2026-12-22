@@ -12,7 +12,7 @@
       createHanningWindow(c(8, 8), target = img)
     Condition
       Error in `createHanningWindow()`:
-      ! 'target' is on the GPU. Call $fromGPU() on 'target' first.
+      ! 'target' is on the GPU. Call fromGPU() on 'target' first.
 
 ---
 
@@ -20,7 +20,7 @@
       phaseCorrelate(img, cpu)
     Condition
       Error in `phaseCorrelate()`:
-      ! 'image1' and 'image2' must be on the CPU. Call $fromGPU() on them first.
+      ! 'image1' and 'image2' must be on the CPU. Call fromGPU() on them first.
 
 # createHanningWindow() names the valid values of target
 

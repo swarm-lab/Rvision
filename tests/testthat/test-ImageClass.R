@@ -393,7 +393,7 @@ test_that("an empty Image is created on the CPU", {
 test_that("writeMulti() rejects images on the GPU", {
   file <- withr::local_tempfile(fileext = ".tif")
   img <- zeros(10, 10, 1, "8U")
-  img$toGPU()
+  toGPU(img)
 
   expect_snapshot(writeMulti(file, list(img)), error = TRUE)
 })
@@ -938,9 +938,17 @@ test_that("the GPU field of an Image is read-only", {
 
 test_that("toGPU() and fromGPU() keep the pixels", {
   img <- sample_image()
-  img$toGPU()
-  img$fromGPU()
+  toGPU(img)
+  fromGPU(img)
   expect_equal(device_array(img), as.array(sample_image()))
+})
+
+test_that("toGPU() and fromGPU() return the image and check their argument", {
+  img <- sample_image()
+  expect_identical(toGPU(img), img)
+  expect_identical(fromGPU(img), img)
+  expect_snapshot(error = TRUE, toGPU("a"))
+  expect_snapshot(error = TRUE, fromGPU("a"))
 })
 
 test_that("cloneImage() of a GPU image keeps it on the GPU with the same pixels", {

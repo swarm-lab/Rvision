@@ -22,7 +22,7 @@ test_that("createHanningWindow() keeps the dimensions of target", {
 
 test_that("createHanningWindow() and phaseCorrelate() stop on a GPU image", {
   img <- zeros(8, 8, 1, "32F")
-  img$toGPU()
+  toGPU(img)
   cpu <- zeros(8, 8, 1, "32F")
   expect_error(createHanningWindow(c(8, 8), target = img), "fromGPU")
   expect_error(phaseCorrelate(img, cpu), "fromGPU")
@@ -30,7 +30,7 @@ test_that("createHanningWindow() and phaseCorrelate() stop on a GPU image", {
 
 test_that("createHanningWindow() and phaseCorrelate() name the fix for an image on the GPU", {
   img <- zeros(8, 8, 1, "32F")
-  img$toGPU()
+  toGPU(img)
   cpu <- zeros(8, 8, 1, "32F")
   expect_snapshot(error = TRUE, createHanningWindow(c(8, 8), target = img))
   expect_snapshot(error = TRUE, phaseCorrelate(img, cpu))

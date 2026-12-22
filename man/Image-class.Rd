@@ -39,10 +39,6 @@ Function for creating \code{\link{Image}} objects from arrays
 
 \item{\code{toR}}{A function to convert the object to an R array.}
 
-\item{\code{fromGPU}}{A function retrieving the object from GPU memory.}
-
-\item{\code{toGPU}}{A function sending the object to GPU memory.}
-
 \item{\code{GPU}}{A boolean indicating whether the object is in GPU memory.}
 }}
 

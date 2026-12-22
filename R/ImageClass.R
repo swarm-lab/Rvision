@@ -18,10 +18,6 @@
 #'
 #' @slot toR A function to convert the object to an R array.
 #'
-#' @slot fromGPU A function retrieving the object from GPU memory.
-#'
-#' @slot toGPU A function sending the object to GPU memory.
-#'
 #' @slot GPU A boolean indicating whether the object is in GPU memory.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
@@ -145,7 +141,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 
   if (x$GPU) {
     y <- cloneImage(x)
-    y$fromGPU()
+    fromGPU(y)
     img <- y[
       min(nrow(y), ylim[2]):max(1, ylim[1]),
       max(1, xlim[1]):min(ncol(y), xlim[2]),
@@ -249,6 +245,54 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 isImage <- function(object) {
   inherits(object, "Rcpp_Image") &
     (tryCatch(object$ncol(), error = function(e) 0) > 0)
+}
+
+
+#' @title Move an Image Between the CPU and the GPU
+#'
+#' @description \code{toGPU} copies the pixels of an \code{\link{Image}} object
+#'  to GPU memory and removes them from CPU memory. \code{fromGPU} copies them
+#'  back to CPU memory. Both functions change \code{x} in place.
+#'
+#' @param x An \code{\link{Image}} object.
+#'
+#' @details \code{toGPU} may stop with an error when OpenCL is not available on
+#'  the computer. Both functions give a warning when the image is already on
+#'  the requested device.
+#'
+#' @return \code{x}, invisibly.
+#'
+#' @author Simon Garnier, \email{garnier@@njit.edu}
+#'
+#' @seealso \code{\link{Image}}, \code{\link{image}}
+#'
+#' @examples
+#' \dontrun{
+#' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
+#' toGPU(balloon)
+#' fromGPU(balloon)
+#' }
+#'
+#' @rdname toGPU
+#' @export
+toGPU <- function(x) {
+  if (!isImage(x)) {
+    stop("'x' must be an Image object.")
+  }
+
+  `_toGPU`(x)
+  invisible(x)
+}
+
+#' @rdname toGPU
+#' @export
+fromGPU <- function(x) {
+  if (!isImage(x)) {
+    stop("'x' must be an Image object.")
+  }
+
+  `_fromGPU`(x)
+  invisible(x)
 }
 
 
@@ -431,7 +475,7 @@ as.array.Rcpp_Image <- function(x, ...) {
   if (x$GPU) {
     stop(
       "'as.array' is not available when 'x' is on the GPU. ",
-      "Call $fromGPU() on 'x' first."
+      "Call fromGPU() on 'x' first."
     )
   }
 
@@ -443,7 +487,7 @@ as.matrix.Rcpp_Image <- function(x, ...) {
   if (x$GPU) {
     stop(
       "'as.matrix' is not available when 'x' is on the GPU. ",
-      "Call $fromGPU() on 'x' first."
+      "Call fromGPU() on 'x' first."
     )
   }
 
@@ -616,7 +660,7 @@ mergeChannels <- function(x, target = "new") {
   } else if (identical(target, "new")) {
     out <- zeros(x[[1]]$nrow(), x[[1]]$ncol(), length(x), x[[1]]$depth())
     if (x[[1]]$GPU) {
-      out$toGPU()
+      toGPU(out)
     }
     `_merge`(x, out)
     out
@@ -687,7 +731,7 @@ extractChannel <- function(image, channel, target = "new") {
   } else if (identical(target, "new")) {
     out <- zeros(image$nrow(), image$ncol(), 1, image$depth())
     if (image$GPU) {
-      out$toGPU()
+      toGPU(out)
     }
     `_extractChannel`(image, channel - 1L, out)
     out
@@ -799,7 +843,7 @@ readMulti <- function(x) {
 #' @param x A character string naming the path to a multi-page image file.
 #'
 #' @param img_list A list of \code{\link{Image}} objects. All images must be on
-#'  the CPU. Call \code{$fromGPU()} on an image that is on the GPU before
+#'  the CPU. Call \code{fromGPU()} on an image that is on the GPU before
 #'  writing it.
 #'
 #' @param overwrite Should the file be overwritten if it already exists?
@@ -833,7 +877,7 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
   if (any(vapply(img_list, function(img) img$GPU, logical(1)))) {
     stop(
       "'img_list' contains an image on the GPU. ",
-      "Call $fromGPU() on each image before writing."
+      "Call fromGPU() on each image before writing."
     )
   }
 
@@ -880,7 +924,7 @@ pget <- function(image, x, y) {
   if (image$GPU) {
     stop(
       "'pget' is not available when 'image' is on the GPU. ",
-      "Call $fromGPU() on 'image' first."
+      "Call fromGPU() on 'image' first."
     )
   }
 
@@ -961,7 +1005,7 @@ pset <- function(image, x, y, color) {
     if (image$GPU) {
       stop(
         "'pset' is not available when 'image' is on the GPU. ",
-        "Call $fromGPU() on 'image' first."
+        "Call fromGPU() on 'image' first."
       )
     }
 
@@ -1058,7 +1102,7 @@ pset <- function(image, x, y, color) {
   if (x$GPU) {
     stop(
       "'[' is not available when 'x' is on the GPU. ",
-      "Call $fromGPU() on 'x' first."
+      "Call fromGPU() on 'x' first."
     )
   }
 
@@ -1078,7 +1122,7 @@ pset <- function(image, x, y, color) {
   if (x$GPU) {
     stop(
       "Setting pixels is not available when 'x' is on the GPU. ",
-      "Call $fromGPU() on 'x' first."
+      "Call fromGPU() on 'x' first."
     )
   }
 
@@ -1301,7 +1345,7 @@ border <- function(
       paste0(image$depth(), "C", image$nchan())
     )
     if (image$GPU) {
-      out$toGPU()
+      toGPU(out)
     }
     `_copyMakeBorder`(
       image,
@@ -1433,7 +1477,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
       paste0(image$depth(), "C", image$nchan())
     )
     if (image$GPU) {
-      out$toGPU()
+      toGPU(out)
     }
     `_subimage`(image, x, y, width, height, out)
     out
@@ -1665,7 +1709,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
       image$depth()
     )
     if (image$GPU) {
-      out$toGPU()
+      toGPU(out)
     }
     `_repeat`(image, ny, nx, out)
     out

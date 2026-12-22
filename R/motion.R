@@ -54,7 +54,7 @@ createHanningWindow <- function(
 
   if (isImage(target)) {
     if (target$GPU) {
-      stop("'target' is on the GPU. Call $fromGPU() on 'target' first.")
+      stop("'target' is on the GPU. Call fromGPU() on 'target' first.")
     }
 
     type <- switch(
@@ -167,13 +167,13 @@ phaseCorrelate <- function(image1, image2, window = NULL) {
   if (image1$GPU || image2$GPU) {
     stop(
       "'image1' and 'image2' must be on the CPU. ",
-      "Call $fromGPU() on them first."
+      "Call fromGPU() on them first."
     )
   }
 
   if (isImage(window)) {
     if (window$GPU) {
-      stop("'window' is on the GPU. Call $fromGPU() on 'window' first.")
+      stop("'window' is on the GPU. Call fromGPU() on 'window' first.")
     }
 
     if (!(window$depth() %in% c("32F", "64F"))) {

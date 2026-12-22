@@ -829,7 +829,7 @@
       writeMulti(file, list(img))
     Condition
       Error in `writeMulti()`:
-      ! 'img_list' contains an image on the GPU. Call $fromGPU() on each image before writing.
+      ! 'img_list' contains an image on the GPU. Call fromGPU() on each image before writing.
 
 # readHIS() reports a file with less pixel data than its header says
 
@@ -1063,6 +1063,22 @@
       Error in `subImage()`:
       ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
 
+# toGPU() and fromGPU() return the image and check their argument
+
+    Code
+      toGPU("a")
+    Condition
+      Error in `toGPU()`:
+      ! 'x' must be an Image object.
+
+---
+
+    Code
+      fromGPU("a")
+    Condition
+      Error in `fromGPU()`:
+      ! 'x' must be an Image object.
+
 # pset() and [<- reject a character color
 
     Code
@@ -1085,7 +1101,7 @@
       pget(img, 1, 1)
     Condition
       Error in `pget()`:
-      ! 'pget' is not available when 'image' is on the GPU. Call $fromGPU() on 'image' first.
+      ! 'pget' is not available when 'image' is on the GPU. Call fromGPU() on 'image' first.
 
 ---
 
@@ -1093,7 +1109,7 @@
       pset(img, 1, 1, "red")
     Condition
       Error in `pset()`:
-      ! 'pset' is not available when 'image' is on the GPU. Call $fromGPU() on 'image' first.
+      ! 'pset' is not available when 'image' is on the GPU. Call fromGPU() on 'image' first.
 
 ---
 
@@ -1101,7 +1117,7 @@
       img[1] <- 255
     Condition
       Error in `[<-.Rcpp_Image`:
-      ! Setting pixels is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+      ! Setting pixels is not available when 'x' is on the GPU. Call fromGPU() on 'x' first.
 
 # image() rejects a numeric argument without 2 or 3 dimensions
 
@@ -1205,7 +1221,7 @@
       as.array(img)
     Condition
       Error in `as.array.Rcpp_Image()`:
-      ! 'as.array' is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+      ! 'as.array' is not available when 'x' is on the GPU. Call fromGPU() on 'x' first.
 
 ---
 
@@ -1213,7 +1229,7 @@
       as.matrix(img)
     Condition
       Error in `as.matrix.Rcpp_Image()`:
-      ! 'as.matrix' is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+      ! 'as.matrix' is not available when 'x' is on the GPU. Call fromGPU() on 'x' first.
 
 ---
 
@@ -1221,7 +1237,7 @@
       img[1]
     Condition
       Error in `[.Rcpp_Image`:
-      ! '[' is not available when 'x' is on the GPU. Call $fromGPU() on 'x' first.
+      ! '[' is not available when 'x' is on the GPU. Call fromGPU() on 'x' first.
 
 # nchan() names the argument when x is not an Image
 

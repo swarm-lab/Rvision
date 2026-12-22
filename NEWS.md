@@ -6,6 +6,7 @@
 * Image objects no longer have the methods $pget(), $pset() and $write(). Use pget(), pset() and write.Image() instead.
 * Video and Stream objects no longer have the methods $get(), $set() and $readNext(), and Video objects no longer have the method $readFrame(). Use getProp(), setProp(), readNext() and readFrame() instead.
 * Queue objects no longer have the method $readNext(), and VideoWriter objects no longer have the methods $write(), $get() and $set(). Use readNext(), writeFrame(), getProp() and setProp() instead.
+* Image objects no longer have the methods $toGPU() and $fromGPU(). Use the new functions toGPU() and fromGPU() instead.
 
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.
 
@@ -13,7 +14,7 @@
 * Replace split and merge with splitChannels and mergeChannels. They no longer mask base::split and base::merge. mergeChannels accepts any list of single-channel images, such as the output of lapply() on the result of splitChannels.
 * Remove the color space label of an Image (the space field). Remove the colorspace function and the colorspace argument of image, ones, readMulti and zeros. A conversion no longer reads a label.
 * Image: the GPU field is now read-only. Use toGPU() and fromGPU() to move an image between the CPU and the GPU.
-* An Image on the GPU no longer keeps a copy of its pixels on the CPU. An operation that needs the CPU data now stops with an error that tells you to call $fromGPU().
+* An Image on the GPU no longer keeps a copy of its pixels on the CPU. An operation that needs the CPU data now stops with an error that tells you to call fromGPU().
 * changeColorSpace now takes the arguments image, from, to and target. The new argument from is required. It names the color space of image. The argument colorspace is now to. Remove the deprecated argument in_place. Use target = "self" instead.
 * adaptiveThreshold, blur, boxFilter, changeBitDepth, filter2D, flip, gaussianBlur, inpaint, invert, laplacian, medianBlur, morph, scharr, sepFilter2D, setTo, sobel, sqrBoxFilter and threshold: remove the deprecated argument in_place. Use target = "self" instead of in_place = TRUE. Leave out the argument, or use target = "new", instead of in_place = FALSE.
 * tile: an Image target is no longer converted to the color space of the input image.
@@ -28,6 +29,7 @@
 
 * Add createHanningWindow and phaseCorrelate functions.
 * Add warpPolar function.
+* Add toGPU and fromGPU functions to move an Image between the CPU and the GPU.
 * Add the argument range to plot. With the default "auto", plot prints the range that it uses. With range = c(low, high), the pixels outside the range are clipped.
 
 ## Minor improvements and fixes
@@ -41,7 +43,7 @@
 * readFrame, getProp and setProp now give an error that names the argument when pos, property or value has the wrong type. readFrame with a character pos and setProp with a character value used to abort R.
 * as.array, as.matrix and `[` on an Image: 64F and 32S images keep their full precision. They used to be converted to 32-bit floats.
 * as.array, as.matrix and `[` on an Image: the conversion to an R array is about 30 times faster (116 ms to 3.5 ms for a 1000 x 1000 image with 3 channels, 8U).
-* as.array, as.matrix and `[` on an Image: an image on the GPU now gives an error that names the function and says to call $fromGPU() on the image. It used to give an error that did not say what to do.
+* as.array, as.matrix and `[` on an Image: an image on the GPU now gives an error that names the function and says to call fromGPU() on the image. It used to give an error that did not say what to do.
 * absdiff, adaptiveThreshold, add, addWeighted, anisotropicDiffusion, autothreshold, bilateralFilter, bitAnd, bitdepth, bitMax, bitMin, bitNot, bitOr, blur, border, boxFilter, canny, changeBitDepth, changeColorSpace, CLAHE, cloneImage, compare, concatenate, connectedComponents, countNonZero, createHanningWindow, distanceTransform, divide, edgePreservingFilter, exp, extractChannel, farneback, filter2D, flip, gaussianBlur, histEq, imhist, inpaint, inRange, insertChannel, invert, laplacian, log, LUT, matchTemplate, max, mean, medianBlur, mergeChannels, min, minMaxLoc, morph, multiply, nchan, niBlackThreshold, not, pget, plot, pow, pset, pyrDown, pyrUp, randn, randu, readFrame, readMulti, readNext, reduce, remap, resize, rotate, scharr, sepFilter2D, sobel, spatialGradient, splitChannels, sqrBoxFilter, sqrt, subImage, subtract, sum, thinning, threshold, tile, undistort, warpAffine, warpPerspective, warpPolar, write.Image, writeFrame, writeMulti, `[<-` on an Image and `[[<-` on a VideoStack: an error message now names the invalid argument and says what it must be.
 * border, cloneImage, extractChannel, mergeChannels, subImage and tile: a target that is NULL, NA or a vector of several values now gives an error that names 'target'. It used to give an unclear error from R, such as "argument is of length zero".
 * border, extractChannel, subImage and tile: with target = "new", an image on the GPU now gives a new image on the GPU. It used to give an image on the CPU.
@@ -88,7 +90,7 @@
 * videoStack, `[[<-` on a VideoStack and `[<-` on a VideoStack: the error for videos of different dimensions now reads "All videos should have the same dimensions." The word "same" was missing.
 * writeMulti: an image on the GPU gives an error. It used to write stale data and report success.
 * `[<-` on an Image: a single index, as in `x[i] <- value`, now sets pixel `i`, counted down each column. It used to read `i` as a row and write the whole row, or give an error when `i` was above the number of rows.
-* `[<-` on an Image: an image on the GPU now gives an error that tells you to call $fromGPU(). It used to lose the write without a message.
+* `[<-` on an Image: an image on the GPU now gives an error that tells you to call fromGPU(). It used to lose the write without a message.
 * `[<-` on an Image: an NA or a matrix with more than one column as the single index now gives an error that names 'i'. It used to give an unclear error ("missing value where TRUE/FALSE needed" or "Not compatible with requested type").
 * `[<-` on a VideoStack: assigning a Video, a list of Videos or NULL now works. It used to stop with the error "object 'vid' not found" on every call.
 

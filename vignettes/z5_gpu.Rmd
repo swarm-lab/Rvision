@@ -45,7 +45,7 @@ path_to_image <- system.file("sample_img", "balloon1.png", package = "Rvision")
 my_image <- image(filename = path_to_image)
 
 # Copy the image to GPU memory
-my_image$toGPU()
+toGPU(my_image)
 ```
 
 Once this is done, `Rvision` (`OpenCV` really) will automatically use the 
@@ -66,7 +66,7 @@ operation as follows:
 
 ```{r eval=FALSE, echo=TRUE}
 # Copy the image back to CPU memory
-my_image$fromGPU()
+fromGPU(my_image)
 ```
 
 ---
@@ -79,7 +79,7 @@ operations.
 First, it will only work if your computer has a GPU (even if only a basic one 
 integrated with the CPU) and that the `OpenCL` drivers for the GPU are installed.
 If `OpenCL` is not available on your system, `Rvision` will throw an error when 
-you use the `$toGPU` function. `OpenCL` should be available on most traditional 
+you use the `toGPU()` function. `OpenCL` should be available on most traditional 
 computers (including laptops) with most operating systems. Check the 
 documentation of your computer and operating system to figure out whether `OpenCL` 
 is available/installed on your system and how to install it if necessary (in 

@@ -12,14 +12,14 @@ sample_image <- function() {
 on_device <- function(img, gpu) {
   out <- cloneImage(img)
   if (gpu) {
-    out$toGPU()
+    toGPU(out)
   }
   out
 }
 
 device_array <- function(img) {
   if (img$GPU) {
-    img$fromGPU()
+    fromGPU(img)
   }
   as.array(img)
 }
