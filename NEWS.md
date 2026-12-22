@@ -7,6 +7,7 @@
 * Video and Stream objects no longer have the methods $get(), $set() and $readNext(), and Video objects no longer have the method $readFrame(). Use getProp(), setProp(), readNext() and readFrame() instead.
 * Queue objects no longer have the method $readNext(), and VideoWriter objects no longer have the methods $write(), $get() and $set(). Use readNext(), writeFrame(), getProp() and setProp() instead.
 * Image objects no longer have the methods $toGPU() and $fromGPU(). Use the new functions toGPU() and fromGPU() instead.
+* Image objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The functions nrow.Rcpp_Image() and ncol.Rcpp_Image() are no longer exported. nrow() and ncol() give the same result through dim().
 
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.
 

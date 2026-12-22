@@ -116,7 +116,7 @@ farneback <- function(
       target
     )
   } else if (target == "new") {
-    out <- zeros(image1$nrow(), image1$ncol(), 2, "32F")
+    out <- zeros(nrow(image1), ncol(image1), 2, "32F")
     `_farneback`(
       image1,
       image2,

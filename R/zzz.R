@@ -1077,7 +1077,12 @@ methods::evalqOnLoad({
       if (isImage(target)) {
         invisible(lapply(x, `_plus`, image2 = target, target = target))
       } else if (target == "new") {
-        out <- zeros(x[[1]]$nrow(), x[[1]]$ncol(), x[[1]]$nchan(), "32F")
+        out <- zeros(
+          nrow(x[[1]]),
+          ncol(x[[1]]),
+          x[[1]]$nchan(),
+          "32F"
+        )
         lapply(x, `_plus`, image2 = out, target = out)
         out
       } else {
@@ -2227,8 +2232,8 @@ methods::evalqOnLoad({
       stop("'object' must be an Image object.")
     }
 
-    width <- object$ncol()
-    height <- object$nrow()
+    width <- ncol(object)
+    height <- nrow(object)
     depth <- object$depth()
     chan <- object$nchan()
     gpu <- object$GPU

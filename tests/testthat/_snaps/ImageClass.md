@@ -1367,3 +1367,11 @@
       Error in `image()`:
       ! The numeric argument of image() must have 4 channels or fewer. Its third dimension cannot be greater than 4.
 
+# dim(), nrow() and ncol() give the size of an Image
+
+    Code
+      dim.Rcpp_Image(1)
+    Condition
+      Error in `dim.Rcpp_Image()`:
+      ! 'x' must be an Image object.
+

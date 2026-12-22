@@ -303,7 +303,7 @@ goodFeaturesToTrack <- function(
       stop("'mask' is not an Image object.")
     }
 
-    if (!all(mask$dim()[1:2] == image$dim()[1:2])) {
+    if (!all(dim(mask)[1:2] == dim(image)[1:2])) {
       stop("mask does not have the same dimensions as image.")
     }
 
@@ -434,7 +434,7 @@ ORBkeypoints <- function(
       stop("'mask' is not an Image object.")
     }
 
-    if (!all(mask$dim()[1:2] == image$dim()[1:2])) {
+    if (!all(dim(mask)[1:2] == dim(image)[1:2])) {
       stop("mask does not have the same dimensions as image.")
     }
   }
@@ -517,7 +517,7 @@ matchKeypoints <- function(
     stop("'target' has more than one channel.")
   }
 
-  if (source$ncol() != target$ncol()) {
+  if (ncol(source) != ncol(target)) {
     stop("'target' does not have the same number of columns as 'source'.")
   }
 

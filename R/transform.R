@@ -136,12 +136,17 @@ computeECC <- function(template, image, mask = NULL) {
     stop("'template' and 'image' must be grayscale images.")
   }
 
-  if (!all(template$dim() == image$dim())) {
+  if (!all(dim(template) == dim(image))) {
     stop("'template' and 'image' must have the same dimensions.")
   }
 
   if (is.null(mask)) {
-    mask <- ones(template$nrow(), template$ncol(), 1, template$depth())
+    mask <- ones(
+      nrow(template),
+      ncol(template),
+      1,
+      template$depth()
+    )
   }
 
   `_computeECC`(template, image, mask)
@@ -226,7 +231,7 @@ findTransformECC <- function(
     stop("'template' and 'image' must be grayscale images.")
   }
 
-  if (!all(template$dim() == image$dim())) {
+  if (!all(dim(template) == dim(image))) {
     stop("'template' and 'image' must have the same dimensions.")
   }
 
@@ -249,7 +254,12 @@ findTransformECC <- function(
   }
 
   if (is.null(mask)) {
-    mask <- ones(template$nrow(), template$ncol(), 1, template$depth())
+    mask <- ones(
+      nrow(template),
+      ncol(template),
+      1,
+      template$depth()
+    )
   }
 
   `_findTransformECC`(
@@ -502,11 +512,11 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
   )
 
   if (isImage(target)) {
-    if (code %in% c(0, 2) & !all(image$dim() == target$dim()[c(2:1), 3])) {
+    if (code %in% c(0, 2) & !all(dim(image) == dim(target)[c(2:1), 3])) {
       stop("Incorrect 'target' dimensions.")
     }
 
-    if ((code == 1) & !all(image$dim() == target$dim())) {
+    if ((code == 1) & !all(dim(image) == dim(target))) {
       stop("Incorrect 'target' dimensions.")
     }
 
@@ -514,15 +524,15 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
   } else if (target == "new") {
     if (code %in% c(0, 2)) {
       out <- zeros(
-        image$ncol(),
-        image$nrow(),
+        ncol(image),
+        nrow(image),
         image$nchan(),
         image$depth()
       )
     } else {
       out <- zeros(
-        image$nrow(),
-        image$ncol(),
+        nrow(image),
+        ncol(image),
         image$nchan(),
         image$depth()
       )
@@ -1144,8 +1154,8 @@ warpPolar <- function(
     `_warpPolar`(image, center, max_radius, flags, target)
   } else if (target == "new") {
     out <- zeros(
-      image$nrow(),
-      image$ncol(),
+      nrow(image),
+      ncol(image),
       image$nchan(),
       image$depth()
     )
@@ -1806,7 +1816,7 @@ concatenate <- function(
   }
 
   if (direction == "vertical") {
-    if (image1$ncol() != image2$ncol()) {
+    if (ncol(image1) != ncol(image2)) {
       stop("'image1' and 'image2' must have the same width.")
     }
 
@@ -1821,11 +1831,11 @@ concatenate <- function(
         )
       }
 
-      if (target$ncol() != image1$ncol()) {
+      if (ncol(target) != ncol(image1)) {
         stop("'target' must have the same width as 'image1' and 'image2'.")
       }
 
-      if (target$nrow() != (image1$nrow() + image2$nrow())) {
+      if (nrow(target) != (nrow(image1) + nrow(image2))) {
         stop(
           "The height of 'target' must be the sum of the heights of 'image1' and 'image2'."
         )
@@ -1834,8 +1844,8 @@ concatenate <- function(
       `_vconcat`(image1, image2, target)
     } else if (target == "new") {
       out <- zeros(
-        image1$nrow() + image2$nrow(),
-        image1$ncol(),
+        nrow(image1) + nrow(image2),
+        ncol(image1),
         image1$nchan(),
         image1$depth()
       )
@@ -1845,7 +1855,7 @@ concatenate <- function(
       stop("'target' must be an Image object or \"new\".")
     }
   } else if (direction == "horizontal") {
-    if (image1$nrow() != image2$nrow()) {
+    if (nrow(image1) != nrow(image2)) {
       stop("'image1' and 'image2' must have the same height.")
     }
 
@@ -1860,11 +1870,11 @@ concatenate <- function(
         )
       }
 
-      if (target$nrow() != image1$nrow()) {
+      if (nrow(target) != nrow(image1)) {
         stop("'target' must have the same height as 'image1' and 'image2'.")
       }
 
-      if (target$ncol() != (image1$ncol() + image2$ncol())) {
+      if (ncol(target) != (ncol(image1) + ncol(image2))) {
         stop(
           "The width of 'target' must be the sum of the widths of 'image1' and 'image2'."
         )
@@ -1873,8 +1883,8 @@ concatenate <- function(
       `_hconcat`(image1, image2, target)
     } else if (target == "new") {
       out <- zeros(
-        image1$nrow(),
-        image1$ncol() + image2$ncol(),
+        nrow(image1),
+        ncol(image1) + ncol(image2),
         image1$nchan(),
         image1$depth()
       )
@@ -1968,9 +1978,9 @@ reduce <- function(image, dim, fun = "sum", target = "new") {
   } else if (target == "new") {
     if (dim == 0) {
       nrow <- 1
-      ncol <- image$ncol()
+      ncol <- ncol(image)
     } else {
-      nrow <- image$nrow()
+      nrow <- nrow(image)
       ncol <- 1
     }
 

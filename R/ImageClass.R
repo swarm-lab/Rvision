@@ -243,8 +243,8 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 #'
 #' @export
 isImage <- function(object) {
-  inherits(object, "Rcpp_Image") &
-    (tryCatch(object$ncol(), error = function(e) 0) > 0)
+  inherits(object, "Rcpp_Image") &&
+    (tryCatch(ncol(object), error = function(e) 0) > 0)
 }
 
 
@@ -344,7 +344,9 @@ write.Image <- function(x, file, overwrite = FALSE) {
 
 #' @title Dimensions of an Image
 #'
-#' @description Retrieve the dimensions an \code{\link{Image}} object.
+#' @description Retrieve the dimensions of an \code{\link{Image}} object.
+#'  \code{nrow} and \code{ncol} use \code{dim} to return the number of rows and
+#'  columns.
 #'
 #' @param x An \code{\link{Image}} object.
 #'
@@ -361,20 +363,19 @@ write.Image <- function(x, file, overwrite = FALSE) {
 #'
 #' @export
 dim.Rcpp_Image <- function(x) {
-  x$dim()
+  if (!inherits(x, "Rcpp_Image")) {
+    stop("'x' must be an Image object.")
+  }
+
+  `_dimImage`(x)
 }
 
 
-#' @title The Number of Rows/Columns/Channels of an Image
+#' @title The Number of Channels of an Image
 #'
-#' @aliases ncol.Rcpp_Image nchan
-#'
-#' @description nrow, ncol and nchan return the number of rows, columns or
-#'  channels present in an \code{\link{Image}} object.
-#'
-#' @usage nrow.Rcpp_Image(x)
-#' ncol.Rcpp_Image(x)
-#' nchan(x)
+#' @description nchan returns the number of channels present in an
+#'  \code{\link{Image}} object. Use \code{nrow} and \code{ncol} for the number
+#'  of rows and columns.
 #'
 #' @param x An \code{\link{Image}} object.
 #'
@@ -391,16 +392,6 @@ dim.Rcpp_Image <- function(x) {
 #' ncol(balloon)
 #' nchan(balloon)
 #'
-#' @export
-nrow.Rcpp_Image <- function(x) {
-  x$nrow()
-}
-
-#' @export
-ncol.Rcpp_Image <- function(x) {
-  x$ncol()
-}
-
 #' @export
 nchan <- function(x) {
   if (!isImage(x)) {
@@ -658,7 +649,12 @@ mergeChannels <- function(x, target = "new") {
   if (isImage(target)) {
     `_merge`(x, target)
   } else if (identical(target, "new")) {
-    out <- zeros(x[[1]]$nrow(), x[[1]]$ncol(), length(x), x[[1]]$depth())
+    out <- zeros(
+      nrow(x[[1]]),
+      ncol(x[[1]]),
+      length(x),
+      x[[1]]$depth()
+    )
     if (x[[1]]$GPU) {
       toGPU(out)
     }
@@ -729,7 +725,7 @@ extractChannel <- function(image, channel, target = "new") {
 
     `_extractChannel`(image, channel - 1L, target)
   } else if (identical(target, "new")) {
-    out <- zeros(image$nrow(), image$ncol(), 1, image$depth())
+    out <- zeros(nrow(image), ncol(image), 1, image$depth())
     if (image$GPU) {
       toGPU(out)
     }
@@ -787,7 +783,10 @@ insertChannel <- function(image, channel, insert) {
       stop("insert must have the same bitdepth as image.")
     }
 
-    if (insert$nrow() != image$nrow() || insert$ncol() != image$ncol()) {
+    if (
+      nrow(insert) != nrow(image) ||
+        ncol(insert) != ncol(image)
+    ) {
       stop("'insert' must have the same dimensions as 'image'.")
     }
 
@@ -1300,8 +1299,8 @@ border <- function(
   }
 
   if (
-    as.double(image$nrow()) + top + bottom > .Machine$integer.max ||
-      as.double(image$ncol()) + left + right > .Machine$integer.max
+    as.double(nrow(image)) + top + bottom > .Machine$integer.max ||
+      as.double(ncol(image)) + left + right > .Machine$integer.max
   ) {
     stop("The dimensions of the bordered image must not exceed 2147483647.")
   }
@@ -1340,8 +1339,8 @@ border <- function(
     )
   } else if (identical(target, "new")) {
     out <- `_zeros`(
-      image$nrow() + top + bottom,
-      image$ncol() + left + right,
+      nrow(image) + top + bottom,
+      ncol(image) + left + right,
       paste0(image$depth(), "C", image$nchan())
     )
     if (image$GPU) {
@@ -1414,8 +1413,8 @@ subImage <- function(image, x, y, width, height, target = "new") {
   }
 
   if (isImage(target)) {
-    width <- target$ncol()
-    height <- target$nrow()
+    width <- ncol(target)
+    height <- nrow(target)
   }
 
   if (
@@ -1453,8 +1452,8 @@ subImage <- function(image, x, y, width, height, target = "new") {
   if (
     (y < 1) ||
       (x < 1) ||
-      (y + height - 1 > image$nrow()) ||
-      (x + width - 1 > image$ncol())
+      (y + height - 1 > nrow(image)) ||
+      (x + width - 1 > ncol(image))
   ) {
     stop(
       "The region set by 'x', 'y', 'width' and 'height' must be inside ",
@@ -1703,8 +1702,8 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
     `_repeat`(image, ny, nx, target)
   } else if (identical(target, "new")) {
     out <- zeros(
-      image$nrow() * ny,
-      image$ncol() * nx,
+      nrow(image) * ny,
+      ncol(image) * nx,
       image$nchan(),
       image$depth()
     )

@@ -1,6 +1,5 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
-helpers
 LICENSE
 scripts
 _pkgdown.yaml

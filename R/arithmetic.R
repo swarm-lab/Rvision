@@ -269,8 +269,8 @@ cartToPolar <- function(
     if (
       magnitude$nchan() != x$nchan() |
         magnitude$depth() != x$depth() |
-        magnitude$nrow() != x$nrow() |
-        magnitude$ncol() != x$ncol()
+        nrow(magnitude) != nrow(x) |
+        ncol(magnitude) != ncol(x)
     ) {
       stop(
         "magnitude should have the same depth, number of channels, and dimensions as x."
@@ -282,8 +282,8 @@ cartToPolar <- function(
     if (
       angle$nchan() != x$nchan() |
         angle$depth() != x$depth() |
-        angle$nrow() != x$nrow() |
-        angle$ncol() != x$ncol()
+        nrow(angle) != nrow(x) |
+        ncol(angle) != ncol(x)
     ) {
       stop(
         "angle should have the same depth, number of channels, and dimensions as x."
@@ -389,8 +389,8 @@ polarToCart <- function(
     if (
       magnitude$nchan() != x$nchan() |
         magnitude$depth() != x$depth() |
-        magnitude$nrow() != x$nrow() |
-        magnitude$ncol() != x$ncol()
+        nrow(magnitude) != nrow(x) |
+        ncol(magnitude) != ncol(x)
     ) {
       stop(
         "x should have the same depth, number of channels, and dimensions as magnitude."
@@ -402,8 +402,8 @@ polarToCart <- function(
     if (
       magnitude$nchan() != y$nchan() |
         magnitude$depth() != y$depth() |
-        magnitude$nrow() != y$nrow() |
-        magnitude$ncol() != y$ncol()
+        nrow(magnitude) != nrow(y) |
+        ncol(magnitude) != ncol(y)
     ) {
       stop(
         "y should have the same depth, number of channels, and dimensions as magnitude."

@@ -421,8 +421,8 @@ undistort <- function(
     `_undistort`(image, camera_matrix, dist_coefs, new_camera_matrix, target)
   } else if (target == "new") {
     out <- zeros(
-      image$nrow(),
-      image$ncol(),
+      nrow(image),
+      ncol(image),
       image$nchan(),
       image$depth()
     )
@@ -639,7 +639,7 @@ remap <- function(
 
   if (
     (map1$depth() != map2$depth()) ||
-      !all(map1$dim() == map2$dim()) ||
+      !all(dim(map1) == dim(map2)) ||
       (map1$nchan() != 1) ||
       (map2$nchan() != 1)
   ) {
@@ -675,7 +675,7 @@ remap <- function(
       stop("'image' and 'target' cannot be the same Image object.")
     }
 
-    if (!all(target$dim()[1:2] == map1$dim()[1:2])) {
+    if (!all(dim(target)[1:2] == dim(map1)[1:2])) {
       stop("'target' must have the same dimensions as 'map1'.")
     }
 
@@ -698,8 +698,8 @@ remap <- function(
     )
   } else if (target == "new") {
     out <- zeros(
-      map1$nrow(),
-      map1$ncol(),
+      nrow(map1),
+      ncol(map1),
       image$nchan(),
       image$depth()
     )

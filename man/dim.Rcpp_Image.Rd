@@ -14,7 +14,9 @@ A vector with 3 values corresponding to the number of rows, columns
  and channels of the image (in this order).
 }
 \description{
-Retrieve the dimensions an \code{\link{Image}} object.
+Retrieve the dimensions of an \code{\link{Image}} object.
+ \code{nrow} and \code{ncol} use \code{dim} to return the number of rows and
+ columns.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))

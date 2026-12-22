@@ -219,7 +219,12 @@ mean.list <- function(x, target = "new", ...) {
       lapply(x, `_plus`, image2 = target, target = target)
       divide(target, length(x), "self")
     } else if (target == "new") {
-      out <- zeros(x[[1]]$nrow(), x[[1]]$ncol(), x[[1]]$nchan(), "32F")
+      out <- zeros(
+        nrow(x[[1]]),
+        ncol(x[[1]]),
+        x[[1]]$nchan(),
+        "32F"
+      )
       lapply(x, `_plus`, image2 = out, target = out)
       divide(out, length(x), "self")
       out

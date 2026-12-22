@@ -1493,7 +1493,11 @@ pyrDown <- function(image, target = "new") {
 
     `_pyrDown`(image, target)
   } else if (target == "new") {
-    out <- resize(image, (image$nrow() + 1) / 2, (image$ncol() + 1) / 2)
+    out <- resize(
+      image,
+      (nrow(image) + 1) / 2,
+      (ncol(image) + 1) / 2
+    )
     `_pyrDown`(image, out)
     out
   } else {
@@ -1552,8 +1556,8 @@ pyrUp <- function(image, target = "new") {
     `_pyrUp`(image, target)
   } else if (target == "new") {
     out <- zeros(
-      image$nrow() * 2,
-      image$ncol() * 2,
+      nrow(image) * 2,
+      ncol(image) * 2,
       image$nchan(),
       image$depth()
     )

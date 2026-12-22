@@ -6,6 +6,14 @@
       Error in `matchTemplate()`:
       ! 'image' must be an Image object.
 
+# matchTemplate() names the template it needs to be an Image
+
+    Code
+      matchTemplate(img, "y", "CCORR")
+    Condition
+      Error in `matchTemplate()`:
+      ! 'template' must be an Image object.
+
 # matchTemplate() names the valid values of target
 
     Code

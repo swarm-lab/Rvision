@@ -1136,3 +1136,17 @@ test_that("image() rejects an array with more than 4 channels", {
   expect_snapshot(error = TRUE, image(array(0, c(4, 4, 8))))
   expect_equal(nchan(image(array(0L, c(4, 4, 4)))), 4)
 })
+
+test_that("dim(), nrow() and ncol() give the size of an Image", {
+  img <- zeros(2, 3, 1)
+  expect_equal(dim(img), c(2, 3, 1))
+  expect_equal(nrow(img), 2)
+  expect_equal(ncol(img), 3)
+  expect_snapshot(error = TRUE, dim.Rcpp_Image(1))
+})
+
+test_that("isImage() is FALSE for a Video", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(v$release())
+  expect_identical(isImage(v), FALSE)
+})

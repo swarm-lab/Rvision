@@ -66,8 +66,8 @@ anisotropicDiffusion <- function(
     `_anisotropicDiffusion`(image, alpha, K, n_iters, image)
   } else if (target == "new") {
     out <- zeros(
-      image$nrow(),
-      image$ncol(),
+      nrow(image),
+      ncol(image),
       bitdepth = image$depth(),
       nchan = image$nchan()
     )
@@ -152,8 +152,8 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
     `_edgePreservingFilter`(image, d, threshold, image)
   } else if (target == "new") {
     out <- zeros(
-      image$nrow(),
-      image$ncol(),
+      nrow(image),
+      ncol(image),
       bitdepth = image$depth(),
       nchan = image$nchan()
     )
@@ -297,8 +297,8 @@ niBlackThreshold <- function(
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, image)
   } else if (target == "new") {
     out <- zeros(
-      image$nrow(),
-      image$ncol(),
+      nrow(image),
+      ncol(image),
       bitdepth = image$depth(),
       nchan = image$nchan()
     )
@@ -381,8 +381,8 @@ thinning <- function(image, method = "Zhang-Suen", target = "new") {
     `_thinning`(image, m, image)
   } else if (target == "new") {
     out <- zeros(
-      image$nrow(),
-      image$ncol(),
+      nrow(image),
+      ncol(image),
       bitdepth = image$depth(),
       nchan = image$nchan()
     )

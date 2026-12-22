@@ -184,7 +184,14 @@ matchTemplate <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (template$nrow() > image$nrow() | template$ncol() > image$ncol()) {
+  if (!isImage(template)) {
+    stop("'template' must be an Image object.")
+  }
+
+  if (
+    nrow(template) > nrow(image) |
+      ncol(template) > ncol(image)
+  ) {
     stop(
       "The dimensions of 'template' must be not greater than that of 'image'."
     )
@@ -218,8 +225,8 @@ matchTemplate <- function(
     }
 
     if (
-      target$nrow() != (image$nrow() - template$nrow() + 1) |
-        target$ncol() != (image$ncol() - template$ncol() + 1)
+      nrow(target) != (nrow(image) - nrow(template) + 1) |
+        ncol(target) != (ncol(image) - ncol(template) + 1)
     ) {
       stop("Incorrect 'target' dimensions.")
     }
@@ -227,7 +234,7 @@ matchTemplate <- function(
     if (is.null(mask)) {
       `_matchTemplateNoMask`(image, template, meth, target)
     } else {
-      if (!all(template$dim() == mask$dim())) {
+      if (!all(dim(template) == dim(mask))) {
         stop("'mask' and 'template' must have the same dimensions.")
       }
 
@@ -245,8 +252,8 @@ matchTemplate <- function(
     }
   } else if (target == "new") {
     out <- zeros(
-      image$nrow() - template$nrow() + 1,
-      image$ncol() - template$ncol() + 1,
+      nrow(image) - nrow(template) + 1,
+      ncol(image) - ncol(template) + 1,
       1,
       "32F"
     )
@@ -254,7 +261,7 @@ matchTemplate <- function(
     if (is.null(mask)) {
       `_matchTemplateNoMask`(image, template, meth, out)
     } else {
-      if (!all(template$dim() == mask$dim())) {
+      if (!all(dim(template) == dim(mask))) {
         stop("'mask' and 'template' must have the same dimensions.")
       }
 
