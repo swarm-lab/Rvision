@@ -138,13 +138,14 @@ RCPP_MODULE(class_VideoWriter) {
   .constructor()
   .constructor<std::string, std::string, double, int, int, bool, std::string> ("", &VideoWriterConst1)
   .constructor<std::string, int, double, int, int, bool, std::string> ("", &VideoWriterConst2)
-  .method("isOpened", &VideoWriter::isOpened)
-  .method("release", &VideoWriter::release)
-  .method("codec", &VideoWriter::codec)
-  .method("api", &VideoWriter::api)
-  .method("output", &VideoWriter::output)
-  .method("fps", &VideoWriter::fps)
   ;
+
+  Rcpp::function("_isOpenedVideoWriter", &_isOpened<VideoWriter>, List::create(_["writer"]), "");
+  Rcpp::function("_releaseVideoWriter", &_release<VideoWriter>, List::create(_["writer"]), "");
+  Rcpp::function("_codecVideoWriter", &_codec<VideoWriter>, List::create(_["writer"]), "");
+  Rcpp::function("_fpsVideoWriter", &_fps<VideoWriter>, List::create(_["writer"]), "");
+  Rcpp::function("_apiVideoWriter", &_api<VideoWriter>, List::create(_["writer"]), "");
+  Rcpp::function("_outputVideoWriter", &_output<VideoWriter>, List::create(_["writer"]), "");
 
   Rcpp::function("_getVideoWriter", &_getProp<VideoWriter>, List::create(_["writer"], _["property"]), "");
   Rcpp::function("_setVideoWriter", &_setProp<VideoWriter>, List::create(_["writer"], _["property"], _["value"]), "");

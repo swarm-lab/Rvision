@@ -1,5 +1,6 @@
 test_that("writeFrame() names the Image object it needs", {
-  w <- structure(list(isOpened = function() TRUE), class = "Rcpp_VideoWriter")
+  local_mocked_bindings(`_isOpenedVideoWriter` = function(writer) TRUE)
+  w <- structure(list(), class = "Rcpp_VideoWriter")
   expect_snapshot(error = TRUE, writeFrame(w, "x"))
 })
 
@@ -17,7 +18,8 @@ test_that("getProp() and setProp() reach a video writer", {
 })
 
 test_that("getProp() and setProp() on a video writer check their arguments", {
-  w <- structure(list(isOpened = function() TRUE), class = "Rcpp_VideoWriter")
+  local_mocked_bindings(`_isOpenedVideoWriter` = function(writer) TRUE)
+  w <- structure(list(), class = "Rcpp_VideoWriter")
   expect_snapshot(error = TRUE, getProp(w, 1))
   expect_snapshot(error = TRUE, setProp(w, "IS_COLOR", "a"))
 })
@@ -34,6 +36,40 @@ test_that("dim(), nrow() and ncol() of a video writer give the frame size", {
   expect_equal(nrow(w), 120)
   expect_equal(ncol(w), 160)
   invisible(capture.output(release(w)))
+})
+
+test_that("the functions of a video writer report its settings", {
+  tmp <- withr::local_tempfile(fileext = ".mp4")
+  w <- tryCatch(
+    videoWriter(tmp, "avc1", 10, 100, 100, api = "AVFOUNDATION"),
+    error = function(e) NULL
+  )
+  skip_if(is.null(w), "No AVFoundation video writer is available.")
+
+  expect_true(isVideoWriter(w))
+  expect_equal(codec(w), "avc1")
+  expect_equal(fps(w), 10)
+  expect_equal(api(w), "AVFOUNDATION")
+  expect_equal(writerOuput(w), path.expand(tmp))
+  w2 <- w
+  suppressMessages(release(w))
+  expect_false(isVideoWriter(w2))
+})
+
+test_that("a restored video writer does not reach C++", {
+  tmp <- withr::local_tempfile(fileext = ".mp4")
+  w <- tryCatch(
+    videoWriter(tmp, "avc1", 10, 100, 100, api = "AVFOUNDATION"),
+    error = function(e) NULL
+  )
+  skip_if(is.null(w), "No AVFoundation video writer is available.")
+
+  f <- withr::local_tempfile()
+  saveRDS(w, f)
+  w2 <- readRDS(f)
+  expect_false(isVideoWriter(w2))
+  expect_snapshot(error = TRUE, dim(w2))
+  suppressMessages(release(w))
 })
 
 test_that("dim.Rcpp_VideoWriter() names the invalid argument", {

@@ -99,6 +99,10 @@ readNext <- function(x, target = "new") UseMethod("readNext")
 release <- function(x) UseMethod("release")
 
 
+# A restored object keeps its class but has a null C++ pointer
+isNullPointer <- function(x) identical(x$.pointer, new("externalptr"))
+
+
 #' @title Set/Get Video Properties
 #'
 #' @description Set or get the values of various properties of the

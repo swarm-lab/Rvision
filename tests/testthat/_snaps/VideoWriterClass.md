@@ -22,11 +22,19 @@
       Error in `setProp.Rcpp_VideoWriter()`:
       ! 'value' must be one number that is not NA.
 
+# a restored video writer does not reach C++
+
+    Code
+      dim(w2)
+    Condition
+      Error in `dim.Rcpp_VideoWriter()`:
+      ! 'x' must be a VideoWriter object that was not restored from a file.
+
 # dim.Rcpp_VideoWriter() names the invalid argument
 
     Code
       dim.Rcpp_VideoWriter(1)
     Condition
       Error in `dim.Rcpp_VideoWriter()`:
-      ! 'x' must be a VideoWriter object.
+      ! 'x' must be a VideoWriter object that was not restored from a file.
 

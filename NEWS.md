@@ -13,7 +13,9 @@
 * Video and Stream objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The nrow and ncol functions for Video, Stream and VideoStack objects are no longer exported. nrow() and ncol() give the same result through dim().
 * VideoWriter objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The functions nrow.Rcpp_VideoWriter() and ncol.Rcpp_VideoWriter() are no longer exported. nrow() and ncol() give the same result through dim().
 * Queue objects no longer have the methods $full(), $empty(), $capacity(), $length(), $reset() and $frame(). Use full(), empty(), capacity(), length(), reset() and frame() instead.
+* VideoWriter objects no longer have the methods $isOpened(), $release(), $codec(), $api(), $output() and $fps(). Use release(), codec(), api(), writerOuput() and fps() instead. isVideoWriter() tells if a writer is open.
 
+* dim(), nrow() and ncol() of a VideoWriter object restored from a file now give an error instead of crashing R.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.

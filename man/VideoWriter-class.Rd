@@ -50,22 +50,6 @@ A \code{VideoWriter} object contains an \href{http://opencv.org/}{OpenCV}
 
 Function for creating \code{\link{VideoWriter}} objects.
 }
-\section{Slots}{
-
-\describe{
-\item{\code{codec}}{Function returning the codec of the object.}
-
-\item{\code{fps}}{Function returning the frame rate of the object.}
-
-\item{\code{api}}{Function returning the api use to write frames to the output file.}
-
-\item{\code{output}}{Function returning the path to the output file.}
-
-\item{\code{isOpened}}{Function to check the status of the video writer.}
-
-\item{\code{release}}{Function to release the object from memory.}
-}}
-
 \note{
 Hereafter is a list of all supported APIs. Note that not all APIs will
  be available on your computer (actually most of them will not be).

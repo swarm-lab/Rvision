@@ -9,18 +9,6 @@
 #' @description A \code{VideoWriter} object contains an \href{http://opencv.org/}{OpenCV}
 #'  video writer to an output file.
 #'
-#' @slot codec Function returning the codec of the object.
-#'
-#' @slot fps Function returning the frame rate of the object.
-#'
-#' @slot api Function returning the api use to write frames to the output file.
-#'
-#' @slot output Function returning the path to the output file.
-#'
-#' @slot isOpened Function to check the status of the video writer.
-#'
-#' @slot release Function to release the object from memory.
-#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{videoWriter}}
@@ -141,8 +129,9 @@ videoWriter <- function(
 #' @export
 #'
 isVideoWriter <- function(object) {
-  inherits(object, "Rcpp_VideoWriter") &
-    tryCatch(object$isOpened(), error = function(e) FALSE)
+  inherits(object, "Rcpp_VideoWriter") &&
+    !isNullPointer(object) &&
+    tryCatch(`_isOpenedVideoWriter`(object), error = function(e) FALSE)
 }
 
 
@@ -153,9 +142,9 @@ release.Rcpp_VideoWriter <- function(x) {
     stop("This is not a VideoWriter object.")
   }
 
-  x$release()
+  `_releaseVideoWriter`(x)
 
-  if (!x$isOpened()) {
+  if (!`_isOpenedVideoWriter`(x)) {
     tmp <- deparse(substitute(x))
     rm(list = tmp, envir = parent.frame(1))
     message("VideoWriter released successfully. \n")
@@ -261,8 +250,8 @@ getProp.Rcpp_VideoWriter <- function(x, property) {
 #'
 #' @export
 dim.Rcpp_VideoWriter <- function(x) {
-  if (!inherits(x, "Rcpp_VideoWriter")) {
-    stop("'x' must be a VideoWriter object.")
+  if (!inherits(x, "Rcpp_VideoWriter") || isNullPointer(x)) {
+    stop("'x' must be a VideoWriter object that was not restored from a file.")
   }
 
   `_dimVideoWriter`(x)
@@ -276,7 +265,7 @@ fps.Rcpp_VideoWriter <- function(x) {
     stop("This is not a VideoWriter object.")
   }
 
-  x$fps()
+  `_fpsVideoWriter`(x)
 }
 
 
@@ -287,7 +276,7 @@ codec.Rcpp_VideoWriter <- function(x) {
     stop("This is not a VideoWriter object.")
   }
 
-  x$codec()
+  `_codecVideoWriter`(x)
 }
 
 
@@ -317,7 +306,7 @@ api <- function(x) {
     stop("This is not a VideoWriter object.")
   }
 
-  x$api()
+  `_apiVideoWriter`(x)
 }
 
 
@@ -347,7 +336,7 @@ writerOuput <- function(x) {
     stop("This is not a VideoWriter object.")
   }
 
-  x$output()
+  `_outputVideoWriter`(x)
 }
 
 
