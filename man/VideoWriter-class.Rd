@@ -53,8 +53,6 @@ Function for creating \code{\link{VideoWriter}} objects.
 \section{Slots}{
 
 \describe{
-\item{\code{dim,ncol,nrow}}{Functions returning the dimensions of the object.}
-
 \item{\code{codec}}{Function returning the codec of the object.}
 
 \item{\code{fps}}{Function returning the frame rate of the object.}

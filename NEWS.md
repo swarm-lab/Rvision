@@ -11,6 +11,7 @@
 * Queue objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The functions nrow.Rcpp_Queue() and ncol.Rcpp_Queue() are no longer exported. nrow() and ncol() give the same result through dim().
 * dim() of a Queue object now returns 2 values, the number of rows and columns. Use length() to get the number of frames in the queue.
 * Video and Stream objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The nrow and ncol functions for Video, Stream and VideoStack objects are no longer exported. nrow() and ncol() give the same result through dim().
+* VideoWriter objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The functions nrow.Rcpp_VideoWriter() and ncol.Rcpp_VideoWriter() are no longer exported. nrow() and ncol() give the same result through dim().
 
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.
 

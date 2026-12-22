@@ -138,9 +138,6 @@ RCPP_MODULE(class_VideoWriter) {
   .constructor<std::string, int, double, int, int, bool, std::string> ("", &VideoWriterConst2)
   .method("isOpened", &VideoWriter::isOpened)
   .method("release", &VideoWriter::release)
-  .method("nrow", &VideoWriter::nrow)
-  .method("ncol", &VideoWriter::ncol)
-  .method("dim", &VideoWriter::dim)
   .method("codec", &VideoWriter::codec)
   .method("api", &VideoWriter::api)
   .method("output", &VideoWriter::output)
@@ -149,6 +146,7 @@ RCPP_MODULE(class_VideoWriter) {
 
   Rcpp::function("_getVideoWriter", &_getProp<VideoWriter>, List::create(_["writer"], _["property"]), "");
   Rcpp::function("_setVideoWriter", &_setProp<VideoWriter>, List::create(_["writer"], _["property"], _["value"]), "");
+  Rcpp::function("_dimVideoWriter", &_dim<VideoWriter>, List::create(_["writer"]), "");
   Rcpp::function("_writeFrame", &_writeFrame, List::create(_["writer"], _["image"]), "");
 
   Rcpp::function("_fourcc", &_fourcc, List::create(_["c1"], _["c2"], _["c3"], _["c4"]), "");

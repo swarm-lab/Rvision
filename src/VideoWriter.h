@@ -11,7 +11,6 @@ public:
   bool set(std::string propId, double value);
   double get(std::string propId);
   Rcpp::NumericVector dim();
-  int nrow(), ncol();
   double fps();
   std::string codec(), api(), output();
 
@@ -86,14 +85,6 @@ void VideoWriter::write(Image image) {
   } else {
     this->writer << image.mat();
   }
-}
-
-int VideoWriter::nrow() {
-  return this->my_nrow;
-}
-
-int VideoWriter::ncol() {
-  return this->my_ncol;
 }
 
 Rcpp::NumericVector VideoWriter::dim() {

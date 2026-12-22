@@ -14,7 +14,8 @@ A vector with 2 values corresponding to the number of rows and columns
  of the video writer (in this order).
 }
 \description{
-Retrieve the dimensions a \code{\link{VideoWriter}} object.
+Retrieve the dimensions of a \code{\link{VideoWriter}} object.
+ \code{nrow} and \code{ncol} use these values.
 }
 \examples{
 \dontrun{

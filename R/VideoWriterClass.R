@@ -9,8 +9,6 @@
 #' @description A \code{VideoWriter} object contains an \href{http://opencv.org/}{OpenCV}
 #'  video writer to an output file.
 #'
-#' @slot dim,ncol,nrow Functions returning the dimensions of the object.
-#'
 #' @slot codec Function returning the codec of the object.
 #'
 #' @slot fps Function returning the frame rate of the object.
@@ -242,7 +240,8 @@ getProp.Rcpp_VideoWriter <- function(x, property) {
 
 #' @title Dimensions of a Video Writer
 #'
-#' @description Retrieve the dimensions a \code{\link{VideoWriter}} object.
+#' @description Retrieve the dimensions of a \code{\link{VideoWriter}} object.
+#'  \code{nrow} and \code{ncol} use these values.
 #'
 #' @param x A \code{\link{VideoWriter}} object.
 #'
@@ -262,44 +261,11 @@ getProp.Rcpp_VideoWriter <- function(x, property) {
 #'
 #' @export
 dim.Rcpp_VideoWriter <- function(x) {
-  x$dim()
-}
+  if (!inherits(x, "Rcpp_VideoWriter")) {
+    stop("'x' must be a VideoWriter object.")
+  }
 
-
-#' @title The Number of Rows/Columns of a Video Writer
-#'
-#' @aliases ncol.Rcpp_VideoWriter
-#'
-#' @description nrow, ncol return the number of rows or columns present in a
-#'  \code{\link{VideoWriter}} object.
-#'
-#' @param x A \code{\link{VideoWriter}} object.
-#'
-#' @return A numeric value.
-#'
-#' @author Simon Garnier, \email{garnier@@njit.edu}
-#'
-#' @seealso \code{\link[=dim.Rcpp_VideoWriter]{dim}} which returns \emph{all}
-#'  dimensions.
-#'
-#' @examples
-#' \dontrun{
-#' writer <- videoWriter("test.mp4", "H264", 25, 1080, 1920)
-#' nrow(writer)
-#' ncol(writer)
-#' release(writer)
-#' }
-#'
-#' @export
-#' @rdname videowriter_dimensions
-nrow.Rcpp_VideoWriter <- function(x) {
-  x$nrow()
-}
-
-#' @rdname videowriter_dimensions
-#' @export
-ncol.Rcpp_VideoWriter <- function(x) {
-  x$ncol()
+  `_dimVideoWriter`(x)
 }
 
 
