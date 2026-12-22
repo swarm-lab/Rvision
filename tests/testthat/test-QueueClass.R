@@ -32,7 +32,7 @@ test_that("dim.Rcpp_Queue() names the invalid argument", {
 
 test_that("frame() gives an error when a queue has no unread frame", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  # A long delay keeps the queue thread asleep for the rest of the test run
+  # A long delay keeps the queue thread from reading again
   q <- queue(v, size = 3, delay = 1e9)
   for (i in 1:50) {
     if (!empty(q)) {
@@ -45,4 +45,16 @@ test_that("frame() gives an error when a queue has no unread frame", {
   expect_equal(frame(q), 1)
   reset(q)
   expect_snapshot(error = TRUE, frame(q))
+})
+
+test_that("deleting a queue does not wait for its delay", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  q <- queue(v, size = 3, delay = 1e9)
+  Sys.sleep(0.5)
+  time <- system.time({
+    rm(q)
+    gc()
+  })
+
+  expect_lt(time[["elapsed"]], 5)
 })

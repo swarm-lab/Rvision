@@ -18,7 +18,8 @@ private:
   std::deque<cv::Mat> _buffer;
   std::deque<int> _frameN;
   std::mutex _mutex;
-  std::thread *_thread;
+  std::condition_variable _cv;
+  std::thread _thread;
   void _push();
   void _pop();
   void _loop();
@@ -36,7 +37,7 @@ Queue::Queue(Video& source, int size, int delay, int overflow) {
   this->_size = 0;
   this->_run = true;
   this->_source = source;
-  this->_thread = new std::thread(&Queue::_loop, this);
+  this->_thread = std::thread(&Queue::_loop, this);
 }
 
 Queue::Queue(Stream& source, int size, int delay, int overflow) {
@@ -51,12 +52,16 @@ Queue::Queue(Stream& source, int size, int delay, int overflow) {
   this->_size = 0;
   this->_run = true;
   this->_source = source;
-  this->_thread = new std::thread(&Queue::_loop, this);
+  this->_thread = std::thread(&Queue::_loop, this);
 }
 
 Queue::~Queue() {
-  std::lock_guard<std::mutex> lock(this->_mutex);
-  this->_run = false;
+  {
+    std::lock_guard<std::mutex> lock(this->_mutex);
+    this->_run = false;
+  }
+  this->_cv.notify_all();
+  this->_thread.join();
 }
 
 bool Queue::full() {
@@ -131,7 +136,7 @@ void Queue::_push() {
 }
 
 void Queue::_loop() {
-  while (this->_run) {
+  while (true) {
     if (this->_head > 0) {
       this->_pop();
     }
@@ -149,7 +154,10 @@ void Queue::_loop() {
       }
     }
 
-    std::this_thread::sleep_for(std::chrono::microseconds(this->_delay));
+    std::unique_lock<std::mutex> lock(this->_mutex);
+    if (this->_cv.wait_for(lock, std::chrono::microseconds(this->_delay),
+                           [this] { return !this->_run; }))
+      break;
   }
 }
 

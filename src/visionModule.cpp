@@ -11,6 +11,7 @@ using namespace Rcpp;
 #include <thread>
 #include <mutex>
 #include <chrono>
+#include <condition_variable>
 
 #include "Image.h"
 RCPP_EXPOSED_CLASS(Image)
