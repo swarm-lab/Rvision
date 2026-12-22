@@ -86,6 +86,9 @@ Rcpp::NumericVector Queue::dim() {
 }
 
 int Queue::frame() {
+  std::lock_guard<std::mutex> lock(this->_mutex);
+  if (this->_head >= this->_frameN.size())
+    return NA_INTEGER;
   return this->_frameN[this->_head];
 }
 

@@ -13,6 +13,7 @@
 * Video and Stream objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The nrow and ncol functions for Video, Stream and VideoStack objects are no longer exported. nrow() and ncol() give the same result through dim().
 * VideoWriter objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The functions nrow.Rcpp_VideoWriter() and ncol.Rcpp_VideoWriter() are no longer exported. nrow() and ncol() give the same result through dim().
 
+* frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.
 
 * Remove linearPolar and logPolar (removed from OpenCV 5). Use the new warpPolar function with mode = "linear" or mode = "log". The default center of the transformation is the exact center of the image, including for non-square images.

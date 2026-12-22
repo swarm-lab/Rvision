@@ -176,7 +176,13 @@ reset <- function(x) {
 #' @export
 #' @rdname frame
 frame.Rcpp_Queue <- function(x) {
-  x$frame()
+  out <- x$frame()
+
+  if (is.na(out)) {
+    stop("The queue has no unread frame.")
+  }
+
+  out
 }
 
 

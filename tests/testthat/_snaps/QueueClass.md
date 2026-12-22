@@ -14,3 +14,11 @@
       Error in `dim.Rcpp_Queue()`:
       ! 'x' must be a Queue object.
 
+# frame() gives an error when a queue has no unread frame
+
+    Code
+      frame(q)
+    Condition
+      Error in `frame.Rcpp_Queue()`:
+      ! The queue has no unread frame.
+
