@@ -15,8 +15,8 @@ vignette: >
 |:--- |:------- |:-------- |:------- |:------------- |
 | **Testing for** | `isVideo(x)` | `isStream(x)` | `isImage(x)` | `isVideoWriter(x)` |
 | **Dimensions** | <code>[dim(x)](../reference/dim.Rcpp_Video.html)</code> | <code>[dim(x)](../reference/dim.Rcpp_Stream.html)</code> | <code>[dim(x)](../reference/dim.Rcpp_Image.html)</code> | - |
-| **Number of rows** | <code>[nrow(x)](../reference/video_dimensions.html)</code> | <code>[nrow(x)](../reference/stream_dimensions.html)</code> | <code>[nrow(x)](../reference/dim.Rcpp_Image.html)</code> | - |
-| **Number of columns** | <code>[ncol(x)](../reference/video_dimensions.html)</code> | <code>[ncol(x)](../reference/stream_dimensions.html)</code> | <code>[ncol(x)](../reference/dim.Rcpp_Image.html)</code> | - |
+| **Number of rows** | <code>[nrow(x)](../reference/dim.Rcpp_Video.html)</code> | <code>[nrow(x)](../reference/dim.Rcpp_Stream.html)</code> | <code>[nrow(x)](../reference/dim.Rcpp_Image.html)</code> | - |
+| **Number of columns** | <code>[ncol(x)](../reference/dim.Rcpp_Video.html)</code> | <code>[ncol(x)](../reference/dim.Rcpp_Stream.html)</code> | <code>[ncol(x)](../reference/dim.Rcpp_Image.html)</code> | - |
 | **Number of channels** | - | - | `nchan(x)` | - |
 | **Number of frames** | <code>[nframes(x)](../reference/video_dimensions.html)</code> | - | - | - |
 | **Framerate** | `fps(x)` | - | - | - |

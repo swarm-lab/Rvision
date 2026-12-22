@@ -54,3 +54,11 @@
       Error in `setProp.Rcpp_Video()`:
       ! 'value' must be one number that is not NA.
 
+# dim.Rcpp_Video() names the invalid argument
+
+    Code
+      dim.Rcpp_Video(1)
+    Condition
+      Error in `dim.Rcpp_Video()`:
+      ! 'x' must be a Video object.
+

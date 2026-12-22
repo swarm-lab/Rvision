@@ -45,3 +45,17 @@ test_that("readFrame(), getProp() and setProp() on a video check their arguments
   expect_snapshot(error = TRUE, getProp(v, 1))
   expect_snapshot(error = TRUE, setProp(v, "POS_FRAMES", "a"))
 })
+
+test_that("dim(), nrow() and ncol() of a video give the frame size", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(v$release())
+  frame_dim <- dim(readNext(v))[1:2]
+
+  expect_equal(dim(v), frame_dim)
+  expect_equal(nrow(v), frame_dim[1])
+  expect_equal(ncol(v), frame_dim[2])
+})
+
+test_that("dim.Rcpp_Video() names the invalid argument", {
+  expect_snapshot(error = TRUE, dim.Rcpp_Video(1))
+})

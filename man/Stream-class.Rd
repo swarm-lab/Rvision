@@ -40,8 +40,6 @@ Function for creating \code{\link{Stream}} objects from video
 \section{Slots}{
 
 \describe{
-\item{\code{dim,ncol,nrow}}{Functions returning the dimensions of the object.}
-
 \item{\code{isOpened}}{Function to check the status of the camera stream.}
 
 \item{\code{release}}{Function to release the object from memory.}

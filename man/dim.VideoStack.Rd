@@ -10,11 +10,12 @@
 \item{x}{A \code{\link{VideoStack}} object.}
 }
 \value{
-A vector with 3 values corresponding to the number of rows, columns
- and frames of the video stack (in this order).
+A vector with 2 values corresponding to the number of rows and
+ columns of the video stack (in this order).
 }
 \description{
-Retrieve the dimensions a \code{\link{VideoStack}} object.
+Retrieve the dimensions of a \code{\link{VideoStack}} object.
+ \code{nrow} and \code{ncol} use these values.
 }
 \examples{
 path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")

@@ -67,14 +67,16 @@ test_that("[<- on a VideoStack names the index that is out of range", {
   expect_snapshot(error = TRUE, `[<-.VideoStack`(s, 3, v))
 })
 
-test_that("nrow.VideoStack() and ncol.VideoStack() give the rows and the columns", {
+test_that("dim(), nrow() and ncol() of a video stack give the frame size", {
   path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
-  s <- videoStack(path)
+  s <- videoStack(path, path)
+  withr::defer(lapply(s, function(v) v$release()))
   v <- video(path)
   withr::defer(v$release())
 
-  expect_equal(nrow.VideoStack(s), nrow(v))
-  expect_equal(ncol.VideoStack(s), ncol(v))
+  expect_equal(dim(s), dim(v))
+  expect_equal(nrow(s), nrow(v))
+  expect_equal(ncol(s), ncol(v))
 })
 
 test_that("videoStack() and the assignment methods name videos of different dimensions", {

@@ -29,8 +29,6 @@ Function for creating \code{\link{Video}} objects from video
 \section{Slots}{
 
 \describe{
-\item{\code{dim,ncol,nrow}}{Functions returning the dimensions of the object.}
-
 \item{\code{nframes}}{Function returning the number of frames in the object.}
 
 \item{\code{codec}}{Function returning the codec of the object.}

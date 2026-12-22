@@ -9,8 +9,6 @@
 #' @description A \code{Stream} object contains an \href{http://opencv.org/}{OpenCV}
 #'  stream that originates from a camera connected to the computer.
 #'
-#' @slot dim,ncol,nrow Functions returning the dimensions of the object.
-#'
 #' @slot isOpened Function to check the status of the camera stream.
 #'
 #' @slot release Function to release the object from memory.
@@ -129,7 +127,8 @@ isStream <- function(object) {
 
 #' @title Dimensions of a Stream
 #'
-#' @description Retrieve the dimensions a \code{\link{Stream}} object.
+#' @description Retrieve the dimensions of a \code{\link{Stream}} object.
+#'  \code{nrow} and \code{ncol} use these values.
 #'
 #' @param x A \code{\link{Stream}} object.
 #'
@@ -149,45 +148,11 @@ isStream <- function(object) {
 #'
 #' @export
 dim.Rcpp_Stream <- function(x) {
-  x$dim()
-}
+  if (!inherits(x, "Rcpp_Stream")) {
+    stop("'x' must be a Stream object.")
+  }
 
-
-#' @title The Number of Rows/Columns of a Stream
-#'
-#' @aliases ncol.Rcpp_Stream
-#'
-#' @description \code{nrow} and \code{ncol} return the number of rows and columns
-#'  present in a \code{\link{Stream}} object.
-#'
-#' @param x A \code{\link{Stream}} object.
-#'
-#' @return A numeric value.
-#'
-#' @author Simon Garnier, \email{garnier@@njit.edu}
-#'
-#' @seealso \code{\link[=dim.Rcpp_Stream]{dim}} which returns \emph{all}
-#'  dimensions.
-#'
-#' @examples
-#' \dontrun{
-#' live <- stream(0)
-#' nrow(live)
-#' ncol(live)
-#' release(live)
-#' }
-#'
-#' @export
-#' @rdname stream_dimensions
-nrow.Rcpp_Stream <- function(x) {
-  x$nrow()
-}
-
-
-#' @export
-#' @rdname stream_dimensions
-ncol.Rcpp_Stream <- function(x) {
-  x$ncol()
+  `_dimStream`(x)
 }
 
 

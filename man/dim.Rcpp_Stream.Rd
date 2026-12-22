@@ -14,7 +14,8 @@ A vector with 2 values corresponding to the number of rows and columns
  of the stream (in this order).
 }
 \description{
-Retrieve the dimensions a \code{\link{Stream}} object.
+Retrieve the dimensions of a \code{\link{Stream}} object.
+ \code{nrow} and \code{ncol} use these values.
 }
 \examples{
 \dontrun{

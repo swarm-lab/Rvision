@@ -310,12 +310,13 @@ isVideoStack <- function(object) {
 
 #' @title Dimensions of a VideoStack
 #'
-#' @description Retrieve the dimensions a \code{\link{VideoStack}} object.
+#' @description Retrieve the dimensions of a \code{\link{VideoStack}} object.
+#'  \code{nrow} and \code{ncol} use these values.
 #'
 #' @param x A \code{\link{VideoStack}} object.
 #'
-#' @return A vector with 3 values corresponding to the number of rows, columns
-#'  and frames of the video stack (in this order).
+#' @return A vector with 2 values corresponding to the number of rows and
+#'  columns of the video stack (in this order).
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -328,16 +329,16 @@ isVideoStack <- function(object) {
 #'
 #' @export
 dim.VideoStack <- function(x) {
-  x[[1]]$dim()
+  dim(x[[1]])
 }
 
 
-#' @title The Number of Rows/Columns/Frames of a VideoStack
+#' @title Number of Frames of a VideoStack
 #'
-#' @aliases ncol.VideoStack nframes.VideoStack
+#' @aliases nframes.VideoStack
 #'
-#' @description nrow, ncol and nframes return the number of rows, columns or
-#'  frames present in a \code{\link{VideoStack}} object.
+#' @description \code{nframes} returns the number of frames present in a
+#'  \code{\link{VideoStack}} object.
 #'
 #' @param x A \code{\link{VideoStack}} object.
 #'
@@ -351,24 +352,8 @@ dim.VideoStack <- function(x) {
 #' @examples
 #' path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
 #' balloonStack <- videoStack(path, path)
-#' nrow(balloonStack)
-#' ncol(balloonStack)
 #' nframes(balloonStack)
 #'
-#' @export
-#' @rdname videostack_dimensions
-nrow.VideoStack <- function(x) {
-  x[[1]]$nrow()
-}
-
-
-#' @export
-#' @rdname videostack_dimensions
-ncol.VideoStack <- function(x) {
-  x[[1]]$ncol()
-}
-
-
 #' @export
 #' @rdname videostack_dimensions
 nframes.VideoStack <- function(x) {

@@ -9,8 +9,6 @@
 #' @description A \code{Video} object contains an \href{http://opencv.org/}{OpenCV}
 #'  video that originates from a video file.
 #'
-#' @slot dim,ncol,nrow Functions returning the dimensions of the object.
-#'
 #' @slot nframes Function returning the number of frames in the object.
 #'
 #' @slot codec Function returning the codec of the object.
@@ -106,12 +104,13 @@ isVideo <- function(object) {
 
 #' @title Dimensions of a Video
 #'
-#' @description Retrieve the dimensions a \code{\link{Video}} object.
+#' @description Retrieve the dimensions of a \code{\link{Video}} object.
+#'  \code{nrow} and \code{ncol} use these values.
 #'
 #' @param x A \code{\link{Video}} object.
 #'
-#' @return A vector with 3 values corresponding to the number of rows, columns
-#'  and frames of the video (in this order).
+#' @return A vector with 2 values corresponding to the number of rows and
+#'  columns of the video (in this order).
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -123,16 +122,20 @@ isVideo <- function(object) {
 #'
 #' @export
 dim.Rcpp_Video <- function(x) {
-  x$dim()
+  if (!inherits(x, "Rcpp_Video")) {
+    stop("'x' must be a Video object.")
+  }
+
+  `_dimVideo`(x)
 }
 
 
-#' @title The Number of Rows/Columns/Frames of a Video
+#' @title Number of Frames of a Video
 #'
-#' @aliases ncol.Rcpp_Video nframes.Rcpp_Video
+#' @aliases nframes.Rcpp_Video
 #'
-#' @description nrow, ncol and nframes return the number of rows, columns or
-#'  frames present in a \code{\link{Video}} object.
+#' @description \code{nframes} returns the number of frames present in a
+#'  \code{\link{Video}} object.
 #'
 #' @param x A \code{\link{Video}} object.
 #'
@@ -145,24 +148,8 @@ dim.Rcpp_Video <- function(x) {
 #'
 #' @examples
 #' balloon <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-#' nrow(balloon)
-#' ncol(balloon)
 #' nframes(balloon)
 #'
-#' @export
-#' @rdname video_dimensions
-nrow.Rcpp_Video <- function(x) {
-  x$nrow()
-}
-
-
-#' @export
-#' @rdname video_dimensions
-ncol.Rcpp_Video <- function(x) {
-  x$ncol()
-}
-
-
 #' @export
 #' @rdname video_dimensions
 nframes.Rcpp_Video <- function(x) {

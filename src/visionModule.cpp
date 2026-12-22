@@ -84,9 +84,6 @@ RCPP_MODULE(class_Capture) {
     .constructor()
     .method("isOpened", &Capture::isOpened)
     .method("release", &Capture::release)
-    .method("dim", &Capture::dim)
-    .method("nrow", &Capture::nrow)
-    .method("ncol", &Capture::ncol)
   ;
 
   Rcpp::class_<Video>("Video")
@@ -124,6 +121,8 @@ RCPP_MODULE(class_Capture) {
   Rcpp::function("_readNextStream", &_readNext<Stream>, List::create(_["stream"], _["target"]), "");
   Rcpp::function("_readNextQueue", &_readNextQueue, List::create(_["queue"], _["target"]), "");
   Rcpp::function("_dimQueue", &_dim<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_dimVideo", &_dim<Video>, List::create(_["video"]), "");
+  Rcpp::function("_dimStream", &_dim<Stream>, List::create(_["stream"]), "");
 }
 
 #include "VideoWriter.h"

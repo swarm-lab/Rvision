@@ -8,7 +8,6 @@ public:
   bool set(std::string propId, double value);
   double get(std::string propId);
   Rcpp::NumericVector dim();
-  int nrow(), ncol();
   cv::VideoCapture cap;
 
 private:
@@ -41,14 +40,6 @@ double Capture::get(std::string propId) {
 Rcpp::NumericVector Capture::dim() {
   return Rcpp::NumericVector::create(this->cap.get(cv::CAP_PROP_FRAME_HEIGHT),
                                      this->cap.get(cv::CAP_PROP_FRAME_WIDTH));
-}
-
-int Capture::nrow() {
-  return this->cap.get(cv::CAP_PROP_FRAME_HEIGHT);
-}
-
-int Capture::ncol() {
-  return this->cap.get(cv::CAP_PROP_FRAME_WIDTH);
 }
 
 void Capture::readNext(Image& target) {

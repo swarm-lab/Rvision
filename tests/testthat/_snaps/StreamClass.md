@@ -22,3 +22,11 @@
       Error in `setProp.Rcpp_Stream()`:
       ! 'value' must be one number that is not NA.
 
+# dim.Rcpp_Stream() names the invalid argument
+
+    Code
+      dim.Rcpp_Stream(1)
+    Condition
+      Error in `dim.Rcpp_Stream()`:
+      ! 'x' must be a Stream object.
+
