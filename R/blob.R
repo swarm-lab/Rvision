@@ -127,6 +127,10 @@ simpleBlobDetector <- function(
   min_inertia_ratio = 0.1,
   max_inertia_ratio = Inf
 ) {
+  if (!isImage(image)) {
+    stop("'image' must be an Image object.")
+  }
+
   if (image$nchan() == 4) {
     message("The alpha channel was removed before processing.")
     image <- changeColorSpace(image, "BGRA", "BGR")

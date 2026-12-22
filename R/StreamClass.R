@@ -120,7 +120,8 @@ stream <- function(..., api = "ANY") {
 #'
 #' @export
 isStream <- function(object) {
-  inherits(object, "Rcpp_Stream") &
+  inherits(object, "Rcpp_Stream") &&
+    !isNullPointer(object) &&
     tryCatch(object$isOpened(), error = function(e) FALSE)
 }
 
@@ -148,8 +149,8 @@ isStream <- function(object) {
 #'
 #' @export
 dim.Rcpp_Stream <- function(x) {
-  if (!inherits(x, "Rcpp_Stream")) {
-    stop("'x' must be a Stream object.")
+  if (!inherits(x, "Rcpp_Stream") || isNullPointer(x)) {
+    stop("'x' must be a Stream object that was not restored from a file.")
   }
 
   `_dimStream`(x)

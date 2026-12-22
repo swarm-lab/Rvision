@@ -1069,7 +1069,7 @@
       onGPU("a")
     Condition
       Error in `onGPU()`:
-      ! 'x' must be an Image object.
+      ! 'x' must be an Image object that was not restored from a file.
 
 # toGPU() and fromGPU() return the image and check their argument
 
@@ -1381,5 +1381,5 @@
       dim.Rcpp_Image(1)
     Condition
       Error in `dim.Rcpp_Image()`:
-      ! 'x' must be an Image object.
+      ! 'x' must be an Image object that was not restored from a file.
 

@@ -219,6 +219,10 @@ matchTemplate <- function(
     warning("This method does not support masks. The mask is ignored.")
   }
 
+  if (!is.null(mask) && !isImage(mask)) {
+    stop("'mask' must be an Image object.")
+  }
+
   if (isImage(target)) {
     if (target$nchan() != 1 | target$depth() != "32F") {
       stop("'target' must be a single channel, 32F Image object.")

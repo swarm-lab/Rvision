@@ -265,6 +265,14 @@ cartToPolar <- function(
     stop("y must be a 32F or 64F image object.")
   }
 
+  if (!isImage(magnitude) && !identical(magnitude, "new")) {
+    stop("'magnitude' must be an Image object or \"new\".")
+  }
+
+  if (!isImage(angle) && !identical(angle, "new")) {
+    stop("'angle' must be an Image object or \"new\".")
+  }
+
   if (isImage(magnitude)) {
     if (
       magnitude$nchan() != x$nchan() |
@@ -383,6 +391,14 @@ polarToCart <- function(
 
   if (angle$depth() != "32F" & angle$depth() != "64F") {
     stop("angle must be a 32F or 64F image object.")
+  }
+
+  if (!isImage(x) && !identical(x, "new")) {
+    stop("'x' must be an Image object or \"new\".")
+  }
+
+  if (!isImage(y) && !identical(y, "new")) {
+    stop("'y' must be an Image object or \"new\".")
   }
 
   if (isImage(x)) {

@@ -242,6 +242,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 #' @export
 isImage <- function(object) {
   inherits(object, "Rcpp_Image") &&
+    !isNullPointer(object) &&
     (tryCatch(ncol(object), error = function(e) 0) > 0)
 }
 
@@ -361,8 +362,8 @@ write.Image <- function(x, file, overwrite = FALSE) {
 #'
 #' @export
 dim.Rcpp_Image <- function(x) {
-  if (!inherits(x, "Rcpp_Image")) {
-    stop("'x' must be an Image object.")
+  if (!inherits(x, "Rcpp_Image") || isNullPointer(x)) {
+    stop("'x' must be an Image object that was not restored from a file.")
   }
 
   `_dimImage`(x)
@@ -377,8 +378,8 @@ dim.Rcpp_Image <- function(x) {
 #'
 #' @export
 onGPU <- function(x) {
-  if (!inherits(x, "Rcpp_Image")) {
-    stop("'x' must be an Image object.")
+  if (!inherits(x, "Rcpp_Image") || isNullPointer(x)) {
+    stop("'x' must be an Image object that was not restored from a file.")
   }
 
   `_onGPU`(x)

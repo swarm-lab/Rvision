@@ -12,7 +12,7 @@
       dim.Rcpp_Queue(1)
     Condition
       Error in `dim.Rcpp_Queue()`:
-      ! 'x' must be a Queue object.
+      ! 'x' must be a Queue object that was not restored from a file.
 
 # frame() gives an error when a queue has no unread frame
 

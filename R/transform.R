@@ -149,6 +149,10 @@ computeECC <- function(template, image, mask = NULL) {
     )
   }
 
+  if (!isImage(mask)) {
+    stop("'mask' must be an Image object.")
+  }
+
   `_computeECC`(template, image, mask)
 }
 
@@ -260,6 +264,10 @@ findTransformECC <- function(
       1,
       template$depth()
     )
+  }
+
+  if (!isImage(mask)) {
+    stop("'mask' must be an Image object.")
   }
 
   `_findTransformECC`(

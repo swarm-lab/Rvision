@@ -171,6 +171,10 @@ phaseCorrelate <- function(image1, image2, window = NULL) {
     )
   }
 
+  if (!is.null(window) && !isImage(window)) {
+    stop("'window' must be an Image object or NULL.")
+  }
+
   if (isImage(window)) {
     if (onGPU(window)) {
       stop("'window' is on the GPU. Call fromGPU() on 'window' first.")

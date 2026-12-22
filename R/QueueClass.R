@@ -61,6 +61,10 @@
 #'
 #' @export
 queue <- function(x, size = 10, delay = 1000, overflow = "pause") {
+  if (!isVideo(x) && !isStream(x)) {
+    stop("'x' must be a Video or Stream object.")
+  }
+
   ovrflw <- switch(
     overflow,
     "pause" = 0,
@@ -101,7 +105,7 @@ release.Rcpp_Queue <- function(x) {
 #'
 #' @export
 isQueue <- function(object) {
-  inherits(object, "Rcpp_Queue")
+  inherits(object, "Rcpp_Queue") && !isNullPointer(object)
 }
 
 
@@ -199,8 +203,8 @@ frame.Rcpp_Queue <- function(x) {
 #'
 #' @export
 dim.Rcpp_Queue <- function(x) {
-  if (!inherits(x, "Rcpp_Queue")) {
-    stop("'x' must be a Queue object.")
+  if (!inherits(x, "Rcpp_Queue") || isNullPointer(x)) {
+    stop("'x' must be a Queue object that was not restored from a file.")
   }
 
   `_dimQueue`(x)
@@ -283,6 +287,10 @@ empty <- function(x) {
 #' @export
 #' @rdname readNext
 readNext.Rcpp_Queue <- function(x, target = "new") {
+  if (!isQueue(x)) {
+    stop("'x' must be a Queue object.")
+  }
+
   if (isImage(target)) {
     check <- `_readNextQueue`(x, target)
     if (check == 1) {

@@ -28,5 +28,5 @@
       dim.Rcpp_Stream(1)
     Condition
       Error in `dim.Rcpp_Stream()`:
-      ! 'x' must be a Stream object.
+      ! 'x' must be a Stream object that was not restored from a file.
 

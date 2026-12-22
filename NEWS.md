@@ -15,7 +15,8 @@
 * Queue objects no longer have the methods $full(), $empty(), $capacity(), $length(), $reset() and $frame(). Use full(), empty(), capacity(), length(), reset() and frame() instead.
 * VideoWriter objects no longer have the methods $isOpened(), $release(), $codec(), $api(), $output() and $fps(). Use release(), codec(), api(), writerOuput() and fps() instead. isVideoWriter() tells if a writer is open.
 
-* dim(), nrow() and ncol() of a VideoWriter object restored from a file now give an error instead of crashing R.
+* Image, Video, Stream, Queue and VideoWriter objects restored from a file now give an error instead of crashing R.
+* mean(), cartToPolar(), polarToCart() and phaseCorrelate() now give an error for an invalid mask, window or output argument instead of ignoring it.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.

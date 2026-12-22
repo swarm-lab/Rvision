@@ -60,5 +60,5 @@
       dim.Rcpp_Video(1)
     Condition
       Error in `dim.Rcpp_Video()`:
-      ! 'x' must be a Video object.
+      ! 'x' must be a Video object that was not restored from a file.
 

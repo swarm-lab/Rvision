@@ -159,8 +159,10 @@ mean.Rcpp_Image <- function(x, ..., mask = NA) {
     }
 
     avg <- `_meanPx`(x, mask)
-  } else {
+  } else if (identical(mask, NA)) {
     avg <- `_meanPxNOMASK`(x)
+  } else {
+    stop("'mask' must be an Image object or NA.")
   }
 
   names(avg) <- switch(

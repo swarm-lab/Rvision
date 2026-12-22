@@ -97,7 +97,8 @@ video <- function(filename, api = "ANY") {
 #'
 #' @export
 isVideo <- function(object) {
-  inherits(object, "Rcpp_Video") &
+  inherits(object, "Rcpp_Video") &&
+    !isNullPointer(object) &&
     tryCatch(object$isOpened(), error = function(e) FALSE)
 }
 
@@ -122,8 +123,8 @@ isVideo <- function(object) {
 #'
 #' @export
 dim.Rcpp_Video <- function(x) {
-  if (!inherits(x, "Rcpp_Video")) {
-    stop("'x' must be a Video object.")
+  if (!inherits(x, "Rcpp_Video") || isNullPointer(x)) {
+    stop("'x' must be a Video object that was not restored from a file.")
   }
 
   `_dimVideo`(x)
