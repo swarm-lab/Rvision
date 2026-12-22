@@ -57,9 +57,6 @@ Function for creating \code{\link{Queue}} objects for
 \section{Slots}{
 
 \describe{
-\item{\code{dim,ncol,nrow}}{Functions returning the dimensions of the frames in the
-queue.}
-
 \item{\code{length}}{Function returning the number of frames in the queue.}
 
 \item{\code{capacity}}{Function returning the maximum number of frames that the queue

@@ -18,9 +18,6 @@
 #'  effectively eliminating the wait time between two frame reads (as long as
 #'  the queue reads and stores new frames faster than R can process them).
 #'
-#' @slot dim,ncol,nrow Functions returning the dimensions of the frames in the
-#'  queue.
-#'
 #' @slot length Function returning the number of frames in the queue.
 #'
 #' @slot capacity Function returning the maximum number of frames that the queue
@@ -185,7 +182,8 @@ frame.Rcpp_Queue <- function(x) {
 
 #' @title Dimensions of a Queue
 #'
-#' @description Retrieve the dimensions a \code{\link{Queue}} object.
+#' @description Retrieve the dimensions of a \code{\link{Queue}} object.
+#'  \code{nrow} and \code{ncol} use these values.
 #'
 #' @param x A \code{\link{Queue}} object.
 #'
@@ -203,16 +201,20 @@ frame.Rcpp_Queue <- function(x) {
 #'
 #' @export
 dim.Rcpp_Queue <- function(x) {
-  x$dim()
+  if (!inherits(x, "Rcpp_Queue")) {
+    stop("'x' must be a Queue object.")
+  }
+
+  `_dimQueue`(x)
 }
 
 
-#' @title The Number of Rows/Columns and Length of a Queue
+#' @title Length of a Queue
 #'
-#' @aliases ncol.Rcpp_Queue length.Rcpp_Queue
+#' @aliases length.Rcpp_Queue
 #'
-#' @description nrow, ncol and nframes return the number of rows, columns or
-#'  frames present in a \code{\link{Queue}} object.
+#' @description \code{length} returns the number of frames present in a
+#'  \code{\link{Queue}} object.
 #'
 #'
 #' @param x A \code{\link{Queue}} object.
@@ -227,24 +229,10 @@ dim.Rcpp_Queue <- function(x) {
 #' @examples
 #' balloon <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
 #' buf <- queue(balloon)
-#' nrow(buf)
-#' ncol(buf)
 #' length(buf)
 #'
 #' @export
 #' @rdname queue_dimensions
-nrow.Rcpp_Queue <- function(x) {
-  x$nrow()
-}
-
-#' @rdname queue_dimensions
-#' @export
-ncol.Rcpp_Queue <- function(x) {
-  x$ncol()
-}
-
-#' @rdname queue_dimensions
-#' @export
 length.Rcpp_Queue <- function(x) {
   x$length()
 }

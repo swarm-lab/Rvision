@@ -111,9 +111,6 @@ RCPP_MODULE(class_Capture) {
     .method("empty", &Queue::empty)
     .method("capacity", &Queue::capacity)
     .method("length", &Queue::length)
-    .method("dim", &Queue::dim)
-    .method("nrow", &Queue::nrow)
-    .method("ncol", &Queue::ncol)
     .method("reset", &Queue::reset)
     .method("frame", &Queue::frame)
   ;
@@ -126,6 +123,7 @@ RCPP_MODULE(class_Capture) {
   Rcpp::function("_setStream", &_setProp<Stream>, List::create(_["stream"], _["property"], _["value"]), "");
   Rcpp::function("_readNextStream", &_readNext<Stream>, List::create(_["stream"], _["target"]), "");
   Rcpp::function("_readNextQueue", &_readNextQueue, List::create(_["queue"], _["target"]), "");
+  Rcpp::function("_dimQueue", &_dim<Queue>, List::create(_["queue"]), "");
 }
 
 #include "VideoWriter.h"

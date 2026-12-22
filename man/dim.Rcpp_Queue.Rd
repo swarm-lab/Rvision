@@ -14,7 +14,8 @@ A vector with 3 values corresponding to the number of rows, columns
  and length of the queue (in this order).
 }
 \description{
-Retrieve the dimensions a \code{\link{Queue}} object.
+Retrieve the dimensions of a \code{\link{Queue}} object.
+ \code{nrow} and \code{ncol} use these values.
 }
 \examples{
 balloon <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))

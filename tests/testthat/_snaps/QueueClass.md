@@ -6,3 +6,11 @@
       Error in `readNext.Rcpp_Queue()`:
       ! 'target' must be an Image object or "new".
 
+# dim.Rcpp_Queue() names the invalid argument
+
+    Code
+      dim.Rcpp_Queue(1)
+    Condition
+      Error in `dim.Rcpp_Queue()`:
+      ! 'x' must be a Queue object.
+

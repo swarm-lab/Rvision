@@ -7,7 +7,7 @@ public:
   double capacity(), length();
   void reset();
   Rcpp::NumericVector dim();
-  int frame(), nrow(), ncol(), readNext(Image& target);
+  int frame(), readNext(Image& target);
 
 private:
   Capture _source;
@@ -84,16 +84,6 @@ Rcpp::NumericVector Queue::dim() {
   return Rcpp::NumericVector::create(this->_source.cap.get(cv::CAP_PROP_FRAME_HEIGHT),
                                      this->_source.cap.get(cv::CAP_PROP_FRAME_WIDTH),
                                      (double)this->_size);
-}
-
-int Queue::nrow() {
-  std::lock_guard<std::mutex> lock(this->_mutex);
-  return this->_source.cap.get(cv::CAP_PROP_FRAME_HEIGHT);
-}
-
-int Queue::ncol() {
-  std::lock_guard<std::mutex> lock(this->_mutex);
-  return this->_source.cap.get(cv::CAP_PROP_FRAME_WIDTH);
 }
 
 int Queue::frame() {
