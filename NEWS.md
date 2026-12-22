@@ -12,6 +12,7 @@
 * dim() of a Queue object now returns 2 values, the number of rows and columns. Use length() to get the number of frames in the queue.
 * Video and Stream objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The nrow and ncol functions for Video, Stream and VideoStack objects are no longer exported. nrow() and ncol() give the same result through dim().
 * VideoWriter objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The functions nrow.Rcpp_VideoWriter() and ncol.Rcpp_VideoWriter() are no longer exported. nrow() and ncol() give the same result through dim().
+* Queue objects no longer have the methods $full(), $empty(), $capacity(), $length(), $reset() and $frame(). Use full(), empty(), capacity(), length(), reset() and frame() instead.
 
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.

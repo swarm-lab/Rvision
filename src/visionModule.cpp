@@ -105,13 +105,14 @@ RCPP_MODULE(class_Capture) {
   Rcpp::class_<Queue>("Queue")
     .constructor<Video&, int, int, int> ("", &QueueConst1)
     .constructor<Stream&, int, int, int> ("", &QueueConst2)
-    .method("full", &Queue::full)
-    .method("empty", &Queue::empty)
-    .method("capacity", &Queue::capacity)
-    .method("length", &Queue::length)
-    .method("reset", &Queue::reset)
-    .method("frame", &Queue::frame)
   ;
+
+  Rcpp::function("_fullQueue", &_full<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_emptyQueue", &_empty<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_capacityQueue", &_capacity<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_lengthQueue", &_length<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_resetQueue", &_reset<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_frameQueue", &_frame<Queue>, List::create(_["queue"]), "");
 
   Rcpp::function("_getVideo", &_getProp<Video>, List::create(_["video"], _["property"]), "");
   Rcpp::function("_setVideo", &_setProp<Video>, List::create(_["video"], _["property"], _["value"]), "");

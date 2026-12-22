@@ -47,6 +47,31 @@ test_that("frame() gives an error when a queue has no unread frame", {
   expect_snapshot(error = TRUE, frame(q))
 })
 
+test_that("the state functions of a queue follow its content", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  # A long delay keeps the queue thread from reading again
+  q <- queue(v, size = 3, delay = 1e9)
+  for (i in 1:50) {
+    if (!empty(q)) {
+      break
+    }
+    Sys.sleep(0.1)
+  }
+  skip_if(empty(q), "The queue did not read a frame in time.")
+
+  expect_equal(capacity(q), 3)
+  expect_equal(length(q), 1)
+  expect_false(full(q))
+  reset(q)
+  expect_true(empty(q))
+  expect_equal(length(q), 0)
+})
+
+test_that("frame() and length() of a queue name the invalid argument", {
+  expect_snapshot(error = TRUE, frame.Rcpp_Queue(1))
+  expect_snapshot(error = TRUE, length.Rcpp_Queue(1))
+})
+
 test_that("deleting a queue does not wait for its delay", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
   q <- queue(v, size = 3, delay = 1e9)

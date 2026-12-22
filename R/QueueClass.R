@@ -18,18 +18,6 @@
 #'  effectively eliminating the wait time between two frame reads (as long as
 #'  the queue reads and stores new frames faster than R can process them).
 #'
-#' @slot length Function returning the number of frames in the queue.
-#'
-#' @slot capacity Function returning the maximum number of frames that the queue
-#'  can hold at any one time.
-#'
-#' @slot frame Function returning the index of the frame to be read next.
-#'
-#' @slot full,empty Function returning the state of the queue (full or empty or
-#'  neither).
-#'
-#' @slot reset Function to empty the queue and start collecting new frames.
-#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{queue}}, \code{\link{Video}}, \code{\link{Stream}}
@@ -141,7 +129,7 @@ capacity <- function(x) {
     stop("This is not a Queue object.")
   }
 
-  x$capacity()
+  `_capacityQueue`(x)
 }
 
 
@@ -169,14 +157,18 @@ reset <- function(x) {
     stop("This is not a Queue object.")
   }
 
-  x$reset()
+  `_resetQueue`(x)
 }
 
 
 #' @export
 #' @rdname frame
 frame.Rcpp_Queue <- function(x) {
-  out <- x$frame()
+  if (!isQueue(x)) {
+    stop("'x' must be a Queue object.")
+  }
+
+  out <- `_frameQueue`(x)
 
   if (is.na(out)) {
     stop("The queue has no unread frame.")
@@ -240,7 +232,11 @@ dim.Rcpp_Queue <- function(x) {
 #' @export
 #' @rdname queue_dimensions
 length.Rcpp_Queue <- function(x) {
-  x$length()
+  if (!isQueue(x)) {
+    stop("'x' must be a Queue object.")
+  }
+
+  `_lengthQueue`(x)
 }
 
 
@@ -270,7 +266,7 @@ full <- function(x) {
     stop("This is not a Queue object.")
   }
 
-  x$full()
+  `_fullQueue`(x)
 }
 
 #' @rdname full
@@ -280,7 +276,7 @@ empty <- function(x) {
     stop("This is not a Queue object.")
   }
 
-  x$empty()
+  `_emptyQueue`(x)
 }
 
 

@@ -22,3 +22,19 @@
       Error in `frame.Rcpp_Queue()`:
       ! The queue has no unread frame.
 
+# frame() and length() of a queue name the invalid argument
+
+    Code
+      frame.Rcpp_Queue(1)
+    Condition
+      Error in `frame.Rcpp_Queue()`:
+      ! 'x' must be a Queue object.
+
+---
+
+    Code
+      length.Rcpp_Queue(1)
+    Condition
+      Error in `length.Rcpp_Queue()`:
+      ! 'x' must be a Queue object.
+

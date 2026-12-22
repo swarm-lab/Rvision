@@ -54,22 +54,6 @@ A \code{Queue} object contains a self-filling, asynchronous
 Function for creating \code{\link{Queue}} objects for
  \code{\link{Video}} and \code{\link{Stream}} objects.
 }
-\section{Slots}{
-
-\describe{
-\item{\code{length}}{Function returning the number of frames in the queue.}
-
-\item{\code{capacity}}{Function returning the maximum number of frames that the queue
-can hold at any one time.}
-
-\item{\code{frame}}{Function returning the index of the frame to be read next.}
-
-\item{\code{full,empty}}{Function returning the state of the queue (full or empty or
-neither).}
-
-\item{\code{reset}}{Function to empty the queue and start collecting new frames.}
-}}
-
 \examples{
 balloon <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
 buf <- queue(balloon)
