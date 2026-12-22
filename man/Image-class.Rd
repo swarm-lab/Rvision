@@ -38,8 +38,6 @@ Function for creating \code{\link{Image}} objects from arrays
 \item{\code{dim,ncol,nrow,nchan}}{Functions returning the dimensions of the object.}
 
 \item{\code{toR}}{A function to convert the object to an R array.}
-
-\item{\code{GPU}}{A boolean indicating whether the object is in GPU memory.}
 }}
 
 \note{

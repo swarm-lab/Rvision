@@ -2236,7 +2236,7 @@ methods::evalqOnLoad({
     height <- nrow(object)
     depth <- object$depth()
     chan <- object$nchan()
-    gpu <- object$GPU
+    gpu <- onGPU(object)
 
     cat("Class: image. \n")
     cat("Dimensions: ", width, "x", height, ".\n", sep = "")

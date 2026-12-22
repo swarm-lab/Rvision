@@ -262,7 +262,7 @@ test_that("CLAHE() writes to a new GPU image without changing the input", {
 
   out <- CLAHE(gpu)
 
-  expect_identical(out$GPU, TRUE)
+  expect_identical(onGPU(out), TRUE)
   expect_equal(device_array(out), expected)
   expect_equal(device_array(gpu), before)
 })

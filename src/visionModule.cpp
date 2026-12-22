@@ -24,7 +24,6 @@ RCPP_MODULE(class_Image) {
     .constructor< Rcpp::NumericVector > ("", &ImageConst3)
     .constructor< Rcpp::IntegerMatrix > ("", &ImageConst4)
     .constructor< Rcpp::NumericMatrix > ("", &ImageConst5)
-    .property("GPU", &Image::onGPU)
     .method("toR", &Image::toR)
     .method("nchan", &Image::nchan)
     .method("depth", &Image::depth)
@@ -56,6 +55,7 @@ RCPP_MODULE(class_Image) {
   Rcpp::function("_randn", &_randn, List::create(_["image"], _["mean"], _["stddev"]), "");
   Rcpp::function("_readHIS", &_readHIS, List::create(_["filename"]), "");
   Rcpp::function("_dimImage", &_dim<Image>, List::create(_["image"]), "");
+  Rcpp::function("_onGPU", &_onGPU<Image>, List::create(_["image"]), "");
 }
 
 #include "Capture.h"

@@ -1063,6 +1063,14 @@
       Error in `subImage()`:
       ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
 
+# onGPU() reports the image device and checks its argument
+
+    Code
+      onGPU("a")
+    Condition
+      Error in `onGPU()`:
+      ! 'x' must be an Image object.
+
 # toGPU() and fromGPU() return the image and check their argument
 
     Code

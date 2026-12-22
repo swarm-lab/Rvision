@@ -20,7 +20,7 @@
 * Remove linearPolar and logPolar (removed from OpenCV 5). Use the new warpPolar function with mode = "linear" or mode = "log". The default center of the transformation is the exact center of the image, including for non-square images.
 * Replace split and merge with splitChannels and mergeChannels. They no longer mask base::split and base::merge. mergeChannels accepts any list of single-channel images, such as the output of lapply() on the result of splitChannels.
 * Remove the color space label of an Image (the space field). Remove the colorspace function and the colorspace argument of image, ones, readMulti and zeros. A conversion no longer reads a label.
-* Image: the GPU field is now read-only. Use toGPU() and fromGPU() to move an image between the CPU and the GPU.
+* Image objects no longer have the $GPU field. Use onGPU() to check the device, and toGPU() or fromGPU() to move an image.
 * An Image on the GPU no longer keeps a copy of its pixels on the CPU. An operation that needs the CPU data now stops with an error that tells you to call fromGPU().
 * changeColorSpace now takes the arguments image, from, to and target. The new argument from is required. It names the color space of image. The argument colorspace is now to. Remove the deprecated argument in_place. Use target = "self" instead.
 * adaptiveThreshold, blur, boxFilter, changeBitDepth, filter2D, flip, gaussianBlur, inpaint, invert, laplacian, medianBlur, morph, scharr, sepFilter2D, setTo, sobel, sqrBoxFilter and threshold: remove the deprecated argument in_place. Use target = "self" instead of in_place = TRUE. Leave out the argument, or use target = "new", instead of in_place = FALSE.

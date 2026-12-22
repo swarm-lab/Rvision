@@ -18,7 +18,7 @@ on_device <- function(img, gpu) {
 }
 
 device_array <- function(img) {
-  if (img$GPU) {
+  if (onGPU(img)) {
     fromGPU(img)
   }
   as.array(img)

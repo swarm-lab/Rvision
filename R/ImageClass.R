@@ -18,8 +18,6 @@
 #'
 #' @slot toR A function to convert the object to an R array.
 #'
-#' @slot GPU A boolean indicating whether the object is in GPU memory.
-#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{image}}
@@ -139,7 +137,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
     ylim <- c(1, nrow(x))
   }
 
-  if (x$GPU) {
+  if (onGPU(x)) {
     y <- cloneImage(x)
     fromGPU(y)
     img <- y[
@@ -371,6 +369,22 @@ dim.Rcpp_Image <- function(x) {
 }
 
 
+#' @title Check Whether an Image Is on the GPU
+#'
+#' @param x An \code{\link{Image}} object.
+#'
+#' @return \code{TRUE} if the image is on the GPU, otherwise \code{FALSE}.
+#'
+#' @export
+onGPU <- function(x) {
+  if (!inherits(x, "Rcpp_Image")) {
+    stop("'x' must be an Image object.")
+  }
+
+  `_onGPU`(x)
+}
+
+
 #' @title The Number of Channels of an Image
 #'
 #' @description nchan returns the number of channels present in an
@@ -463,7 +477,7 @@ bitdepth <- function(x) {
 #'
 #' @export
 as.array.Rcpp_Image <- function(x, ...) {
-  if (x$GPU) {
+  if (onGPU(x)) {
     stop(
       "'as.array' is not available when 'x' is on the GPU. ",
       "Call fromGPU() on 'x' first."
@@ -475,7 +489,7 @@ as.array.Rcpp_Image <- function(x, ...) {
 
 #' @export
 as.matrix.Rcpp_Image <- function(x, ...) {
-  if (x$GPU) {
+  if (onGPU(x)) {
     stop(
       "'as.matrix' is not available when 'x' is on the GPU. ",
       "Call fromGPU() on 'x' first."
@@ -655,7 +669,7 @@ mergeChannels <- function(x, target = "new") {
       length(x),
       x[[1]]$depth()
     )
-    if (x[[1]]$GPU) {
+    if (onGPU(x[[1]])) {
       toGPU(out)
     }
     `_merge`(x, out)
@@ -726,7 +740,7 @@ extractChannel <- function(image, channel, target = "new") {
     `_extractChannel`(image, channel - 1L, target)
   } else if (identical(target, "new")) {
     out <- zeros(nrow(image), ncol(image), 1, image$depth())
-    if (image$GPU) {
+    if (onGPU(image)) {
       toGPU(out)
     }
     `_extractChannel`(image, channel - 1L, out)
@@ -873,7 +887,7 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
     stop("All elements of 'img_list' must be Image objects.")
   }
 
-  if (any(vapply(img_list, function(img) img$GPU, logical(1)))) {
+  if (any(vapply(img_list, function(img) onGPU(img), logical(1)))) {
     stop(
       "'img_list' contains an image on the GPU. ",
       "Call fromGPU() on each image before writing."
@@ -920,7 +934,7 @@ pget <- function(image, x, y) {
     stop("'image' must be an Image object.")
   }
 
-  if (image$GPU) {
+  if (onGPU(image)) {
     stop(
       "'pget' is not available when 'image' is on the GPU. ",
       "Call fromGPU() on 'image' first."
@@ -1001,7 +1015,7 @@ pset <- function(image, x, y, color) {
       stop("'image' must be an Image object.")
     }
 
-    if (image$GPU) {
+    if (onGPU(image)) {
       stop(
         "'pset' is not available when 'image' is on the GPU. ",
         "Call fromGPU() on 'image' first."
@@ -1098,7 +1112,7 @@ pset <- function(image, x, y, color) {
 #'
 #' @export
 `[.Rcpp_Image` <- function(x, ...) {
-  if (x$GPU) {
+  if (onGPU(x)) {
     stop(
       "'[' is not available when 'x' is on the GPU. ",
       "Call fromGPU() on 'x' first."
@@ -1118,7 +1132,7 @@ pset <- function(image, x, y, color) {
     stop("'x' must be an Image object.")
   }
 
-  if (x$GPU) {
+  if (onGPU(x)) {
     stop(
       "Setting pixels is not available when 'x' is on the GPU. ",
       "Call fromGPU() on 'x' first."
@@ -1343,7 +1357,7 @@ border <- function(
       ncol(image) + left + right,
       paste0(image$depth(), "C", image$nchan())
     )
-    if (image$GPU) {
+    if (onGPU(image)) {
       toGPU(out)
     }
     `_copyMakeBorder`(
@@ -1475,7 +1489,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
       width,
       paste0(image$depth(), "C", image$nchan())
     )
-    if (image$GPU) {
+    if (onGPU(image)) {
       toGPU(out)
     }
     `_subimage`(image, x, y, width, height, out)
@@ -1707,7 +1721,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
       image$nchan(),
       image$depth()
     )
-    if (image$GPU) {
+    if (onGPU(image)) {
       toGPU(out)
     }
     `_repeat`(image, ny, nx, out)

@@ -53,7 +53,7 @@ createHanningWindow <- function(
   }
 
   if (isImage(target)) {
-    if (target$GPU) {
+    if (onGPU(target)) {
       stop("'target' is on the GPU. Call fromGPU() on 'target' first.")
     }
 
@@ -164,7 +164,7 @@ phaseCorrelate <- function(image1, image2, window = NULL) {
     stop("'image2' is not a single channel 'Image' object.")
   }
 
-  if (image1$GPU || image2$GPU) {
+  if (onGPU(image1) || onGPU(image2)) {
     stop(
       "'image1' and 'image2' must be on the CPU. ",
       "Call fromGPU() on them first."
@@ -172,7 +172,7 @@ phaseCorrelate <- function(image1, image2, window = NULL) {
   }
 
   if (isImage(window)) {
-    if (window$GPU) {
+    if (onGPU(window)) {
       stop("'window' is on the GPU. Call fromGPU() on 'window' first.")
     }
 

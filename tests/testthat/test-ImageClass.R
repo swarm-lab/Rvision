@@ -387,7 +387,7 @@ test_that("extractChannel() and insertChannel() name 'channel' and 'insert'", {
 })
 
 test_that("an empty Image is created on the CPU", {
-  expect_false(new(Image)$GPU)
+  expect_identical(onGPU(new(Image)), FALSE)
 })
 
 test_that("writeMulti() rejects images on the GPU", {
@@ -492,7 +492,7 @@ test_that("mergeChannels() keeps the images on the GPU", {
 
   merged <- mergeChannels(splitChannels(img))
 
-  expect_identical(merged$GPU, TRUE)
+  expect_identical(onGPU(merged), TRUE)
   expect_equal(device_array(merged), as.array(sample_image()))
 })
 
@@ -508,8 +508,8 @@ test_that("subImage(), border(), tile() and extractChannel() keep a GPU image on
     cpu <- calls[[n]](sample_image())
     gpu <- calls[[n]](on_device(sample_image(), TRUE))
 
-    expect_identical(cpu$GPU, FALSE, info = n)
-    expect_identical(gpu$GPU, TRUE, info = n)
+    expect_identical(onGPU(cpu), FALSE, info = n)
+    expect_identical(onGPU(gpu), TRUE, info = n)
     expect_equal(device_array(gpu), as.array(cpu), info = n)
   }
 })
@@ -930,10 +930,13 @@ test_that("changeColorSpace(), changeBitDepth() and border() work in place", {
   }
 })
 
-test_that("the GPU field of an Image is read-only", {
+test_that("onGPU() reports the image device and checks its argument", {
   img <- zeros(2, 2, 1, "8U")
-  expect_error(img$GPU <- TRUE)
-  expect_identical(img$GPU, FALSE)
+  expect_error(img$GPU)
+  expect_identical(onGPU(img), FALSE)
+  toGPU(img)
+  expect_identical(onGPU(img), TRUE)
+  expect_snapshot(error = TRUE, onGPU("a"))
 })
 
 test_that("toGPU() and fromGPU() keep the pixels", {
@@ -954,7 +957,7 @@ test_that("toGPU() and fromGPU() return the image and check their argument", {
 test_that("cloneImage() of a GPU image keeps it on the GPU with the same pixels", {
   img <- on_device(sample_image(), TRUE)
   copy <- cloneImage(img)
-  expect_identical(copy$GPU, TRUE)
+  expect_identical(onGPU(copy), TRUE)
   expect_equal(device_array(copy), as.array(sample_image()))
 })
 
