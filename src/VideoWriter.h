@@ -57,8 +57,8 @@ VideoWriter::VideoWriter(std::string outputFile, int fourcc, double fps,
 
   this->my_nrow = height;
   this->my_ncol = width;
-  this->my_codec = fourcc;
-  this->my_api = std::string()+c1+c2+c3+c4;
+  this->my_codec = std::string()+c1+c2+c3+c4;
+  this->my_api = api;
   this->my_output = outputFile;
   this->my_fps = fps;
 }

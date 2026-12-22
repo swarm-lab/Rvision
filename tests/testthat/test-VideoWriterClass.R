@@ -56,6 +56,19 @@ test_that("the functions of a video writer report its settings", {
   expect_false(isVideoWriter(w2))
 })
 
+test_that("a video writer made with a numeric fourcc reports codec and api", {
+  tmp <- withr::local_tempfile(fileext = ".mp4")
+  w <- tryCatch(
+    videoWriter(tmp, fourcc("avc1"), 10, 100, 100, api = "AVFOUNDATION"),
+    error = function(e) NULL
+  )
+  skip_if(is.null(w), "No AVFoundation video writer is available.")
+
+  expect_equal(codec(w), "avc1")
+  expect_equal(api(w), "AVFOUNDATION")
+  suppressMessages(release(w))
+})
+
 test_that("a restored video writer does not reach C++", {
   tmp <- withr::local_tempfile(fileext = ".mp4")
   w <- tryCatch(
