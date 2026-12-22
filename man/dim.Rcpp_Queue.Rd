@@ -10,8 +10,8 @@
 \item{x}{A \code{\link{Queue}} object.}
 }
 \value{
-A vector with 3 values corresponding to the number of rows, columns
- and length of the queue (in this order).
+A vector with 2 values corresponding to the number of rows and
+ columns of the queue (in this order).
 }
 \description{
 Retrieve the dimensions of a \code{\link{Queue}} object.

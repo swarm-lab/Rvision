@@ -23,8 +23,8 @@ length(buf)
 
 }
 \seealso{
-\code{\link[=dim.Rcpp_Queue]{dim}} which returns \emph{all}
- dimensions.
+\code{\link[=dim.Rcpp_Queue]{dim}} which returns the number of rows
+ and columns.
 }
 \author{
 Simon Garnier, \email{garnier@njit.edu}

@@ -187,8 +187,8 @@ frame.Rcpp_Queue <- function(x) {
 #'
 #' @param x A \code{\link{Queue}} object.
 #'
-#' @return A vector with 3 values corresponding to the number of rows, columns
-#'  and length of the queue (in this order).
+#' @return A vector with 2 values corresponding to the number of rows and
+#'  columns of the queue (in this order).
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -223,8 +223,8 @@ dim.Rcpp_Queue <- function(x) {
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
-#' @seealso \code{\link[=dim.Rcpp_Queue]{dim}} which returns \emph{all}
-#'  dimensions.
+#' @seealso \code{\link[=dim.Rcpp_Queue]{dim}} which returns the number of rows
+#'  and columns.
 #'
 #' @examples
 #' balloon <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))

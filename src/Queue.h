@@ -82,8 +82,7 @@ double Queue::length() {
 Rcpp::NumericVector Queue::dim() {
   std::lock_guard<std::mutex> lock(this->_mutex);
   return Rcpp::NumericVector::create(this->_source.cap.get(cv::CAP_PROP_FRAME_HEIGHT),
-                                     this->_source.cap.get(cv::CAP_PROP_FRAME_WIDTH),
-                                     (double)this->_size);
+                                     this->_source.cap.get(cv::CAP_PROP_FRAME_WIDTH));
 }
 
 int Queue::frame() {
