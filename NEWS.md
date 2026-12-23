@@ -27,6 +27,7 @@
 * absdiff(), bitMin(), bitMax(), bitAnd() and bitOr() no longer fail with a number first and an Image 'target'.
 * bitMin() and bitMax() now give an error for two images with different bit depths, instead of returning a result.
 * getProp() and setProp() now accept "QUALITY" for a VideoWriter object.
+* release() on a Queue object now stops its background thread. Before, the thread ran while another reference to the object existed.
 * reset() can no longer change a Queue object while the queue thread uses it. Before, this timing had a risk of a crash.
 * resize() now gives an error for an invalid height, width, fx or fy, and for an image above the limit of mem.maxVSize().
 * rotate() no longer fails when 'target' is an Image object.

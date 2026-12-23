@@ -6,6 +6,8 @@ public:
   bool full(), empty();
   double capacity(), length();
   void reset();
+  bool isOpened();
+  void release();
   Rcpp::NumericVector dim();
   int frame(), readNext(Image& target);
 
@@ -56,12 +58,23 @@ Queue::Queue(Stream& source, int size, int delay, int overflow) {
 }
 
 Queue::~Queue() {
+  this->release();
+}
+
+bool Queue::isOpened() {
+  return this->_run;
+}
+
+void Queue::release() {
   {
     std::lock_guard<std::mutex> lock(this->_mutex);
     this->_run = false;
   }
   this->_cv.notify_all();
-  this->_thread.join();
+  if (this->_thread.joinable())
+    this->_thread.join();
+  this->_source.cap.release();
+  this->reset();
 }
 
 bool Queue::full() {

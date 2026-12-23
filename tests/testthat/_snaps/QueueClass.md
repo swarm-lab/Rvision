@@ -62,3 +62,19 @@
       Error in `queue()`:
       ! 'delay' must be one whole number, at least 0.
 
+# release() closes a queue for every reference to it
+
+    Code
+      length(keep)
+    Condition
+      Error in `length.Rcpp_Queue()`:
+      ! 'x' must be a Queue object.
+
+---
+
+    Code
+      dim(keep)
+    Condition
+      Error in `dim.Rcpp_Queue()`:
+      ! 'x' must be a Queue object that was not released.
+

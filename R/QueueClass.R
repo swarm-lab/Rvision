@@ -91,6 +91,11 @@ queue <- function(x, size = 10, delay = 1000, overflow = "pause") {
 #' @export
 #' @rdname release
 release.Rcpp_Queue <- function(x) {
+  if (!isQueue(x)) {
+    stop("'x' must be a Queue object.")
+  }
+
+  `_releaseQueue`(x)
   tmp <- deparse(substitute(x))
   rm(list = tmp, envir = parent.frame(1))
   cat("Queue released successfully.\n")
@@ -117,7 +122,9 @@ release.Rcpp_Queue <- function(x) {
 #'
 #' @export
 isQueue <- function(object) {
-  inherits(object, "Rcpp_Queue") && !isNullPointer(object)
+  inherits(object, "Rcpp_Queue") &&
+    !isNullPointer(object) &&
+    tryCatch(`_isOpenedQueue`(object), error = function(e) FALSE)
 }
 
 
@@ -217,6 +224,10 @@ frame.Rcpp_Queue <- function(x) {
 dim.Rcpp_Queue <- function(x) {
   if (!inherits(x, "Rcpp_Queue") || isNullPointer(x)) {
     stop("'x' must be a Queue object that was not restored from a file.")
+  }
+
+  if (!`_isOpenedQueue`(x)) {
+    stop("'x' must be a Queue object that was not released.")
   }
 
   `_dimQueue`(x)

@@ -114,6 +114,8 @@ RCPP_MODULE(class_Capture) {
   Rcpp::function("_capacityQueue", &_capacity<Queue>, List::create(_["queue"]), "");
   Rcpp::function("_lengthQueue", &_length<Queue>, List::create(_["queue"]), "");
   Rcpp::function("_resetQueue", &_reset<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_isOpenedQueue", &_isOpened<Queue>, List::create(_["queue"]), "");
+  Rcpp::function("_releaseQueue", &_release<Queue>, List::create(_["queue"]), "");
   Rcpp::function("_frameQueue", &_frame<Queue>, List::create(_["queue"]), "");
 
   Rcpp::function("_getVideo", &_getProp<Video>, List::create(_["video"], _["property"]), "");

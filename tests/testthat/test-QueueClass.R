@@ -1,5 +1,6 @@
 test_that("readNext() on a queue names the valid values of target", {
-  q <- structure(list(), class = "Rcpp_Queue")
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  q <- queue(v, size = 3)
   expect_snapshot(error = TRUE, readNext(q, target = "x"))
 })
 
@@ -90,4 +91,17 @@ test_that("queue() names the invalid argument", {
   expect_snapshot(error = TRUE, queue(v, size = "a"))
   expect_snapshot(error = TRUE, queue(v, size = NA))
   expect_snapshot(error = TRUE, queue(v, delay = "a"))
+})
+
+test_that("release() closes a queue for every reference to it", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  q <- queue(v, size = 3)
+  keep <- q
+
+  expect_output(release(q), "released successfully")
+  expect_false(exists("q", inherits = FALSE))
+  expect_false(isQueue(keep))
+  expect_snapshot(error = TRUE, length(keep))
+  expect_snapshot(error = TRUE, dim(keep))
+  expect_equal(dim(readNext(v)), c(dim(v), 3))
 })
