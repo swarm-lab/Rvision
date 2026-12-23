@@ -111,7 +111,6 @@ void Queue::reset() {
 }
 
 void Queue::_pop() {
-  std::lock_guard<std::mutex> lock(this->_mutex);
   this->_buffer.pop_front();
   this->_frameN.pop_front();
   if (this->_head > 0)
@@ -119,7 +118,6 @@ void Queue::_pop() {
 }
 
 void Queue::_push() {
-  std::lock_guard<std::mutex> lock(this->_mutex);
   if (this->_video && this->_end)
     return;
 
@@ -137,6 +135,7 @@ void Queue::_push() {
 
 void Queue::_loop() {
   while (true) {
+    std::unique_lock<std::mutex> lock(this->_mutex);
     if (this->_head > 0) {
       this->_pop();
     }
@@ -154,7 +153,6 @@ void Queue::_loop() {
       }
     }
 
-    std::unique_lock<std::mutex> lock(this->_mutex);
     if (this->_cv.wait_for(lock, std::chrono::microseconds(this->_delay),
                            [this] { return !this->_run; }))
       break;
