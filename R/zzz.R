@@ -1210,7 +1210,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1232,7 +1232,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(e2, "e2")
-      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1322,7 +1322,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(e2, "e2")
-      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1365,7 +1365,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1387,7 +1387,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(e2, "e2")
-      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1477,7 +1477,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(e2, "e2")
-      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )

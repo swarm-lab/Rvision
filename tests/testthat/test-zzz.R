@@ -40,3 +40,14 @@ test_that("a number can come first when 'target' is an Image", {
     expect_identical(as.array(target), as.array(op(img, 5)))
   }
 })
+
+test_that("bitMin() and bitMax() reject two different bit depths", {
+  a <- zeros(2, 2, 1, "8U")
+  b <- zeros(2, 2, 1, "16U")
+
+  for (op in list(bitMin, bitMax)) {
+    expect_error(op(a, b), "bit depth")
+    expect_error(op(a, b, target = "new"), "bit depth")
+    expect_error(op(a, b, zeros(2, 2, 1, "8U")), "bit depth")
+  }
+})

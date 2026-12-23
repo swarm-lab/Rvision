@@ -24,6 +24,7 @@
 * mean(), cartToPolar(), polarToCart() and phaseCorrelate() now give an error for an invalid mask, window or output argument instead of ignoring it.
 * codec() and api() now give the correct values for a VideoWriter object made with a numeric fourcc.
 * absdiff(), bitMin(), bitMax(), bitAnd() and bitOr() no longer fail with a number first and an Image 'target'.
+* bitMin() and bitMax() now give an error for two images with different bit depths, instead of returning a result.
 * rotate() no longer fails when 'target' is an Image object.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.
