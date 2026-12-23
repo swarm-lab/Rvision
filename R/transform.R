@@ -520,7 +520,7 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
   )
 
   if (isImage(target)) {
-    if (code %in% c(0, 2) & !all(dim(image) == dim(target)[c(2:1), 3])) {
+    if (code %in% c(0, 2) && !all(dim(image) == dim(target)[c(2, 1, 3)])) {
       stop("Incorrect 'target' dimensions.")
     }
 

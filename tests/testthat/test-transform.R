@@ -281,3 +281,18 @@ test_that("histmatch() onto itself keeps the pixels, for 1 and 3 channels", {
     expect_equal(as.array(histmatch(img, img)), as.array(img))
   }
 })
+
+test_that("rotate() writes into an Image target", {
+  img <- zeros(4, 6, 1, "8U")
+  pset(img, 1, 1, matrix(100, 1, 1))
+
+  for (rotation in c("CLOCKWISE", "COUNTER", "180")) {
+    expected <- rotate(img, rotation)
+    target <- zeros(nrow(expected), ncol(expected), 1, "8U")
+    rotate(img, rotation, target)
+    expect_identical(as.array(target), as.array(expected))
+  }
+
+  expect_error(rotate(img, "CLOCKWISE", zeros(4, 6, 1, "8U")), "dimensions")
+  expect_error(rotate(img, "180", zeros(6, 4, 1, "8U")), "dimensions")
+})
