@@ -454,6 +454,38 @@
       Error in `subImage()`:
       ! 'width' and 'height' must not be negative.
 
+# subImage() rejects coordinates that are not finite whole numbers
+
+    Code
+      subImage(img, 1.9, 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x' and 'y' must be finite whole numbers.
+
+---
+
+    Code
+      subImage(img, 1, 1.9, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x' and 'y' must be finite whole numbers.
+
+---
+
+    Code
+      subImage(img, Inf, 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x' and 'y' must be finite whole numbers.
+
+---
+
+    Code
+      subImage(img, 1.9, 1, target = target)
+    Condition
+      Error in `subImage()`:
+      ! 'x' and 'y' must be finite whole numbers.
+
 # border() requires whole sides and representable dimensions
 
     Code

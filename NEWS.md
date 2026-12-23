@@ -27,6 +27,7 @@
 * bitMin() and bitMax() now give an error for two images with different bit depths, instead of returning a result.
 * getProp() and setProp() now accept "QUALITY" for a VideoWriter object.
 * rotate() no longer fails when 'target' is an Image object.
+* subImage() now gives an error when x or y is not a finite whole number. Before, it truncated a fraction.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.

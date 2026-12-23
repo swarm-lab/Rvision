@@ -279,6 +279,16 @@ test_that("subImage() rejects NA coordinates and NA or negative sizes", {
   expect_snapshot(subImage(img, 1, 1, 2, -1), error = TRUE)
 })
 
+test_that("subImage() rejects coordinates that are not finite whole numbers", {
+  img <- zeros(5, 5, 1, "8U")
+  target <- zeros(2, 2, 1, "8U")
+
+  expect_snapshot(error = TRUE, subImage(img, 1.9, 1, 2, 2))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1.9, 2, 2))
+  expect_snapshot(error = TRUE, subImage(img, Inf, 1, 2, 2))
+  expect_snapshot(error = TRUE, subImage(img, 1.9, 1, target = target))
+})
+
 test_that("border() requires whole sides and representable dimensions", {
   img <- zeros(3, 3, 1, "8U")
 

@@ -10,7 +10,7 @@ subImage(image, x, y, width, height, target = "new")
 \item{image}{An \code{\link{Image}} object.}
 
 \item{x, y}{The coordinates of the bottom-left corner of the subimage within
-the original image. The values must not be \code{NA}.}
+the original image. The values must be finite whole numbers.}
 
 \item{width}{The width of the subimage. Ignored if \code{target} is an
 \code{\link{Image}} object. Otherwise, it must be a finite whole number
