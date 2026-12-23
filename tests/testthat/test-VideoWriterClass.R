@@ -104,3 +104,15 @@ test_that("videoWriter() names the invalid argument", {
     videoWriter("a.mp4", "avc1", 10, 10, 10, api = 1)
   )
 })
+
+test_that("getProp() reads the QUALITY property of a video writer", {
+  tmp <- withr::local_tempfile(fileext = ".mp4")
+  w <- tryCatch(
+    videoWriter(tmp, "avc1", 10, 100, 100, api = "AVFOUNDATION"),
+    error = function(e) NULL
+  )
+  skip_if(is.null(w), "No AVFoundation video writer is available.")
+  withr::defer(suppressMessages(release(w)))
+
+  expect_type(getProp(w, "QUALITY"), "double")
+})

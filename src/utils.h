@@ -81,7 +81,7 @@ int getVWPropId(std::string propId) {
                                 "DEPTH", "HW_ACCELERATION", "HW_DEVICE",
                                 "HW_ACCELERATION_USE_OPENCL"};
 
-  for(int i = 1; i < numPropId; i++) {
+  for(int i = 0; i < numPropId; i++) {
     if(propId == enum_strings[i]) return enum_ints[i];
   }
 
