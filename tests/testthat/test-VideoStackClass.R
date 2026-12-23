@@ -2,7 +2,7 @@ test_that("[[<- on a VideoStack names the index that is out of range", {
   path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
   s <- videoStack(path)
   v <- video(path)
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_snapshot(error = TRUE, `[[<-.VideoStack`(s, 3, v))
 })
@@ -34,8 +34,8 @@ test_that("[<- on a VideoStack assigns a Video, a list of Videos or NULL", {
   v1 <- video(path)
   v2 <- video(path)
   withr::defer({
-    v1$release()
-    v2$release()
+    `_releaseVideo`(v1)
+    `_releaseVideo`(v2)
   })
   n <- nframes(v1)
 
@@ -62,7 +62,7 @@ test_that("[<- on a VideoStack names the index that is out of range", {
   path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
   s <- videoStack(path)
   v <- video(path)
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_snapshot(error = TRUE, `[<-.VideoStack`(s, 3, v))
 })
@@ -70,9 +70,9 @@ test_that("[<- on a VideoStack names the index that is out of range", {
 test_that("dim(), nrow() and ncol() of a video stack give the frame size", {
   path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
   s <- videoStack(path, path)
-  withr::defer(lapply(s, function(v) v$release()))
+  withr::defer(lapply(s, function(v) `_releaseVideo`(v)))
   v <- video(path)
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_equal(dim(s), dim(v))
   expect_equal(nrow(s), nrow(v))
@@ -94,7 +94,7 @@ test_that("videoStack() and the assignment methods name videos of different dime
   path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
   s <- videoStack(path)
   v <- video(tmp)
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_snapshot(error = TRUE, videoStack(path, tmp))
   expect_snapshot(error = TRUE, `[[<-.VideoStack`(s, 2, v))
@@ -121,7 +121,7 @@ test_that("videoStack() and the assignment methods name videos of different widt
 
   s <- videoStack(wide)
   v <- video(narrow)
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_snapshot(error = TRUE, videoStack(wide, narrow))
   expect_snapshot(error = TRUE, `[[<-.VideoStack`(s, 2, v))

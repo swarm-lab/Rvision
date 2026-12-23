@@ -9,18 +9,6 @@
 #' @description A \code{Video} object contains an \href{http://opencv.org/}{OpenCV}
 #'  video that originates from a video file.
 #'
-#' @slot nframes Function returning the number of frames in the object.
-#'
-#' @slot codec Function returning the codec of the object.
-#'
-#' @slot fps Function returning the frame rate of the object.
-#'
-#' @slot frame Function returning the index of the frame to be read next.
-#'
-#' @slot isOpened Function to check the status of the video stream.
-#'
-#' @slot release Function to release the object from memory.
-#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{video}}, \code{\link{queue}}
@@ -99,7 +87,7 @@ video <- function(filename, api = "ANY") {
 isVideo <- function(object) {
   inherits(object, "Rcpp_Video") &&
     !isNullPointer(object) &&
-    tryCatch(object$isOpened(), error = function(e) FALSE)
+    tryCatch(`_isOpenedVideo`(object), error = function(e) FALSE)
 }
 
 
@@ -210,9 +198,9 @@ release.Rcpp_Video <- function(x) {
     stop("This is not a Video object.")
   }
 
-  x$release()
+  `_releaseVideo`(x)
 
-  if (!x$isOpened()) {
+  if (!`_isOpenedVideo`(x)) {
     tmp <- deparse(substitute(x))
     rm(list = tmp, envir = parent.frame(1))
     cat("Video released successfully.\n")

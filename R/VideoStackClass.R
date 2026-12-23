@@ -404,9 +404,9 @@ release.VideoStack <- function(x) {
     stop("This is not a VideoStack object.")
   }
 
-  lapply(x, function(x) x$release())
+  lapply(x, function(x) `_releaseVideo`(x))
 
-  if (!all(sapply(x, function(x) x$isOpened()))) {
+  if (!all(sapply(x, function(x) `_isOpenedVideo`(x)))) {
     tmp <- deparse(substitute(x))
     rm(list = tmp, envir = parent.frame(1))
     cat("Video stack released successfully.\n")

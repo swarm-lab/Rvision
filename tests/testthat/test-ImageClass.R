@@ -1150,6 +1150,6 @@ test_that("dim(), nrow() and ncol() give the size of an Image", {
 
 test_that("isImage() is FALSE for a Video", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
   expect_identical(isImage(v), FALSE)
 })

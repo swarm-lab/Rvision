@@ -83,8 +83,6 @@ RCPP_MODULE(class_Capture) {
 
   Rcpp::class_<Capture>("Capture")
     .constructor()
-    .method("isOpened", &Capture::isOpened)
-    .method("release", &Capture::release)
   ;
 
   Rcpp::class_<Video>("Video")
@@ -124,6 +122,10 @@ RCPP_MODULE(class_Capture) {
   Rcpp::function("_frameVideo", &_frame<Video>, List::create(_["video"]), "");
   Rcpp::function("_fpsVideo", &_fps<Video>, List::create(_["video"]), "");
   Rcpp::function("_codecVideo", &_codec<Video>, List::create(_["video"]), "");
+  Rcpp::function("_isOpenedVideo", &_isOpened<Video>, List::create(_["video"]), "");
+  Rcpp::function("_releaseVideo", &_release<Video>, List::create(_["video"]), "");
+  Rcpp::function("_isOpenedStream", &_isOpened<Stream>, List::create(_["stream"]), "");
+  Rcpp::function("_releaseStream", &_release<Stream>, List::create(_["stream"]), "");
   Rcpp::function("_dimStream", &_dim<Stream>, List::create(_["stream"]), "");
 }
 

@@ -9,10 +9,6 @@
 #' @description A \code{Stream} object contains an \href{http://opencv.org/}{OpenCV}
 #'  stream that originates from a camera connected to the computer.
 #'
-#' @slot isOpened Function to check the status of the camera stream.
-#'
-#' @slot release Function to release the object from memory.
-#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{stream}}, \code{\link{queue}}
@@ -122,7 +118,7 @@ stream <- function(..., api = "ANY") {
 isStream <- function(object) {
   inherits(object, "Rcpp_Stream") &&
     !isNullPointer(object) &&
-    tryCatch(object$isOpened(), error = function(e) FALSE)
+    tryCatch(`_isOpenedStream`(object), error = function(e) FALSE)
 }
 
 
@@ -164,9 +160,9 @@ release.Rcpp_Stream <- function(x) {
     stop("This is not a Stream object.")
   }
 
-  x$release()
+  `_releaseStream`(x)
 
-  if (!x$isOpened()) {
+  if (!`_isOpenedStream`(x)) {
     tmp <- deparse(substitute(x))
     rm(list = tmp, envir = parent.frame(1))
     message("Stream released successfully. \n")

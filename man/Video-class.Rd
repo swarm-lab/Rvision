@@ -26,22 +26,6 @@ A \code{Video} object contains an \href{http://opencv.org/}{OpenCV}
 Function for creating \code{\link{Video}} objects from video
  files.
 }
-\section{Slots}{
-
-\describe{
-\item{\code{nframes}}{Function returning the number of frames in the object.}
-
-\item{\code{codec}}{Function returning the codec of the object.}
-
-\item{\code{fps}}{Function returning the frame rate of the object.}
-
-\item{\code{frame}}{Function returning the index of the frame to be read next.}
-
-\item{\code{isOpened}}{Function to check the status of the video stream.}
-
-\item{\code{release}}{Function to release the object from memory.}
-}}
-
 \note{
 Hereafter is a list of all supported APIs. Note that not all APIs will
  be available on your computer (actually most of them will not be).

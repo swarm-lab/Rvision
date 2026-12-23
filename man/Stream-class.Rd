@@ -37,14 +37,6 @@ A \code{Stream} object contains an \href{http://opencv.org/}{OpenCV}
 Function for creating \code{\link{Stream}} objects from video
  streams.
 }
-\section{Slots}{
-
-\describe{
-\item{\code{isOpened}}{Function to check the status of the camera stream.}
-
-\item{\code{release}}{Function to release the object from memory.}
-}}
-
 \note{
 Hereafter is a list of all supported APIs. Note that not all APIs will
  be available on your computer (actually most of them will not be).

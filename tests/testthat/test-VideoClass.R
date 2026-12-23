@@ -1,6 +1,6 @@
 test_that("readFrame() and readNext() on a video name the valid values of target", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_snapshot(error = TRUE, readFrame(v, 1, target = "x"))
   expect_snapshot(error = TRUE, readNext(v, target = "x"))
@@ -8,7 +8,7 @@ test_that("readFrame() and readNext() on a video name the valid values of target
 
 test_that("readFrame() and readNext() return a frame of the size of the video", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_equal(dim(readFrame(v, 1)), c(dim(v), 3))
   expect_equal(dim(readNext(v)), c(dim(v), 3))
@@ -16,7 +16,7 @@ test_that("readFrame() and readNext() return a frame of the size of the video", 
 
 test_that("readFrame() and readNext() write the frame into an Image target", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   target <- zeros(nrow(v), ncol(v), 3)
   readFrame(v, 1, target = target)
@@ -29,7 +29,7 @@ test_that("readFrame() and readNext() write the frame into an Image target", {
 
 test_that("setProp() and getProp() round-trip POS_FRAMES on a video", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   setProp(v, "POS_FRAMES", 5)
   expect_equal(getProp(v, "POS_FRAMES"), 5)
@@ -37,7 +37,7 @@ test_that("setProp() and getProp() round-trip POS_FRAMES on a video", {
 
 test_that("readFrame(), getProp() and setProp() on a video check their arguments", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_snapshot(error = TRUE, readFrame(v, "a"))
   expect_snapshot(error = TRUE, readFrame(v, 0))
@@ -48,7 +48,7 @@ test_that("readFrame(), getProp() and setProp() on a video check their arguments
 
 test_that("dim(), nrow() and ncol() of a video give the frame size", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
   frame_dim <- dim(readNext(v))[1:2]
 
   expect_equal(dim(v), frame_dim)
@@ -58,13 +58,20 @@ test_that("dim(), nrow() and ncol() of a video give the frame size", {
 
 test_that("nframes(), frame(), fps() and codec() read a Video", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
-  withr::defer(v$release())
+  withr::defer(`_releaseVideo`(v))
 
   expect_gt(nframes(v), 0)
   expect_equal(frame(v), 1)
   expect_equal(fps(v), 30, tolerance = 0.01)
   expect_type(codec(v), "character")
   expect_length(codec(v), 1)
+})
+
+test_that("release() releases and removes a Video", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+
+  expect_output(release(v), "released successfully")
+  expect_false(exists("v", inherits = FALSE))
 })
 
 test_that("dim.Rcpp_Video() names the invalid argument", {
