@@ -78,7 +78,7 @@ padding: 0 4px; width: 4em;
 color: #aaaaaa;
 }
 pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
-div.sourceCode
+div.sourceCode, :not(pre) > code.sourceCode
 { }
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -401,16 +401,16 @@ images</a></li>
 </tr>
 <tr class="odd">
 <td align="left"><strong>Number of rows</strong></td>
-<td align="left"><code><a href="../reference/video_dimensions.html">nrow(x)</a></code></td>
-<td align="left"><code><a href="../reference/stream_dimensions.html">nrow(x)</a></code></td>
-<td align="left"><code><a href="../reference/nrow.Rcpp_Image.html">nrow(x)</a></code></td>
+<td align="left"><code><a href="../reference/dim.Rcpp_Video.html">nrow(x)</a></code></td>
+<td align="left"><code><a href="../reference/dim.Rcpp_Stream.html">nrow(x)</a></code></td>
+<td align="left"><code><a href="../reference/dim.Rcpp_Image.html">nrow(x)</a></code></td>
 <td align="left">-</td>
 </tr>
 <tr class="even">
 <td align="left"><strong>Number of columns</strong></td>
-<td align="left"><code><a href="../reference/video_dimensions.html">ncol(x)</a></code></td>
-<td align="left"><code><a href="../reference/stream_dimensions.html">ncol(x)</a></code></td>
-<td align="left"><code><a href="../reference/nrow.Rcpp_Image.html">ncol(x)</a></code></td>
+<td align="left"><code><a href="../reference/dim.Rcpp_Video.html">ncol(x)</a></code></td>
+<td align="left"><code><a href="../reference/dim.Rcpp_Stream.html">ncol(x)</a></code></td>
+<td align="left"><code><a href="../reference/dim.Rcpp_Image.html">ncol(x)</a></code></td>
 <td align="left">-</td>
 </tr>
 <tr class="odd">
@@ -529,7 +529,7 @@ instance:</p>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">pget</span>(my_image, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">110</span>, <span class="dv">200</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">190</span>, <span class="dv">100</span>))</span></code></pre></div>
 <p>This function returns a matrix where each column corresponds to one
 of the desired pixels and each row to the value of the pixels in each of
-the channels of the image (e.g. Blue, Red, Green).</p>
+the channels of the image (e.g. Blue, Green, Red).</p>
 <hr />
 </div>
 <div id="replacing-parts-of-an-image" class="section level2">
