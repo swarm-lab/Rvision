@@ -78,6 +78,10 @@
 stream <- function(..., api = "ANY") {
   args <- list(...)
 
+  if (length(args) == 0 || !(is_string(args[[1]]) || is_whole(args[[1]]))) {
+    stop("'...' must start with one whole number or one string.")
+  }
+
   if (!inherits(args[[1]], "character")) {
     args[[1]] <- as.integer(args[[1]])
   } else {
@@ -90,7 +94,15 @@ stream <- function(..., api = "ANY") {
     }
   }
 
-  new(Stream, args[[1]], api = api)
+  if (!is_string(api)) {
+    stop("'api' must be one string that is not NA.")
+  }
+
+  if (is.character(args[[1]])) {
+    `_streamString`(args[[1]], api)
+  } else {
+    `_streamIndex`(args[[1]], api)
+  }
 }
 
 

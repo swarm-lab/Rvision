@@ -7,6 +7,18 @@
 #' @importFrom stats median.default
 #' @importFrom grDevices col2rgb
 
+is_string <- function(x) {
+  is.character(x) && length(x) == 1 && !is.na(x)
+}
+
+is_whole <- function(x) {
+  is.numeric(x) &&
+    length(x) == 1 &&
+    is.finite(x) &&
+    x == round(x) &&
+    abs(x) <= .Machine$integer.max
+}
+
 ### Load package module ###
 Rcpp::loadModule("class_Image", TRUE)
 Rcpp::loadModule("class_Capture", TRUE)

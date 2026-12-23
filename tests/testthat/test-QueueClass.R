@@ -83,3 +83,11 @@ test_that("deleting a queue does not wait for its delay", {
 
   expect_lt(time[["elapsed"]], 5)
 })
+
+test_that("queue() names the invalid argument", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+
+  expect_snapshot(error = TRUE, queue(v, size = "a"))
+  expect_snapshot(error = TRUE, queue(v, size = NA))
+  expect_snapshot(error = TRUE, queue(v, delay = "a"))
+})

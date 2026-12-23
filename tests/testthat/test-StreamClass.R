@@ -14,3 +14,9 @@ test_that("getProp() and setProp() on a stream check their arguments", {
 test_that("dim.Rcpp_Stream() names the invalid argument", {
   expect_snapshot(error = TRUE, dim.Rcpp_Stream(1))
 })
+
+test_that("stream() names the invalid argument", {
+  expect_snapshot(error = TRUE, stream())
+  expect_snapshot(error = TRUE, stream(NA_character_))
+  expect_snapshot(error = TRUE, stream("a", api = 1))
+})

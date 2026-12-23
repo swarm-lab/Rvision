@@ -65,6 +65,14 @@ queue <- function(x, size = 10, delay = 1000, overflow = "pause") {
     stop("'x' must be a Video or Stream object.")
   }
 
+  if (!is_whole(size) || size < 1) {
+    stop("'size' must be one whole number, at least 1.")
+  }
+
+  if (!is_whole(delay) || delay < 0) {
+    stop("'delay' must be one whole number, at least 0.")
+  }
+
   ovrflw <- switch(
     overflow,
     "pause" = 0,
@@ -72,7 +80,11 @@ queue <- function(x, size = 10, delay = 1000, overflow = "pause") {
     "grow" = 2,
     stop("Invalid overflow method.")
   )
-  new(Queue, source = x, size = size, delay = delay, overflow = ovrflw)
+  if (isVideo(x)) {
+    `_queueVideo`(x, size, delay, ovrflw)
+  } else {
+    `_queueStream`(x, size, delay, ovrflw)
+  }
 }
 
 

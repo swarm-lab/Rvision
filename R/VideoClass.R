@@ -62,7 +62,15 @@
 #'
 #' @export
 video <- function(filename, api = "ANY") {
-  new(Video, filename = path.expand(filename), api = api)
+  if (!is_string(filename)) {
+    stop("'filename' must be one string that is not NA.")
+  }
+
+  if (!is_string(api)) {
+    stop("'api' must be one string that is not NA.")
+  }
+
+  `_video`(path.expand(filename), api)
 }
 
 

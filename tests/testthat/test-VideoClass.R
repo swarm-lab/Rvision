@@ -74,6 +74,13 @@ test_that("release() releases and removes a Video", {
   expect_false(exists("v", inherits = FALSE))
 })
 
+test_that("video() names the invalid argument", {
+  f <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
+
+  expect_snapshot(error = TRUE, video(1))
+  expect_snapshot(error = TRUE, video("a.mp4", api = 1))
+})
+
 test_that("dim.Rcpp_Video() names the invalid argument", {
   expect_snapshot(error = TRUE, dim.Rcpp_Video(1))
 })

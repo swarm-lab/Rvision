@@ -54,6 +54,22 @@
       Error in `setProp.Rcpp_Video()`:
       ! 'value' must be one number that is not NA.
 
+# video() names the invalid argument
+
+    Code
+      video(1)
+    Condition
+      Error in `video()`:
+      ! 'filename' must be one string that is not NA.
+
+---
+
+    Code
+      video("a.mp4", api = 1)
+    Condition
+      Error in `video()`:
+      ! 'api' must be one string that is not NA.
+
 # dim.Rcpp_Video() names the invalid argument
 
     Code

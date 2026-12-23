@@ -81,25 +81,28 @@ int _readNextQueue(Queue& queue, Image& target) { return queue.readNext(target);
 
 RCPP_MODULE(class_Capture) {
 
-  Rcpp::class_<Capture>("Capture")
-    .constructor()
-  ;
+  Rcpp::class_<Capture>("Capture");
 
   Rcpp::class_<Video>("Video")
     .derives<Capture>("Capture")
-    .constructor<std::string, std::string>()
   ;
 
   Rcpp::class_<Stream>("Stream")
     .derives<Capture>("Capture")
-    .constructor< int, std::string > ("", &StreamConst1)
-    .constructor< std::string, std::string > ("", &StreamConst2)
   ;
 
-  Rcpp::class_<Queue>("Queue")
-    .constructor<Video&, int, int, int> ("", &QueueConst1)
-    .constructor<Stream&, int, int, int> ("", &QueueConst2)
-  ;
+  Rcpp::class_<Queue>("Queue");
+
+  Rcpp::function("_video", &_new<Video, std::string, std::string>,
+    List::create(_["filename"], _["api"]), "");
+  Rcpp::function("_streamIndex", &_new<Stream, int, std::string>,
+    List::create(_["index"], _["api"]), "");
+  Rcpp::function("_streamString", &_new<Stream, std::string, std::string>,
+    List::create(_["stream_string"], _["api"]), "");
+  Rcpp::function("_queueVideo", &_new<Queue, Video&, int, int, int>,
+    List::create(_["source"], _["size"], _["delay"], _["overflow"]), "");
+  Rcpp::function("_queueStream", &_new<Queue, Stream&, int, int, int>,
+    List::create(_["source"], _["size"], _["delay"], _["overflow"]), "");
 
   Rcpp::function("_fullQueue", &_full<Queue>, List::create(_["queue"]), "");
   Rcpp::function("_emptyQueue", &_empty<Queue>, List::create(_["queue"]), "");
@@ -136,11 +139,16 @@ void _writeFrame(VideoWriter& writer, Image& image) { writer.write(image); }
 
 RCPP_MODULE(class_VideoWriter) {
 
-  Rcpp::class_<VideoWriter>("VideoWriter")
-  .constructor()
-  .constructor<std::string, std::string, double, int, int, bool, std::string> ("", &VideoWriterConst1)
-  .constructor<std::string, int, double, int, int, bool, std::string> ("", &VideoWriterConst2)
-  ;
+  Rcpp::class_<VideoWriter>("VideoWriter");
+
+  Rcpp::function("_videoWriterString",
+    &_new<VideoWriter, std::string, std::string, double, int, int, bool, std::string>,
+    List::create(_["outputFile"], _["fourcc"], _["fps"], _["height"], _["width"],
+    _["isColor"], _["api"]), "");
+  Rcpp::function("_videoWriterInt",
+    &_new<VideoWriter, std::string, int, double, int, int, bool, std::string>,
+    List::create(_["outputFile"], _["fourcc"], _["fps"], _["height"], _["width"],
+    _["isColor"], _["api"]), "");
 
   Rcpp::function("_isOpenedVideoWriter", &_isOpened<VideoWriter>, List::create(_["writer"]), "");
   Rcpp::function("_releaseVideoWriter", &_release<VideoWriter>, List::create(_["writer"]), "");

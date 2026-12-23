@@ -38,3 +38,59 @@
       Error in `dim.Rcpp_VideoWriter()`:
       ! 'x' must be a VideoWriter object that was not restored from a file.
 
+# videoWriter() names the invalid argument
+
+    Code
+      videoWriter(1, "avc1", 10, 10, 10)
+    Condition
+      Error in `videoWriter()`:
+      ! 'outputFile' must be one string that is not NA.
+
+---
+
+    Code
+      videoWriter("a.mp4", "ab", 10, 10, 10)
+    Condition
+      Error in `videoWriter()`:
+      ! 'fourcc' must be a string of 4 characters or one whole number.
+
+---
+
+    Code
+      videoWriter("a.mp4", "avc1", "a", 10, 10)
+    Condition
+      Error in `videoWriter()`:
+      ! 'fps' must be one finite number above 0.
+
+---
+
+    Code
+      videoWriter("a.mp4", "avc1", 10, "a", 10)
+    Condition
+      Error in `videoWriter()`:
+      ! 'height' must be one whole number, at least 1.
+
+---
+
+    Code
+      videoWriter("a.mp4", "avc1", 10, 10, "a")
+    Condition
+      Error in `videoWriter()`:
+      ! 'width' must be one whole number, at least 1.
+
+---
+
+    Code
+      videoWriter("a.mp4", "avc1", 10, 10, 10, isColor = "a")
+    Condition
+      Error in `videoWriter()`:
+      ! 'isColor' must be TRUE or FALSE.
+
+---
+
+    Code
+      videoWriter("a.mp4", "avc1", 10, 10, 10, api = 1)
+    Condition
+      Error in `videoWriter()`:
+      ! 'api' must be one string that is not NA.
+

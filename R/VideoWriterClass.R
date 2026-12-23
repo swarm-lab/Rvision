@@ -89,20 +89,55 @@ videoWriter <- function(
   isColor = TRUE,
   api = "ANY"
 ) {
-  if (is.numeric(fourcc)) {
-    fourcc <- as.integer(fourcc)
+  if (!is_string(outputFile)) {
+    stop("'outputFile' must be one string that is not NA.")
   }
 
-  new(
-    VideoWriter,
-    outputFile = path.expand(outputFile),
-    fourcc = fourcc,
-    fps = fps,
-    height = height,
-    width = width,
-    isColor = isColor,
-    api = api
-  )
+  if (!(is_whole(fourcc) || (is_string(fourcc) && nchar(fourcc) == 4))) {
+    stop("'fourcc' must be a string of 4 characters or one whole number.")
+  }
+
+  if (!is.numeric(fps) || length(fps) != 1 || !is.finite(fps) || fps <= 0) {
+    stop("'fps' must be one finite number above 0.")
+  }
+
+  if (!is_whole(height) || height < 1) {
+    stop("'height' must be one whole number, at least 1.")
+  }
+
+  if (!is_whole(width) || width < 1) {
+    stop("'width' must be one whole number, at least 1.")
+  }
+
+  if (!isTRUE(isColor) && !isFALSE(isColor)) {
+    stop("'isColor' must be TRUE or FALSE.")
+  }
+
+  if (!is_string(api)) {
+    stop("'api' must be one string that is not NA.")
+  }
+
+  if (is.numeric(fourcc)) {
+    `_videoWriterInt`(
+      path.expand(outputFile),
+      as.integer(fourcc),
+      fps,
+      height,
+      width,
+      isColor,
+      api
+    )
+  } else {
+    `_videoWriterString`(
+      path.expand(outputFile),
+      fourcc,
+      fps,
+      height,
+      width,
+      isColor,
+      api
+    )
+  }
 }
 
 

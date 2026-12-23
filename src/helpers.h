@@ -4,6 +4,9 @@ auto _dim(T& x) { return x.dim(); }
 template <class T>
 bool _onGPU(T& x) { return x.onGPU(); }
 
+template <class T, class... Args>
+Rcpp::object<T> _new(Args... args) { return Rcpp::object<T>(new T(args...)); }
+
 template <class T>
 int _nchan(T& x) { return x.nchan(); }
 

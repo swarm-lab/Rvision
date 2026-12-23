@@ -88,3 +88,19 @@ test_that("a restored video writer does not reach C++", {
 test_that("dim.Rcpp_VideoWriter() names the invalid argument", {
   expect_snapshot(error = TRUE, dim.Rcpp_VideoWriter(1))
 })
+
+test_that("videoWriter() names the invalid argument", {
+  expect_snapshot(error = TRUE, videoWriter(1, "avc1", 10, 10, 10))
+  expect_snapshot(error = TRUE, videoWriter("a.mp4", "ab", 10, 10, 10))
+  expect_snapshot(error = TRUE, videoWriter("a.mp4", "avc1", "a", 10, 10))
+  expect_snapshot(error = TRUE, videoWriter("a.mp4", "avc1", 10, "a", 10))
+  expect_snapshot(error = TRUE, videoWriter("a.mp4", "avc1", 10, 10, "a"))
+  expect_snapshot(
+    error = TRUE,
+    videoWriter("a.mp4", "avc1", 10, 10, 10, isColor = "a")
+  )
+  expect_snapshot(
+    error = TRUE,
+    videoWriter("a.mp4", "avc1", 10, 10, 10, api = 1)
+  )
+})

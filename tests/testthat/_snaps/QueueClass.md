@@ -38,3 +38,27 @@
       Error in `length.Rcpp_Queue()`:
       ! 'x' must be a Queue object.
 
+# queue() names the invalid argument
+
+    Code
+      queue(v, size = "a")
+    Condition
+      Error in `queue()`:
+      ! 'size' must be one whole number, at least 1.
+
+---
+
+    Code
+      queue(v, size = NA)
+    Condition
+      Error in `queue()`:
+      ! 'size' must be one whole number, at least 1.
+
+---
+
+    Code
+      queue(v, delay = "a")
+    Condition
+      Error in `queue()`:
+      ! 'delay' must be one whole number, at least 0.
+

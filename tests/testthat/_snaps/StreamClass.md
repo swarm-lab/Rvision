@@ -30,3 +30,27 @@
       Error in `dim.Rcpp_Stream()`:
       ! 'x' must be a Stream object that was not restored from a file.
 
+# stream() names the invalid argument
+
+    Code
+      stream()
+    Condition
+      Error in `stream()`:
+      ! '...' must start with one whole number or one string.
+
+---
+
+    Code
+      stream(NA_character_)
+    Condition
+      Error in `stream()`:
+      ! '...' must start with one whole number or one string.
+
+---
+
+    Code
+      stream("a", api = 1)
+    Condition
+      Error in `stream()`:
+      ! 'api' must be one string that is not NA.
+
