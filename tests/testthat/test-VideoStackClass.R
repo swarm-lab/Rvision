@@ -127,3 +127,19 @@ test_that("videoStack() and the assignment methods name videos of different widt
   expect_snapshot(error = TRUE, `[[<-.VideoStack`(s, 2, v))
   expect_snapshot(error = TRUE, `[<-.VideoStack`(s, 2, v))
 })
+
+test_that("a released video in a VideoStack can be replaced", {
+  path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
+  v <- video(path)
+  w <- video(path)
+  u <- video(path)
+  withr::defer({
+    `_releaseVideo`(w)
+    `_releaseVideo`(u)
+  })
+  s <- videoStack(v, w)
+  `_releaseVideo`(v)
+
+  s[[1]] <- u
+  expect_true(isVideoStack(s))
+})

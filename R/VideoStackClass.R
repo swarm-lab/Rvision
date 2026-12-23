@@ -173,7 +173,11 @@ videoStack <- function(..., api = "ANY") {
   }
 
   if (length(x@.Data) > 0) {
-    pos <- frame(x) - 1
+    pos <- sum(vapply(
+      x@.Data,
+      function(v) if (isVideo(v)) frame(v) - 1 else 0,
+      numeric(1)
+    ))
   } else {
     pos <- 0
   }
@@ -230,7 +234,11 @@ videoStack <- function(..., api = "ANY") {
   value <- c(value)
 
   if (length(x@.Data) > 0) {
-    pos <- frame(x) - 1
+    pos <- sum(vapply(
+      x@.Data,
+      function(v) if (isVideo(v)) frame(v) - 1 else 0,
+      numeric(1)
+    ))
   } else {
     pos <- 0
   }
