@@ -257,11 +257,11 @@ cartToPolar <- function(
     stop("x and y must be Image objects.")
   }
 
-  if (x$depth() != "32F" & x$depth() != "64F") {
+  if (bitdepth(x) != "32F" & bitdepth(x) != "64F") {
     stop("x must be a 32F or 64F image object.")
   }
 
-  if (y$depth() != "32F" & y$depth() != "64F") {
+  if (bitdepth(y) != "32F" & bitdepth(y) != "64F") {
     stop("y must be a 32F or 64F image object.")
   }
 
@@ -275,8 +275,8 @@ cartToPolar <- function(
 
   if (isImage(magnitude)) {
     if (
-      magnitude$nchan() != x$nchan() |
-        magnitude$depth() != x$depth() |
+      nchan(magnitude) != nchan(x) |
+        bitdepth(magnitude) != bitdepth(x) |
         nrow(magnitude) != nrow(x) |
         ncol(magnitude) != ncol(x)
     ) {
@@ -288,8 +288,8 @@ cartToPolar <- function(
 
   if (isImage(angle)) {
     if (
-      angle$nchan() != x$nchan() |
-        angle$depth() != x$depth() |
+      nchan(angle) != nchan(x) |
+        bitdepth(angle) != bitdepth(x) |
         nrow(angle) != nrow(x) |
         ncol(angle) != ncol(x)
     ) {
@@ -385,11 +385,11 @@ polarToCart <- function(
     stop("magnitude and angle must be Image objects.")
   }
 
-  if (magnitude$depth() != "32F" & magnitude$depth() != "64F") {
+  if (bitdepth(magnitude) != "32F" & bitdepth(magnitude) != "64F") {
     stop("magnitude must be a 32F or 64F image object.")
   }
 
-  if (angle$depth() != "32F" & angle$depth() != "64F") {
+  if (bitdepth(angle) != "32F" & bitdepth(angle) != "64F") {
     stop("angle must be a 32F or 64F image object.")
   }
 
@@ -403,8 +403,8 @@ polarToCart <- function(
 
   if (isImage(x)) {
     if (
-      magnitude$nchan() != x$nchan() |
-        magnitude$depth() != x$depth() |
+      nchan(magnitude) != nchan(x) |
+        bitdepth(magnitude) != bitdepth(x) |
         nrow(magnitude) != nrow(x) |
         ncol(magnitude) != ncol(x)
     ) {
@@ -416,8 +416,8 @@ polarToCart <- function(
 
   if (isImage(y)) {
     if (
-      magnitude$nchan() != y$nchan() |
-        magnitude$depth() != y$depth() |
+      nchan(magnitude) != nchan(y) |
+        bitdepth(magnitude) != bitdepth(y) |
         nrow(magnitude) != nrow(y) |
         ncol(magnitude) != ncol(y)
     ) {
@@ -495,12 +495,12 @@ pow <- function(x, y = 2, target = "new") {
     stop("x must be an Image object.")
   }
 
-  if (x$depth() != "32F" & x$depth() != "64F") {
+  if (bitdepth(x) != "32F" & bitdepth(x) != "64F") {
     stop("x must be a 32F or 64F image object.")
   }
 
   if (isImage(target)) {
-    if (target$depth() != "32F" & target$depth() != "64F") {
+    if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
       stop("target must be a 32F or 64F image object.")
     }
 

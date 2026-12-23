@@ -121,7 +121,7 @@ resize <- function(
   if (isImage(target)) {
     `_resize`(image, height, width, fx, fy, interp, target)
   } else if (target == "new") {
-    out <- zeros(1, 1, bitdepth = image$depth(), nchan = image$nchan())
+    out <- zeros(1, 1, bitdepth = bitdepth(image), nchan = nchan(image))
     `_resize`(image, height, width, fx, fy, interp, out)
     out
   } else {

@@ -573,8 +573,8 @@ test_that("as.matrix() and as.array() return the array that toR() builds", {
   img <- zeros(5, 7, 3, "8U")
   pset(img, c(1, 7), c(1, 5), matrix(c(10, 20, 30, 40, 50, 60), nrow = 3))
 
-  expect_identical(as.matrix(img), img$toR())
-  expect_identical(as.array(img), img$toR())
+  expect_identical(as.matrix(img), `_toR`(img))
+  expect_identical(as.array(img), `_toR`(img))
 })
 
 test_that("[<- sets a pixel counted down the columns for x[5]", {
@@ -911,7 +911,7 @@ test_that("changeColorSpace(), changeBitDepth() and border() work in place", {
 
     img <- on_device(sample_image(), gpu)
     changeBitDepth(img, "16U", target = "self")
-    expect_equal(img$depth(), "16U", info = paste("GPU:", gpu))
+    expect_equal(bitdepth(img), "16U", info = paste("GPU:", gpu))
     expect_equal(
       device_array(img),
       as.array(sample_image()),
@@ -966,8 +966,8 @@ test_that("cloneImage() keeps the depth and channels and does not share memory",
     nch <- as.integer(cfg[1])
     img <- zeros(3, 4, nch, cfg[2])
     copy <- cloneImage(img)
-    expect_identical(copy$depth(), cfg[2])
-    expect_equal(copy$nchan(), nch)
+    expect_identical(bitdepth(copy), cfg[2])
+    expect_equal(nchan(copy), nch)
     expect_equal(dim(copy), dim(img))
     pset(copy, 1, 1, "white")
     expect_gt(sum(as.array(copy)), 0)
@@ -1146,6 +1146,23 @@ test_that("dim(), nrow() and ncol() give the size of an Image", {
   expect_equal(nrow(img), 2)
   expect_equal(ncol(img), 3)
   expect_snapshot(error = TRUE, dim.Rcpp_Image(1))
+})
+
+test_that("an Image restored from a file is rejected", {
+  f <- withr::local_tempfile()
+  saveRDS(zeros(2, 2), f)
+  img <- readRDS(f)
+
+  expect_error(nchan(img), "must be an Image object")
+  expect_error(bitdepth(img), "must be an Image object")
+  expect_error(as.array(img), "restored from a file")
+  expect_error(as.matrix(img), "restored from a file")
+  expect_error(img[1, 1, ], "restored from a file")
+})
+
+test_that("nchan() and bitdepth() reject an empty Image", {
+  expect_error(nchan(new(Image)), "must be an Image object")
+  expect_error(bitdepth(new(Image)), "must be an Image object")
 })
 
 test_that("isImage() is FALSE for a Video", {

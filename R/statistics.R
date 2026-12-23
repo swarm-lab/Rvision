@@ -150,7 +150,7 @@ mean.Rcpp_Image <- function(x, ..., mask = NA) {
   }
 
   if (isImage(mask)) {
-    if (mask$nchan() != 1) {
+    if (nchan(mask) != 1) {
       stop("mask is not a grayscale Image object.")
     }
 
@@ -166,7 +166,7 @@ mean.Rcpp_Image <- function(x, ..., mask = NA) {
   }
 
   names(avg) <- switch(
-    x$nchan(),
+    nchan(x),
     "I",
     c("I1", "I2"),
     c("B", "G", "R"),
@@ -224,7 +224,7 @@ mean.list <- function(x, target = "new", ...) {
       out <- zeros(
         nrow(x[[1]]),
         ncol(x[[1]]),
-        x[[1]]$nchan(),
+        nchan(x[[1]]),
         "32F"
       )
       lapply(x, `_plus`, image2 = out, target = out)
@@ -279,11 +279,11 @@ minMaxLoc <- function(x, mask = NULL) {
     stop("mask is not an 'Image' object.")
   }
 
-  if (mask$depth() != "8U" | mask$nchan() != 1) {
+  if (bitdepth(mask) != "8U" | nchan(mask) != 1) {
     stop("mask is not an 8U single-channel 'Image' object")
   }
 
-  if (x$nchan() == 1) {
+  if (nchan(x) == 1) {
     `_minMaxLoc`(x, mask)
   } else {
     lapply(splitChannels(x), `_minMaxLoc`, mask = mask)
@@ -384,7 +384,7 @@ imhist <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (!(image$depth() %in% c("8U", "16U", "32F"))) {
+  if (!(bitdepth(image) %in% c("8U", "16U", "32F"))) {
     stop(
       "'image' must be an 8-bit (8U), 16-bit (16U) or 32-bit floating (32F) Image object."
     )

@@ -131,7 +131,7 @@ simpleBlobDetector <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() == 4) {
+  if (nchan(image) == 4) {
     message("The alpha channel was removed before processing.")
     image <- changeColorSpace(image, "BGRA", "BGR")
   }

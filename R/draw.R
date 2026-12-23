@@ -940,7 +940,7 @@ setTo <- function(image, mask, color = "red", target = "new") {
     stop("mask is not an 'Image' object.")
   }
 
-  if (mask$depth() != "8U" | mask$nchan() != 1) {
+  if (bitdepth(mask) != "8U" | nchan(mask) != 1) {
     stop("mask is not an 8U single-channel 'Image' object")
   }
 

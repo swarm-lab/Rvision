@@ -61,7 +61,7 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_plusScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -70,10 +70,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_plusScalar`(e1, rep(e2, length.out = e1$nchan()), e1)
+        `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_plusScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+        `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -85,7 +85,7 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_plusScalar`(e2, rep(e1, length.out = e2$nchan()), target)
+      `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
 
@@ -94,10 +94,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_plusScalar`(e2, rep(e1, length.out = e2$nchan()), e2)
+        `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_plusScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+        `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -120,7 +120,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_plusScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+      `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
     }
   )
@@ -130,7 +130,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_plusScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+      `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
     }
   )
@@ -165,7 +165,7 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_minusScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, target)
+      `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, target)
     }
   )
 
@@ -174,10 +174,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_minusScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, e1)
+        `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_minusScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, out)
+        `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -189,7 +189,7 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_minusScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, target)
+      `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, target)
     }
   )
 
@@ -198,10 +198,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_minusScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, e2)
+        `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_minusScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, out)
+        `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -224,7 +224,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_minusScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, out)
+      `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, out)
       out
     }
   )
@@ -234,7 +234,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_minusScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, out)
+      `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, out)
       out
     }
   )
@@ -269,7 +269,7 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_multiplyScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -278,10 +278,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_multiplyScalar`(e1, rep(e2, length.out = e1$nchan()), e1)
+        `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_multiplyScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+        `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -293,7 +293,7 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_multiplyScalar`(e2, rep(e1, length.out = e2$nchan()), target)
+      `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
 
@@ -302,10 +302,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_multiplyScalar`(e2, rep(e1, length.out = e2$nchan()), e2)
+        `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_multiplyScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+        `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -328,7 +328,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_multiplyScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+      `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
     }
   )
@@ -338,7 +338,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_multiplyScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+      `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
     }
   )
@@ -373,7 +373,7 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_divideScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, target)
+      `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, target)
     }
   )
 
@@ -382,10 +382,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_divideScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, e1)
+        `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_divideScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, out)
+        `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -397,7 +397,7 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_divideScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, target)
+      `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, target)
     }
   )
 
@@ -406,10 +406,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_divideScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, e2)
+        `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_divideScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, out)
+        `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -432,7 +432,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_divideScalar`(e1, rep(e2, length.out = e1$nchan()), TRUE, out)
+      `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, out)
       out
     }
   )
@@ -442,7 +442,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_divideScalar`(e2, rep(e1, length.out = e2$nchan()), FALSE, out)
+      `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, out)
       out
     }
   )
@@ -691,7 +691,7 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_absdiffScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -700,10 +700,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_absdiffScalar`(e1, rep(e2, length.out = e1$nchan()), e1)
+        `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_absdiffScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+        `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -715,7 +715,7 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_absdiffScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -724,10 +724,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_absdiffScalar`(e2, rep(e1, length.out = e2$nchan()), e2)
+        `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_absdiffScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+        `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -750,7 +750,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_absdiffScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+      `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
     }
   )
@@ -760,7 +760,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_absdiffScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+      `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
     }
   )
@@ -822,12 +822,12 @@ methods::evalqOnLoad({
       stop("x must be an Image object.")
     }
 
-    if (x$depth() != "32F" & x$depth() != "64F") {
+    if (bitdepth(x) != "32F" & bitdepth(x) != "64F") {
       stop("x must be a 32F or 64F image object.")
     }
 
     if (isImage(target)) {
-      if (target$depth() != "32F" & target$depth() != "64F") {
+      if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
         stop("target must be a 32F or 64F image object.")
       }
 
@@ -905,12 +905,12 @@ methods::evalqOnLoad({
       stop("x must be an Image object.")
     }
 
-    if (x$depth() != "32F" & x$depth() != "64F") {
+    if (bitdepth(x) != "32F" & bitdepth(x) != "64F") {
       stop("x must be a 32F or 64F image object.")
     }
 
     if (isImage(target)) {
-      if (target$depth() != "32F" & target$depth() != "64F") {
+      if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
         stop("target must be a 32F or 64F image object.")
       }
 
@@ -986,12 +986,12 @@ methods::evalqOnLoad({
       stop("x must be an Image object.")
     }
 
-    if (x$depth() != "32F" & x$depth() != "64F") {
+    if (bitdepth(x) != "32F" & bitdepth(x) != "64F") {
       stop("x must be a 32F or 64F image object.")
     }
 
     if (isImage(target)) {
-      if (target$depth() != "32F" & target$depth() != "64F") {
+      if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
         stop("target must be a 32F or 64F image object.")
       }
 
@@ -1080,7 +1080,7 @@ methods::evalqOnLoad({
         out <- zeros(
           nrow(x[[1]]),
           ncol(x[[1]]),
-          x[[1]]$nchan(),
+          nchan(x[[1]]),
           "32F"
         )
         lapply(x, `_plus`, image2 = out, target = out)
@@ -1096,7 +1096,7 @@ methods::evalqOnLoad({
   setMethod("sum", "Rcpp_Image", function(x, ...) {
     sum <- `_sumPx`(x)
     names(sum) <- switch(
-      x$nchan(),
+      nchan(x),
       "I",
       c("I1", "I2"),
       c("B", "G", "R"),
@@ -1112,13 +1112,13 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(e2)) | e1$depth() != e1$depth()) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
       }
 
-      if (any(dim(e1) != dim(target)) | e1$depth() != target$depth()) {
+      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
@@ -1132,7 +1132,7 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(e2)) | e1$depth() != e1$depth()) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1154,13 +1154,13 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(target)) | e1$depth() != target$depth()) {
+      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
       }
 
-      `_bitMinScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -1169,10 +1169,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_bitMinScalar`(e1, rep(e2, length.out = e1$nchan()), e1)
+        `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_bitMinScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+        `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -1184,13 +1184,13 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(target)) | e1$depth() != target$depth()) {
+      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
       }
 
-      `_bitMinScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -1199,10 +1199,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_bitMinScalar`(e2, rep(e1, length.out = e2$nchan()), e2)
+        `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_bitMinScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+        `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -1214,7 +1214,7 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(e2)) | e1$depth() != e1$depth()) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1231,7 +1231,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_bitMinScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+      `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
     }
   )
@@ -1241,7 +1241,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_bitMinScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+      `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
     }
   )
@@ -1252,13 +1252,13 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(e2)) | e1$depth() != e1$depth()) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
       }
 
-      if (any(dim(e1) != dim(target)) | e1$depth() != target$depth()) {
+      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
@@ -1272,7 +1272,7 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(e2)) | e1$depth() != e1$depth()) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1294,13 +1294,13 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(target)) | e1$depth() != target$depth()) {
+      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
       }
 
-      `_bitMaxScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -1309,10 +1309,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_bitMaxScalar`(e1, rep(e2, length.out = e1$nchan()), e1)
+        `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_bitMaxScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+        `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -1324,13 +1324,13 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(target)) | e1$depth() != target$depth()) {
+      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
       }
 
-      `_bitMaxScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -1339,10 +1339,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_bitMaxScalar`(e2, rep(e1, length.out = e2$nchan()), e2)
+        `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_bitMaxScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+        `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -1354,7 +1354,7 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      if (any(dim(e1) != dim(e2)) | e1$depth() != e1$depth()) {
+      if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e1)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
         )
@@ -1371,7 +1371,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_bitMaxScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+      `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
     }
   )
@@ -1381,7 +1381,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_bitMaxScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+      `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
     }
   )
@@ -1443,7 +1443,7 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       `_compareScalar`(
         e1,
-        rep(e2, length.out = e1$nchan()),
+        rep(e2, length.out = nchan(e1)),
         comparison(comparison),
         target
       )
@@ -1457,7 +1457,7 @@ methods::evalqOnLoad({
       if (target == "self") {
         `_compareScalar`(
           e1,
-          rep(e2, length.out = e1$nchan()),
+          rep(e2, length.out = nchan(e1)),
           comparison(comparison),
           e1
         )
@@ -1465,7 +1465,7 @@ methods::evalqOnLoad({
         out <- cloneImage(e1)
         `_compareScalar`(
           e1,
-          rep(e2, length.out = e1$nchan()),
+          rep(e2, length.out = nchan(e1)),
           comparison(comparison),
           out
         )
@@ -1483,7 +1483,7 @@ methods::evalqOnLoad({
       out <- cloneImage(e1)
       `_compareScalar`(
         e1,
-        rep(e2, length.out = e1$nchan()),
+        rep(e2, length.out = nchan(e1)),
         comparison(comparison),
         out
       )
@@ -1497,7 +1497,7 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       `_compareScalar`(
         e2,
-        rep(e1, length.out = e2$nchan()),
+        rep(e1, length.out = nchan(e2)),
         comparison(comparison),
         target
       )
@@ -1511,7 +1511,7 @@ methods::evalqOnLoad({
       if (target == "self") {
         `_compareScalar`(
           e2,
-          rep(e1, length.out = e2$nchan()),
+          rep(e1, length.out = nchan(e2)),
           comparison(comparison),
           e2
         )
@@ -1519,7 +1519,7 @@ methods::evalqOnLoad({
         out <- cloneImage(e2)
         `_compareScalar`(
           e2,
-          rep(e1, length.out = e2$nchan()),
+          rep(e1, length.out = nchan(e2)),
           comparison(comparison),
           out
         )
@@ -1537,7 +1537,7 @@ methods::evalqOnLoad({
       out <- cloneImage(e2)
       `_compareScalar`(
         e2,
-        rep(e1, length.out = e2$nchan()),
+        rep(e1, length.out = nchan(e2)),
         comparison(comparison),
         out
       )
@@ -1892,7 +1892,7 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_andScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_andScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -1901,10 +1901,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_andScalar`(e1, rep(e2, length.out = e1$nchan()), e1)
+        `_andScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_andScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+        `_andScalar`(e1, rep(e2, length.out = nchan(e1)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -1916,7 +1916,7 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_andScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_andScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -1925,10 +1925,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_andScalar`(e2, rep(e1, length.out = e2$nchan()), e2)
+        `_andScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_andScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+        `_andScalar`(e2, rep(e1, length.out = nchan(e2)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -1951,7 +1951,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_andScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+      `_andScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
     }
   )
@@ -1961,7 +1961,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_andScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+      `_andScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
     }
   )
@@ -1996,7 +1996,7 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_orScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_orScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -2005,10 +2005,10 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_orScalar`(e1, rep(e2, length.out = e1$nchan()), e1)
+        `_orScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
         out <- cloneImage(e1)
-        `_orScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+        `_orScalar`(e1, rep(e2, length.out = nchan(e1)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -2020,7 +2020,7 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      `_orScalar`(e1, rep(e2, length.out = e1$nchan()), target)
+      `_orScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
 
@@ -2029,10 +2029,10 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       if (target == "self") {
-        `_orScalar`(e2, rep(e1, length.out = e2$nchan()), e2)
+        `_orScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
         out <- cloneImage(e2)
-        `_orScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+        `_orScalar`(e2, rep(e1, length.out = nchan(e2)), out)
         out
       } else {
         stop("'target' must be an Image object, \"self\" or \"new\".")
@@ -2055,7 +2055,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e1)
-      `_orScalar`(e1, rep(e2, length.out = e1$nchan()), out)
+      `_orScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
     }
   )
@@ -2065,7 +2065,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       out <- cloneImage(e2)
-      `_orScalar`(e2, rep(e1, length.out = e2$nchan()), out)
+      `_orScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
     }
   )
@@ -2234,8 +2234,8 @@ methods::evalqOnLoad({
 
     width <- ncol(object)
     height <- nrow(object)
-    depth <- object$depth()
-    chan <- object$nchan()
+    depth <- bitdepth(object)
+    chan <- nchan(object)
     gpu <- onGPU(object)
 
     cat("Class: image. \n")

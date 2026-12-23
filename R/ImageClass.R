@@ -12,12 +12,6 @@
 #'  file, an array, a video file or a video stream. This image can be
 #'  manipulated using the functions of \pkg{\link{Rvision}}.
 #'
-#' @slot depth A function returning the bit depth of the object.
-#'
-#' @slot dim,ncol,nrow,nchan Functions returning the dimensions of the object.
-#'
-#' @slot toR A function to convert the object to an R array.
-#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{image}}
@@ -165,7 +159,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 
   if (identical(range, "auto")) {
     range <- switch(
-      x$depth(),
+      bitdepth(x),
       "8U" = c(0, 255),
       "8S" = c(-128, 127),
       "16U" = c(0, 65535),
@@ -413,7 +407,7 @@ nchan <- function(x) {
     stop("'x' must be an Image object.")
   }
 
-  x$nchan()
+  `_nchan`(x)
 }
 
 
@@ -451,7 +445,7 @@ bitdepth <- function(x) {
     stop("'x' must be an Image object.")
   }
 
-  x$depth()
+  `_depth`(x)
 }
 
 
@@ -478,6 +472,10 @@ bitdepth <- function(x) {
 #'
 #' @export
 as.array.Rcpp_Image <- function(x, ...) {
+  if (isNullPointer(x)) {
+    stop("'x' must be an Image object that was not restored from a file.")
+  }
+
   if (onGPU(x)) {
     stop(
       "'as.array' is not available when 'x' is on the GPU. ",
@@ -485,11 +483,15 @@ as.array.Rcpp_Image <- function(x, ...) {
     )
   }
 
-  x$toR()
+  `_toR`(x)
 }
 
 #' @export
 as.matrix.Rcpp_Image <- function(x, ...) {
+  if (isNullPointer(x)) {
+    stop("'x' must be an Image object that was not restored from a file.")
+  }
+
   if (onGPU(x)) {
     stop(
       "'as.matrix' is not available when 'x' is on the GPU. ",
@@ -497,7 +499,7 @@ as.matrix.Rcpp_Image <- function(x, ...) {
     )
   }
 
-  x$toR()
+  `_toR`(x)
 }
 
 
@@ -583,7 +585,7 @@ splitChannels <- function(x) {
 
   out <- `_split`(x)
   names(out) <- switch(
-    x$nchan(),
+    nchan(x),
     "I",
     c("I1", "I2"),
     c("B", "G", "R"),
@@ -668,7 +670,7 @@ mergeChannels <- function(x, target = "new") {
       nrow(x[[1]]),
       ncol(x[[1]]),
       length(x),
-      x[[1]]$depth()
+      bitdepth(x[[1]])
     )
     if (onGPU(x[[1]])) {
       toGPU(out)
@@ -723,24 +725,24 @@ extractChannel <- function(image, channel, target = "new") {
     stop("'image' must be an Image object.")
   }
 
-  if (length(channel) != 1 || !(channel %in% 1:image$nchan())) {
+  if (length(channel) != 1 || !(channel %in% 1:nchan(image))) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )
   }
 
   if (isImage(target)) {
-    if (target$nchan() > 1) {
+    if (nchan(target) > 1) {
       stop("target must be a single-channel image.")
     }
 
-    if (target$depth() != image$depth()) {
+    if (bitdepth(target) != bitdepth(image)) {
       stop("target must have the same bitdepth as image.")
     }
 
     `_extractChannel`(image, channel - 1L, target)
   } else if (identical(target, "new")) {
-    out <- zeros(nrow(image), ncol(image), 1, image$depth())
+    out <- zeros(nrow(image), ncol(image), 1, bitdepth(image))
     if (onGPU(image)) {
       toGPU(out)
     }
@@ -783,18 +785,18 @@ insertChannel <- function(image, channel, insert) {
     stop("'image' must be an Image object.")
   }
 
-  if (length(channel) != 1 || !(channel %in% 1:image$nchan())) {
+  if (length(channel) != 1 || !(channel %in% 1:nchan(image))) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )
   }
 
   if (isImage(insert)) {
-    if (insert$nchan() > 1) {
+    if (nchan(insert) > 1) {
       stop("insert must be a single-channel image.")
     }
 
-    if (insert$depth() != image$depth()) {
+    if (bitdepth(insert) != bitdepth(image)) {
       stop("insert must have the same bitdepth as image.")
     }
 
@@ -969,7 +971,7 @@ pget <- function(image, x, y) {
 
   out <- `_pget`(image, x, y)
   rownames(out) <- switch(
-    image$nchan(),
+    nchan(image),
     "I",
     c("I1", "I2"),
     c("B", "G", "R"),
@@ -1059,7 +1061,7 @@ pset <- function(image, x, y, color) {
         )
       }
 
-      if (nrow(color) != image$nchan()) {
+      if (nrow(color) != nchan(image)) {
         stop(
           "The number of rows of 'color' should be equal to the number of channels of 'image'."
         )
@@ -1067,7 +1069,7 @@ pset <- function(image, x, y, color) {
     } else {
       cr <- rep_len(color, length(x))
       u <- unique(cr)
-      color <- col2bgr(u, alpha = image$nchan() == 4)[,
+      color <- col2bgr(u, alpha = nchan(image) == 4)[,
         match(cr, u),
         drop = FALSE
       ]
@@ -1113,6 +1115,10 @@ pset <- function(image, x, y, color) {
 #'
 #' @export
 `[.Rcpp_Image` <- function(x, ...) {
+  if (isNullPointer(x)) {
+    stop("'x' must be an Image object that was not restored from a file.")
+  }
+
   if (onGPU(x)) {
     stop(
       "'[' is not available when 'x' is on the GPU. ",
@@ -1120,7 +1126,7 @@ pset <- function(image, x, y, color) {
     )
   }
 
-  x$toR()[...]
+  `_toR`(x)[...]
 }
 
 
@@ -1201,7 +1207,7 @@ pset <- function(image, x, y, color) {
     stop("'value' must be numeric or logical.")
   }
 
-  color <- matrix(value, nrow = x$nchan(), ncol = nrow(pixel))
+  color <- matrix(value, nrow = nchan(x), ncol = nrow(pixel))
 
   `_pset`(x, pixel$column, pixel$row, color)
   x
@@ -1325,7 +1331,7 @@ border <- function(
   }
 
   if (isImage(target)) {
-    if (image$nchan() != target$nchan() || image$depth() != target$depth()) {
+    if (nchan(image) != nchan(target) || bitdepth(image) != bitdepth(target)) {
       stop(
         "'target' must have the same number of channels and bit depth as 'image'."
       )
@@ -1338,7 +1344,7 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = image$nchan() == 4),
+      col2bgr(border_color, alpha = nchan(image) == 4),
       target
     )
   } else if (identical(target, "self")) {
@@ -1349,14 +1355,14 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = image$nchan() == 4),
+      col2bgr(border_color, alpha = nchan(image) == 4),
       image
     )
   } else if (identical(target, "new")) {
     out <- `_zeros`(
       nrow(image) + top + bottom,
       ncol(image) + left + right,
-      paste0(image$depth(), "C", image$nchan())
+      paste0(bitdepth(image), "C", nchan(image))
     )
     if (onGPU(image)) {
       toGPU(out)
@@ -1368,7 +1374,7 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = image$nchan() == 4),
+      col2bgr(border_color, alpha = nchan(image) == 4),
       out
     )
     out
@@ -1477,7 +1483,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
   }
 
   if (isImage(target)) {
-    if (image$nchan() != target$nchan() || image$depth() != target$depth()) {
+    if (nchan(image) != nchan(target) || bitdepth(image) != bitdepth(target)) {
       stop(
         "'target' must have the same number of channels and bit depth as 'image'."
       )
@@ -1488,7 +1494,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
     out <- `_zeros`(
       height,
       width,
-      paste0(image$depth(), "C", image$nchan())
+      paste0(bitdepth(image), "C", nchan(image))
     )
     if (onGPU(image)) {
       toGPU(out)
@@ -1719,8 +1725,8 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
     out <- zeros(
       nrow(image) * ny,
       ncol(image) * nx,
-      image$nchan(),
-      image$depth()
+      nchan(image),
+      bitdepth(image)
     )
     if (onGPU(image)) {
       toGPU(out)
@@ -1772,8 +1778,8 @@ randu <- function(image, low = 0, high = 256) {
 
   `_randu`(
     image,
-    rep(low, length.out = image$nchan()),
-    rep(high, length.out = image$nchan())
+    rep(low, length.out = nchan(image)),
+    rep(high, length.out = nchan(image))
   )
 }
 
@@ -1817,8 +1823,8 @@ randn <- function(image, mean = 127, sd = 1) {
 
   `_randn`(
     image,
-    rep(mean, length.out = image$nchan()),
-    rep(sd, length.out = image$nchan())
+    rep(mean, length.out = nchan(image)),
+    rep(sd, length.out = nchan(image))
   )
 }
 

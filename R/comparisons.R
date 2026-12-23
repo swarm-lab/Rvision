@@ -197,7 +197,7 @@ matchTemplate <- function(
     )
   }
 
-  if (template$nchan() != image$nchan() | template$depth() != image$depth()) {
+  if (nchan(template) != nchan(image) | bitdepth(template) != bitdepth(image)) {
     stop(
       "'template' must have the same number of channels and bit depth as 'image'."
     )
@@ -224,7 +224,7 @@ matchTemplate <- function(
   }
 
   if (isImage(target)) {
-    if (target$nchan() != 1 | target$depth() != "32F") {
+    if (nchan(target) != 1 | bitdepth(target) != "32F") {
       stop("'target' must be a single channel, 32F Image object.")
     }
 
@@ -242,13 +242,13 @@ matchTemplate <- function(
         stop("'mask' and 'template' must have the same dimensions.")
       }
 
-      if (mask$nchan() != template$nchan() & mask$nchan() != 1) {
+      if (nchan(mask) != nchan(template) & nchan(mask) != 1) {
         stop(
           "'mask' must either have one channel or the same number of channels as 'template'."
         )
       }
 
-      if (mask$depth() != "8U" & mask$depth() != "32F") {
+      if (bitdepth(mask) != "8U" & bitdepth(mask) != "32F") {
         stop("'mask' must either be a 8U or 32F Image object.")
       }
 
@@ -269,13 +269,13 @@ matchTemplate <- function(
         stop("'mask' and 'template' must have the same dimensions.")
       }
 
-      if (mask$nchan() != template$nchan() & mask$nchan() != 1) {
+      if (nchan(mask) != nchan(template) & nchan(mask) != 1) {
         stop(
           "'mask' must either have one channel or the same number of channels as 'template'."
         )
       }
 
-      if (mask$depth() != "8U" & mask$depth() != "32F") {
+      if (bitdepth(mask) != "8U" & bitdepth(mask) != "32F") {
         stop("'mask' must either be a 8U or 32F Image object.")
       }
 
@@ -342,8 +342,8 @@ inRange <- function(image, low = 0, up = 255, target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  low <- rep(low, length.out = image$nchan())
-  up <- rep(up, length.out = image$nchan())
+  low <- rep(low, length.out = nchan(image))
+  up <- rep(up, length.out = nchan(image))
 
   if (isImage(target)) {
     `_inRange`(image, low, up, target)

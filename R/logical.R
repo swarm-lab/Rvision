@@ -168,7 +168,7 @@ findNonZero <- function(image, values = FALSE) {
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() != 1) {
+  if (nchan(image) != 1) {
     stop("'image' must be a single-channel Image object.")
   }
 

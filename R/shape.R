@@ -89,7 +89,7 @@ findContours <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() != 1 || image$depth() != "8U") {
+  if (nchan(image) != 1 || bitdepth(image) != "8U") {
     stop("'image' must be an 8-bit (8U) single-channel (GRAY) Image object.")
   }
 
@@ -274,7 +274,7 @@ connectedComponents <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (!(image$nchan() == 1 && image$depth() == "8U")) {
+  if (!(nchan(image) == 1 && bitdepth(image) == "8U")) {
     stop("'image' must be an 8U single-channel (GRAY) Image object.")
   }
 
@@ -295,8 +295,8 @@ connectedComponents <- function(
 
   if (isImage(target)) {
     if (
-      !(target$nchan() == 1 &&
-        (target$depth() == "32S" || target$depth() == "16U"))
+      !(nchan(target) == 1 &&
+        (bitdepth(target) == "32S" || bitdepth(target) == "16U"))
     ) {
       stop("'target' must be a 16U or 32S single-channel (GRAY) Image object.")
     }
@@ -394,11 +394,11 @@ watershed <- function(image, markers) {
     stop("'image' and 'markers' must be Image objects.")
   }
 
-  if (image$depth() != "8U" | image$nchan() != 3) {
+  if (bitdepth(image) != "8U" | nchan(image) != 3) {
     stop("'image' must be a 3-channel, 8U Image object.")
   }
 
-  if (markers$depth() != "32S" | markers$nchan() != 1) {
+  if (bitdepth(markers) != "32S" | nchan(markers) != 1) {
     stop("'markers' must be a 32S GRAY Image object.")
   }
 

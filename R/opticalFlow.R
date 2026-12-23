@@ -93,11 +93,11 @@ farneback <- function(
     stop("'image1' and 'image2' must be Image objects.")
   }
 
-  if (image1$nchan() != 1 | image2$nchan() != 1) {
+  if (nchan(image1) != 1 | nchan(image2) != 1) {
     stop("'image1' and 'image2' must be single-channel Image objects.")
   }
 
-  if (image1$depth() != "8U" | image2$depth() != "8U") {
+  if (bitdepth(image1) != "8U" | bitdepth(image2) != "8U") {
     stop("'image1' and 'image2' must be 8U Image objects.")
   }
 
@@ -193,13 +193,13 @@ plotOF <- function(
     stop("'of' must be an Image object.")
   }
 
-  if (of$nchan() != 2 | of$depth() != "32F") {
+  if (nchan(of) != 2 | bitdepth(of) != "32F") {
     stop(
       "'of' must be a single-channel, 32F Image object as produced by the farneback function."
     )
   }
 
-  x <- of$toR()
+  x <- `_toR`(of)
 
   if (length(gridsize) == 1) {
     gridsize <- c(gridsize, gridsize)

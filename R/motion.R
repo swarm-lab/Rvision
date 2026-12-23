@@ -58,7 +58,7 @@ createHanningWindow <- function(
     }
 
     type <- switch(
-      target$depth(),
+      bitdepth(target),
       "8U" = 0L,
       "8S" = 1L,
       "16U" = 2L,
@@ -69,7 +69,7 @@ createHanningWindow <- function(
       stop("Invalid bit depth.")
     )
 
-    if (target$nchan() > 1) {
+    if (nchan(target) > 1) {
       stop("'target' must be a single channel Image object.")
     }
 
@@ -148,19 +148,19 @@ phaseCorrelate <- function(image1, image2, window = NULL) {
     stop("'image2' is not an Image object.")
   }
 
-  if (!(image1$depth() %in% c("32F", "64F"))) {
+  if (!(bitdepth(image1) %in% c("32F", "64F"))) {
     stop("'image1' is not an 32F or 64F 'Image' object.")
   }
 
-  if (!(image2$depth() %in% c("32F", "64F"))) {
+  if (!(bitdepth(image2) %in% c("32F", "64F"))) {
     stop("'image2' is not an 32F or 64F 'Image' object.")
   }
 
-  if (image1$nchan() != 1) {
+  if (nchan(image1) != 1) {
     stop("'image1' is not a single channel 'Image' object.")
   }
 
-  if (image2$nchan() != 1) {
+  if (nchan(image2) != 1) {
     stop("'image2' is not a single channel 'Image' object.")
   }
 
@@ -180,11 +180,11 @@ phaseCorrelate <- function(image1, image2, window = NULL) {
       stop("'window' is on the GPU. Call fromGPU() on 'window' first.")
     }
 
-    if (!(window$depth() %in% c("32F", "64F"))) {
+    if (!(bitdepth(window) %in% c("32F", "64F"))) {
       stop("'window' is not an 32F or 64F 'Image' object.")
     }
 
-    if (window$nchan() != 1) {
+    if (nchan(window) != 1) {
       stop("'window' is not a single channel 'Image' object.")
     }
 

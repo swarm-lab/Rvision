@@ -144,7 +144,7 @@ test_that("grabCut() reads rect as the bottom-left corner of the rectangle", {
   img <- zeros(41, 61, 3, "8U")
   drawCircle(img, 30, 25, 8, color = "white", thickness = -1)
   drawRectangle(img, 45, 10, 55, 20, color = "red", thickness = -1)
-  expect_equal(img$depth(), "8U")
+  expect_equal(bitdepth(img), "8U")
 
   mask <- zeros(41, 61, 1, "8U")
   grabCut(
@@ -242,7 +242,7 @@ test_that("CLAHE() equalizes 8U and 16U images and keeps the bit depth", {
   for (d in names(max_value)) {
     img <- changeBitDepth(image(m), d, scale = max_value[[d]])
     out <- CLAHE(img)
-    expect_identical(out$depth(), d)
+    expect_identical(bitdepth(out), d)
     expect_identical(dim(out), dim(img))
     expect_gt(sum(as.array(out) != as.array(img)), 0)
   }

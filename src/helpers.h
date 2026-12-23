@@ -5,6 +5,15 @@ template <class T>
 bool _onGPU(T& x) { return x.onGPU(); }
 
 template <class T>
+int _nchan(T& x) { return x.nchan(); }
+
+template <class T>
+std::string _depth(T& x) { return x.depth(); }
+
+template <class T>
+auto _toR(T& x) { return x.toR(); }
+
+template <class T>
 bool _full(T& x) { return x.full(); }
 
 template <class T>

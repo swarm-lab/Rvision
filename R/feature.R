@@ -138,7 +138,7 @@ houghCircles <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (image$depth() != "8U" | image$nchan() != 1) {
+  if (bitdepth(image) != "8U" | nchan(image) != 1) {
     stop("image is not an 8U single-channel 'Image' object.")
   }
 
@@ -208,7 +208,7 @@ houghLinesP <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (image$depth() != "8U" | image$nchan() != 1) {
+  if (bitdepth(image) != "8U" | nchan(image) != 1) {
     stop("image is not an 8U single-channel 'Image' object.")
   }
 
@@ -288,11 +288,11 @@ goodFeaturesToTrack <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (image$nchan() != 1) {
+  if (nchan(image) != 1) {
     stop("image is not a single-channel 'Image' object.")
   }
 
-  if (image$depth() != "8U" & image$depth() != "32F") {
+  if (bitdepth(image) != "8U" & bitdepth(image) != "32F") {
     stop("image is not an 8U or 32F 'Image' object.")
   }
 
@@ -307,7 +307,7 @@ goodFeaturesToTrack <- function(
       stop("mask does not have the same dimensions as image.")
     }
 
-    if (mask$depth() != "8U") {
+    if (bitdepth(mask) != "8U") {
       stop("mask is not an 8U 'Image' object.")
     }
   }
@@ -509,11 +509,11 @@ matchKeypoints <- function(
     stop("'target' is not an Image object.")
   }
 
-  if (source$nchan() != 1) {
+  if (nchan(source) != 1) {
     stop("'source' has more than one channel.")
   }
 
-  if (target$nchan() != 1) {
+  if (nchan(target) != 1) {
     stop("'target' has more than one channel.")
   }
 

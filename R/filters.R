@@ -388,18 +388,18 @@ medianBlur <- function(image, k_size = 2, target = "new") {
   }
 
   if (!(k_size %in% c(1, 2))) {
-    if (image$depth() != "8U") {
+    if (bitdepth(image) != "8U") {
       stop("This is not an 8-bit (8U) Image object.")
     }
   } else {
-    if (!(image$depth() %in% c("8U", "16U", "32F"))) {
+    if (!(bitdepth(image) %in% c("8U", "16U", "32F"))) {
       stop(
         "This is not an 8-bit (8U), 16-bit (16U), or 32-bit (32F) Image object."
       )
     }
   }
 
-  # if (image$depth() != "8U")
+  # if (bitdepth(image) != "8U")
   #   stop("This is not an 8-bit (8U) Image object.")
 
   if (isImage(target)) {
@@ -790,7 +790,7 @@ bilateralFilter <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (!(image$nchan() %in% c(1, 3))) {
+  if (!(nchan(image) %in% c(1, 3))) {
     stop("'image' must be an Image object with 1 or 3 channels only.")
   }
 
@@ -877,7 +877,7 @@ adaptiveThreshold <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() != 1 || image$depth() != "8U") {
+  if (nchan(image) != 1 || bitdepth(image) != "8U") {
     stop("'image' must be an 8-bit (8U) single-channel Image object.")
   }
 
@@ -1086,7 +1086,7 @@ threshold <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (!(image$depth() %in% c("8U", "32F"))) {
+  if (!(bitdepth(image) %in% c("8U", "32F"))) {
     stop("'image' must be an 8-bit (8U) or 32-bit floating (32F) Image object.")
   }
 
@@ -1258,7 +1258,7 @@ autothreshold <- function(image, method = "ImageJ", mask = NULL) {
     stop("'image' must be an Image object.")
   }
 
-  if (!(image$depth() %in% c("8U", "32F"))) {
+  if (!(bitdepth(image) %in% c("8U", "32F"))) {
     stop("'image' must be an 8-bit (8U) or 32-bit floating (32F) Image object.")
   }
 
@@ -1487,7 +1487,7 @@ pyrDown <- function(image, target = "new") {
   }
 
   if (isImage(target)) {
-    if (target$nchan() != image$nchan() | target$depth() != image$depth()) {
+    if (nchan(target) != nchan(image) | bitdepth(target) != bitdepth(image)) {
       stop("target is not of the same type and depth as image.")
     }
 
@@ -1549,7 +1549,7 @@ pyrUp <- function(image, target = "new") {
   }
 
   if (isImage(target)) {
-    if (target$nchan() != image$nchan() | target$depth() != image$depth()) {
+    if (nchan(target) != nchan(image) | bitdepth(target) != bitdepth(image)) {
       stop("target is not of the same type and depth as image.")
     }
 
@@ -1558,8 +1558,8 @@ pyrUp <- function(image, target = "new") {
     out <- zeros(
       nrow(image) * 2,
       ncol(image) * 2,
-      image$nchan(),
-      image$depth()
+      nchan(image),
+      bitdepth(image)
     )
     `_pyrUp`(image, out)
     out

@@ -30,16 +30,6 @@ An \code{\link{Image}} object.
 Function for creating \code{\link{Image}} objects from arrays
  and image files.
 }
-\section{Slots}{
-
-\describe{
-\item{\code{depth}}{A function returning the bit depth of the object.}
-
-\item{\code{dim,ncol,nrow,nchan}}{Functions returning the dimensions of the object.}
-
-\item{\code{toR}}{A function to convert the object to an R array.}
-}}
-
 \note{
 \code{Image} objects can be created from video files and video streams
  using the following functions: \code{\link{video}}, \code{\link{stream}}.

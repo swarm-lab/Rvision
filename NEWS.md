@@ -16,6 +16,7 @@
 * VideoWriter objects no longer have the methods $isOpened(), $release(), $codec(), $api(), $output() and $fps(). Use release(), codec(), api(), writerOuput() and fps() instead. isVideoWriter() tells if a writer is open.
 * Video objects no longer have the methods $nframes(), $frame(), $fps() and $codec(). Use nframes(), frame(), fps() and codec() instead.
 * Video and Stream objects no longer have the methods $isOpened() and $release(). Use release() instead. isVideo() and isStream() tell if an object is open.
+* Image objects no longer have the methods $depth(), $nchan() and $toR(). Use bitdepth(), nchan() and as.array() instead.
 
 * Image, Video, Stream, Queue and VideoWriter objects restored from a file now give an error instead of crashing R.
 * mean(), cartToPolar(), polarToCart() and phaseCorrelate() now give an error for an invalid mask, window or output argument instead of ignoring it.

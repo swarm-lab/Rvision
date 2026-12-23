@@ -24,9 +24,6 @@ RCPP_MODULE(class_Image) {
     .constructor< Rcpp::NumericVector > ("", &ImageConst3)
     .constructor< Rcpp::IntegerMatrix > ("", &ImageConst4)
     .constructor< Rcpp::NumericMatrix > ("", &ImageConst5)
-    .method("toR", &Image::toR)
-    .method("nchan", &Image::nchan)
-    .method("depth", &Image::depth)
   ;
 
   Rcpp::function("_changeBitDepth", &_changeBitDepth, List::create(_["image"], _["depth"],
@@ -55,6 +52,9 @@ RCPP_MODULE(class_Image) {
   Rcpp::function("_randn", &_randn, List::create(_["image"], _["mean"], _["stddev"]), "");
   Rcpp::function("_readHIS", &_readHIS, List::create(_["filename"]), "");
   Rcpp::function("_dimImage", &_dim<Image>, List::create(_["image"]), "");
+  Rcpp::function("_nchan", &_nchan<Image>, List::create(_["image"]), "");
+  Rcpp::function("_depth", &_depth<Image>, List::create(_["image"]), "");
+  Rcpp::function("_toR", &_toR<Image>, List::create(_["image"]), "");
   Rcpp::function("_onGPU", &_onGPU<Image>, List::create(_["image"]), "");
 }
 

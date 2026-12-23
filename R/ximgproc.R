@@ -52,11 +52,11 @@ anisotropicDiffusion <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() != 3) {
+  if (nchan(image) != 3) {
     stop("'image' must have exactly 3 channels.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
   }
 
@@ -68,8 +68,8 @@ anisotropicDiffusion <- function(
     out <- zeros(
       nrow(image),
       ncol(image),
-      bitdepth = image$depth(),
-      nchan = image$nchan()
+      bitdepth = bitdepth(image),
+      nchan = nchan(image)
     )
     `_anisotropicDiffusion`(image, alpha, K, n_iters, out)
     out
@@ -134,11 +134,11 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() != 3) {
+  if (nchan(image) != 3) {
     stop("'image' must have exactly 3 channels.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
   }
 
@@ -154,8 +154,8 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
     out <- zeros(
       nrow(image),
       ncol(image),
-      bitdepth = image$depth(),
-      nchan = image$nchan()
+      bitdepth = bitdepth(image),
+      nchan = nchan(image)
     )
     `_edgePreservingFilter`(image, d, threshold, out)
     out
@@ -256,11 +256,11 @@ niBlackThreshold <- function(
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() != 1) {
+  if (nchan(image) != 1) {
     stop("'image' must have exactly 1 channel.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
   }
 
@@ -299,8 +299,8 @@ niBlackThreshold <- function(
     out <- zeros(
       nrow(image),
       ncol(image),
-      bitdepth = image$depth(),
-      nchan = image$nchan()
+      bitdepth = bitdepth(image),
+      nchan = nchan(image)
     )
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, out)
     out
@@ -360,11 +360,11 @@ thinning <- function(image, method = "Zhang-Suen", target = "new") {
     stop("'image' must be an Image object.")
   }
 
-  if (image$nchan() != 1) {
+  if (nchan(image) != 1) {
     stop("'image' must have exactly 1 channel.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("'image' must be an 8-bit (8U) image.")
   }
 
@@ -383,8 +383,8 @@ thinning <- function(image, method = "Zhang-Suen", target = "new") {
     out <- zeros(
       nrow(image),
       ncol(image),
-      bitdepth = image$depth(),
-      nchan = image$nchan()
+      bitdepth = bitdepth(image),
+      nchan = nchan(image)
     )
     `_thinning`(image, m, out)
     out

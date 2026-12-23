@@ -55,7 +55,7 @@ findChessboardCorners <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("'image' is not an 8U 'Image' object.")
   }
 
@@ -127,11 +127,11 @@ cornerSubPix <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("'image' is not an 8U 'Image' object.")
   }
 
-  if (image$nchan() != 1) {
+  if (nchan(image) != 1) {
     stop("'image' is not a single channel 'Image' object.")
   }
 
@@ -423,8 +423,8 @@ undistort <- function(
     out <- zeros(
       nrow(image),
       ncol(image),
-      image$nchan(),
-      image$depth()
+      nchan(image),
+      bitdepth(image)
     )
     `_undistort`(image, camera_matrix, dist_coefs, new_camera_matrix, out)
     out
@@ -638,10 +638,10 @@ remap <- function(
   }
 
   if (
-    (map1$depth() != map2$depth()) ||
+    (bitdepth(map1) != bitdepth(map2)) ||
       !all(dim(map1) == dim(map2)) ||
-      (map1$nchan() != 1) ||
-      (map2$nchan() != 1)
+      (nchan(map1) != 1) ||
+      (nchan(map2) != 1)
   ) {
     stop(
       "'map1' and 'map2' must be single-channel images with the same dimensions and bit depth."
@@ -680,7 +680,7 @@ remap <- function(
     }
 
     if (
-      (target$nchan() != image$nchan()) || (target$depth() != image$depth())
+      (nchan(target) != nchan(image)) || (bitdepth(target) != bitdepth(image))
     ) {
       stop(
         "'target' must have the same bit depth and number of channels as 'image'."
@@ -700,8 +700,8 @@ remap <- function(
     out <- zeros(
       nrow(map1),
       ncol(map1),
-      image$nchan(),
-      image$depth()
+      nchan(image),
+      bitdepth(image)
     )
     `_remap`(
       image,

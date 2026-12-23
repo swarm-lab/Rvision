@@ -132,7 +132,7 @@ computeECC <- function(template, image, mask = NULL) {
     stop("'image' is not an Image object.")
   }
 
-  if (template$nchan() != 1 | image$nchan() != 1) {
+  if (nchan(template) != 1 | nchan(image) != 1) {
     stop("'template' and 'image' must be grayscale images.")
   }
 
@@ -145,7 +145,7 @@ computeECC <- function(template, image, mask = NULL) {
       nrow(template),
       ncol(template),
       1,
-      template$depth()
+      bitdepth(template)
     )
   }
 
@@ -231,7 +231,7 @@ findTransformECC <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (template$nchan() != 1 | image$nchan() != 1) {
+  if (nchan(template) != 1 | nchan(image) != 1) {
     stop("'template' and 'image' must be grayscale images.")
   }
 
@@ -262,7 +262,7 @@ findTransformECC <- function(
       nrow(template),
       ncol(template),
       1,
-      template$depth()
+      bitdepth(template)
     )
   }
 
@@ -360,7 +360,7 @@ findTransformORB <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (template$nchan() != 1 | image$nchan() != 1) {
+  if (nchan(template) != 1 | nchan(image) != 1) {
     stop("'template' and 'image' must be grayscale images.")
   }
 
@@ -534,15 +534,15 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
       out <- zeros(
         ncol(image),
         nrow(image),
-        image$nchan(),
-        image$depth()
+        nchan(image),
+        bitdepth(image)
       )
     } else {
       out <- zeros(
         nrow(image),
         ncol(image),
-        image$nchan(),
-        image$depth()
+        nchan(image),
+        bitdepth(image)
       )
     }
 
@@ -737,8 +737,8 @@ warpAffine <- function(
     out <- zeros(
       output_size[1],
       output_size[2],
-      image$nchan(),
-      image$depth()
+      nchan(image),
+      bitdepth(image)
     )
     `_warpAffine`(
       image,
@@ -1028,8 +1028,8 @@ warpPerspective <- function(
     out <- zeros(
       output_size[1],
       output_size[2],
-      image$nchan(),
-      image$depth()
+      nchan(image),
+      bitdepth(image)
     )
     `_warpPerspective`(
       image,
@@ -1164,8 +1164,8 @@ warpPolar <- function(
     out <- zeros(
       nrow(image),
       ncol(image),
-      image$nchan(),
-      image$depth()
+      nchan(image),
+      bitdepth(image)
     )
     `_warpPolar`(image, center, max_radius, flags, out)
     out
@@ -1244,7 +1244,7 @@ distanceTransform <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (image$nchan() != 1) {
+  if (nchan(image) != 1) {
     stop("'image' should be a grayscale object.")
   }
 
@@ -1384,8 +1384,8 @@ floodFill <- function(
     image,
     c(seed[1] - 1, -seed[2] + nrow(image)),
     col2bgr(color, alpha = TRUE),
-    rep(lo_diff, length.out = image$nchan()),
-    rep(up_diff, length.out = image$nchan()),
+    rep(lo_diff, length.out = nchan(image)),
+    rep(up_diff, length.out = nchan(image)),
     connectivity
   )
 }
@@ -1438,7 +1438,7 @@ LUT <- function(image, lut, target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("The 'image' depth must be 8U.")
   }
 
@@ -1447,7 +1447,7 @@ LUT <- function(image, lut, target = "new") {
       stop("'lut' should have 256 elements.")
     }
 
-    im_lut <- image(array(lut, dim = c(1, 256, image$nchan())))
+    im_lut <- image(array(lut, dim = c(1, 256, nchan(image))))
   }
 
   if (is.matrix(lut)) {
@@ -1455,17 +1455,17 @@ LUT <- function(image, lut, target = "new") {
       stop("'lut' should have 256 rows")
     }
 
-    if (ncol(lut) != image$nchan()) {
+    if (ncol(lut) != nchan(image)) {
       stop(
         "'lut' should have the same number of columns as the number of channels in 'image'."
       )
     }
 
-    im_lut <- image(array(lut, dim = c(1, 256, image$nchan())))
+    im_lut <- image(array(lut, dim = c(1, 256, nchan(image))))
   }
 
-  if (im_lut$depth() != image$depth()) {
-    changeBitDepth(im_lut, image$depth(), target = "self")
+  if (bitdepth(im_lut) != bitdepth(image)) {
+    changeBitDepth(im_lut, bitdepth(image), target = "self")
   }
 
   if (isImage(target)) {
@@ -1528,31 +1528,31 @@ histmatch <- function(image, reference, target = "new") {
     stop("'image' and 'reference' must be Image objects.")
   }
 
-  if (image$depth() != "8U" | reference$depth() != "8U") {
+  if (bitdepth(image) != "8U" | bitdepth(reference) != "8U") {
     stop("The 'image' and 'reference' depths must be 8U.")
   }
 
-  if (reference$nchan() != image$nchan()) {
+  if (nchan(reference) != nchan(image)) {
     stop("'image' and 'reference' must have the same number of channels.")
   }
 
-  if (reference$depth() != image$depth()) {
+  if (bitdepth(reference) != bitdepth(image)) {
     stop("'image' and 'reference' must have the same bit depth.")
   }
 
   cdf_target <- apply(
-    imhist(reference)[, 1:reference$nchan() + 1, drop = FALSE],
+    imhist(reference)[, 1:nchan(reference) + 1, drop = FALSE],
     2,
     cumsum
   )
   cdf_image <- apply(
-    imhist(image)[, 1:image$nchan() + 1, drop = FALSE],
+    imhist(image)[, 1:nchan(image) + 1, drop = FALSE],
     2,
     cumsum
   )
 
-  map <- matrix(0, nrow = nrow(cdf_target), ncol = image$nchan())
-  for (j in 1:reference$nchan()) {
+  map <- matrix(0, nrow = nrow(cdf_target), ncol = nchan(image))
+  for (j in 1:nchan(reference)) {
     map[, j] <- apply(
       abs(outer(cdf_image[, j], cdf_target[, j], "-")),
       1,
@@ -1614,11 +1614,11 @@ histEq <- function(image, target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  if (image$depth() != "8U") {
+  if (bitdepth(image) != "8U") {
     stop("The 'image' depth must be 8U.")
   }
 
-  if (image$nchan() == 1) {
+  if (nchan(image) == 1) {
     if (isImage(target)) {
       `_histEqGRAY`(image, target)
     } else if (target == "self") {
@@ -1630,7 +1630,7 @@ histEq <- function(image, target = "new") {
     } else {
       stop("'target' must be an Image object, \"self\" or \"new\".")
     }
-  } else if (image$nchan() >= 3) {
+  } else if (nchan(image) >= 3) {
     if (isImage(target)) {
       `_histEqBGR`(image, target)
     } else if (target == "self") {
@@ -1726,19 +1726,19 @@ grabCut <- function(
     )
   }
 
-  if (image$depth() != "8U" | mask$depth() != "8U") {
+  if (bitdepth(image) != "8U" | bitdepth(mask) != "8U") {
     stop("'image' and 'mask' must have an 8U bit depth.")
   }
 
-  if (bgdModel$depth() != "64F" | fgdModel$depth() != "64F") {
+  if (bitdepth(bgdModel) != "64F" | bitdepth(fgdModel) != "64F") {
     stop("'bgdModel' and 'fgdModel' must have an 64F bit depth.")
   }
 
-  if (image$nchan() != 3) {
+  if (nchan(image) != 3) {
     stop("'image' must have 3 channels.")
   }
 
-  if (mask$nchan() != 1 | bgdModel$nchan() != 1 | fgdModel$nchan() != 1) {
+  if (nchan(mask) != 1 | nchan(bgdModel) != 1 | nchan(fgdModel) != 1) {
     stop("''mask', 'bgdModel', and 'fgdModel' must have 1 channel only.")
   }
 
@@ -1815,11 +1815,11 @@ concatenate <- function(
     stop("'image2' is not an Image object.")
   }
 
-  if (image1$depth() != image2$depth()) {
+  if (bitdepth(image1) != bitdepth(image2)) {
     stop("'image1' and 'image2' must have the same depth.")
   }
 
-  if (image1$nchan() != image2$nchan()) {
+  if (nchan(image1) != nchan(image2)) {
     stop("'image1' and 'image2' must have the same number of channels.")
   }
 
@@ -1829,11 +1829,11 @@ concatenate <- function(
     }
 
     if (isImage(target)) {
-      if (target$depth() != image1$depth()) {
+      if (bitdepth(target) != bitdepth(image1)) {
         stop("'target' must have the same depth as 'image1' and 'image2'.")
       }
 
-      if (target$nchan() != image1$nchan()) {
+      if (nchan(target) != nchan(image1)) {
         stop(
           "'target' must have the same number of channels as 'image1' and 'image2'."
         )
@@ -1854,8 +1854,8 @@ concatenate <- function(
       out <- zeros(
         nrow(image1) + nrow(image2),
         ncol(image1),
-        image1$nchan(),
-        image1$depth()
+        nchan(image1),
+        bitdepth(image1)
       )
       `_vconcat`(image1, image2, out)
       out
@@ -1868,11 +1868,11 @@ concatenate <- function(
     }
 
     if (isImage(target)) {
-      if (target$depth() != image1$depth()) {
+      if (bitdepth(target) != bitdepth(image1)) {
         stop("'target' must have the same depth as 'image1' and 'image2'.")
       }
 
-      if (target$nchan() != image1$nchan()) {
+      if (nchan(target) != nchan(image1)) {
         stop(
           "'target' must have the same number of channels as 'image1' and 'image2'."
         )
@@ -1893,8 +1893,8 @@ concatenate <- function(
       out <- zeros(
         nrow(image1),
         ncol(image1) + ncol(image2),
-        image1$nchan(),
-        image1$depth()
+        nchan(image1),
+        bitdepth(image1)
       )
       `_hconcat`(image1, image2, out)
       out
@@ -1993,9 +1993,9 @@ reduce <- function(image, dim, fun = "sum", target = "new") {
     }
 
     if (rtype == 2 | rtype == 3) {
-      out <- zeros(nrow, ncol, image$nchan(), image$depth())
+      out <- zeros(nrow, ncol, nchan(image), bitdepth(image))
     } else {
-      out <- zeros(nrow, ncol, image$nchan(), "32F")
+      out <- zeros(nrow, ncol, nchan(image), "32F")
     }
 
     `_reduce`(image, dim, rtype, out)
@@ -2065,20 +2065,20 @@ CLAHE <- function(image, clip_limit = 40, n_tiles = c(8, 8), target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  if (!(image$depth() %in% c("8U", "16U"))) {
+  if (!(bitdepth(image) %in% c("8U", "16U"))) {
     stop("'image' must be an 8U or 16U Image object.")
   }
 
-  if (image$nchan() != 1) {
+  if (nchan(image) != 1) {
     stop("'image' is not a single-channel 'Image' object")
   }
 
   if (isImage(target)) {
-    if (image$depth() != target$depth()) {
+    if (bitdepth(image) != bitdepth(target)) {
       stop("'image' and 'target' do not have the same bit depth.")
     }
 
-    if (image$nchan() != target$nchan()) {
+    if (nchan(image) != nchan(target)) {
       stop("'image' and 'target' do not have the same number of channels.")
     }
 
