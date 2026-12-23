@@ -17,14 +17,19 @@ using namespace Rcpp;
 RCPP_EXPOSED_CLASS(Image)
 RCPP_MODULE(class_Image) {
 
-  Rcpp::class_<Image>("Image")
-    .constructor()
-    .constructor< std::string > ("", &ImageConst1)
-    .constructor< Rcpp::IntegerVector > ("", &ImageConst2)
-    .constructor< Rcpp::NumericVector > ("", &ImageConst3)
-    .constructor< Rcpp::IntegerMatrix > ("", &ImageConst4)
-    .constructor< Rcpp::NumericMatrix > ("", &ImageConst5)
-  ;
+  Rcpp::class_<Image>("Image");
+
+  Rcpp::function("_emptyImage", &_new<Image>, "");
+  Rcpp::function("_imageFromFile", &_new<Image, std::string>,
+    List::create(_["filename"]), "");
+  Rcpp::function("_imageFromIntArray", &_new<Image, Rcpp::IntegerVector>,
+    List::create(_["inputArray"]), "");
+  Rcpp::function("_imageFromNumArray", &_new<Image, Rcpp::NumericVector>,
+    List::create(_["inputArray"]), "");
+  Rcpp::function("_imageFromIntMatrix", &_new<Image, Rcpp::IntegerMatrix>,
+    List::create(_["inputArray"]), "");
+  Rcpp::function("_imageFromNumMatrix", &_new<Image, Rcpp::NumericMatrix>,
+    List::create(_["inputArray"]), "");
 
   Rcpp::function("_changeBitDepth", &_changeBitDepth, List::create(_["image"], _["depth"],
     _["scale"], _["target"]), "");

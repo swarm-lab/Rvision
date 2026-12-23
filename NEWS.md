@@ -18,6 +18,7 @@
 * Video and Stream objects no longer have the methods $isOpened() and $release(). Use release() instead. isVideo() and isStream() tell if an object is open.
 * Image objects no longer have the methods $depth(), $nchan() and $toR(). Use bitdepth(), nchan() and as.array() instead.
 * video(), stream(), queue() and videoWriter() now check their arguments and name the invalid one. Before, some wrong arguments stopped R.
+* image() now gives an error for NA_character_ instead of reading a file named NA.
 
 * Image, Video, Stream, Queue and VideoWriter objects restored from a file now give an error instead of crashing R.
 * mean(), cartToPolar(), polarToCart() and phaseCorrelate() now give an error for an invalid mask, window or output argument instead of ignoring it.

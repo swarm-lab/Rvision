@@ -625,7 +625,7 @@
 # functions that take an Image name 'x' in their error
 
     Code
-      plot(new(Image))
+      plot(`_emptyImage`())
     Condition
       Error in `plot.Rcpp_Image()`:
       ! 'x' must be an Image object.
@@ -665,7 +665,7 @@
 ---
 
     Code
-      empty <- new(Image)
+      empty <- `_emptyImage`()
       empty[1, 1] <- 1
     Condition
       Error in `[<-.Rcpp_Image`:
@@ -1246,6 +1246,14 @@
     Condition
       Error in `[.Rcpp_Image`:
       ! '[' is not available when 'x' is on the GPU. Call fromGPU() on 'x' first.
+
+# image() names the invalid argument
+
+    Code
+      image(NA_character_)
+    Condition
+      Error in `image()`:
+      ! '...' must be one string that is not NA, a numeric matrix or a numeric array with 3 dimensions.
 
 # nchan() names the argument when x is not an Image
 

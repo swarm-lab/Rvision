@@ -1,35 +1,3 @@
-bool ImageConst1(SEXP* args, int nargs) {
-  if(nargs != 1) return false;
-  if(TYPEOF(args[0]) != STRSXP) return false ;
-  return true ;
-}
-
-bool ImageConst2(SEXP* args, int nargs) {
-  if(nargs != 1) return false;
-  if(TYPEOF(args[0]) != INTSXP) return false ;
-  if(Rcpp::is<Rcpp::IntegerMatrix>(args[0])) return false ;
-  return true ;
-}
-
-bool ImageConst3(SEXP* args, int nargs) {
-  if(nargs != 1) return false;
-  if(TYPEOF(args[0]) != REALSXP) return false ;
-  if(Rcpp::is<Rcpp::NumericMatrix>(args[0])) return false ;
-  return true ;
-}
-
-bool ImageConst4(SEXP* args, int nargs) {
-  if(nargs != 1) return false;
-  if(TYPEOF(args[0]) != INTSXP) return false ;
-  return true ;
-}
-
-bool ImageConst5(SEXP* args, int nargs) {
-  if(nargs != 1) return false;
-  if(TYPEOF(args[0]) != REALSXP) return false ;
-  return true ;
-}
-
 int getCapPropId(std::string propId) {
   int numPropId = 79;
 

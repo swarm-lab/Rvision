@@ -42,8 +42,18 @@
 #'
 #' @export
 image <- function(...) {
-  if (...length() == 1 && is.character(..1)) {
-    return(new(Image, path.expand(..1)))
+  if (...length() == 0) {
+    return(`_emptyImage`())
+  }
+
+  if (...length() == 1 && is_string(..1)) {
+    return(`_imageFromFile`(path.expand(..1)))
+  }
+
+  if (...length() > 1 || !is.numeric(..1)) {
+    stop(
+      "'...' must be one string that is not NA, a numeric matrix or a numeric array with 3 dimensions."
+    )
   }
 
   if (...length() == 1 && is.numeric(..1) && !(length(dim(..1)) %in% 2:3)) {
@@ -69,7 +79,17 @@ image <- function(...) {
     )
   }
 
-  new(Image, ...)
+  if (is.matrix(..1)) {
+    if (is.integer(..1)) {
+      `_imageFromIntMatrix`(..1)
+    } else {
+      `_imageFromNumMatrix`(..1)
+    }
+  } else if (is.integer(..1)) {
+    `_imageFromIntArray`(..1)
+  } else {
+    `_imageFromNumArray`(..1)
+  }
 }
 
 
@@ -547,7 +567,7 @@ cloneImage <- function(x, target = "new") {
   if (isImage(target)) {
     `_cloneImage`(x, target)
   } else if (identical(target, "new")) {
-    out <- new(Image)
+    out <- `_emptyImage`()
     `_cloneImage`(x, out)
     out
   } else {

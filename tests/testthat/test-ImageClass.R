@@ -342,14 +342,14 @@ test_that("subImage() requires positive whole dimensions", {
 })
 
 test_that("functions that take an Image name 'x' in their error", {
-  expect_snapshot(plot(new(Image)), error = TRUE)
+  expect_snapshot(plot(`_emptyImage`()), error = TRUE)
   expect_snapshot(write.Image(1, "x.png"), error = TRUE)
   expect_snapshot(bitdepth(1), error = TRUE)
   expect_snapshot(cloneImage(1), error = TRUE)
   expect_snapshot(splitChannels(1), error = TRUE)
   expect_snapshot(
     {
-      empty <- new(Image)
+      empty <- `_emptyImage`()
       empty[1, 1] <- 1
     },
     error = TRUE
@@ -387,7 +387,7 @@ test_that("extractChannel() and insertChannel() name 'channel' and 'insert'", {
 })
 
 test_that("an empty Image is created on the CPU", {
-  expect_identical(onGPU(new(Image)), FALSE)
+  expect_identical(onGPU(`_emptyImage`()), FALSE)
 })
 
 test_that("writeMulti() rejects images on the GPU", {
@@ -1047,7 +1047,7 @@ test_that("image() builds a 32F image from a double array", {
 })
 
 test_that("image() rejects a logical matrix", {
-  expect_error(image(matrix(TRUE, 2, 2)), "no valid constructor")
+  expect_error(image(matrix(TRUE, 2, 2)), "'...' must be one string")
 })
 
 test_that("image() rejects a numeric argument without 2 or 3 dimensions", {
@@ -1086,9 +1086,13 @@ test_that("as.array(), as.matrix() and `[` name the fix when the image is on the
   expect_snapshot(error = TRUE, img[1])
 })
 
-test_that("the Image class rejects a numeric vector without dimensions", {
-  expect_error(new(Image, 1:6), "3 dimensions")
-  expect_error(new(Image, c(1, 2, 3)), "3 dimensions")
+test_that("image() rejects a numeric vector without dimensions", {
+  expect_error(image(1:6), "3 dimensions")
+  expect_error(image(c(1, 2, 3)), "3 dimensions")
+})
+
+test_that("image() names the invalid argument", {
+  expect_snapshot(error = TRUE, image(NA_character_))
 })
 
 test_that("nchan() names the argument when x is not an Image", {
@@ -1161,8 +1165,8 @@ test_that("an Image restored from a file is rejected", {
 })
 
 test_that("nchan() and bitdepth() reject an empty Image", {
-  expect_error(nchan(new(Image)), "must be an Image object")
-  expect_error(bitdepth(new(Image)), "must be an Image object")
+  expect_error(nchan(`_emptyImage`()), "must be an Image object")
+  expect_error(bitdepth(`_emptyImage`()), "must be an Image object")
 })
 
 test_that("isImage() is FALSE for a Video", {
