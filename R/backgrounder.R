@@ -3,11 +3,11 @@ backgrounder <- function(video, n = 10, method = "mean") {
     stop("This is not a Video object.")
   }
 
-  if (n > video$nframes()) {
+  if (n > nframes(video)) {
     stop("n should be smaller than the total number of frames in the video.")
   }
 
-  frames <- round(seq.int(1, video$nframes() - 2, length.out = n))
+  frames <- round(seq.int(1, nframes(video) - 2, length.out = n))
 
   print("Loading images in memory.")
   l1 <- c()

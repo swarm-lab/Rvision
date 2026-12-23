@@ -56,6 +56,17 @@ test_that("dim(), nrow() and ncol() of a video give the frame size", {
   expect_equal(ncol(v), frame_dim[2])
 })
 
+test_that("nframes(), frame(), fps() and codec() read a Video", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(v$release())
+
+  expect_gt(nframes(v), 0)
+  expect_equal(frame(v), 1)
+  expect_equal(fps(v), 30, tolerance = 0.01)
+  expect_type(codec(v), "character")
+  expect_length(codec(v), 1)
+})
+
 test_that("dim.Rcpp_Video() names the invalid argument", {
   expect_snapshot(error = TRUE, dim.Rcpp_Video(1))
 })

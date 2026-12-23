@@ -37,7 +37,7 @@ test_that("[<- on a VideoStack assigns a Video, a list of Videos or NULL", {
     v1$release()
     v2$release()
   })
-  n <- v1$nframes()
+  n <- nframes(v1)
 
   s[2] <- v1
   expect_length(s, 2)

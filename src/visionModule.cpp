@@ -90,10 +90,6 @@ RCPP_MODULE(class_Capture) {
   Rcpp::class_<Video>("Video")
     .derives<Capture>("Capture")
     .constructor<std::string, std::string>()
-    .method("nframes", &Video::nframes)
-    .method("frame", &Video::frame)
-    .method("fps", &Video::fps)
-    .method("codec", &Video::codec)
   ;
 
   Rcpp::class_<Stream>("Stream")
@@ -124,6 +120,10 @@ RCPP_MODULE(class_Capture) {
   Rcpp::function("_readNextQueue", &_readNextQueue, List::create(_["queue"], _["target"]), "");
   Rcpp::function("_dimQueue", &_dim<Queue>, List::create(_["queue"]), "");
   Rcpp::function("_dimVideo", &_dim<Video>, List::create(_["video"]), "");
+  Rcpp::function("_nframesVideo", &_nframes<Video>, List::create(_["video"]), "");
+  Rcpp::function("_frameVideo", &_frame<Video>, List::create(_["video"]), "");
+  Rcpp::function("_fpsVideo", &_fps<Video>, List::create(_["video"]), "");
+  Rcpp::function("_codecVideo", &_codec<Video>, List::create(_["video"]), "");
   Rcpp::function("_dimStream", &_dim<Stream>, List::create(_["stream"]), "");
 }
 

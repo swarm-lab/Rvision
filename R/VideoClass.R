@@ -158,7 +158,7 @@ nframes.Rcpp_Video <- function(x) {
     stop("This is not a Video object.")
   }
 
-  x$nframes()
+  `_nframesVideo`(x)
 }
 
 
@@ -169,7 +169,7 @@ frame.Rcpp_Video <- function(x) {
     stop("This is not a Video object.")
   }
 
-  x$frame()
+  `_frameVideo`(x)
 }
 
 
@@ -188,7 +188,7 @@ fps.Rcpp_Video <- function(x) {
     stop("This is not a Video object.")
   }
 
-  x$fps()
+  `_fpsVideo`(x)
 }
 
 
@@ -199,7 +199,7 @@ codec.Rcpp_Video <- function(x) {
     stop("This is not a Video object.")
   }
 
-  x$codec()
+  `_codecVideo`(x)
 }
 
 

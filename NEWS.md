@@ -14,6 +14,7 @@
 * VideoWriter objects no longer have the methods $nrow(), $ncol() and $dim(). Use nrow(), ncol() and dim() instead. The functions nrow.Rcpp_VideoWriter() and ncol.Rcpp_VideoWriter() are no longer exported. nrow() and ncol() give the same result through dim().
 * Queue objects no longer have the methods $full(), $empty(), $capacity(), $length(), $reset() and $frame(). Use full(), empty(), capacity(), length(), reset() and frame() instead.
 * VideoWriter objects no longer have the methods $isOpened(), $release(), $codec(), $api(), $output() and $fps(). Use release(), codec(), api(), writerOuput() and fps() instead. isVideoWriter() tells if a writer is open.
+* Video objects no longer have the methods $nframes(), $frame(), $fps() and $codec(). Use nframes(), frame(), fps() and codec() instead.
 
 * Image, Video, Stream, Queue and VideoWriter objects restored from a file now give an error instead of crashing R.
 * mean(), cartToPolar(), polarToCart() and phaseCorrelate() now give an error for an invalid mask, window or output argument instead of ignoring it.

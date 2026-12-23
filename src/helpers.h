@@ -20,6 +20,9 @@ template <class T>
 void _reset(T& x) { x.reset(); }
 
 template <class T>
+int _nframes(T& x) { return x.nframes(); }
+
+template <class T>
 int _frame(T& x) { return x.frame(); }
 
 template <class T>

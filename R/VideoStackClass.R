@@ -111,7 +111,7 @@ videoStack <- function(..., api = "ANY") {
     "VideoStack",
     stack,
     nframes = if (length(stack) > 0) {
-      sapply(stack, function(x) x$nframes())
+      sapply(stack, function(x) nframes(x))
     } else {
       0
     }
@@ -191,7 +191,7 @@ videoStack <- function(..., api = "ANY") {
     stop("All videos should have the same dimensions.")
   }
 
-  nf <- sapply(x, function(x) x$nframes())
+  nf <- sapply(x, function(x) nframes(x))
 
   if (length(nf) > 0) {
     x@nframes <- nf
@@ -201,7 +201,7 @@ videoStack <- function(..., api = "ANY") {
     after <- which(1:length(x) > vid)
     pos <- pos - sum(x@nframes[before])
     void <- setProp(x[[vid]], "POS_FRAMES", pos)
-    void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", x$nframes()))
+    void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", nframes(x)))
     void <- lapply(x[after], function(x) setProp(x, "POS_FRAMES", 0))
   } else {
     x@nframes <- NA_real_
@@ -264,7 +264,7 @@ videoStack <- function(..., api = "ANY") {
     stop("All videos should have the same dimensions.")
   }
 
-  nf <- sapply(x, function(x) x$nframes())
+  nf <- sapply(x, function(x) nframes(x))
 
   if (length(nf) > 0) {
     x@nframes <- nf
@@ -274,7 +274,7 @@ videoStack <- function(..., api = "ANY") {
     after <- which(1:length(x) > vid)
     pos <- pos - sum(x@nframes[before])
     void <- setProp(x[[vid]], "POS_FRAMES", pos)
-    void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", x$nframes()))
+    void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", nframes(x)))
     void <- lapply(x[after], function(x) setProp(x, "POS_FRAMES", 0))
   } else {
     x@nframes <- NA_real_
@@ -364,7 +364,7 @@ nframes.VideoStack <- function(x) {
 #' @export
 #' @rdname frame
 frame.VideoStack <- function(x) {
-  sum(sapply(x, function(x) x$frame()) - 1) + 1
+  sum(sapply(x, function(x) frame(x)) - 1) + 1
 }
 
 
@@ -376,7 +376,7 @@ frame.VideoStack <- function(x) {
   before <- which(1:length(x) < vid)
   after <- which(1:length(x) > vid)
   pos <- value - sum(x@nframes[before])
-  void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", x$nframes()))
+  void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", nframes(x)))
   void <- lapply(x[after], function(x) setProp(x, "POS_FRAMES", 0))
   setProp(x[[vid]], "POS_FRAMES", pos - 1)
   x
@@ -386,14 +386,14 @@ frame.VideoStack <- function(x) {
 #' @export
 #' @rdname fps
 fps.VideoStack <- function(x) {
-  sapply(x, function(x) x$fps())
+  sapply(x, function(x) fps(x))
 }
 
 
 #' @export
 #' @rdname codec
 codec.VideoStack <- function(x) {
-  sapply(x, function(x) x$codec())
+  sapply(x, function(x) codec(x))
 }
 
 
@@ -443,7 +443,7 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
   before <- which(1:length(x) < vid)
   after <- which(1:length(x) > vid)
   pos <- pos - sum(x@nframes[before])
-  void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", x$nframes()))
+  void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", nframes(x)))
   void <- lapply(x[after], function(x) setProp(x, "POS_FRAMES", 0))
 
   if (isImage(target)) {
@@ -465,7 +465,7 @@ readNext.VideoStack <- function(x, target = "new") {
     stop("This is not a VideoStack object.")
   }
 
-  pos <- sapply(x, function(x) x$frame())
+  pos <- sapply(x, function(x) frame(x))
   test <- which(pos <= x@nframes)
 
   if (length(test) == 0) {
