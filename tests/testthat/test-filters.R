@@ -60,3 +60,8 @@ test_that("filters name the valid values of target", {
   expect_snapshot(error = TRUE, pyrDown(img, target = "x"))
   expect_snapshot(error = TRUE, pyrUp(img, target = "x"))
 })
+
+test_that("pyrDown() accepts the fractional sizes that it passes to resize()", {
+  expect_equal(dim(pyrDown(zeros(4, 5, 1))), c(2, 3, 1))
+  expect_equal(dim(pyrDown(zeros(1, 1, 1))), c(1, 1, 1))
+})

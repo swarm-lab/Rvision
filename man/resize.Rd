@@ -47,9 +47,8 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. Note that \code{target} must have the same bit
-  depth and number of channels as \code{image} but that its dimensions must
-  match that of the resized image, otherwise an error is thrown.}
+  content of \code{target}. If \code{target} does not have the size of the
+  resized image, it is resized to that size.}
 }}
 }
 \value{
@@ -59,6 +58,8 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 }
 \description{
 \code{resize} returns a resized version of an \code{\link{Image}}.
+ An error is thrown if the resized image is larger than the limit given by
+ \code{mem.maxVSize()}.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))

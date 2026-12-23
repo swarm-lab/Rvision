@@ -1,6 +1,8 @@
 #' @title Resize an \code{\link{Image}}
 #'
 #' @description \code{resize} returns a resized version of an \code{\link{Image}}.
+#'  An error is thrown if the resized image is larger than the limit given by
+#'  \code{mem.maxVSize()}.
 #'
 #' @param image An \code{\link{Image}} object.
 #'
@@ -34,9 +36,8 @@
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} must have the same bit
-#'    depth and number of channels as \code{image} but that its dimensions must
-#'    match that of the resized image, otherwise an error is thrown.}
+#'    content of \code{target}. If \code{target} does not have the size of the
+#'    resized image, it is resized to that size.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -63,6 +64,17 @@ resize <- function(
 ) {
   if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
+
+  args <- list(height = height, width = width, fx = fx, fy = fy)
+  for (name in names(args)) {
+    x <- args[[name]]
+    if (
+      !is.null(x) &&
+        !(is.numeric(x) && length(x) == 1 && is.finite(x) && x > 0)
+    ) {
+      stop("'", name, "' must be a single finite number above 0.")
+    }
   }
 
   test <- !c(is.null(height), is.null(width), is.null(fx), is.null(fy))
@@ -116,6 +128,26 @@ resize <- function(
     Lanczos = 4,
     exact = 5,
     stop("This is not a valid interpolation method.")
+  )
+
+  # OpenCV rounds a size from 'fx' and 'fy', and Rcpp truncates the others
+  size <- if (height == 0) {
+    round(c(nrow(image) * fy, ncol(image) * fx))
+  } else {
+    trunc(c(height, width))
+  }
+  if (any(size < 1 | size > .Machine$integer.max)) {
+    stop(
+      "'height', 'width', 'fx' and 'fy' must give from 1 to 2147483647 rows ",
+      "and columns."
+    )
+  }
+  check_image_size(
+    size[1],
+    size[2],
+    nchan(image),
+    bitdepth(image),
+    "'height', 'width', 'fx' and 'fy'"
   )
 
   if (isImage(target)) {

@@ -26,6 +26,23 @@ test_that("resize() accepts fractional computed dimensions", {
   }
 })
 
+test_that("resize() rejects invalid sizes", {
+  img <- zeros(3, 3, 1, "8U")
+  target <- zeros(1, 1, 1, "8U")
+
+  expect_snapshot(error = TRUE, resize(img, height = NA, width = 2))
+  expect_snapshot(error = TRUE, resize(img, height = 2, width = Inf))
+  expect_snapshot(error = TRUE, resize(img, fx = 0, fy = 1))
+  expect_snapshot(error = TRUE, resize(img, fx = 1, fy = c(1, 2)))
+  expect_snapshot(error = TRUE, resize(img, fx = 0.1, fy = 0.1))
+  expect_snapshot(error = TRUE, resize(img, fx = 1e10, fy = 1))
+  expect_snapshot(error = TRUE, resize(img, height = 2^30, width = 2^30))
+  expect_snapshot(
+    error = TRUE,
+    resize(img, height = 2^30, width = 2^30, target = target)
+  )
+})
+
 test_that("flip() names the Image object it needs", {
   expect_snapshot(error = TRUE, flip("x"))
 })

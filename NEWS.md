@@ -27,6 +27,7 @@
 * absdiff(), bitMin(), bitMax(), bitAnd() and bitOr() no longer fail with a number first and an Image 'target'.
 * bitMin() and bitMax() now give an error for two images with different bit depths, instead of returning a result.
 * getProp() and setProp() now accept "QUALITY" for a VideoWriter object.
+* resize() now gives an error for an invalid height, width, fx or fy, and for an image above the limit of mem.maxVSize().
 * rotate() no longer fails when 'target' is an Image object.
 * subImage() now gives an error when x or y is not a finite whole number. Before, it truncated a fraction.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
