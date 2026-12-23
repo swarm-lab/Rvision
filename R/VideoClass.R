@@ -136,7 +136,8 @@ dim.Rcpp_Video <- function(x) {
 #'
 #' @param x A \code{\link{Video}} object.
 #'
-#' @return A numeric value.
+#' @return A numeric value. \code{NA} if the video is in a \code{\link{Queue}}
+#'  and its frames were not counted before.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'

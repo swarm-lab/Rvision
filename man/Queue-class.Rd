@@ -54,6 +54,11 @@ A \code{Queue} object contains a self-filling, asynchronous
 Function for creating \code{\link{Queue}} objects for
  \code{\link{Video}} and \code{\link{Stream}} objects.
 }
+\note{
+While a queue is open, \code{readNext}, \code{readFrame},
+ \code{setProp}, \code{release} and \code{queue} give an error for its source.
+ Call \code{release} on the \code{\link{Queue}} object first.
+}
 \examples{
 balloon <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
 buf <- queue(balloon)

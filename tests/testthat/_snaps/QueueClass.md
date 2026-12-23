@@ -62,6 +62,46 @@
       Error in `queue()`:
       ! 'delay' must be one whole number, at least 0.
 
+# a source in a queue cannot be read until the queue is released
+
+    Code
+      readNext(v)
+    Condition
+      Error:
+      ! The source is in a queue. Call release() on the Queue object first.
+
+---
+
+    Code
+      readFrame(v, 1)
+    Condition
+      Error:
+      ! The source is in a queue. Call release() on the Queue object first.
+
+---
+
+    Code
+      setProp(v, "POS_FRAMES", 1)
+    Condition
+      Error:
+      ! The source is in a queue. Call release() on the Queue object first.
+
+---
+
+    Code
+      release(v)
+    Condition
+      Error:
+      ! The source is in a queue. Call release() on the Queue object first.
+
+---
+
+    Code
+      queue(v)
+    Condition
+      Error:
+      ! The source is in a queue. Call release() on the Queue object first.
+
 # release() closes a queue for every reference to it
 
     Code

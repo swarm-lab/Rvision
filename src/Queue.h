@@ -28,6 +28,7 @@ private:
 };
 
 Queue::Queue(Video& source, int size, int delay, int overflow) {
+  source.check_free();
   this->_capacity = size;
   this->_overflow = overflow;
   this->_video = true;
@@ -39,10 +40,12 @@ Queue::Queue(Video& source, int size, int delay, int overflow) {
   this->_size = 0;
   this->_run = true;
   this->_source = source;
+  this->_source.state->queued = true;
   this->_thread = std::thread(&Queue::_loop, this);
 }
 
 Queue::Queue(Stream& source, int size, int delay, int overflow) {
+  source.check_free();
   this->_capacity = size;
   this->_overflow = overflow;
   this->_video = false;
@@ -54,6 +57,7 @@ Queue::Queue(Stream& source, int size, int delay, int overflow) {
   this->_size = 0;
   this->_run = true;
   this->_source = source;
+  this->_source.state->queued = true;
   this->_thread = std::thread(&Queue::_loop, this);
 }
 
@@ -71,9 +75,13 @@ void Queue::release() {
     this->_run = false;
   }
   this->_cv.notify_all();
-  if (this->_thread.joinable())
+  // False on a second call, which must not clear the mark of a newer queue
+  if (this->_thread.joinable()) {
     this->_thread.join();
-  this->_source.cap.release();
+    std::lock_guard<std::mutex> lock(this->_source.state->mutex);
+    this->_source.cap.release();
+    this->_source.state->queued = false;
+  }
   this->reset();
 }
 
@@ -99,6 +107,7 @@ double Queue::length() {
 
 Rcpp::NumericVector Queue::dim() {
   std::lock_guard<std::mutex> lock(this->_mutex);
+  std::lock_guard<std::mutex> decoder(this->_source.state->mutex);
   return Rcpp::NumericVector::create(this->_source.cap.get(cv::CAP_PROP_FRAME_HEIGHT),
                                      this->_source.cap.get(cv::CAP_PROP_FRAME_WIDTH));
 }
@@ -134,6 +143,7 @@ void Queue::_push() {
   if (this->_video && this->_end)
     return;
 
+  std::lock_guard<std::mutex> decoder(this->_source.state->mutex);
   this->_source.cap >> this->_frame;
 
   if (this->_video && this->_frame.empty())

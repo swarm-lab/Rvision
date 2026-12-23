@@ -93,6 +93,28 @@ test_that("queue() names the invalid argument", {
   expect_snapshot(error = TRUE, queue(v, delay = "a"))
 })
 
+test_that("a source in a queue cannot be read until the queue is released", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  q <- queue(v, size = 3)
+
+  expect_snapshot(error = TRUE, readNext(v))
+  expect_snapshot(error = TRUE, readFrame(v, 1))
+  expect_snapshot(error = TRUE, setProp(v, "POS_FRAMES", 1))
+  expect_snapshot(error = TRUE, release(v))
+  expect_snapshot(error = TRUE, queue(v))
+  expect_output(print(v))
+  expect_true(is.na(nframes(v)))
+  expect_equal(dim(v), dim(q))
+
+  release(q)
+  expect_no_error(readNext(v))
+
+  q <- queue(v, size = 3)
+  rm(q)
+  invisible(gc())
+  expect_no_error(readNext(v))
+})
+
 test_that("release() closes a queue for every reference to it", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
   q <- queue(v, size = 3)

@@ -48,8 +48,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -77,7 +78,7 @@ padding: 0 4px; width: 4em;
 color: #aaaaaa;
 }
 pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
-div.sourceCode
+div.sourceCode, :not(pre) > code.sourceCode
 { }
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -519,25 +520,15 @@ processing of the frames, and (3) reducing the delay between to queue
 updates. In any case, <code>Queue</code> objects are better suited for
 and more beneficial in cases where the processing of the frames is as
 slow or slower than the frame retrieving process.</p>
-<p>Finally, <code>Queue</code> objects read frames from existing
-<code>Video</code> and <code>Stream</code> objects. This means that they
-modify the state of these source objects the same way a user would by
-reading directly from them. This has a few of consequences that require
-some attention when using <code>Queue</code> object. First, a
-<code>Queue</code> object will start reading the source object from
-whichever state you have left it off. For instance, if you have read the
-first 10 frames of a video before passing it to a <code>Queue</code>
-object, the <code>Queue</code> object will start reading it from the
-11th frame. Conversely, if you pass a newly created <code>Video</code>
-object to a <code>Queue</code> object with a size of 10, the
-<code>Queue</code> object will immediately start reading and storing the
-first 10 frames. If you then decide to read a frame directly from the
-<code>Video</code> object, it will return its 11th frame, not its first
-one. Therefore, to avoid competing with a <code>Queue</code> object on a
-given <code>Video</code> object, it is strongly recommended to avoid
-creating code that mix reading frames from a <code>Queue</code> object
-and reading frames from the <code>Video</code> object that
-<code>Queue</code> object is using.</p>
+<p>Finally, a <code>Queue</code> object reads frames from an existing
+<code>Video</code> or <code>Stream</code> object. It starts at the
+current position of that object. For instance, if you have read the
+first 10 frames of a video, the queue starts at the 11th frame. While
+the queue is open, you cannot read the source object, change its
+properties, release it, or put it in a second queue. These calls give an
+error. Call <code>release()</code> on the <code>Queue</code> object
+first. The source object then continues after the last frame that the
+queue read, including frames that you did not take from the queue.</p>
 </div>
 
 

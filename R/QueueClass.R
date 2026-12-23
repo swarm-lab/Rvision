@@ -53,6 +53,10 @@
 #'
 #' @return A \code{\link{Queue}} object.
 #'
+#' @note While a queue is open, \code{readNext}, \code{readFrame},
+#'  \code{setProp}, \code{release} and \code{queue} give an error for its source.
+#'  Call \code{release} on the \code{\link{Queue}} object first.
+#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @examples

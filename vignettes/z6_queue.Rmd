@@ -179,17 +179,11 @@ reducing the delay between to queue updates. In any case, `Queue` objects are
 better suited for and more beneficial in cases where the processing of the 
 frames is as slow or slower than the frame retrieving process. 
 
-Finally, `Queue` objects read frames from existing `Video` and `Stream` objects. 
-This means that they modify the state of these source objects the same way a 
-user would by reading directly from them. This has a few of consequences that 
-require some attention when using `Queue` object. First, a `Queue` object will 
-start reading the source object from whichever state you have left it off. For 
-instance, if you have read the first 10 frames of a video before passing it to a
-`Queue` object, the `Queue` object will start reading it from the 11th frame. 
-Conversely, if you pass a newly created `Video` object to a `Queue` object with 
-a size of 10, the `Queue` object will immediately start reading and storing the 
-first 10 frames. If you then decide to read a frame directly from the `Video` 
-object, it will return its 11th frame, not its first one. Therefore, to avoid 
-competing with a `Queue` object on a given `Video` object, it is strongly 
-recommended to avoid creating code that mix reading frames from a `Queue` object
-and reading frames from the `Video` object that `Queue` object is using.
+Finally, a `Queue` object reads frames from an existing `Video` or `Stream`
+object. It starts at the current position of that object. For instance, if you
+have read the first 10 frames of a video, the queue starts at the 11th frame.
+While the queue is open, you cannot read the source object, change its
+properties, release it, or put it in a second queue. These calls give an error.
+Call `release()` on the `Queue` object first. The source object then continues
+after the last frame that the queue read, including frames that you did not take
+from the queue.

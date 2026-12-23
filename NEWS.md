@@ -2,6 +2,7 @@
 
 ## Breaking changes
 
+* While a Video or Stream object is in a queue, readNext(), readFrame(), setProp(), release() and queue() now give an error for it. Before, a read at the same time as the queue could crash R. nframes() gives NA if the frames of the video were not counted before. Call release() on the Queue object to use the source again.
 * Video, Stream and VideoWriter objects no longer have the methods $open(), $openStr() and $openInt(). Create a new object with video(), stream() or videoWriter() instead.
 * Image objects no longer have the methods $pget(), $pset() and $write(). Use pget(), pset() and write.Image() instead.
 * Video and Stream objects no longer have the methods $get(), $set() and $readNext(), and Video objects no longer have the method $readFrame(). Use getProp(), setProp(), readNext() and readFrame() instead.

@@ -21,6 +21,11 @@ Video::Video(std::string filename, std::string api) : Capture() {
 int Video::nframes() {
   cv::Mat tmpFrame;
   int tmp;
+  std::lock_guard<std::mutex> lock(this->state->mutex);
+
+  // Counting would move the read position of a queued video
+  if (this->_nf == -1 && this->state->queued)
+    return NA_INTEGER;
 
   if (this->_nf == -1) {
     tmp = this->cap.get(cv::CAP_PROP_FRAME_COUNT);
@@ -58,10 +63,12 @@ int Video::nframes() {
 }
 
 int Video::frame() {
+  std::lock_guard<std::mutex> lock(this->state->mutex);
   return this->cap.get(cv::CAP_PROP_POS_FRAMES) + 1;
 }
 
 double Video::fps() {
+  std::lock_guard<std::mutex> lock(this->state->mutex);
   return this->cap.get(cv::CAP_PROP_FPS);
 }
 
@@ -70,12 +77,15 @@ std::string Video::codec() {
   char    c[5];
   int     i;
 } fourcc;
+  std::lock_guard<std::mutex> lock(this->state->mutex);
   fourcc.i = this->cap.get(cv::CAP_PROP_FOURCC);
   fourcc.c[4] = '\0';
   return fourcc.c;
 }
 
 void Video::readFrame(int frameId, Image& target) {
+  this->check_free();
+  std::lock_guard<std::mutex> lock(this->state->mutex);
   this->cap.set(cv::CAP_PROP_POS_FRAMES, frameId - 1);
 
   if (target.onGPU()) {

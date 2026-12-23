@@ -13,7 +13,8 @@ nframes(x)
 \item{x}{A \code{\link{Video}} object.}
 }
 \value{
-A numeric value.
+A numeric value. \code{NA} if the video is in a \code{\link{Queue}}
+ and its frames were not counted before.
 }
 \description{
 \code{nframes} returns the number of frames present in a
