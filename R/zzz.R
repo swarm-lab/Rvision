@@ -797,7 +797,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
-      `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), target)
+      `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
 
@@ -1289,13 +1289,13 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
-      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
+      if (any(dim(e2) != dim(target)) | bitdepth(e2) != bitdepth(target)) {
         stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
+          "'target' must have the same dimensions, number of channels, and bit depth as 'e2'."
         )
       }
 
-      `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), target)
+      `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
 
@@ -1444,13 +1444,13 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
-      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
+      if (any(dim(e2) != dim(target)) | bitdepth(e2) != bitdepth(target)) {
         stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
+          "'target' must have the same dimensions, number of channels, and bit depth as 'e2'."
         )
       }
 
-      `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), target)
+      `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
 
@@ -2066,7 +2066,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
-      `_andScalar`(e1, rep(e2, length.out = nchan(e1)), target)
+      `_andScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
 
@@ -2185,7 +2185,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
-      `_orScalar`(e1, rep(e2, length.out = nchan(e1)), target)
+      `_orScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
 

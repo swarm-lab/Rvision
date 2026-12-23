@@ -29,3 +29,14 @@ test_that("sum() on a list names the valid values of target", {
   img <- zeros(5, 5, 1, "8U")
   expect_snapshot(error = TRUE, sum(list(img), target = "x"))
 })
+
+test_that("a number can come first when 'target' is an Image", {
+  img <- zeros(2, 2, 1, "8U")
+  pset(img, c(1, 2), c(1, 2), matrix(c(3, 9), 1, 2))
+
+  for (op in list(absdiff, bitMin, bitMax, bitAnd, bitOr)) {
+    target <- zeros(2, 2, 1, "8U")
+    op(5, img, target)
+    expect_identical(as.array(target), as.array(op(img, 5)))
+  }
+})
