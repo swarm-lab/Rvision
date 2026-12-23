@@ -666,6 +666,39 @@ test_that("write.Image() and writeMulti() warn when the depth is lost", {
   }))
 })
 
+test_that("write.Image() and writeMulti() write .pam files that can be read back", {
+  f <- withr::local_tempfile(fileext = ".pam")
+  for (depth in c("8U", "16U")) {
+    for (n in c(1, 3, 4)) {
+      img <- zeros(3, 4, n, depth)
+      pset(
+        img,
+        rep(1:4, each = 3),
+        rep(1:3, 4),
+        matrix(as.numeric(seq_len(12 * n)), nrow = n)
+      )
+      expect_no_warning(suppressMessages(write.Image(img, f, overwrite = TRUE)))
+      expect_identical(as.array(image(f)), as.array(img))
+      expect_no_warning(suppressMessages(writeMulti(
+        f,
+        list(img),
+        overwrite = TRUE
+      )))
+      expect_identical(as.array(image(f)), as.array(img))
+    }
+  }
+})
+
+test_that("write.Image() and writeMulti() say why a file was not saved", {
+  img <- zeros(4, 4, 3, "8U")
+  no_folder <- file.path(withr::local_tempfile(), "a.png")
+  bad_ext <- withr::local_tempfile(fileext = ".xyz")
+  expect_snapshot(write.Image(img, no_folder), error = TRUE)
+  expect_snapshot(writeMulti(no_folder, list(img)), error = TRUE)
+  expect_snapshot(write.Image(img, bad_ext), error = TRUE)
+  expect_snapshot(writeMulti(bad_ext, list(img)), error = TRUE)
+})
+
 test_that("readMulti() and writeMulti() name the argument they reject", {
   missing_file <- withr::local_tempfile(fileext = ".tif")
   new_file <- withr::local_tempfile(fileext = ".tif")

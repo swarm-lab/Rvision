@@ -925,6 +925,38 @@
     Message
       Image saved successfully.
 
+# write.Image() and writeMulti() say why a file was not saved
+
+    Code
+      write.Image(img, no_folder)
+    Condition
+      Error in `write.Image()`:
+      ! The folder of 'file' does not exist.
+
+---
+
+    Code
+      writeMulti(no_folder, list(img))
+    Condition
+      Error in `writeMulti()`:
+      ! The folder of 'x' does not exist.
+
+---
+
+    Code
+      write.Image(img, bad_ext)
+    Condition
+      Error in `write.Image()`:
+      ! The image could not be saved. Check that OpenCV can write the format of 'file' with bit depth 8U and 3 channel(s).
+
+---
+
+    Code
+      writeMulti(bad_ext, list(img))
+    Condition
+      Error in `writeMulti()`:
+      ! The images could not be saved. Check that OpenCV can write the format of 'x' with bit depth 8U and 3 channel(s).
+
 # readMulti() and writeMulti() name the argument they reject
 
     Code

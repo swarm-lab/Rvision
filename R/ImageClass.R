@@ -384,8 +384,19 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("'file' already exists. Set 'overwrite = TRUE' to replace it.")
   }
 
+  if (!dir.exists(dirname(file))) {
+    stop("The folder of 'file' does not exist.")
+  }
+
   if (!`_write`(x, file)) {
-    stop("The image could not be saved.")
+    stop(
+      "The image could not be saved. Check that OpenCV can write the format of ",
+      "'file' with bit depth ",
+      bitdepth(x),
+      " and ",
+      nchan(x),
+      " channel(s)."
+    )
   }
 
   warn_depth_loss(file, bitdepth(x))
@@ -958,10 +969,21 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
     )
   }
 
+  if (!dir.exists(dirname(x))) {
+    stop("The folder of 'x' does not exist.")
+  }
+
   out <- `_writeMulti`(x, img_list)
 
   if (!out) {
-    stop("The image could not be saved.")
+    stop(
+      "The images could not be saved. Check that OpenCV can write the format of 'x' ",
+      "with bit depth ",
+      toString(unique(vapply(img_list, bitdepth, character(1)))),
+      " and ",
+      toString(unique(vapply(img_list, nchan, numeric(1)))),
+      " channel(s)."
+    )
   }
 
   warn_depth_loss(x, vapply(img_list, bitdepth, character(1)))

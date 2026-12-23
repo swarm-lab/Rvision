@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <cctype>
 #include <variant>
 #include <fstream>
 
@@ -122,11 +124,27 @@ void Image::fromGPU() {
   this->data_.emplace<cv::Mat>(std::move(cpu));
 }
 
-bool Image::write(std::string outputFile) {
-  if (this->onGPU())
-    return cv::imwrite(outputFile, this->umat());
+// OpenCV cannot read a .pam file back without its tuple type
+std::vector<int> writeParams(const std::string& file, int channels) {
+  std::string ext = file.substr(file.find_last_of('.') + 1);
+  std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+  if (ext == "pam") {
+    if (channels == 1) return {cv::IMWRITE_PAM_TUPLETYPE, cv::IMWRITE_PAM_FORMAT_GRAYSCALE};
+    if (channels == 3) return {cv::IMWRITE_PAM_TUPLETYPE, cv::IMWRITE_PAM_FORMAT_RGB};
+    if (channels == 4) return {cv::IMWRITE_PAM_TUPLETYPE, cv::IMWRITE_PAM_FORMAT_RGB_ALPHA};
+  }
+  return {};
+}
 
-  return cv::imwrite(outputFile, this->mat());
+bool Image::write(std::string outputFile) {
+  try {
+    if (this->onGPU())
+      return cv::imwrite(outputFile, this->umat(), writeParams(outputFile, this->umat().channels()));
+
+    return cv::imwrite(outputFile, this->mat(), writeParams(outputFile, this->mat().channels()));
+  } catch (const cv::Exception&) {
+    return false;
+  }
 }
 
 template <typename F>
@@ -419,7 +437,11 @@ bool _writeMulti(std::string file, Rcpp::List imgList) {
     mats.push_back(Rcpp::as<Image>(imgList[i]).mat());
   }
 
-  return cv::imwritemulti(file, mats);
+  try {
+    return cv::imwritemulti(file, mats, writeParams(file, mats.empty() ? 0 : mats[0].channels()));
+  } catch (const cv::Exception&) {
+    return false;
+  }
 }
 
 void _subimage(Image& image, int x, int y, int width, int height, Image& target) {
