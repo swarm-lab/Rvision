@@ -376,6 +376,22 @@ test_that("functions that take an Image name 'image' in their error", {
   expect_snapshot(randn(1), error = TRUE)
 })
 
+test_that("randu() and randn() reject invalid values", {
+  img <- zeros(2, 2, 3)
+  expect_snapshot(randu(img, NA_real_, 10), error = TRUE)
+  expect_snapshot(randu(img, 0, "a"), error = TRUE)
+  expect_snapshot(randu(img, numeric(0), 10), error = TRUE)
+  expect_snapshot(randu(img, 10, 10), error = TRUE)
+  expect_snapshot(randn(img, Inf, 1), error = TRUE)
+  expect_snapshot(randn(img, numeric(0), 1), error = TRUE)
+  expect_snapshot(randn(img, 0, -1), error = TRUE)
+
+  randn(img, 5, 0)
+  expect_true(all(as.array(img) == 5))
+  randu(img, c(1, 2, 3), c(2, 3, 4))
+  expect_identical(as.vector(img[1, 1, ]), c(1, 2, 3))
+})
+
 test_that("functions with a 'target' argument name it in their error", {
   img <- zeros(2, 2, 1, "8U")
   expect_snapshot(cloneImage(img, target = "bad"), error = TRUE)

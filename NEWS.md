@@ -32,6 +32,7 @@
 * reset() can no longer change a Queue object while the queue thread uses it. Before, this timing had a risk of a crash.
 * resize() now gives an error for an invalid height, width, fx or fy, and for an image above the limit of mem.maxVSize().
 * rotate() no longer fails when 'target' is an Image object.
+* randu() and randn() now give an error for values that are not finite numbers, for low >= high and for a negative sd.
 * subImage() now gives an error when x or y is not a finite whole number. Before, it truncated a fraction.
 * write.Image() and writeMulti() now give a warning when the file format cannot hold the bit depth of an image. The file is still written.
 * write.Image() and writeMulti() now write .pam files that can be read back. A missing folder and a failed write now give a clear error.

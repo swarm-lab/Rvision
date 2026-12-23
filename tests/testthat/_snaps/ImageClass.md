@@ -759,6 +759,62 @@
       Error in `randn()`:
       ! 'image' must be an Image object.
 
+# randu() and randn() reject invalid values
+
+    Code
+      randu(img, NA_real_, 10)
+    Condition
+      Error in `randu()`:
+      ! 'low' must be a numeric vector of finite values.
+
+---
+
+    Code
+      randu(img, 0, "a")
+    Condition
+      Error in `randu()`:
+      ! 'high' must be a numeric vector of finite values.
+
+---
+
+    Code
+      randu(img, numeric(0), 10)
+    Condition
+      Error in `randu()`:
+      ! 'low' must be a numeric vector of finite values.
+
+---
+
+    Code
+      randu(img, 10, 10)
+    Condition
+      Error in `randu()`:
+      ! 'low' must be smaller than 'high' in every channel.
+
+---
+
+    Code
+      randn(img, Inf, 1)
+    Condition
+      Error in `randn()`:
+      ! 'mean' must be a numeric vector of finite values.
+
+---
+
+    Code
+      randn(img, numeric(0), 1)
+    Condition
+      Error in `randn()`:
+      ! 'mean' must be a numeric vector of finite values.
+
+---
+
+    Code
+      randn(img, 0, -1)
+    Condition
+      Error in `randn()`:
+      ! 'sd' must be a numeric vector of finite, non-negative values.
+
 # functions with a 'target' argument name it in their error
 
     Code

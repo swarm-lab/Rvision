@@ -1907,11 +1907,22 @@ randu <- function(image, low = 0, high = 256) {
     stop("'image' must be an Image object.")
   }
 
-  `_randu`(
-    image,
-    rep(low, length.out = nchan(image)),
-    rep(high, length.out = nchan(image))
-  )
+  if (!is.numeric(low) || !length(low) || !all(is.finite(low))) {
+    stop("'low' must be a numeric vector of finite values.")
+  }
+
+  if (!is.numeric(high) || !length(high) || !all(is.finite(high))) {
+    stop("'high' must be a numeric vector of finite values.")
+  }
+
+  low <- rep(low, length.out = nchan(image))
+  high <- rep(high, length.out = nchan(image))
+
+  if (!all(low < high)) {
+    stop("'low' must be smaller than 'high' in every channel.")
+  }
+
+  `_randu`(image, low, high)
 }
 
 
@@ -1950,6 +1961,14 @@ randu <- function(image, low = 0, high = 256) {
 randn <- function(image, mean = 127, sd = 1) {
   if (!isImage(image)) {
     stop("'image' must be an Image object.")
+  }
+
+  if (!is.numeric(mean) || !length(mean) || !all(is.finite(mean))) {
+    stop("'mean' must be a numeric vector of finite values.")
+  }
+
+  if (!is.numeric(sd) || !length(sd) || !all(is.finite(sd)) || any(sd < 0)) {
+    stop("'sd' must be a numeric vector of finite, non-negative values.")
   }
 
   `_randn`(
