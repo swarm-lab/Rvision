@@ -689,6 +689,34 @@ test_that("write.Image() and writeMulti() write .pam files that can be read back
   }
 })
 
+test_that(".pam files hold colors in RGB order", {
+  read <- function(ext, header, bytes) {
+    f <- withr::local_tempfile(fileext = ext)
+    writeBin(c(charToRaw(header), as.raw(bytes)), f)
+    list(one = as.array(image(f)), multi = as.array(readMulti(f)[[1]]))
+  }
+  head <- "P7\nWIDTH 1\nHEIGHT 1\nDEPTH %d\nMAXVAL 255\nTUPLTYPE %s\nENDHDR\n"
+  ppm <- read(".ppm", "P6\n1 1\n255\n", c(3, 2, 1))
+  pam <- read(".pam", sprintf(head, 3L, "RGB"), c(3, 2, 1))
+  rgba <- read(".pam", sprintf(head, 4L, "RGB_ALPHA"), c(3, 2, 1, 4))
+  expect_identical(pam, ppm)
+  expect_equal(c(rgba$one), c(1, 2, 3, 4))
+
+  img <- zeros(1, 1, 3, "8U")
+  pset(img, 1, 1, matrix(c(1, 2, 3)))
+  f <- withr::local_tempfile(fileext = ".pam")
+  before <- as.array(img)
+  writers <- list(
+    function(x) write.Image(x, f, TRUE),
+    function(x) writeMulti(f, list(x), TRUE)
+  )
+  for (write in writers) {
+    suppressMessages(write(img))
+    expect_identical(tail(readBin(f, "raw", 500), 3), as.raw(c(3, 2, 1)))
+    expect_identical(as.array(img), before)
+  }
+})
+
 test_that("write.Image() and writeMulti() say why a file was not saved", {
   img <- zeros(4, 4, 3, "8U")
   no_folder <- file.path(withr::local_tempfile(), "a.png")
