@@ -1164,6 +1164,41 @@ test_that("an Image restored from a file is rejected", {
   expect_error(img[1, 1, ], "restored from a file")
 })
 
+test_that("operators, sum() and mean() reject a restored Image", {
+  f <- withr::local_tempfile()
+  saveRDS(zeros(2, 2), f)
+  r <- readRDS(f)
+  a <- zeros(2, 2)
+  msg <- "restored from a file"
+
+  for (op in list(add, subtract, multiply, divide, absdiff, bitAnd, bitOr)) {
+    expect_error(op(a, r), msg)
+    expect_error(op(r, a), msg)
+    expect_error(op(a, a, r), msg)
+    expect_error(op(r, 1), msg)
+    expect_error(op(1, r), msg)
+    expect_error(op(a, 1, r), msg)
+  }
+
+  expect_error(compare(a, r, ">"), msg)
+  expect_error(compare(a, a, ">", r), msg)
+  expect_error(compare(1, r, ">"), msg)
+  expect_error(bitNot(r, "self"), msg)
+  expect_error(bitNot(a, r), msg)
+  expect_error(sum(r), msg)
+  expect_error(sum(list(a, r)), msg)
+  expect_error(sum(list(a), target = r), msg)
+  expect_error(mean(list(a, r)), msg)
+  expect_error(mean(list(a), target = r), msg)
+})
+
+test_that("an empty shell made with new() is not an open object", {
+  shell <- methods::new(class(zeros(2, 2)))
+
+  expect_false(isImage(shell))
+  expect_error(onGPU(shell), "Image object")
+})
+
 test_that("nchan() and bitdepth() reject an empty Image", {
   expect_error(nchan(`_emptyImage`()), "must be an Image object")
   expect_error(bitdepth(`_emptyImage`()), "must be an Image object")

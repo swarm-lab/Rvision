@@ -100,7 +100,19 @@ release <- function(x) UseMethod("release")
 
 
 # A restored object keeps its class but has a null C++ pointer
-isNullPointer <- function(x) identical(x$.pointer, new("externalptr"))
+isNullPointer <- function(x) {
+  is.environment(x$.pointer) || identical(x$.pointer, new("externalptr"))
+}
+
+check_restored <- function(x, arg) {
+  if (isNullPointer(x)) {
+    msg <- sprintf(
+      "'%s' must be an Image object that was not restored from a file.",
+      arg
+    )
+    stop(simpleError(msg, sys.call(-1)))
+  }
+}
 
 
 #' @title Set/Get Video Properties

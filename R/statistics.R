@@ -217,6 +217,13 @@ mean.Rcpp_Image <- function(x, ..., mask = NA) {
 mean.list <- function(x, target = "new", ...) {
   test <- sapply(x, function(x) class(x) == "Rcpp_Image")
   if (all(test)) {
+    for (img in x) {
+      check_restored(img, "x")
+    }
+    if (inherits(target, "Rcpp_Image")) {
+      check_restored(target, "target")
+    }
+
     if (isImage(target)) {
       lapply(x, `_plus`, image2 = target, target = target)
       divide(target, length(x), "self")
