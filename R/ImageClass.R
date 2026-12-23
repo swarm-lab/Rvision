@@ -309,6 +309,42 @@ fromGPU <- function(x) {
 }
 
 
+# TIFF keeps every depth. Other formats keep only 8U for 2 or more images.
+warn_depth_loss <- function(file, depths) {
+  all_depths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
+  ext <- tolower(sub(".*\\.", "", file))
+  kept <- if (ext %in% c("tif", "tiff")) {
+    all_depths
+  } else if (length(depths) > 1) {
+    "8U"
+  } else {
+    switch(
+      ext,
+      png = ,
+      pgm = ,
+      ppm = ,
+      pnm = ,
+      pam = ,
+      jp2 = c("8U", "16U"),
+      jxl = c("8U", "16U", "32F"),
+      hdr = ,
+      pic = ,
+      pfm = setdiff(all_depths, c("32S", "64F")),
+      exr = "32F",
+      "8U"
+    )
+  }
+
+  if (!all(depths %in% kept)) {
+    warning(
+      "The file format cannot hold the bit depth of the image. ",
+      "The saved values can differ from the image.",
+      call. = FALSE
+    )
+  }
+}
+
+
 #' @title Image Output
 #'
 #' @description Writes the content of an \code{\link{Image}} object to a file.
@@ -323,7 +359,8 @@ fromGPU <- function(x) {
 #' @return A message indicating whether writing was successful or not.
 #'
 #' @note The function will guess the format of the output file using the file
-#'  extension provided by the user.
+#'  extension provided by the user. A warning is given if the file format cannot
+#'  hold the bit depth of the image. The file is still written.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -347,11 +384,12 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("'file' already exists. Set 'overwrite = TRUE' to replace it.")
   }
 
-  if (`_write`(x, file)) {
-    message("Image saved successfully.")
-  } else {
+  if (!`_write`(x, file)) {
     stop("The image could not be saved.")
   }
+
+  warn_depth_loss(file, bitdepth(x))
+  message("Image saved successfully.")
 }
 
 
@@ -887,6 +925,9 @@ readMulti <- function(x) {
 #'
 #' @return A message indicating whether writing was successful or not.
 #'
+#' @note A warning is given if the file format cannot hold the bit depth of an
+#'  image. The file is still written.
+#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{Image}}
@@ -919,11 +960,12 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 
   out <- `_writeMulti`(x, img_list)
 
-  if (out) {
-    message("Image saved successfully.")
-  } else {
+  if (!out) {
     stop("The image could not be saved.")
   }
+
+  warn_depth_loss(x, vapply(img_list, bitdepth, character(1)))
+  message("Image saved successfully.")
 }
 
 

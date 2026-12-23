@@ -23,6 +23,10 @@ A message indicating whether writing was successful or not.
 \code{writeMulti} writes a list of \code{\link{Image}} objects
  to a multi-page image.
 }
+\note{
+A warning is given if the file format cannot hold the bit depth of an
+ image. The file is still written.
+}
 \examples{
 balloon <- readMulti(system.file("sample_img/multipage.tif", package = "Rvision"))
 \dontrun{

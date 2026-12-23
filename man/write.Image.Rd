@@ -22,7 +22,8 @@ Writes the content of an \code{\link{Image}} object to a file.
 }
 \note{
 The function will guess the format of the output file using the file
- extension provided by the user.
+ extension provided by the user. A warning is given if the file format cannot
+ hold the bit depth of the image. The file is still written.
 }
 \examples{
 \dontrun{

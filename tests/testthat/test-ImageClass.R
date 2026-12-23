@@ -647,6 +647,25 @@ test_that("write.Image() and writeMulti() refuse to overwrite a file", {
   expect_snapshot(writeMulti(tif, list(img)), error = TRUE)
 })
 
+test_that("write.Image() and writeMulti() warn when the depth is lost", {
+  img <- zeros(4, 4, 3, "64F")
+  img16 <- zeros(4, 4, 3, "16U")
+  png <- withr::local_tempfile(fileext = ".PNG")
+  hdr <- withr::local_tempfile(fileext = ".hdr")
+  tif <- withr::local_tempfile(fileext = ".tif")
+  multi <- withr::local_tempfile(fileext = ".png")
+
+  expect_snapshot(write.Image(img, png))
+  expect_snapshot(write.Image(img, hdr))
+  expect_snapshot(writeMulti(multi, list(img16, img16)))
+  expect_no_warning(suppressMessages({
+    write.Image(img, tif)
+    write.Image(zeros(4, 4, 3, "32F"), hdr, overwrite = TRUE)
+    writeMulti(multi, list(img16), overwrite = TRUE)
+    writeMulti(tif, list(img, img), overwrite = TRUE)
+  }))
+})
+
 test_that("readMulti() and writeMulti() name the argument they reject", {
   missing_file <- withr::local_tempfile(fileext = ".tif")
   new_file <- withr::local_tempfile(fileext = ".tif")

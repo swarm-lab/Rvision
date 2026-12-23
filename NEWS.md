@@ -32,6 +32,7 @@
 * resize() now gives an error for an invalid height, width, fx or fy, and for an image above the limit of mem.maxVSize().
 * rotate() no longer fails when 'target' is an Image object.
 * subImage() now gives an error when x or y is not a finite whole number. Before, it truncated a fraction.
+* write.Image() and writeMulti() now give a warning when the file format cannot hold the bit depth of an image. The file is still written.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.
 * createHanningWindow, ones, warpAffine, warpPerspective and zeros now reject fractional sizes for new images. ones, warpAffine, warpPerspective and zeros also reject zero dimensions.

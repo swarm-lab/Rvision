@@ -895,6 +895,36 @@
       Error in `writeMulti()`:
       ! 'x' already exists. Set 'overwrite = TRUE' to replace it.
 
+# write.Image() and writeMulti() warn when the depth is lost
+
+    Code
+      write.Image(img, png)
+    Condition
+      Warning:
+      The file format cannot hold the bit depth of the image. The saved values can differ from the image.
+    Message
+      Image saved successfully.
+
+---
+
+    Code
+      write.Image(img, hdr)
+    Condition
+      Warning:
+      The file format cannot hold the bit depth of the image. The saved values can differ from the image.
+    Message
+      Image saved successfully.
+
+---
+
+    Code
+      writeMulti(multi, list(img16, img16))
+    Condition
+      Warning:
+      The file format cannot hold the bit depth of the image. The saved values can differ from the image.
+    Message
+      Image saved successfully.
+
 # readMulti() and writeMulti() name the argument they reject
 
     Code
