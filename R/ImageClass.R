@@ -1236,7 +1236,8 @@ pset <- function(image, x, y, color) {
 
 #' @title Add Border to Image
 #'
-#' @description \code{border} adds a border to an image.
+#' @description \code{border} adds a border to an image. An error is thrown if
+#'  the image is larger than the limit given by \code{mem.maxVSize()}.
 #'
 #' @param image An \code{\link{Image}} object.
 #'
@@ -1345,6 +1346,14 @@ border <- function(
   ) {
     stop("The dimensions of the bordered image must not exceed 2147483647.")
   }
+
+  check_image_size(
+    as.double(nrow(image)) + top + bottom,
+    as.double(ncol(image)) + left + right,
+    nchan(image),
+    bitdepth(image),
+    "'top', 'bottom', 'left' and 'right'"
+  )
 
   if (length(border_color) != 1) {
     stop("'border_color' must be a single color.")
@@ -1535,7 +1544,8 @@ subImage <- function(image, x, y, width, height, target = "new") {
 #' @title Create a Zero-Filled Image
 #'
 #' @description \code{zeros} creates an \code{\link{Image}} object filled with
-#'  zeros.
+#'  zeros. An error is thrown if the image is larger than the limit given by
+#'  \code{mem.maxVSize()}.
 #'
 #' @param nrow A single finite whole number between 1 and 2147483647,
 #'  giving the number of rows.
@@ -1602,6 +1612,14 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     stop("'bitdepth' must be one of: ", toString(bitdepths), ".")
   }
 
+  check_image_size(
+    nrow,
+    ncol,
+    nchan,
+    bitdepth,
+    "'nrow', 'ncol', 'nchan' and 'bitdepth'"
+  )
+
   `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
 }
 
@@ -1609,7 +1627,8 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #' @title Create a One-Filled Image
 #'
 #' @description \code{ones} creates an \code{\link{Image}} object filled with
-#'  ones.
+#'  ones. An error is thrown if the image is larger than the limit given by
+#'  \code{mem.maxVSize()}.
 #'
 #' @param nrow A single finite whole number between 1 and 2147483647,
 #'  giving the number of rows.
@@ -1676,6 +1695,14 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     stop("'bitdepth' must be one of: ", toString(bitdepths), ".")
   }
 
+  check_image_size(
+    nrow,
+    ncol,
+    nchan,
+    bitdepth,
+    "'nrow', 'ncol', 'nchan' and 'bitdepth'"
+  )
+
   out <- `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
   out %i+% 1
   out
@@ -1685,7 +1712,8 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #' @title Repeat Image
 #'
 #' @description \code{tile} duplicates an \code{\link{Image}} object one or more
-#'  times along each of its two axes.
+#'  times along each of its two axes. An error is thrown if the image is larger
+#'  than the limit given by \code{mem.maxVSize()}.
 #'
 #' @param image An \code{\link{Image}} object.
 #'
@@ -1739,6 +1767,20 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
   ) {
     stop("'ny' and 'nx' must be single, finite, positive whole numbers.")
   }
+
+  if (
+    nrow(image) * ny > .Machine$integer.max ||
+      ncol(image) * nx > .Machine$integer.max
+  ) {
+    stop("'ny' and 'nx' must not give more than 2147483647 rows or columns.")
+  }
+  check_image_size(
+    nrow(image) * ny,
+    ncol(image) * nx,
+    nchan(image),
+    bitdepth(image),
+    "'ny' and 'nx'"
+  )
 
   if (isImage(target)) {
     if (identical(image, target)) {

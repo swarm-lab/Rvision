@@ -22,6 +22,7 @@
 
 * Image, Video, Stream, Queue and VideoWriter objects restored from a file now give an error instead of crashing R.
 * mean(), cartToPolar(), polarToCart() and phaseCorrelate() now give an error for an invalid mask, window or output argument instead of ignoring it.
+* border(), ones(), tile() and zeros() now give an error for an image above the limit of mem.maxVSize(). Before, a very large size could crash R.
 * codec() and api() now give the correct values for a VideoWriter object made with a numeric fourcc.
 * absdiff(), bitMin(), bitMax(), bitAnd() and bitOr() no longer fail with a number first and an Image 'target'.
 * bitMin() and bitMax() now give an error for two images with different bit depths, instead of returning a result.

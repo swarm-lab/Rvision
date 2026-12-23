@@ -19,6 +19,23 @@ is_whole <- function(x) {
     abs(x) <= .Machine$integer.max
 }
 
+# OpenCV does not check the byte count, which can wrap around and crash R
+check_image_size <- function(nrow, ncol, nchan, bitdepth, args) {
+  bytes <- as.double(nrow) *
+    ncol *
+    nchan *
+    as.integer(sub("\\D+$", "", bitdepth)) /
+    8
+
+  if (bytes > min(mem.maxVSize() * 2^20, 2^53)) {
+    msg <- paste(
+      args,
+      "set an image size above the memory limit, see mem.maxVSize()."
+    )
+    stop(simpleError(msg, sys.call(-1)))
+  }
+}
+
 ### Load package module ###
 Rcpp::loadModule("class_Image", TRUE)
 Rcpp::loadModule("class_Capture", TRUE)

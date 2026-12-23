@@ -1423,3 +1423,59 @@
       Error in `dim.Rcpp_Image()`:
       ! 'x' must be an Image object that was not restored from a file.
 
+# functions that create an image reject a size above the memory limit
+
+    Code
+      zeros(2^30, 2^29, 4, "64F")
+    Condition
+      Error in `zeros()`:
+      ! 'nrow', 'ncol', 'nchan' and 'bitdepth' set an image size above the memory limit, see mem.maxVSize().
+
+---
+
+    Code
+      ones(2^30, 2^29, 4, "64F")
+    Condition
+      Error in `ones()`:
+      ! 'nrow', 'ncol', 'nchan' and 'bitdepth' set an image size above the memory limit, see mem.maxVSize().
+
+---
+
+    Code
+      border(img, 2^30 - 2)
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' set an image size above the memory limit, see mem.maxVSize().
+
+---
+
+    Code
+      tile(img, 2^29, 2^29)
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' set an image size above the memory limit, see mem.maxVSize().
+
+---
+
+    Code
+      tile(img, 2^29, 2^29, target = target)
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' set an image size above the memory limit, see mem.maxVSize().
+
+---
+
+    Code
+      tile(img, 2^30, 1, target = target)
+    Condition
+      Error in `tile()`:
+      ! 'ny' and 'nx' must not give more than 2147483647 rows or columns.
+
+# zeros() follows mem.maxVSize()
+
+    Code
+      zeros(40000, 40000, 1)
+    Condition
+      Error in `zeros()`:
+      ! 'nrow', 'ncol', 'nchan' and 'bitdepth' set an image size above the memory limit, see mem.maxVSize().
+

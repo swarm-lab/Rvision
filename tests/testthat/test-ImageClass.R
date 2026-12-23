@@ -1219,3 +1219,23 @@ test_that("isImage() is FALSE for a Video", {
   withr::defer(`_releaseVideo`(v))
   expect_identical(isImage(v), FALSE)
 })
+
+test_that("functions that create an image reject a size above the memory limit", {
+  img <- zeros(2, 2, 1)
+  target <- zeros(1, 1, 1)
+
+  expect_snapshot(error = TRUE, zeros(2^30, 2^29, 4, "64F"))
+  expect_snapshot(error = TRUE, ones(2^30, 2^29, 4, "64F"))
+  expect_snapshot(error = TRUE, border(img, 2^30 - 2))
+  expect_snapshot(error = TRUE, tile(img, 2^29, 2^29))
+  expect_snapshot(error = TRUE, tile(img, 2^29, 2^29, target = target))
+  expect_snapshot(error = TRUE, tile(img, 2^30, 1, target = target))
+})
+
+test_that("zeros() follows mem.maxVSize()", {
+  old <- mem.maxVSize()
+  withr::defer(mem.maxVSize(old))
+  mem.maxVSize(1024)
+
+  expect_snapshot(error = TRUE, zeros(40000, 40000, 1))
+})

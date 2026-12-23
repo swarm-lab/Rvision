@@ -35,7 +35,8 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 }
 \description{
 \code{tile} duplicates an \code{\link{Image}} object one or more
- times along each of its two axes.
+ times along each of its two axes. An error is thrown if the image is larger
+ than the limit given by \code{mem.maxVSize()}.
 }
 \examples{
 rnd <- zeros(360, 1, 1)

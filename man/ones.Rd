@@ -23,7 +23,8 @@ An \code{\link{Image}} object.
 }
 \description{
 \code{ones} creates an \code{\link{Image}} object filled with
- ones.
+ ones. An error is thrown if the image is larger than the limit given by
+ \code{mem.maxVSize()}.
 }
 \examples{
 one <- ones(100, 100)

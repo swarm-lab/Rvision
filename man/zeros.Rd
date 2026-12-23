@@ -23,7 +23,8 @@ An \code{\link{Image}} object.
 }
 \description{
 \code{zeros} creates an \code{\link{Image}} object filled with
- zeros.
+ zeros. An error is thrown if the image is larger than the limit given by
+ \code{mem.maxVSize()}.
 }
 \examples{
 zero <- zeros(100, 100)

@@ -64,7 +64,8 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
  returns nothing and modifies that \code{\link{Image}} object in place.
 }
 \description{
-\code{border} adds a border to an image.
+\code{border} adds a border to an image. An error is thrown if
+ the image is larger than the limit given by \code{mem.maxVSize()}.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
