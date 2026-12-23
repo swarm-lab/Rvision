@@ -22,6 +22,7 @@ private:
   std::mutex _mutex;
   std::condition_variable _cv;
   std::thread _thread;
+  std::string _error; // why the thread stopped, empty if it did not fail
   void _push();
   void _pop();
   void _loop();
@@ -159,21 +160,33 @@ void Queue::_push() {
 void Queue::_loop() {
   while (true) {
     std::unique_lock<std::mutex> lock(this->_mutex);
-    if (this->_head > 0) {
-      this->_pop();
-    }
-
-    if (!this->_full) {
-      this->_push();
-    } else {
-      if (this->_overflow == 1 && !this->_end) {
+    // An exception that leaves a thread ends R
+    try {
+      if (this->_head > 0) {
         this->_pop();
-        this->_size -= 1;
-        this->_push();
-      } else if (this->_overflow == 2) {
-        this->_capacity *= 2;
-        this->_push();
       }
+
+      if (!this->_full) {
+        this->_push();
+      } else {
+        if (this->_overflow == 1 && !this->_end) {
+          this->_pop();
+          this->_size -= 1;
+          this->_push();
+        } else if (this->_overflow == 2) {
+          this->_capacity *= 2;
+          this->_push();
+        }
+      }
+    } catch (const cv::Exception& e) {
+      this->_error = "The queue stopped: " + e.err;
+      break;
+    } catch (const std::exception& e) {
+      this->_error = std::string("The queue stopped: ") + e.what();
+      break;
+    } catch (...) {
+      this->_error = "The queue stopped: unknown error.";
+      break;
     }
 
     if (this->_cv.wait_for(lock, std::chrono::microseconds(this->_delay),
@@ -185,7 +198,10 @@ void Queue::_loop() {
 int Queue::readNext(Image& target) {
   std::lock_guard<std::mutex> lock(this->_mutex);
 
-  if (this->_empty) {
+  if (!this->_error.empty()) {
+    if (this->_head >= this->_buffer.size())
+      Rcpp::stop(this->_error);
+  } else if (this->_empty) {
     if (this->_end)
       return 1;
     return 2;
