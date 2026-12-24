@@ -127,3 +127,10 @@ test_that("release() closes a queue for every reference to it", {
   expect_snapshot(error = TRUE, dim(keep))
   expect_equal(dim(readNext(v)), c(dim(v), 3))
 })
+
+test_that("queue() rejects a wrong overflow", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(`_releaseVideo`(v))
+  expect_snapshot(error = TRUE, queue(v, overflow = 2))
+  expect_snapshot(error = TRUE, queue(v, overflow = 5))
+})

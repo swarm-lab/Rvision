@@ -93,8 +93,11 @@ videoWriter <- function(
     stop("'outputFile' must be one string that is not NA.")
   }
 
-  if (!(is_whole(fourcc) || (is_string(fourcc) && nchar(fourcc) == 4))) {
-    stop("'fourcc' must be a string of 4 characters or one whole number.")
+  if (
+    !(is_whole(fourcc) ||
+      (is_string(fourcc) && nchar(fourcc) == 4 && nchar(fourcc, "bytes") == 4))
+  ) {
+    stop("'fourcc' must be a string of 4 ASCII characters or one whole number.")
   }
 
   if (!is.numeric(fps) || length(fps) != 1 || !is.finite(fps) || fps <= 0) {
@@ -396,12 +399,8 @@ writerOuput <- function(x) {
 #'
 #' @export
 fourcc <- function(x) {
-  if (!is.character(x)) {
-    stop("x must be a character string of length 4.")
-  }
-
-  if (nchar(x) != 4) {
-    stop("x must be a character string of length 4.")
+  if (!is_string(x) || nchar(x) != 4 || nchar(x, "bytes") != 4) {
+    stop("'x' must be a string of 4 ASCII characters.")
   }
 
   str <- strsplit(x, "")[[1]]
@@ -430,13 +429,9 @@ fourcc <- function(x) {
 #'
 #' @export
 invertFourcc <- function(x) {
-  if (is.numeric(x)) {
-    x <- as.integer(x)
+  if (!is_whole(x)) {
+    stop("'x' must be one whole number.")
   }
 
-  if (!is.integer(x)) {
-    stop("x must be an integer number.")
-  }
-
-  `_invertFourcc`(x)
+  `_invertFourcc`(as.integer(x))
 }

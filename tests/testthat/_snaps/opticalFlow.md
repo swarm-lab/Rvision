@@ -6,3 +6,11 @@
       Error in `farneback()`:
       ! 'target' must be an Image object or "new".
 
+# plotOF() rejects an image on the GPU
+
+    Code
+      plotOF(of)
+    Condition
+      Error in `plotOF()`:
+      ! 'of' must not be on the GPU.
+

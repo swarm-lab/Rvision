@@ -52,7 +52,7 @@
       videoWriter("a.mp4", "ab", 10, 10, 10)
     Condition
       Error in `videoWriter()`:
-      ! 'fourcc' must be a string of 4 characters or one whole number.
+      ! 'fourcc' must be a string of 4 ASCII characters or one whole number.
 
 ---
 
@@ -93,4 +93,28 @@
     Condition
       Error in `videoWriter()`:
       ! 'api' must be one string that is not NA.
+
+# fourcc(), invertFourcc() and videoWriter() reject bad codes
+
+    Code
+      fourcc("é264")
+    Condition
+      Error in `fourcc()`:
+      ! 'x' must be a string of 4 ASCII characters.
+
+---
+
+    Code
+      videoWriter("a.mp4", "é264", 10, 10, 10)
+    Condition
+      Error in `videoWriter()`:
+      ! 'fourcc' must be a string of 4 ASCII characters or one whole number.
+
+---
+
+    Code
+      invertFourcc(c(1, 2))
+    Condition
+      Error in `invertFourcc()`:
+      ! 'x' must be one whole number.
 

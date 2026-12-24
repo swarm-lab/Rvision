@@ -116,3 +116,9 @@ test_that("getProp() reads the QUALITY property of a video writer", {
 
   expect_type(getProp(w, "QUALITY"), "double")
 })
+
+test_that("fourcc(), invertFourcc() and videoWriter() reject bad codes", {
+  expect_snapshot(error = TRUE, fourcc("\u00e9264"))
+  expect_snapshot(error = TRUE, videoWriter("a.mp4", "\u00e9264", 10, 10, 10))
+  expect_snapshot(error = TRUE, invertFourcc(c(1, 2)))
+})

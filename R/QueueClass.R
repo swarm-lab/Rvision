@@ -77,13 +77,11 @@ queue <- function(x, size = 10, delay = 1000, overflow = "pause") {
     stop("'delay' must be one whole number, at least 0.")
   }
 
-  ovrflw <- switch(
-    overflow,
-    "pause" = 0,
-    "replace" = 1,
-    "grow" = 2,
-    stop("Invalid overflow method.")
-  )
+  overflows <- c("pause", "replace", "grow")
+  if (!is_string(overflow) || !overflow %in% overflows) {
+    stop("'overflow' must be one of: ", toString(overflows))
+  }
+  ovrflw <- match(overflow, overflows) - 1
   if (isVideo(x)) {
     `_queueVideo`(x, size, delay, ovrflw)
   } else {

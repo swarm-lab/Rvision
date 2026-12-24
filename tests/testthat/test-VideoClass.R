@@ -84,3 +84,11 @@ test_that("video() names the invalid argument", {
 test_that("dim.Rcpp_Video() names the invalid argument", {
   expect_snapshot(error = TRUE, dim.Rcpp_Video(1))
 })
+
+test_that("video() and getProp() reject an unknown name", {
+  path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
+  v <- video(path)
+  withr::defer(`_releaseVideo`(v))
+  expect_snapshot(error = TRUE, video(path, api = "FOO"))
+  expect_snapshot(error = TRUE, getProp(v, "FOO"))
+})

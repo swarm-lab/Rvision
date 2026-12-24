@@ -78,3 +78,19 @@
       Error in `dim.Rcpp_Video()`:
       ! 'x' must be a Video object that was not restored from a file.
 
+# video() and getProp() reject an unknown name
+
+    Code
+      video(path, api = "FOO")
+    Condition
+      Error:
+      ! 'api' must be a known API name.
+
+---
+
+    Code
+      getProp(v, "FOO")
+    Condition
+      Error:
+      ! 'property' must be a known property name.
+

@@ -193,9 +193,13 @@ plotOF <- function(
     stop("'of' must be an Image object.")
   }
 
+  if (onGPU(of)) {
+    stop("'of' must not be on the GPU.")
+  }
+
   if (nchan(of) != 2 | bitdepth(of) != "32F") {
     stop(
-      "'of' must be a single-channel, 32F Image object as produced by the farneback function."
+      "'of' must be a 2-channel, 32F Image object as produced by the farneback function."
     )
   }
 

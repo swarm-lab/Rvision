@@ -20,3 +20,13 @@ test_that("stream() names the invalid argument", {
   expect_snapshot(error = TRUE, stream(NA_character_))
   expect_snapshot(error = TRUE, stream("a", api = 1))
 })
+
+test_that("stream() keeps a string of class AsIs", {
+  expect_no_warning(
+    expect_error(
+      stream(I(tempfile())),
+      "Could not open the stream.",
+      fixed = TRUE
+    )
+  )
+})

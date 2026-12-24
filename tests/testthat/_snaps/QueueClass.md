@@ -118,3 +118,19 @@
       Error in `dim.Rcpp_Queue()`:
       ! 'x' must be a Queue object that was not released.
 
+# queue() rejects a wrong overflow
+
+    Code
+      queue(v, overflow = 2)
+    Condition
+      Error in `queue()`:
+      ! 'overflow' must be one of: pause, replace, grow
+
+---
+
+    Code
+      queue(v, overflow = 5)
+    Condition
+      Error in `queue()`:
+      ! 'overflow' must be one of: pause, replace, grow
+

@@ -82,14 +82,14 @@ stream <- function(..., api = "ANY") {
     stop("'...' must start with one whole number or one string.")
   }
 
-  if (!inherits(args[[1]], "character")) {
+  if (!is.character(args[[1]])) {
     args[[1]] <- as.integer(args[[1]])
   } else {
     args[[1]] <- path.expand(args[[1]])
   }
 
   if (length(args) > 1) {
-    if (inherits(args[[2]], "character")) {
+    if (is.character(args[[2]])) {
       api <- args[[2]]
     }
   }

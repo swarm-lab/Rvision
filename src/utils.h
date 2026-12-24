@@ -66,7 +66,7 @@ int getCapPropId(std::string propId) {
     if(propId == enum_strings[i]) return enum_ints[i];
   }
 
-  Rcpp::stop("Unknown property.");
+  Rcpp::stop("'property' must be a known property name.");
 }
 
 int getVWPropId(std::string propId) {
@@ -85,7 +85,7 @@ int getVWPropId(std::string propId) {
     if(propId == enum_strings[i]) return enum_ints[i];
   }
 
-  Rcpp::stop("Unknown property.");
+  Rcpp::stop("'property' must be a known property name.");
 }
 
 // int getPropId(std::string propId) {
@@ -201,7 +201,7 @@ int getAPIId(std::string APIId) {
     if(APIId == enum_strings[i]) return enum_ints[i];
   }
 
-  Rcpp::stop("Unknown property.");
+  Rcpp::stop("'api' must be a known API name.");
 }
 
 cv::Scalar col2Scalar(Rcpp::NumericVector color) {
