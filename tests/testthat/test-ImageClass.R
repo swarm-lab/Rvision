@@ -1335,3 +1335,15 @@ test_that("zeros() follows mem.maxVSize()", {
 
   expect_snapshot(error = TRUE, zeros(40000, 40000, 1))
 })
+
+test_that("ones() sets every value to 1", {
+  expect_true(all(as.array(ones(2, 3, 2, "16U")) == 1))
+})
+
+test_that("border() repeats the edge pixels with 'replicate'", {
+  img <- sample_image()
+  expect_equal(
+    as.array(border(img, 1, border_type = "replicate")),
+    as.array(img)[c(1, 1:3, 3), c(1, 1:4, 4), ]
+  )
+})
