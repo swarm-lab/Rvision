@@ -27,7 +27,8 @@ codec to be used. A list of fourcc codes can be obtained at this archived
 page of the fourcc site \href{https://www.fourcc.org/codecs.php}{https://www.fourcc.org/codecs.php}.
 Alternatively, the integer value corresponding to a fourcc code.}
 
-\item{fps}{A numeric value corresponding to the framerate of the output video.}
+\item{fps}{A numeric value corresponding to the framerate of the output video.
+It can be 0 only when \code{api} is "IMAGES".}
 
 \item{height}{An integer value corresponding to the height of the video in
 pixels.}

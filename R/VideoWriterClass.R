@@ -26,6 +26,7 @@
 #'  Alternatively, the integer value corresponding to a fourcc code.
 #'
 #' @param fps A numeric value corresponding to the framerate of the output video.
+#'  It can be 0 only when \code{api} is "IMAGES".
 #'
 #' @param height An integer value corresponding to the height of the video in
 #'  pixels.
@@ -100,8 +101,16 @@ videoWriter <- function(
     stop("'fourcc' must be a string of 4 ASCII characters or one whole number.")
   }
 
-  if (!is.numeric(fps) || length(fps) != 1 || !is.finite(fps) || fps <= 0) {
-    stop("'fps' must be one finite number above 0.")
+  if (
+    !is.numeric(fps) ||
+      length(fps) != 1 ||
+      !is.finite(fps) ||
+      fps < 0 ||
+      (fps == 0 && !identical(api, "IMAGES"))
+  ) {
+    stop(
+      "'fps' must be one finite number above 0, or 0 when 'api' is \"IMAGES\"."
+    )
   }
 
   if (!is_whole(height) || height < 1) {

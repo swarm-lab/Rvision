@@ -60,7 +60,7 @@
       videoWriter("a.mp4", "avc1", "a", 10, 10)
     Condition
       Error in `videoWriter()`:
-      ! 'fps' must be one finite number above 0.
+      ! 'fps' must be one finite number above 0, or 0 when 'api' is "IMAGES".
 
 ---
 
@@ -117,4 +117,12 @@
     Condition
       Error in `invertFourcc()`:
       ! 'x' must be one whole number.
+
+# videoWriter() accepts fps = 0 only for an image sequence
+
+    Code
+      videoWriter("a.mp4", "avc1", 0, 10, 10)
+    Condition
+      Error in `videoWriter()`:
+      ! 'fps' must be one finite number above 0, or 0 when 'api' is "IMAGES".
 

@@ -122,3 +122,14 @@ test_that("fourcc(), invertFourcc() and videoWriter() reject bad codes", {
   expect_snapshot(error = TRUE, videoWriter("a.mp4", "\u00e9264", 10, 10, 10))
   expect_snapshot(error = TRUE, invertFourcc(c(1, 2)))
 })
+
+test_that("videoWriter() accepts fps = 0 only for an image sequence", {
+  pattern <- file.path(withr::local_tempdir(), "img_%03d.png")
+  w <- videoWriter(pattern, 0, 0, 100, 100, api = "IMAGES")
+  withr::defer(suppressMessages(release(w)))
+
+  writeFrame(w, zeros(100, 100, 3))
+
+  expect_true(file.exists(sprintf(pattern, 0L)))
+  expect_snapshot(error = TRUE, videoWriter("a.mp4", "avc1", 0, 10, 10))
+})
