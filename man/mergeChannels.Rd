@@ -20,9 +20,9 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. Note that if \code{target} does not have the
-  same dimensions as the images in \code{x} and the same number of channels
-  as the number of images in \code{x}, an error will be thrown.}
+  content of \code{target}. \code{target} must have the rows, columns and
+  bit depth of the images in \code{x}, and their total number of channels.
+  If it does not, an error is thrown.}
 }}
 }
 \value{

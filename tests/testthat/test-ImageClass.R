@@ -1347,3 +1347,24 @@ test_that("border() repeats the edge pixels with 'replicate'", {
     as.array(img)[c(1, 1:3, 3), c(1, 1:4, 4), ]
   )
 })
+
+test_that("mergeChannels() rejects an empty list and a mismatched target", {
+  chs <- splitChannels(zeros(2, 2, 3))
+  expect_snapshot(error = TRUE, {
+    mergeChannels(list())
+    mergeChannels(chs[1:2], zeros(2, 2, 3))
+    mergeChannels(chs, zeros(3, 2, 3))
+    mergeChannels(chs, zeros(2, 3, 3))
+    mergeChannels(chs, zeros(2, 2, 3, "16U"))
+  })
+})
+
+test_that("mergeChannels() merges multi-channel images", {
+  x <- list(zeros(2, 2, 2), ones(2, 2, 2))
+  out <- mergeChannels(x)
+  expect_equal(dim(out), c(2, 2, 4))
+  expect_equal(range(as.array(out)[,, 3:4]), c(1, 1))
+  target <- zeros(2, 2, 4)
+  mergeChannels(x, target)
+  expect_equal(as.array(target), as.array(out))
+})

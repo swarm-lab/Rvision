@@ -45,6 +45,7 @@
 
 * Remove linearPolar and logPolar (removed from OpenCV 5). Use the new warpPolar function with mode = "linear" or mode = "log". The default center of the transformation is the exact center of the image, including for non-square images.
 * Replace split and merge with splitChannels and mergeChannels. They no longer mask base::split and base::merge. mergeChannels accepts any list of single-channel images, such as the output of lapply() on the result of splitChannels.
+* mergeChannels: an empty list now gives an error that names 'x'. An Image 'target' with the wrong number of rows, columns or channels, or the wrong bit depth, now gives an error. It used to be resized without a message.
 * Remove the color space label of an Image (the space field). Remove the colorspace function and the colorspace argument of image, ones, readMulti and zeros. A conversion no longer reads a label.
 * Image objects no longer have the $GPU field. Use onGPU() to check the device, and toGPU() or fromGPU() to move an image.
 * An Image on the GPU no longer keeps a copy of its pixels on the CPU. An operation that needs the CPU data now stops with an error that tells you to call fromGPU().

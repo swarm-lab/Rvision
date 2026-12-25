@@ -1597,3 +1597,31 @@
       Error in `zeros()`:
       ! 'nrow', 'ncol', 'nchan' and 'bitdepth' set an image size above the memory limit, see mem.maxVSize().
 
+# mergeChannels() rejects an empty list and a mismatched target
+
+    Code
+      mergeChannels(list())
+    Condition
+      Error in `mergeChannels()`:
+      ! 'x' must contain at least one Image object.
+    Code
+      mergeChannels(chs[1:2], zeros(2, 2, 3))
+    Condition
+      Error in `mergeChannels()`:
+      ! 'target' must have the rows and columns of the images in 'x', and their total number of channels.
+    Code
+      mergeChannels(chs, zeros(3, 2, 3))
+    Condition
+      Error in `mergeChannels()`:
+      ! 'target' must have the rows and columns of the images in 'x', and their total number of channels.
+    Code
+      mergeChannels(chs, zeros(2, 3, 3))
+    Condition
+      Error in `mergeChannels()`:
+      ! 'target' must have the rows and columns of the images in 'x', and their total number of channels.
+    Code
+      mergeChannels(chs, zeros(2, 2, 3, "16U"))
+    Condition
+      Error in `mergeChannels()`:
+      ! 'target' must have the same bit depth as the images in 'x'.
+

@@ -684,9 +684,9 @@ splitChannels <- function(x) {
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that if \code{target} does not have the
-#'    same dimensions as the images in \code{x} and the same number of channels
-#'    as the number of images in \code{x}, an error will be thrown.}
+#'    content of \code{target}. \code{target} must have the rows, columns and
+#'    bit depth of the images in \code{x}, and their total number of channels.
+#'    If it does not, an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -712,6 +712,10 @@ mergeChannels <- function(x, target = "new") {
     stop("'x' must be a list of Image objects.")
   }
 
+  if (length(x) == 0) {
+    stop("'x' must contain at least one Image object.")
+  }
+
   if (!all(sapply(x, isImage))) {
     stop("All elements of 'x' must be Image objects.")
   }
@@ -733,16 +737,24 @@ mergeChannels <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
+    if (
+      nrow(target) != nrow(x[[1]]) ||
+        ncol(target) != ncol(x[[1]]) ||
+        nchan(target) != sum(sapply(x, nchan))
+    ) {
+      stop(
+        "'target' must have the rows and columns of the images in 'x', ",
+        "and their total number of channels."
+      )
+    }
+    if (bitdepth(target) != bitdepth(x[[1]])) {
+      stop("'target' must have the same bit depth as the images in 'x'.")
+    }
     `_merge`(x, target)
   } else if (identical(target, "new")) {
-    out <- zeros(
-      nrow(x[[1]]),
-      ncol(x[[1]]),
-      length(x),
-      bitdepth(x[[1]])
-    )
+    out <- `_emptyImage`()
     if (onGPU(x[[1]])) {
-      toGPU(out)
+      `_toGPU`(out)
     }
     `_merge`(x, out)
     out
