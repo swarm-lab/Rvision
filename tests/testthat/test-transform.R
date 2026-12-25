@@ -296,3 +296,30 @@ test_that("rotate() writes into an Image target", {
   expect_error(rotate(img, "CLOCKWISE", zeros(4, 6, 1, "8U")), "dimensions")
   expect_error(rotate(img, "180", zeros(6, 4, 1, "8U")), "dimensions")
 })
+
+test_that("warp borders are transparent by default and opaque when given", {
+  at <- function(img) as.vector(pget(img, 10, 10))
+  img <- zeros(20, 20, 4)
+  # a shift of 100 pixels leaves only the border
+  shift <- matrix(c(1, 0, 0, 1, 100, 0), 2, 3)
+  persp <- rbind(c(1, 0, 100), c(0, 1, 0), c(0, 0, 1))
+  map <- zeros(20, 20, 1, "32F")
+  map[] <- -100
+
+  expect_equal(at(warpAffine(img, shift)), c(0, 0, 0, 0))
+  expect_equal(
+    at(warpAffine(img, shift, border_color = "black")),
+    c(0, 0, 0, 255)
+  )
+  expect_equal(at(warpPerspective(img, persp)), c(0, 0, 0, 0))
+  expect_equal(
+    at(warpPerspective(img, persp, border_color = "black")),
+    c(0, 0, 0, 255)
+  )
+  expect_equal(at(remap(img, map, map)), c(0, 0, 0, 0))
+  expect_equal(
+    at(remap(img, map, map, border_color = "black")),
+    c(0, 0, 0, 255)
+  )
+  expect_equal(at(warpAffine(zeros(20, 20, 3), shift)), c(0, 0, 0))
+})

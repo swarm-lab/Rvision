@@ -49,3 +49,18 @@ test_that("drawText() puts the edge of the text on row y, for every thickness", 
     }
   }
 })
+
+test_that("a drawn color is opaque on a 4-channel image", {
+  img <- zeros(20, 20, 4)
+  drawCircle(img, 10, 10, 5, color = "white", thickness = -1)
+  expect_equal(as.vector(pget(img, 10, 10)), c(255, 255, 255, 255))
+
+  img <- zeros(20, 20, 4)
+  square <- matrix(c(1, 1, 20, 1, 20, 20, 1, 20), ncol = 2, byrow = TRUE)
+  fillPoly(img, square, color = "white")
+  expect_equal(as.vector(pget(img, 10, 10)), c(255, 255, 255, 255))
+
+  img <- zeros(20, 20, 3)
+  drawCircle(img, 10, 10, 5, color = "white", thickness = -1)
+  expect_equal(as.vector(pget(img, 10, 10)), c(255, 255, 255))
+})

@@ -601,7 +601,7 @@ initUndistortRectifyMap <- function(
 #'
 #' @param border_color A value or vector of any kind of R color specification
 #'  compatible with \code{\link{col2bgr}} representing the color of the border
-#'  (default: "black").
+#'  (default: "#00000000", black that is transparent on 4-channel images).
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -622,7 +622,7 @@ remap <- function(
   map2,
   interpolation = "linear",
   border_type = "constant",
-  border_color = "black",
+  border_color = "#00000000",
   target = "new"
 ) {
   if (!isImage(image)) {
@@ -693,7 +693,7 @@ remap <- function(
       map2,
       interp,
       border_mode,
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       target
     )
   } else if (target == "new") {
@@ -709,7 +709,7 @@ remap <- function(
       map2,
       interp,
       border_mode,
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       out
     )
     out

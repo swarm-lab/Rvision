@@ -62,7 +62,7 @@ drawRectangle <- function(
     -pt1_y + nrow(image),
     pt2_x - 1,
     -pt2_y + nrow(image),
-    as.matrix(col2bgr(rep_len(color, l[1]))),
+    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
     rep_len(thickness, l[1])
   )
 }
@@ -137,7 +137,7 @@ drawRotatedRectangle <- function(
     rep_len(axis1, l[1]),
     rep_len(axis2, l[1]),
     rep_len(-angle, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]))),
+    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
     rep_len(thickness, l[1])
   )
 }
@@ -194,7 +194,7 @@ drawCircle <- function(image, x, y, radius, color = "red", thickness = 1) {
     x - 1,
     -y + nrow(image),
     rep_len(radius, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]))),
+    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
     rep_len(thickness, l[1])
   )
 }
@@ -279,7 +279,7 @@ drawEllipse <- function(
     rep_len(-angle, l[1]),
     rep_len(start_angle, l[1]),
     rep_len(end_angle, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]))),
+    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
     rep_len(thickness, l[1])
   )
 }
@@ -348,7 +348,7 @@ drawLine <- function(
     -pt1_y + nrow(image),
     pt2_x - 1,
     -pt2_y + nrow(image),
-    as.matrix(col2bgr(rep_len(color, l[1]))),
+    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
     rep_len(thickness, l[1])
   )
 }
@@ -422,7 +422,7 @@ drawArrow <- function(
     pt2_x - 1,
     -pt2_y + nrow(image),
     rep_len(tip_length, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]))),
+    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
     rep_len(thickness, l[1])
   )
 }
@@ -539,7 +539,7 @@ drawText <- function(
       1 +
       rep_len(italic, l[1]) * 16,
     rep_len(font_scale, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]))),
+    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
     rep_len(thickness, l[1]),
     rep_len(!bl_orig, l[1])
   )
@@ -674,7 +674,7 @@ drawPolyline <- function(
     l
   })
 
-  `_drawPolyLines`(image, line, closed, col2bgr(color), thickness)
+  `_drawPolyLines`(image, line, closed, col2bgr(color, alpha = TRUE), thickness)
 }
 
 
@@ -732,7 +732,7 @@ fillPoly <- function(image, polygon, color = "white") {
     l
   })
 
-  `_fillPoly`(image, polygon, col2bgr(color))
+  `_fillPoly`(image, polygon, col2bgr(color, alpha = TRUE))
 }
 
 
@@ -784,7 +784,7 @@ fillConvexPoly <- function(image, polygon, color = "white") {
   polygon[, 1] <- polygon[, 1] - 1
   polygon[, 2] <- -polygon[, 2] + nrow(image)
 
-  `_fillConvexPoly`(image, polygon, col2bgr(color))
+  `_fillConvexPoly`(image, polygon, col2bgr(color, alpha = TRUE))
 }
 
 
@@ -945,10 +945,10 @@ setTo <- function(image, mask, color = "red", target = "new") {
   }
 
   if (target == "self") {
-    `_setTo`(image, mask, col2bgr(color))
+    `_setTo`(image, mask, col2bgr(color, alpha = TRUE))
   } else {
     out <- cloneImage(image)
-    `_setTo`(out, mask, col2bgr(color))
+    `_setTo`(out, mask, col2bgr(color, alpha = TRUE))
     out
   }
 }

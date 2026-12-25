@@ -10,7 +10,7 @@ warpAffine(
   interp_mode = "linear",
   inverse_map = TRUE,
   border_type = "constant",
-  border_color = "black",
+  border_color = "#00000000",
   target = "new",
   output_size = dim(image)[1:2]
 )
@@ -57,7 +57,7 @@ any of the following:
 
 \item{border_color}{A value or vector of any kind of R color specification
 compatible with \code{\link{col2bgr}} representing the color of the border
-(default: "black").}
+(default: "#00000000", black that is transparent on 4-channel images).}
 
 \item{target}{The location where the results should be stored. It can take 3
 values:

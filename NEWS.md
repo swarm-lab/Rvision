@@ -69,6 +69,7 @@
 
 ## Minor improvements and fixes
 
+* draw functions: a drawn color, including the default, is now opaque on a 4-channel image. It used to be written with an alpha of 0. In warpAffine, warpPerspective and remap, a border color that you give is now opaque too; the default border stays transparent.
 * Require ROpenCVLite 5.10.1 or later.
 * On Windows, Rvision no longer copies the OpenCV DLLs into its install folder. The installed package is about 400 Mb smaller.
 * Installing Rvision from source no longer prints the message "'Rcpp:::CxxFlags' has not been needed since 2013".

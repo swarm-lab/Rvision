@@ -599,7 +599,7 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #'
 #' @param border_color A value or vector of any kind of R color specification
 #'  compatible with \code{\link{col2bgr}} representing the color of the border
-#'  (default: "black").
+#'  (default: "#00000000", black that is transparent on 4-channel images).
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -644,7 +644,7 @@ warpAffine <- function(
   interp_mode = "linear",
   inverse_map = TRUE,
   border_type = "constant",
-  border_color = "black",
+  border_color = "#00000000",
   target = "new",
   output_size = dim(image)[1:2]
 ) {
@@ -702,7 +702,7 @@ warpAffine <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       target
     )
   } else if (target == "self") {
@@ -711,7 +711,7 @@ warpAffine <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       image
     )
   } else if (target == "new") {
@@ -745,7 +745,7 @@ warpAffine <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       out
     )
     out
@@ -893,7 +893,7 @@ getAffineTransform <- function(from, to, from_dim, to_dim = from_dim) {
 #'
 #' @param border_color A value or vector of any kind of R color specification
 #'  compatible with \code{\link{col2bgr}} representing the color of the border
-#'  (default: "black").
+#'  (default: "#00000000", black that is transparent on 4-channel images).
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -939,7 +939,7 @@ warpPerspective <- function(
   interp_mode = "linear",
   inverse_map = TRUE,
   border_type = "constant",
-  border_color = "black",
+  border_color = "#00000000",
   target = "new",
   output_size = dim(image)[1:2]
 ) {
@@ -993,7 +993,7 @@ warpPerspective <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       target
     )
   } else if (target == "self") {
@@ -1002,7 +1002,7 @@ warpPerspective <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       image
     )
   } else if (target == "new") {
@@ -1036,7 +1036,7 @@ warpPerspective <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color),
+      col2bgr(border_color, alpha = TRUE),
       out
     )
     out
