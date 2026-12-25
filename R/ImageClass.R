@@ -100,6 +100,7 @@ image <- function(...) {
 #' @aliases plot.Rcpp_Image
 #'
 #' @description Plotting method for objects inheriting from class \code{\link{Image}}.
+#'  A 2-channel image is drawn with channel 1 in blue and channel 2 in green.
 #'
 #' @param x An \code{\link{Image}} object.
 #'
@@ -173,7 +174,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
     img <- img[,, 3:1, drop = FALSE]
   } else if (dim(img)[3] == 4) {
     img <- img[,, c(3:1, 4), drop = FALSE]
-  } else {
+  } else if (dim(img)[3] == 1) {
     img <- array(img, dim = c(nrow(img), ncol(img), 3))
   }
 
@@ -208,6 +209,13 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
   } else {
     img <- pmin(pmax((img - range[1]) / (range[2] - range[1]), 0), 1)
     img[is.na(img)] <- 0
+  }
+
+  if (dim(img)[3] == 2) {
+    img <- array(
+      c(numeric(length(img) / 2), img[,, 2:1]),
+      dim = c(dim(img)[1:2], 3)
+    )
   }
 
   op <- par(mar = rep(0, 4))

@@ -30,6 +30,25 @@ test_that("plot() keeps the dimensions of a 1-row colour image", {
   expect_equal(dim(plot_values(zeros(1, 5, 3, "8U"))), c(1, 5, 3))
 })
 
+test_that("plot() draws a 2-channel image in blue and green", {
+  img <- zeros(1, 2, 2, "8U")
+  pset(img, 1:2, c(1, 1), matrix(c(51, 102, 153, 204), 2, 2))
+  shown <- plot_values(img)
+
+  expect_equal(shown[1, , 1], c(0, 0))
+  expect_equal(shown[1, , 2], c(102, 204) / 255)
+  expect_equal(shown[1, , 3], c(51, 153) / 255)
+
+  # the added red channel does not change the automatic range
+  img <- zeros(1, 2, 2, "32F")
+  pset(img, 1:2, c(1, 1), matrix(c(10, 20, 30, 40), 2, 2))
+  shown <- plot_values(img)
+
+  expect_equal(shown[1, , 1], c(0, 0))
+  expect_equal(shown[1, , 2], c(1 / 3, 1))
+  expect_equal(shown[1, , 3], c(0, 2 / 3))
+})
+
 test_that("plot() scales an integer image by the range of its type", {
   img <- zeros(1, 3, 1, "16U")
   pset(img, 1:3, c(1, 1, 1), matrix(c(1000, 2000, 3000), nrow = 1))

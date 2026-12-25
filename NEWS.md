@@ -111,6 +111,7 @@
 * pget and pset: reading or writing 10,000 pixels of a 1000 x 1000 image is 4 to 9 times faster (1.0 to 2.6 ms before, 0.26 to 0.32 ms after, measured on 8U images with 1 or 3 channels and on 64F images with 3 or 4 channels).
 * plot: the graphical margins are restored when drawing an Image fails.
 * plot: a color image with one row or one column no longer loses its dimensions. A NaN pixel or a constant negative image no longer stops plot(). A float image with the same value in every pixel is drawn in black.
+* plot: a 2-channel image is now drawn with channel 1 in blue and channel 2 in green. Channel 1 used to be drawn in red as well as in blue.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.
