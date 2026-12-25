@@ -53,6 +53,7 @@
 * adaptiveThreshold, blur, boxFilter, changeBitDepth, filter2D, flip, gaussianBlur, inpaint, invert, laplacian, medianBlur, morph, scharr, sepFilter2D, setTo, sobel, sqrBoxFilter and threshold: remove the deprecated argument in_place. Use target = "self" instead of in_place = TRUE. Leave out the argument, or use target = "new", instead of in_place = FALSE.
 * tile: an Image target is no longer converted to the color space of the input image.
 * plot: an integer image that is not 8U is now scaled by the range of its bit depth (for example 0 to 65535 for 16U). It used to be stretched from its lowest to its highest pixel. Use the new argument range to choose another range.
+* plot: an xlim or ylim that is reversed, does not overlap the image or is not 2 finite numbers now gives an error that names it.
 * connectedComponents: the column top of the stats matrix is now the column bottom. It holds the y of the bottom row of the bounding box, counted from 1, as in subImage. The column top held the y of the top row. Code that reads the column top now gives an error.
 * imhist: the default of nbins is now 256 (it was 257). The first column of the result now holds the lower boundary of each bin (0 to 255 for an 8U image). It used to hold nbins evenly spaced values from the lower to the upper end of range. These matched the bins only when nbins was equal to range[2] - range[1] + 1. An image that is not 8U, 16U or 32F now gives an error that names image.
 * autothreshold and threshold: the histogram now has one bin of width 1 for each integer value of the pixel range. On a 32F image with non-integer pixel values, the threshold can differ from earlier versions (seen with method = "Triangle"). Results for 8U images are the same.
@@ -112,6 +113,7 @@
 * plot: the graphical margins are restored when drawing an Image fails.
 * plot: a color image with one row or one column no longer loses its dimensions. A NaN pixel or a constant negative image no longer stops plot(). A float image with the same value in every pixel is drawn in black.
 * plot: a 2-channel image is now drawn with channel 1 in blue and channel 2 in green. Channel 1 used to be drawn in red as well as in blue.
+* plot: a fractional xlim or ylim no longer stretches or shifts the pixels.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.

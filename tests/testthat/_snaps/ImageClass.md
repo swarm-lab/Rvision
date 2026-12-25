@@ -1,3 +1,41 @@
+# plot() names 'xlim' and 'ylim' when it rejects them
+
+    Code
+      plot(img, xlim = "a")
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'xlim' must be 2 finite numbers, the first not above the second.
+    Code
+      plot(img, xlim = c(1, 2, 3))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'xlim' must be 2 finite numbers, the first not above the second.
+    Code
+      plot(img, xlim = c(NA, 1))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'xlim' must be 2 finite numbers, the first not above the second.
+    Code
+      plot(img, xlim = c(4, 2))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'xlim' must be 2 finite numbers, the first not above the second.
+    Code
+      plot(img, xlim = c(10, 20))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'xlim' must overlap the columns of the image.
+    Code
+      plot(img, ylim = c(3, 1))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'ylim' must be 2 finite numbers, the first not above the second.
+    Code
+      plot(img, ylim = c(10, 20))
+    Condition
+      Error in `plot.Rcpp_Image()`:
+      ! 'ylim' must overlap the rows of the image.
+
 # plot() names 'range' when it rejects it
 
     Code

@@ -19,7 +19,9 @@ range. A float image with no variation is drawn in black. With
 the pixels outside the range are clipped. \code{NaN} pixels are shown in
 black.}
 
-\item{...}{Additional arguments to be passed to \code{\link{rasterImage}}.}
+\item{...}{Additional arguments to be passed to \code{\link{rasterImage}}.
+\code{xlim} and \code{ylim} select the columns and rows to show. Each is 2
+numbers, the first not above the second, that overlap the image.}
 }
 \description{
 Plotting method for objects inheriting from class \code{\link{Image}}.

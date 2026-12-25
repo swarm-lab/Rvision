@@ -114,6 +114,8 @@ image <- function(...) {
 #'  black.
 #'
 #' @param ... Additional arguments to be passed to \code{\link{rasterImage}}.
+#'  \code{xlim} and \code{ylim} select the columns and rows to show. Each is 2
+#'  numbers, the first not above the second, that overlap the image.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -152,22 +154,41 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
     ylim <- c(1, nrow(x))
   }
 
+  if (
+    !(is.numeric(xlim) &&
+      length(xlim) == 2 &&
+      all(is.finite(xlim)) &&
+      xlim[1] <= xlim[2])
+  ) {
+    stop("'xlim' must be 2 finite numbers, the first not above the second.")
+  }
+
+  if (xlim[1] > ncol(x) || xlim[2] < 1) {
+    stop("'xlim' must overlap the columns of the image.")
+  }
+
+  if (
+    !(is.numeric(ylim) &&
+      length(ylim) == 2 &&
+      all(is.finite(ylim)) &&
+      ylim[1] <= ylim[2])
+  ) {
+    stop("'ylim' must be 2 finite numbers, the first not above the second.")
+  }
+
+  if (ylim[1] > nrow(x) || ylim[2] < 1) {
+    stop("'ylim' must overlap the rows of the image.")
+  }
+
+  cols <- c(max(1, floor(xlim[1])), min(ncol(x), ceiling(xlim[2])))
+  rows <- c(max(1, floor(ylim[1])), min(nrow(x), ceiling(ylim[2])))
+
   if (onGPU(x)) {
     y <- cloneImage(x)
     fromGPU(y)
-    img <- y[
-      min(nrow(y), ylim[2]):max(1, ylim[1]),
-      max(1, xlim[1]):min(ncol(y), xlim[2]),
-      ,
-      drop = FALSE
-    ]
+    img <- y[rows[2]:rows[1], cols[1]:cols[2], , drop = FALSE]
   } else {
-    img <- x[
-      min(nrow(x), ylim[2]):max(1, ylim[1]),
-      max(1, xlim[1]):min(ncol(x), xlim[2]),
-      ,
-      drop = FALSE
-    ]
+    img <- x[rows[2]:rows[1], cols[1]:cols[2], , drop = FALSE]
   }
 
   if (dim(img)[3] == 3) {
@@ -235,10 +256,10 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 
   rasterImage(
     img,
-    xleft = max(1, xlim[1]) - 0.5,
-    xright = min(ncol(x), xlim[2]) + 0.5,
-    ybottom = max(1, ylim[1]) - 0.5,
-    ytop = min(nrow(x), ylim[2]) + 0.5,
+    xleft = cols[1] - 0.5,
+    xright = cols[2] + 0.5,
+    ybottom = rows[1] - 0.5,
+    ytop = rows[2] + 0.5,
     ...
   )
 }

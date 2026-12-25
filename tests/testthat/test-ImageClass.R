@@ -49,6 +49,42 @@ test_that("plot() draws a 2-channel image in blue and green", {
   expect_equal(shown[1, , 3], c(0, 2 / 3))
 })
 
+test_that("plot() places whole pixels for any xlim and ylim", {
+  withr::local_pdf(withr::local_tempfile(fileext = ".pdf"))
+  shown <- NULL
+  local_mocked_bindings(
+    rasterImage = function(image, ...) shown <<- list(image = image, ...)
+  )
+  img <- zeros(4, 5, 1, "8U")
+  edges <- function() {
+    c(shown$xleft, shown$xright, shown$ybottom, shown$ytop)
+  }
+
+  suppressMessages(plot(img, xlim = c(1.5, 3.2), ylim = c(1.5, 3.2)))
+  expect_equal(dim(shown$image), c(4, 4, 3))
+  expect_equal(edges(), c(0.5, 4.5, 0.5, 4.5))
+
+  suppressMessages(plot(img, xlim = c(0, 100)))
+  expect_equal(dim(shown$image), c(4, 5, 3))
+  expect_equal(edges(), c(0.5, 5.5, 0.5, 4.5))
+
+  suppressMessages(plot(img, xlim = c(3, 3)))
+  expect_equal(dim(shown$image), c(4, 1, 3))
+})
+
+test_that("plot() names 'xlim' and 'ylim' when it rejects them", {
+  img <- zeros(4, 5, 1, "8U")
+  expect_snapshot(error = TRUE, {
+    plot(img, xlim = "a")
+    plot(img, xlim = c(1, 2, 3))
+    plot(img, xlim = c(NA, 1))
+    plot(img, xlim = c(4, 2))
+    plot(img, xlim = c(10, 20))
+    plot(img, ylim = c(3, 1))
+    plot(img, ylim = c(10, 20))
+  })
+})
+
 test_that("plot() scales an integer image by the range of its type", {
   img <- zeros(1, 3, 1, "16U")
   pset(img, 1:3, c(1, 1, 1), matrix(c(1000, 2000, 3000), nrow = 1))
