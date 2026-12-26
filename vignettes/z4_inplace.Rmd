@@ -90,7 +90,8 @@ But what if I want to preserve the original object AND be fast at the same time?
 Then you are in luck. `Rvision` - still thanks to `OpenCV` - also offers "target" 
 operations, that is operations which results can be stored in another image in
 memory (the target) as long as that image was pre-allocated before the operation
-takes place and that it has the same memory footprint as the original image. 
+takes place and that it has the rows, columns, channels and bit depth of the result, which can
+differ from those of the original image. 
 This is as fast as in-place operations but it does not modify the original image;
 instead, it modifies a separate image that serves as a placeholder for the 
 results. 

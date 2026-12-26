@@ -45,6 +45,8 @@
 
 * Remove linearPolar and logPolar (removed from OpenCV 5). Use the new warpPolar function with mode = "linear" or mode = "log". The default center of the transformation is the exact center of the image, including for non-square images.
 * Replace split and merge with splitChannels and mergeChannels. They no longer mask base::split and base::merge. mergeChannels accepts any list of single-channel images, such as the output of lapply() on the result of splitChannels.
+* log: with Rvision loaded, a base given as the second argument, as in log(8, 2), is used again. It used to be ignored, and the natural logarithm was returned.
+* mean and sum: for a list of images, the old values of target are no longer added to the result.
 * mergeChannels: an empty list now gives an error that names 'x'. An Image 'target' with the wrong number of rows, columns or channels, or the wrong bit depth, now gives an error. It used to be resized without a message.
 * Remove the color space label of an Image (the space field). Remove the colorspace function and the colorspace argument of image, ones, readMulti and zeros. A conversion no longer reads a label.
 * Image objects no longer have the $GPU field. Use onGPU() to check the device, and toGPU() or fromGPU() to move an image.
@@ -59,15 +61,15 @@
 * autothreshold and threshold: the histogram now has one bin of width 1 for each integer value of the pixel range. On a 32F image with non-integer pixel values, the threshold can differ from earlier versions (seen with method = "Triangle"). Results for 8U images are the same.
 * image: an array with more than 4 channels now gives an error that names the argument. It used to build an image that most functions could not use, with unclear errors such as "Unknown image type". splitChannels() and extractChannel() worked on such an image. Split the array in R before you call image().
 * border: on an image with 4 channels, the border is now opaque by default, and the color can have an alpha value, such as "transparent" or "#FF000080". It used to be always transparent, whatever the color.
-* border, cloneImage, subImage and tile: a target of another size now gives an error. Before, the target was resized, or for subImage, width and height were ignored. extractChannel now also gives an error instead of resizing.
+* border, cloneImage, subImage and tile: a target of another size now gives an error. Before, the target was resized, or for subImage, width and height were ignored. extractChannel now also gives an error instead of resizing. cloneImage and tile also reject other channels or another bit depth.
 * changeBitDepth and changeColorSpace: a target must now have the shape and bit depth of the result. It used to be resized.
-* add, subtract, multiply, divide, absdiff, compare, bitAnd, bitOr, bitNot, bitMin and bitMax: a target of the wrong shape now gives an error. It used to be resized. For add, subtract, multiply and divide, the bit depth of target still sets that of the result.
+* add, subtract, multiply, divide, absdiff, compare, bitAnd, bitOr, bitNot, bitMin and bitMax: a target of the wrong shape or bit depth now gives an error. It used to be resized. For add, subtract, multiply and divide, the bit depth of target still sets that of the result.
 * The filtering functions of filters.R, such as blur, sobel, threshold, invert, pyrDown and pyrUp: a target of the wrong shape or bit depth now gives an error. Before, it was resized, or for pyrDown and pyrUp, a size close to the default was used as given. pyrUp now takes another size from output_size. sqrBoxFilter requires the bit depth of its result, 32F or 64F.
-* CLAHE, distanceTransform, histEq, histmatch, LUT, reduce and rotate: a target of the wrong shape now gives an error.
+* CLAHE, distanceTransform, histEq, histmatch, LUT, reduce and rotate: a target of the wrong shape or bit depth now gives an error.
 * morph, anisotropicDiffusion, edgePreservingFilter, niBlackThreshold and thinning: a target of the wrong shape or bit depth now gives an error.
 * flip, not, inpaint, undistort, pow, sqrt, exp and log: a target of the wrong shape or bit depth now gives an error.
-* resize, canny, inRange, farneback, connectedComponents and createHanningWindow: a target of the wrong shape now gives an error. createHanningWindow also rejects a win_size or bitdepth that differs from the target.
-* addWeighted, mean, sum, readFrame and readNext: a target of the wrong shape now gives an error.
+* resize, canny, inRange, farneback, connectedComponents and createHanningWindow: a target of the wrong shape or bit depth now gives an error. createHanningWindow also rejects a win_size or bitdepth that differs from the target.
+* addWeighted, mean, sum, readFrame and readNext: a target of the wrong shape or bit depth now gives an error. The bit depth of target still sets that of the result for addWeighted and sum, and can be 32F or 64F for mean.
 * warpAffine and warpPerspective, also through rotateScale: a target must now have the rows and columns of output_size, and the channels and bit depth of image. Before, a target of another size set the size of the result.
 
 ## New features
@@ -131,11 +133,10 @@
 * plot: a color image with one row or one column no longer loses its dimensions. A NaN pixel or a constant negative image no longer stops plot(). A float image with the same value in every pixel is drawn in black.
 * plot: a 2-channel image is now drawn with channel 1 in blue and channel 2 in green. Channel 1 used to be drawn in red as well as in blue.
 * plot: a fractional xlim or ylim no longer stretches or shifts the pixels.
+* polarToCart: now returns the x and y coordinates. It used to run the reverse conversion and return wrong values.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
-* log: with Rvision loaded, a base given as the second argument, as in log(8, 2), is used again. It used to be ignored, and the natural logarithm was returned.
-* mean and sum: for a list of images, the old values of target are no longer added to the result.
-* polarToCart: now returns the x and y coordinates. It used to run the reverse conversion and return wrong values.
+* readFrame and readNext: an error, such as reading past the last frame, no longer empties the target.
 * readHIS, readMulti, write.Image and writeMulti: a path that is not one string now gives an error that names the argument.
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.
 * readMulti: a file that cannot be read as an image gives an error.

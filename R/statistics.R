@@ -231,7 +231,11 @@ mean.list <- function(x, target = "new", ...) {
       out <- zeros(nrow(target), ncol(target), nchan(target), depth)
       lapply(x, `_plus`, image2 = out, target = out)
       divide(out, length(x), "self")
+      gpu <- onGPU(target)
       cloneImage(out, target)
+      if (gpu) {
+        toGPU(target)
+      }
     } else if (target == "new") {
       out <- zeros(
         nrow(x[[1]]),

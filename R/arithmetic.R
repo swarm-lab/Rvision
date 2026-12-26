@@ -151,9 +151,7 @@ setGeneric("%i^%", function(e1, e2) {
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{e1} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{e1}, nothing will be stored.}
+#'    content of \code{e1} but will replace that of \code{target}.}
 #'  }
 #'
 #'  An Image \code{target} must have the rows, columns and channels of
@@ -185,7 +183,8 @@ addWeighted <- function(e1, e2, weight = c(0.5, 0.5), target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+    big <- larger_image(e1, e2)
+    check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
     `_addWeighted`(e1, weight[1], e2, weight[2], target)
   } else if (target == "self") {
     `_addWeighted`(e1, weight[1], e2, weight[2], e1)

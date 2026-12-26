@@ -317,7 +317,7 @@ readNext.Rcpp_Queue <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), 3, "8U")
+    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
     check <- `_readNextQueue`(x, target)
     if (check == 1) {
       stop("No more frames available.")
@@ -325,7 +325,7 @@ readNext.Rcpp_Queue <- function(x, target = "new") {
       warning("Empty queue. 'target' was not modified.")
     }
   } else if (target == "new") {
-    out <- zeros(nrow(x), ncol(x), 3)
+    out <- `_emptyImage`()
     check <- `_readNextQueue`(x, out)
     if (check == 1) {
       stop("No more frames available.")

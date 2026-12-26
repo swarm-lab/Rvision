@@ -88,12 +88,5 @@ void Video::readFrame(int frameId, Image& target) {
   std::lock_guard<std::mutex> lock(this->state->mutex);
   this->cap.set(cv::CAP_PROP_POS_FRAMES, frameId - 1);
 
-  if (target.onGPU()) {
-    if (!this->cap.read(target.umat()))
-      Rcpp::stop("No more frames available.");
-    return;
-  }
-
-  if (!this->cap.read(target.mat()))
-    Rcpp::stop("No more frames available.");
+  read_frame(this->cap, target);
 }

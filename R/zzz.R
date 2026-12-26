@@ -19,6 +19,13 @@ is_whole <- function(x) {
     abs(x) <= .Machine$integer.max
 }
 
+# OpenCV treats a very small input as a scalar, and sizes the result from the
+# other one
+larger_image <- function(e1, e2) {
+  if (prod(dim(e2)) > prod(dim(e1))) e2 else e1
+}
+
+
 check_target <- function(target, nrow, ncol, nchan, bitdepth) {
   if (
     !identical(as.double(dim(target)), as.double(c(nrow, ncol, nchan))) ||
@@ -90,7 +97,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_plus`(e1, e2, target)
     }
   )
@@ -212,7 +220,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_minus`(e1, e2, target)
     }
   )
@@ -334,7 +343,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_multiply`(e1, e2, target)
     }
   )
@@ -456,7 +466,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_divide`(e1, e2, target)
     }
   )
@@ -792,7 +803,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       `_absdiff`(e1, e2, target)
     }
   )
@@ -1006,7 +1018,9 @@ methods::evalqOnLoad({
 #'    number of channels and bit depth as \code{x}, or an error is thrown.}
 #'  }
 #'
-#' @param ... Ignored.
+#' @param ... If \code{x} is not an \code{\link{Image}} object, passed to
+#'  \code{\link[base]{log}}, where a second argument is the base. An
+#'  \code{\link{Image}} object accepts no further argument.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
@@ -1067,13 +1081,19 @@ methods::evalqOnLoad({
     }
   })
 
-  setMethod("log", "array", function(x, target, ..., base = exp(1)) {
+  log_other <- function(x, target, ..., base) {
     # the generic fills in "new" when no second argument is given
     if (!missing(target) && !identical(target, "new")) {
-      base <- target
+      base::log(x, target, ...)
+    } else if (missing(base)) {
+      base::log(x, ...)
+    } else {
+      base::log(x, base, ...)
     }
-    base::log(x, base, ...)
-  })
+  }
+  setMethod("log", "array", log_other)
+  # for a 'ts', which else reaches a method that drops the base
+  setMethod("log", "structure", log_other)
 })
 
 
@@ -1236,7 +1256,11 @@ methods::evalqOnLoad({
         # not summed in 'target', which holds old values and can be one of 'x'
         out <- zeros(nrow(target), ncol(target), nchan(target), depth)
         lapply(x, `_plus`, image2 = out, target = out)
+        gpu <- onGPU(target)
         cloneImage(out, target)
+        if (gpu) {
+          toGPU(target)
+        }
       } else if (target == "new") {
         out <- zeros(
           nrow(x[[1]]),
@@ -1277,16 +1301,11 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
-        )
-      }
-
-      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
-        stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
       }
 
@@ -1325,12 +1344,6 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(target, "target")
       check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
-      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
-        stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
-        )
-      }
-
       `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -1359,12 +1372,6 @@ methods::evalqOnLoad({
       check_restored(e2, "e2")
       check_restored(target, "target")
       check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
-      if (any(dim(e2) != dim(target)) | bitdepth(e2) != bitdepth(target)) {
-        stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e2'."
-        )
-      }
-
       `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -1435,16 +1442,11 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
-        )
-      }
-
-      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
-        stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
         )
       }
 
@@ -1483,12 +1485,6 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(target, "target")
       check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
-      if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
-        stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
-        )
-      }
-
       `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -1517,12 +1513,6 @@ methods::evalqOnLoad({
       check_restored(e2, "e2")
       check_restored(target, "target")
       check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
-      if (any(dim(e2) != dim(target)) | bitdepth(e2) != bitdepth(target)) {
-        stop(
-          "'target' must have the same dimensions, number of channels, and bit depth as 'e2'."
-        )
-      }
-
       `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -1608,7 +1598,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), "8U")
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), "8U")
       `_compare`(e1, e2, comparison(comparison), target)
     }
   )
@@ -2087,7 +2078,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       `_and`(e1, e2, target)
     }
   )
@@ -2209,7 +2201,8 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      big <- larger_image(e1, e2)
+      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       `_or`(e1, e2, target)
     }
   )

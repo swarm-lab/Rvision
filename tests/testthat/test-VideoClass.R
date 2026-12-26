@@ -101,3 +101,17 @@ test_that("readFrame() and readNext() require a target of the frame shape", {
   expect_error(readFrame(v, 1, target = small), "'target'")
   expect_error(readNext(v, target = small), "'target'")
 })
+
+test_that("readNext() accepts a gray target and keeps it past the end", {
+  f <- withr::local_tempfile(fileext = ".png")
+  write.Image(zeros(20, 30, 1) + 7, f)
+  v <- video(f, api = "IMAGES")
+  withr::defer(`_releaseVideo`(v))
+  target <- zeros(20, 30, 1, "8U")
+
+  expect_error(readNext(v, target = zeros(20, 30, 3, "8U")), "'target'")
+  readNext(v, target = target)
+  expect_equal(range(as.array(target)), c(7, 7))
+  expect_error(readNext(v, target = target), "No more frames")
+  expect_equal(dim(target), c(20, 30, 1))
+})

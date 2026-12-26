@@ -41,19 +41,16 @@ to use during resizing (default: "linear"). It can be any of the following:
 }}
 
 \item{target}{The location where the results should be stored. It can take 2
- values:
- \describe{
-  \item{"new":}{a new \code{\link{Image}} object is created and the results
-   are stored inside (the default).}
-  \item{An \code{\link{Image}} object:}{the results are stored in another
-   existing \code{\link{Image}} object. This is fast but will replace the
-   content of \code{target}. If \code{target} does not have the size of the
-   resized image, it is resized to that size.}
- }
-
- An Image \code{target} must have the size given by \code{height},
- \code{width}, \code{fx} and \code{fy}, and the channels and bit depth of
- \code{image}.}
+values:
+\describe{
+ \item{"new":}{a new \code{\link{Image}} object is created and the results
+  are stored inside (the default).}
+ \item{An \code{\link{Image}} object:}{the results are stored in another
+  existing \code{\link{Image}} object. This is fast but will replace the
+  content of \code{target}. It must have the size
+  given by \code{height}, \code{width}, \code{fx} and \code{fy}, and the
+  channels and bit depth of \code{image}, or an error is thrown.}
+}}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

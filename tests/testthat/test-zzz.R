@@ -94,3 +94,24 @@ test_that("sum() of images replaces the content of target", {
 
   expect_error(sum(list(a, b), target = zeros(2, 2, 1, "32F")), "'target'")
 })
+
+test_that("sum() of images keeps a GPU target on the GPU", {
+  x <- zeros(4, 6, 1, "32F") + 1
+  target <- zeros(4, 6, 1, "32F")
+  toGPU(target)
+  sum(list(x, x), target = target)
+  expect_true(onGPU(target))
+  mean(list(x, x), target = target)
+  expect_true(onGPU(target))
+})
+
+test_that("a small e1 does not let the operators resize target", {
+  e1 <- zeros(1, 1, 1, "8U")
+  e2 <- zeros(10, 12, 1, "8U")
+
+  expect_error(add(e1, e2, target = zeros(1, 1, 1, "8U")), "'target'")
+  expect_error(compare(e1, e2, target = zeros(1, 1, 1, "8U")), "'target'")
+  target <- zeros(10, 12, 1, "8U")
+  add(e1, e2 + 5, target = target)
+  expect_equal(range(as.array(target)), c(5, 5))
+})

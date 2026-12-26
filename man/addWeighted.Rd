@@ -24,9 +24,7 @@ rescaled accordingly.}
    destructive).}
   \item{An \code{\link{Image}} object:}{the results are stored in another
    existing \code{\link{Image}} object. This is fast and will not replace the
-   content of \code{e1} but will replace that of \code{target}. Note that
-   if \code{target} does not have the same dimensions, number of channels, and
-   bit depth as \code{e1}, nothing will be stored.}
+   content of \code{e1} but will replace that of \code{target}.}
  }
 
  An Image \code{target} must have the rows, columns and channels of

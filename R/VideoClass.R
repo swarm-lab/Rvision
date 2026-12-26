@@ -238,10 +238,10 @@ readFrame.Rcpp_Video <- function(x, pos, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), 3, "8U")
+    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
     `_readFrame`(x, pos, target)
   } else if (target == "new") {
-    out <- zeros(nrow(x), ncol(x), 3)
+    out <- `_emptyImage`()
     `_readFrame`(x, pos, out)
     out
   } else {
@@ -258,10 +258,10 @@ readNext.Rcpp_Video <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), 3, "8U")
+    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
     `_readNextVideo`(x, target)
   } else if (target == "new") {
-    out <- zeros(nrow(x), ncol(x), 3)
+    out <- `_emptyImage`()
     `_readNextVideo`(x, out)
     out
   } else {

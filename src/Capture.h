@@ -64,16 +64,32 @@ Rcpp::NumericVector Capture::dim() {
                                      this->cap.get(cv::CAP_PROP_FRAME_WIDTH));
 }
 
+// An empty target takes any frame. Another one must match it.
+inline bool frame_fits(Image& target, const cv::Mat& frame) {
+  cv::Size size = target.onGPU() ? target.umat().size() : target.mat().size();
+  int type = target.onGPU() ? target.umat().type() : target.mat().type();
+  return size.area() == 0 || (size == frame.size() && type == frame.type());
+}
+
+// Read into a local matrix, so that a failure leaves 'target' unchanged
+inline void read_frame(cv::VideoCapture& cap, Image& target) {
+  double pos = cap.get(cv::CAP_PROP_POS_FRAMES);
+  cv::Mat frame;
+  if (!cap.read(frame))
+    Rcpp::stop("No more frames available.");
+  if (!frame_fits(target, frame)) {
+    cap.set(cv::CAP_PROP_POS_FRAMES, pos);
+    Rcpp::stop("'target' must have the channels and bit depth of the frame.");
+  }
+  if (target.onGPU())
+    frame.copyTo(target.umat());
+  else
+    frame.copyTo(target.mat());
+}
+
 void Capture::readNext(Image& target) {
   this->check_free();
   std::lock_guard<std::mutex> lock(this->state->mutex);
 
-  if (target.onGPU()) {
-    if (!this->cap.read(target.umat()))
-      Rcpp::stop("No more frames available.");
-    return;
-  }
-
-  if (!this->cap.read(target.mat()))
-    Rcpp::stop("No more frames available.");
+  read_frame(this->cap, target);
 }

@@ -218,6 +218,9 @@ int Queue::readNext(Image& target) {
     return 2;
   }
 
+  if (!frame_fits(target, this->_buffer[this->_head]))
+    Rcpp::stop("'target' must have the channels and bit depth of the frame.");
+
   if (target.onGPU()) {
     this->_buffer[this->_head].copyTo(target.umat());
   } else {

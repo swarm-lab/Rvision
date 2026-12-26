@@ -1651,7 +1651,9 @@ pyrUp <- function(
       !is.numeric(output_size) ||
       !all(is.finite(output_size)) ||
       !all(output_size %% 1 == 0) ||
-      !all(abs(output_size - double_size) == output_size %% 2)
+      !all(abs(output_size - double_size) == output_size %% 2) ||
+      # OpenCV leaves the third column unset
+      (ncol(image) == 1 && output_size[2] == 3)
   ) {
     stop(
       "'output_size' must contain two whole numbers, each equal to twice the ",

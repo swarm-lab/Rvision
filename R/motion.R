@@ -59,6 +59,19 @@ createHanningWindow <- function(
     stop("'win_size' must contain only two elements. ")
   }
 
+  if (
+    any(
+      !is.finite(win_size) |
+        win_size %% 1 != 0 |
+        win_size > .Machine$integer.max
+    )
+  ) {
+    stop(
+      "'win_size' must contain two finite whole numbers ",
+      "between 2 and 2147483647."
+    )
+  }
+
   if (isImage(target)) {
     if (onGPU(target)) {
       stop("'target' is on the GPU. Call fromGPU() on 'target' first.")
@@ -96,19 +109,6 @@ createHanningWindow <- function(
       "64F" = 6L,
       stop("Invalid bit depth.")
     )
-
-    if (
-      any(
-        !is.finite(win_size) |
-          win_size %% 1 != 0 |
-          win_size > .Machine$integer.max
-      )
-    ) {
-      stop(
-        "'win_size' must contain two finite whole numbers ",
-        "between 2 and 2147483647."
-      )
-    }
 
     out <- zeros(win_size[2], win_size[1], 1, bitdepth)
     `_createHanningWindow`(win_size, type, out)

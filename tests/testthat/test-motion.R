@@ -9,7 +9,7 @@ test_that("createHanningWindow() rejects fractional new window sizes", {
 test_that("createHanningWindow() requires win_size and bitdepth to match target", {
   target <- zeros(10, 20, 1, "32F")
 
-  expect_error(createHanningWindow(c(3.5, 4.5), target = target), "'target'")
+  expect_error(createHanningWindow(c(3.5, 4.5), target = target), "'win_size'")
   expect_error(createHanningWindow(c(10, 20), target = target), "'target'")
   expect_error(
     createHanningWindow(target = target, bitdepth = "64F"),

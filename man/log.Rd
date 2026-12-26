@@ -22,7 +22,9 @@ values:
   number of channels and bit depth as \code{x}, or an error is thrown.}
 }}
 
-\item{...}{Ignored.}
+\item{...}{If \code{x} is not an \code{\link{Image}} object, passed to
+\code{\link[base]{log}}, where a second argument is the base. An
+\code{\link{Image}} object accepts no further argument.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

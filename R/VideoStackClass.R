@@ -448,7 +448,7 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
 
   # checked before any frame position moves
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), 3, "8U")
+    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
   }
 
   test <- which(pos <= cumsum(x@nframes))
@@ -462,7 +462,7 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
   if (isImage(target)) {
     `_readFrame`(x[[vid]], pos, target)
   } else if (target == "new") {
-    out <- zeros(nrow(x), ncol(x), 3)
+    out <- `_emptyImage`()
     `_readFrame`(x[[vid]], pos, out)
     out
   } else {
@@ -480,7 +480,7 @@ readNext.VideoStack <- function(x, target = "new") {
 
   # checked before any frame position moves
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), 3, "8U")
+    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
   }
 
   pos <- sapply(x, function(x) frame(x))
@@ -498,7 +498,7 @@ readNext.VideoStack <- function(x, target = "new") {
   if (isImage(target)) {
     `_readNextVideo`(x[[vid]], target)
   } else if (target == "new") {
-    out <- zeros(nrow(x), ncol(x), 3)
+    out <- `_emptyImage`()
     `_readNextVideo`(x[[vid]], out)
     out
   } else {

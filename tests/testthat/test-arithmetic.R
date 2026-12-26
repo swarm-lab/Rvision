@@ -82,3 +82,9 @@ test_that("addWeighted() requires a target of the input shape", {
   addWeighted(img, img, target = target)
   expect_equal(range(as.array(target)), c(10, 10))
 })
+
+test_that("log() keeps a partial base name and the base of a ts", {
+  expect_equal(log(matrix(8), b = 2), matrix(3))
+  expect_equal(log(ts(c(2, 4)), 2), base::log(ts(c(2, 4)), 2))
+  expect_equal(log(ts(c(2, 4)), base = 2), base::log(ts(c(2, 4)), 2))
+})

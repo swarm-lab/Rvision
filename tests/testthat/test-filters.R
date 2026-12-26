@@ -114,3 +114,7 @@ test_that("pyrUp() returns the size given by output_size", {
   expect_error(pyrUp(small, output_size = c(6.5, 8)), "'output_size' must")
   expect_error(pyrUp(small, target), "'target' must be")
 })
+
+test_that("pyrUp() rejects 3 columns from a 1-column image", {
+  expect_error(pyrUp(zeros(1, 1, 1), output_size = c(3, 3)), "'output_size'")
+})
