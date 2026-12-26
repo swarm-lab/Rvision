@@ -407,6 +407,10 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("'x' must be an Image object.")
   }
 
+  if (!is_string(file)) {
+    stop("'file' must be one string that is not NA.")
+  }
+
   file <- path.expand(file)
 
   if (file.exists(file) && !overwrite) {
@@ -942,6 +946,10 @@ insertChannel <- function(image, channel, insert) {
 #'
 #' @export
 readMulti <- function(x) {
+  if (!is_string(x)) {
+    stop("'x' must be one string that is not NA.")
+  }
+
   x <- path.expand(x)
 
   if (!file.exists(x)) {
@@ -993,6 +1001,10 @@ readMulti <- function(x) {
 #'
 #' @export
 writeMulti <- function(x, img_list, overwrite = FALSE) {
+  if (!is_string(x)) {
+    stop("'x' must be one string that is not NA.")
+  }
+
   x <- path.expand(x)
 
   if (file.exists(x) && !overwrite) {
@@ -2082,6 +2094,10 @@ randn <- function(image, mean = 127, sd = 1) {
 #'
 #' @export
 readHIS <- function(x) {
+  if (!is_string(x)) {
+    stop("'x' must be one string that is not NA.")
+  }
+
   x <- path.expand(x)
 
   if (!file.exists(x)) {

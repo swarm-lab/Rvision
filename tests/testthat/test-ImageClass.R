@@ -1337,6 +1337,17 @@ test_that("image() names the path of a file that it cannot open", {
   expect_snapshot(error = TRUE, image(""))
 })
 
+test_that("the file functions require one string as the path", {
+  img <- zeros(2, 2, 3, "8U")
+
+  for (path in list(NULL, NA_character_, c("a.png", "b.png"))) {
+    expect_snapshot(error = TRUE, write.Image(img, path))
+    expect_snapshot(error = TRUE, readMulti(path))
+    expect_snapshot(error = TRUE, writeMulti(path, list(img)))
+    expect_snapshot(error = TRUE, readHIS(path))
+  }
+})
+
 test_that("tile() names 'ny' and 'nx' when they are not single positive whole numbers", {
   img <- zeros(3, 4, 1, "8U")
 

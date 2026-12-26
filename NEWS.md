@@ -104,7 +104,7 @@
 * image: creating an Image from a matrix or array no longer changes the matrix or array. A square matrix or array used to be transposed in your R session.
 * image: a numeric argument that is not a matrix or an array with 3 dimensions, such as 1:6, now gives an error. image(1:6) used to abort R.
 * image: an empty matrix or array, with a dimension of length 0, now gives an error that names the argument. It used to give an error from OpenCV.
-* image(): the error for a file that cannot be opened now names the argument and the path.
+* image: the error for a file that cannot be opened now names the argument and the path.
 * insertChannel: an insert with other dimensions than image now gives an error that names 'insert' and 'image'. It used to give an assertion from OpenCV.
 * mergeChannels: a list of images on the GPU now gives an image on the GPU. It used to give an error.
 * mergeChannels: a list with more than 4 channels in total, or with images of different bit depths, now gives an error that names 'x'. It used to give an unclear error from OpenCV or R, or an image with 6 channels that as.array() could not read.
@@ -119,6 +119,7 @@
 * plot: a fractional xlim or ylim no longer stretches or shifts the pixels.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
+* readHIS, readMulti, write.Image and writeMulti: a path that is not one string now gives an error that names the argument.
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.
 * readMulti: a file that cannot be read as an image gives an error.
 * readMulti: a page with 4 channels now keeps all 4 channels. The alpha channel used to be dropped, so the page had 3 channels.

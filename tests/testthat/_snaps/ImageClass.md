@@ -1427,6 +1427,102 @@
       Error:
       ! '...' must be the path to a readable image file. Could not open ''.
 
+# the file functions require one string as the path
+
+    Code
+      write.Image(img, path)
+    Condition
+      Error in `write.Image()`:
+      ! 'file' must be one string that is not NA.
+
+---
+
+    Code
+      readMulti(path)
+    Condition
+      Error in `readMulti()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      writeMulti(path, list(img))
+    Condition
+      Error in `writeMulti()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      readHIS(path)
+    Condition
+      Error in `readHIS()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      write.Image(img, path)
+    Condition
+      Error in `write.Image()`:
+      ! 'file' must be one string that is not NA.
+
+---
+
+    Code
+      readMulti(path)
+    Condition
+      Error in `readMulti()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      writeMulti(path, list(img))
+    Condition
+      Error in `writeMulti()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      readHIS(path)
+    Condition
+      Error in `readHIS()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      write.Image(img, path)
+    Condition
+      Error in `write.Image()`:
+      ! 'file' must be one string that is not NA.
+
+---
+
+    Code
+      readMulti(path)
+    Condition
+      Error in `readMulti()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      writeMulti(path, list(img))
+    Condition
+      Error in `writeMulti()`:
+      ! 'x' must be one string that is not NA.
+
+---
+
+    Code
+      readHIS(path)
+    Condition
+      Error in `readHIS()`:
+      ! 'x' must be one string that is not NA.
+
 # tile() names 'ny' and 'nx' when they are not single positive whole numbers
 
     Code
