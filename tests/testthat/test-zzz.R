@@ -79,3 +79,18 @@ test_that("the operator functions require a target of the result shape", {
   compare(changeBitDepth(img, "16U"), 0, "==", mask)
   expect_equal(range(as.array(mask)), c(255, 255))
 })
+
+test_that("sum() of images replaces the content of target", {
+  a <- zeros(4, 6, 1, "32F") + 10
+  b <- zeros(4, 6, 1, "32F") + 20
+  target <- zeros(4, 6, 1, "32F") + 100
+
+  sum(list(a, b), target = target)
+  expect_equal(range(as.array(target)), c(30, 30))
+  sum(list(a, b), target = target)
+  expect_equal(range(as.array(target)), c(30, 30))
+  sum(list(a, b), target = a)
+  expect_equal(range(as.array(a)), c(30, 30))
+
+  expect_error(sum(list(a, b), target = zeros(2, 2, 1, "32F")), "'target'")
+})

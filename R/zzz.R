@@ -1171,9 +1171,9 @@ methods::evalqOnLoad({
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} should have the same
-#'    dimensions and number of channels as the images in the list, otherwise an
-#'    error will be thrown.}
+#'    content of \code{target}. It must have the rows, columns and
+#'    channels of the images in the list. Its bit depth sets that of the
+#'    result.}
 #'  }
 #'
 #' @param ... Further arguments passed to summary methods. Unused if \code{x} is
@@ -1224,7 +1224,19 @@ methods::evalqOnLoad({
       }
 
       if (isImage(target)) {
-        invisible(lapply(x, `_plus`, image2 = target, target = target))
+        depth <- bitdepth(target)
+        check_target(
+          target,
+          nrow(x[[1]]),
+          ncol(x[[1]]),
+          nchan(x[[1]]),
+          depth
+        )
+
+        # not summed in 'target', which holds old values and can be one of 'x'
+        out <- zeros(nrow(target), ncol(target), nchan(target), depth)
+        lapply(x, `_plus`, image2 = out, target = out)
+        cloneImage(out, target)
       } else if (target == "new") {
         out <- zeros(
           nrow(x[[1]]),

@@ -20,9 +20,9 @@ sum of images to the function. It can take 2 values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. Note that \code{target} should have the same
-  dimensions and number of channels as the images in the list, otherwise an
-  error will be thrown.}
+  content of \code{target}. It must have the rows, columns and
+  channels of the images in the list. Its bit depth sets that of the
+  result.}
 }}
 }
 \value{
