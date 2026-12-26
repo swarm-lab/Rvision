@@ -19,6 +19,27 @@ is_whole <- function(x) {
     abs(x) <= .Machine$integer.max
 }
 
+check_target <- function(target, nrow, ncol, nchan, bitdepth) {
+  if (
+    !identical(as.double(dim(target)), as.double(c(nrow, ncol, nchan))) ||
+      bitdepth(target) != bitdepth
+  ) {
+    message <- paste0(
+      "'target' must be an Image object with ",
+      nrow,
+      " rows, ",
+      ncol,
+      " columns, ",
+      nchan,
+      " channel(s) and bit depth ",
+      bitdepth,
+      "."
+    )
+    # report the function that called the check
+    stop(simpleError(message, call = sys.call(-1)))
+  }
+}
+
 # OpenCV does not check the byte count, which can wrap around and crash R
 check_image_size <- function(nrow, ncol, nchan, bitdepth, args) {
   bytes <- as.double(nrow) *

@@ -11,7 +11,8 @@ warpPolar(
   mode = "linear",
   interp_mode = "linear",
   inverse_map = FALSE,
-  target = "new"
+  target = "new",
+  output_size = dim(image)[1:2]
 )
 }
 \arguments{
@@ -58,15 +59,18 @@ then the image will be transformed (the default).}
 values:
 \describe{
  \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default). It has the same dimensions as
-  \code{image}.}
+  are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
   content of \code{image} but will replace that of \code{target}. Note that
-  \code{target} must have the same bit depth and number of channels as
-  \code{image} but can have different dimensions. The dimensions of
-  \code{target} set the size of the transformed image.}
+  \code{target} must have the rows and columns given by \code{output_size},
+  and the same bit depth and number of channels as \code{image}, or an error
+  is thrown.}
 }}
+
+\item{output_size}{A vector of two finite whole numbers between 1 and
+2147483647, giving the rows and columns of the output image. Defaults to the
+dimensions of \code{image}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

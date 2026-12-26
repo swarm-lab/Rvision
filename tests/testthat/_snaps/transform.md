@@ -19,16 +19,16 @@
     Code
       warpAffine(img, affine, output_size = c(NA, 4))
     Condition
-      Error in `zeros()`:
-      ! 'nrow' and 'ncol' must not contain NA.
+      Error in `warpAffine()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
 
 ---
 
     Code
       warpAffine(img, affine, output_size = c(-1, 4))
     Condition
-      Error in `zeros()`:
-      ! 'nrow' and 'ncol' must not be negative.
+      Error in `warpAffine()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
 
 ---
 
@@ -51,16 +51,136 @@
     Code
       warpPerspective(img, diag(3), output_size = c(NA, 4))
     Condition
-      Error in `zeros()`:
-      ! 'nrow' and 'ncol' must not contain NA.
+      Error in `warpPerspective()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
 
 ---
 
     Code
       warpPerspective(img, diag(3), output_size = c(-1, 4))
     Condition
-      Error in `zeros()`:
-      ! 'nrow' and 'ncol' must not be negative.
+      Error in `warpPerspective()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+# the warp functions require a target of the expected shape
+
+    Code
+      warp(target = zeros(4, 7, 1, "8U"))
+    Condition
+      Error in `warpAffine()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 3, "8U"))
+    Condition
+      Error in `warpAffine()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "16U"))
+    Condition
+      Error in `warpAffine()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "8U"), output_size = size)
+    Condition
+      Error in `warpAffine()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "8U"), output_size = size)
+    Condition
+      Error in `warpAffine()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warp(target = zeros(4, 7, 1, "8U"))
+    Condition
+      Error in `warpPerspective()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 3, "8U"))
+    Condition
+      Error in `warpPerspective()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "16U"))
+    Condition
+      Error in `warpPerspective()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "8U"), output_size = size)
+    Condition
+      Error in `warpPerspective()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "8U"), output_size = size)
+    Condition
+      Error in `warpPerspective()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warp(target = zeros(4, 7, 1, "8U"))
+    Condition
+      Error in `warpPolar()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 3, "8U"))
+    Condition
+      Error in `warpPolar()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "16U"))
+    Condition
+      Error in `warpPolar()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "8U"), output_size = size)
+    Condition
+      Error in `warpPolar()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
+
+---
+
+    Code
+      warp(target = zeros(4, 6, 1, "8U"), output_size = size)
+    Condition
+      Error in `warpPolar()`:
+      ! 'output_size' must contain two finite whole numbers between 1 and 2147483647.
 
 # warpPolar() validates its arguments
 

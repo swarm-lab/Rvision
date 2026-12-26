@@ -56,14 +56,42 @@ test_that("warpPolar() maps a centered disc to constant rows near the center", {
   expect_gt(sum(as.matrix(warpPolar(disc, mode = "log"))), 0)
 })
 
-test_that("warpPolar() output size follows target", {
+test_that("warpPolar() output size follows output_size", {
   disc <- make_disc()
 
   expect_equal(dim(warpPolar(disc)), dim(disc))
+  expect_equal(dim(warpPolar(disc, output_size = c(40, 70))), c(40, 70, 1))
 
   target <- zeros(40, 70, 1, "8U")
-  warpPolar(disc, target = target)
+  warpPolar(disc, target = target, output_size = c(40, 70))
   expect_gt(sum(as.matrix(target)), 0)
+})
+
+test_that("the warp functions require a target of the expected shape", {
+  img <- zeros(4, 6, 1, "8U")
+  shift <- rbind(c(1, 0, 0), c(0, 1, 0))
+  warps <- list(
+    function(...) warpAffine(img, shift, ...),
+    function(...) warpPerspective(img, diag(3), ...),
+    function(...) warpPolar(img, ...)
+  )
+
+  for (warp in warps) {
+    expect_snapshot(error = TRUE, warp(target = zeros(4, 7, 1, "8U")))
+    expect_snapshot(error = TRUE, warp(target = zeros(4, 6, 3, "8U")))
+    expect_snapshot(error = TRUE, warp(target = zeros(4, 6, 1, "16U")))
+
+    for (size in list(c(NA, 6), c(-1, 6))) {
+      expect_snapshot(
+        error = TRUE,
+        warp(target = zeros(4, 6, 1, "8U"), output_size = size)
+      )
+    }
+
+    target <- zeros(5, 7, 1, "8U")
+    warp(target = target, output_size = c(5, 7))
+    expect_equal(dim(target), c(5, 7, 1))
+  }
 })
 
 test_that("warpPolar() inverse_map undoes the transformation", {

@@ -70,13 +70,14 @@ values:
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
   content of \code{image} but will replace that of \code{target}. Note that
-  \code{target} must have the same bit depth and number of channels as
-  \code{image} but can have different dimensions.}
+  \code{target} must have the rows and columns given by \code{output_size},
+  and the same bit depth and number of channels as \code{image}, or an error
+  is thrown.}
 }}
 
-\item{output_size}{If \code{target="new"}, a vector of two finite whole
-numbers between 1 and 2147483647, giving the rows and columns of the output
-image. Defaults to the dimensions of \code{image}.}
+\item{output_size}{A vector of two finite whole numbers between 1 and
+2147483647, giving the rows and columns of the output image. Defaults to the
+dimensions of \code{image}. Ignored if \code{target="self"}.}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
 from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}

@@ -614,13 +614,14 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
-#'    \code{target} must have the same bit depth and number of channels as
-#'    \code{image} but can have different dimensions.}
+#'    \code{target} must have the rows and columns given by \code{output_size},
+#'    and the same bit depth and number of channels as \code{image}, or an error
+#'    is thrown.}
 #'  }
 #'
-#' @param output_size If \code{target="new"}, a vector of two finite whole
-#'  numbers between 1 and 2147483647, giving the rows and columns of the output
-#'  image. Defaults to the dimensions of \code{image}.
+#' @param output_size A vector of two finite whole numbers between 1 and
+#'  2147483647, giving the rows and columns of the output image. Defaults to the
+#'  dimensions of \code{image}. Ignored if \code{target="self"}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
@@ -700,7 +701,29 @@ warpAffine <- function(
     stop("inverse_map must be a logical.")
   }
 
+  if (
+    !identical(target, "self") &&
+      any(
+        !is.finite(output_size) |
+          output_size %% 1 != 0 |
+          output_size < 1 |
+          output_size > .Machine$integer.max
+      )
+  ) {
+    stop(
+      "'output_size' must contain two finite whole numbers ",
+      "between 1 and 2147483647."
+    )
+  }
+
   if (isImage(target)) {
+    check_target(
+      target,
+      output_size[1],
+      output_size[2],
+      nchan(image),
+      bitdepth(image)
+    )
     `_warpAffine`(
       image,
       warp_matrix,
@@ -731,25 +754,6 @@ warpAffine <- function(
       image
     )
   } else if (target == "new") {
-    if (
-      length(output_size) == 2 &&
-        is.numeric(output_size) &&
-        !is.complex(output_size) &&
-        !anyNA(output_size) &&
-        all(output_size >= 0) &&
-        any(
-          !is.finite(output_size) |
-            output_size %% 1 != 0 |
-            output_size < 1 |
-            output_size > .Machine$integer.max
-        )
-    ) {
-      stop(
-        "'output_size' must contain two finite whole numbers ",
-        "between 1 and 2147483647."
-      )
-    }
-
     out <- zeros(
       output_size[1],
       output_size[2],
@@ -930,13 +934,14 @@ getAffineTransform <- function(from, to, from_dim, to_dim = from_dim) {
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
-#'    \code{target} must have the same bit depth and number of channels as
-#'    \code{image} but can have different dimensions.}
+#'    \code{target} must have the rows and columns given by \code{output_size},
+#'    and the same bit depth and number of channels as \code{image}, or an error
+#'    is thrown.}
 #'  }
 #'
-#' @param output_size If \code{target="new"}, a vector of two finite whole
-#'  numbers between 1 and 2147483647, giving the rows and columns of the output
-#'  image. Defaults to the dimensions of \code{image}.
+#' @param output_size A vector of two finite whole numbers between 1 and
+#'  2147483647, giving the rows and columns of the output image. Defaults to the
+#'  dimensions of \code{image}. Ignored if \code{target="self"}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
@@ -1013,7 +1018,29 @@ warpPerspective <- function(
     stop("inverse_map must be a logical.")
   }
 
+  if (
+    !identical(target, "self") &&
+      any(
+        !is.finite(output_size) |
+          output_size %% 1 != 0 |
+          output_size < 1 |
+          output_size > .Machine$integer.max
+      )
+  ) {
+    stop(
+      "'output_size' must contain two finite whole numbers ",
+      "between 1 and 2147483647."
+    )
+  }
+
   if (isImage(target)) {
+    check_target(
+      target,
+      output_size[1],
+      output_size[2],
+      nchan(image),
+      bitdepth(image)
+    )
     `_warpPerspective`(
       image,
       warp_matrix,
@@ -1044,25 +1071,6 @@ warpPerspective <- function(
       image
     )
   } else if (target == "new") {
-    if (
-      length(output_size) == 2 &&
-        is.numeric(output_size) &&
-        !is.complex(output_size) &&
-        !anyNA(output_size) &&
-        all(output_size >= 0) &&
-        any(
-          !is.finite(output_size) |
-            output_size %% 1 != 0 |
-            output_size < 1 |
-            output_size > .Machine$integer.max
-        )
-    ) {
-      stop(
-        "'output_size' must contain two finite whole numbers ",
-        "between 1 and 2147483647."
-      )
-    }
-
     out <- zeros(
       output_size[1],
       output_size[2],
@@ -1138,15 +1146,18 @@ warpPerspective <- function(
 #'  values:
 #'  \describe{
 #'   \item{"new":}{a new \code{\link{Image}} object is created and the results
-#'    are stored inside (the default). It has the same dimensions as
-#'    \code{image}.}
+#'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
-#'    \code{target} must have the same bit depth and number of channels as
-#'    \code{image} but can have different dimensions. The dimensions of
-#'    \code{target} set the size of the transformed image.}
+#'    \code{target} must have the rows and columns given by \code{output_size},
+#'    and the same bit depth and number of channels as \code{image}, or an error
+#'    is thrown.}
 #'  }
+#'
+#' @param output_size A vector of two finite whole numbers between 1 and
+#'  2147483647, giving the rows and columns of the output image. Defaults to the
+#'  dimensions of \code{image}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target} is an \code{\link{Image}} object, the function
@@ -1168,10 +1179,15 @@ warpPolar <- function(
   mode = "linear",
   interp_mode = "linear",
   inverse_map = FALSE,
-  target = "new"
+  target = "new",
+  output_size = dim(image)[1:2]
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
+  }
+
+  if (length(output_size) != 2 || !is.numeric(output_size)) {
+    stop("'output_size' should be a numeric vector of length 2.")
   }
 
   modes <- c("linear", "log")
@@ -1202,12 +1218,33 @@ warpPolar <- function(
     inverse_map * 16 +
     (mode == "log") * 256
 
+  if (
+    any(
+      !is.finite(output_size) |
+        output_size %% 1 != 0 |
+        output_size < 1 |
+        output_size > .Machine$integer.max
+    )
+  ) {
+    stop(
+      "'output_size' must contain two finite whole numbers ",
+      "between 1 and 2147483647."
+    )
+  }
+
   if (isImage(target)) {
+    check_target(
+      target,
+      output_size[1],
+      output_size[2],
+      nchan(image),
+      bitdepth(image)
+    )
     `_warpPolar`(image, center, max_radius, flags, target)
   } else if (target == "new") {
     out <- zeros(
-      nrow(image),
-      ncol(image),
+      output_size[1],
+      output_size[2],
       nchan(image),
       bitdepth(image)
     )
