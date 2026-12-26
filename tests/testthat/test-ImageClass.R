@@ -1348,6 +1348,19 @@ test_that("the file functions require one string as the path", {
   }
 })
 
+test_that("border() and `[<-` name the argument that is not valid", {
+  img <- zeros(2, 2, 3, "8U")
+
+  expect_snapshot(
+    error = TRUE,
+    border(img, 1, border_type = c("constant", "wrap"))
+  )
+  expect_snapshot(error = TRUE, border(img, 1, border_type = NULL))
+  expect_snapshot(error = TRUE, border(img, c(1, 2)))
+  expect_snapshot(error = TRUE, img[c(1, NA), 1] <- 1L)
+  expect_snapshot(error = TRUE, img[1, NA_integer_] <- 1L)
+})
+
 test_that("tile() names 'ny' and 'nx' when they are not single positive whole numbers", {
   img <- zeros(3, 4, 1, "8U")
 

@@ -1523,6 +1523,46 @@
       Error in `readHIS()`:
       ! 'x' must be one string that is not NA.
 
+# border() and `[<-` name the argument that is not valid
+
+    Code
+      border(img, 1, border_type = c("constant", "wrap"))
+    Condition
+      Error in `border()`:
+      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101.
+
+---
+
+    Code
+      border(img, 1, border_type = NULL)
+    Condition
+      Error in `border()`:
+      ! 'border_type' must be one of: constant, replicate, reflect, wrap, reflect_101.
+
+---
+
+    Code
+      border(img, c(1, 2))
+    Condition
+      Error in `border()`:
+      ! 'top', 'bottom', 'left' and 'right' must be single numbers.
+
+---
+
+    Code
+      img[c(1, NA), 1] <- 1L
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' and 'j' must not contain NA.
+
+---
+
+    Code
+      img[1, NA_integer_] <- 1L
+    Condition
+      Error in `[<-.Rcpp_Image`:
+      ! 'i' and 'j' must not contain NA.
+
 # tile() names 'ny' and 'nx' when they are not single positive whole numbers
 
     Code

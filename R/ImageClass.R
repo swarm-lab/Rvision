@@ -1349,6 +1349,10 @@ pset <- function(image, x, y, color, scale = FALSE) {
       j <- which(rep_len(j, ncol(x)))
     }
 
+    if (anyNA(i) || anyNA(j)) {
+      stop("'i' and 'j' must not contain NA.")
+    }
+
     if (any(i < 1 | i > nrow(x)) || any(j < 1 | j > ncol(x))) {
       stop(
         "'i' must be between 1 and nrow('x'). ",
@@ -1456,12 +1460,16 @@ border <- function(
     "reflect_101"
   )
   border_vals <- 0:4
-  if (!(border_type %in% border_types)) {
+  if (!is_string(border_type) || !(border_type %in% border_types)) {
     stop(
       "'border_type' must be one of: ",
       toString(border_types),
       "."
     )
+  }
+
+  if (any(lengths(list(top, bottom, left, right)) != 1)) {
+    stop("'top', 'bottom', 'left' and 'right' must be single numbers.")
   }
 
   sides <- c(top, bottom, left, right)

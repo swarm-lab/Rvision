@@ -89,6 +89,7 @@
 * border: a call with target = "self", or with the image itself as target, no longer aborts R when the image is on the GPU.
 * border: border_color must now be a single color. A vector of colors, such as c("red", "blue"), gives an error. It used to be accepted without a message.
 * border: border_type = "transparent" now gives an error that names the argument and lists the valid types. It used to give an error from OpenCV, and the documentation listed the type as valid.
+* border: a border_type or a side that is not a single value now gives an error that names the argument.
 * calibrateCamera: the image size is no longer swapped when it is passed to OpenCV. The camera matrix could be wrong, for example with the default fixed_point = 1.
 * calibrateCamera: r_vecs and t_vecs now have one row for each view, in the order of img_points. They were in reverse order.
 * CLAHE: a 16U image now works. It used to stop with the error "'image' is not an 8U or a 16U 'Image' object".
@@ -133,6 +134,7 @@
 * `[<-` on an Image: a single index, as in `x[i] <- value`, now sets pixel `i`, counted down each column. It used to read `i` as a row and write the whole row, or give an error when `i` was above the number of rows.
 * `[<-` on an Image: an image on the GPU now gives an error that tells you to call fromGPU(). It used to lose the write without a message.
 * `[<-` on an Image: an NA or a matrix with more than one column as the single index now gives an error that names 'i'. It used to give an unclear error ("missing value where TRUE/FALSE needed" or "Not compatible with requested type").
+* `[<-` on an Image: an NA in `i` or `j` now gives an error that names the arguments.
 * `[<-` on a VideoStack: assigning a Video, a list of Videos or NULL now works. It used to stop with the error "object 'vid' not found" on every call.
 
 ---
