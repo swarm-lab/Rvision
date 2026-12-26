@@ -4,7 +4,7 @@
 \alias{pset}
 \title{Set Pixel Value at Specified Locations}
 \usage{
-pset(image, x, y, color)
+pset(image, x, y, color, scale = FALSE)
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -19,6 +19,9 @@ whole numbers and must not be \code{NA}.}
 with \code{\link{col2bgr}}. It can also be a matrix with the same number of
 columns as the number of elements in \code{x} and the same number of rows as
 the number of channels in \code{image}.}
+
+\item{scale}{A single logical value. If \code{TRUE}, scale R color values
+from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
 }
 \value{
 This functions returns nothing and changes the values of the pixels
@@ -28,6 +31,25 @@ This functions returns nothing and changes the values of the pixels
 \code{pset} sets the values of the pixels at the specified x
  and y coordinates in the image.
 }
+\details{
+A numeric or logical color matrix supplies channel values
+ directly. Its values are not scaled, and it does not produce color-loss
+ warnings.
+}
+\section{Image colors}{
+
+With \code{scale = FALSE}, R color values remain between 0 and 255,
+regardless of the image's bit depth. With \code{scale = TRUE}, that range
+maps to 0 to 255 (8U), 0 to 65535 (16U), 0 to the positive type maximum
+(127 for 8S, 32767 for 16S, 2147483647 for 32S), or 0 to 1 (32F and 64F).
+Alpha values use the same scale.
+
+A 1-channel image uses only blue. A 2-channel image uses blue and green.
+A user-supplied color produces a warning if it is not gray on a 1-channel
+image, or if it is not gray and has nonzero red on a 2-channel image.
+Gray means equal blue, green and red values. Default colors do not warn.
+}
+
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
 pset(balloon, 1:100, 200:101, "red")

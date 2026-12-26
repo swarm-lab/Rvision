@@ -171,6 +171,42 @@ test_that("calibrateCamera() returns the poses in the order of the views", {
   )
 })
 
+test_that("remap() scales border color and alpha for new and Image targets", {
+  map <- zeros(3, 4, 1, "32F")
+  map[] <- -100
+  for (depth in c("16U", "32F")) {
+    maximum <- if (depth == "16U") 65535 else 1
+    for (mode in c("new", "image")) {
+      img <- zeros(3, 4, 4, depth)
+      target <- if (mode == "image") zeros(3, 4, 4, depth) else mode
+      out <- remap(
+        img,
+        map,
+        map,
+        border_color = "#FFFFFF80",
+        target = target,
+        scale = TRUE
+      )
+      if (mode == "image") {
+        out <- target
+      }
+      expect_equal(
+        as.numeric(pget(out, 1, 1)),
+        c(rep(maximum, 3), 128 / 255 * maximum),
+        tolerance = if (depth == "32F") 1e-6 else 0
+      )
+      expect_equal(as.array(img), array(0, c(3, 4, 4)))
+    }
+  }
+
+  one <- zeros(3, 4, 1)
+  two <- zeros(3, 4, 2)
+  expect_no_warning(remap(one, map, map))
+  expect_snapshot(invisible(remap(one, map, map, border_color = "red")))
+  expect_snapshot(invisible(remap(two, map, map, border_color = "red")))
+  expect_no_warning(remap(two, map, map, border_color = "green"))
+})
+
 test_that("remap() names the valid values of border_type", {
   img <- zeros(10, 10, 1, "8U")
   map <- zeros(10, 10, 1, "32F")

@@ -212,6 +212,115 @@ test_that("pset() rounds and saturates values for 3-channel and 16U images", {
   expect_equal(as.numeric(pget(gray16, c(1, 2), c(1, 2))), c(65535, 0))
 })
 
+test_that("pset() scales R colors for every depth and keeps raw matrices", {
+  maxima <- c(
+    "8U" = 255,
+    "8S" = 127,
+    "16U" = 65535,
+    "16S" = 32767,
+    "32S" = 2147483647,
+    "32F" = 1,
+    "64F" = 1
+  )
+  for (depth in names(maxima)) {
+    img <- zeros(1, 3, 4, depth)
+    pset(
+      img,
+      1:3,
+      rep(1, 3),
+      c("#00000000", "#80808080", "white"),
+      scale = TRUE
+    )
+    expected <- rep(
+      c(0, 128 / 255 * maxima[[depth]], maxima[[depth]]),
+      each = 4
+    )
+    if (!(depth %in% c("32F", "64F"))) {
+      expected <- round(expected)
+    }
+    expect_equal(
+      as.numeric(pget(img, 1:3, rep(1, 3))),
+      expected,
+      tolerance = if (depth == "32F") 1e-6 else 0,
+      info = depth
+    )
+
+    pset(img, 1, 1, "white")
+    raw_white <- if (depth %in% c("8S")) 127 else 255
+    expect_equal(as.numeric(pget(img, 1, 1)), rep(raw_white, 4), info = depth)
+
+    values <- matrix(rep(c(0, 1, 12), each = 4), 4)
+    expect_no_warning(pset(img, 1:3, rep(1, 3), values, scale = TRUE))
+    expect_equal(as.numeric(pget(img, 1:3, rep(1, 3))), as.numeric(values))
+  }
+
+  img <- zeros(1, 1, 1, "32F")
+  expect_no_warning(pset(img, 1, 1, matrix(TRUE), scale = TRUE))
+  expect_equal(as.numeric(pget(img, 1, 1)), 1)
+  img[] <- 255
+  expect_equal(as.numeric(pget(img, 1, 1)), 255)
+})
+
+test_that("pset() reports color loss without changing the channel rule", {
+  one <- zeros(1, 1, 1)
+  two <- zeros(1, 1, 2)
+  expect_snapshot(pset(one, 1, 1, "red"))
+  expect_snapshot(pset(two, 1, 1, "red", scale = TRUE))
+  expect_equal(as.numeric(pget(one, 1, 1)), 0)
+  expect_equal(as.numeric(pget(two, 1, 1)), c(0, 0))
+  expect_no_warning(pset(one, 1, 1, "white"))
+  expect_no_warning(pset(two, 1, 1, "blue"))
+  expect_equal(as.numeric(pget(two, 1, 1)), c(255, 0))
+
+  expect_snapshot(error = TRUE, pset(one, 1, 1, "white", scale = NA))
+  expect_snapshot(error = TRUE, pset(one, 1, 1, matrix(1), scale = NA))
+})
+
+test_that("border() scales color and alpha for every target and device", {
+  for (depth in c("16U", "32F")) {
+    maximum <- if (depth == "16U") 65535 else 1
+    for (gpu in c(FALSE, TRUE)) {
+      for (mode in c("new", "self", "image")) {
+        img <- on_device(zeros(2, 3, 4, depth), gpu)
+        target <- if (mode == "image") {
+          on_device(zeros(4, 5, 4, depth), gpu)
+        } else {
+          mode
+        }
+        out <- border(
+          img,
+          1,
+          border_color = "#FFFFFF80",
+          target = target,
+          scale = TRUE
+        )
+        out <- if (mode == "self") {
+          img
+        } else if (mode == "image") {
+          target
+        } else {
+          out
+        }
+        expect_identical(onGPU(out), gpu)
+        arr <- device_array(out)
+        expect_equal(
+          as.numeric(arr[1, 1, ]),
+          c(rep(maximum, 3), 128 / 255 * maximum),
+          tolerance = if (depth == "32F") 1e-6 else 0
+        )
+        expect_equal(as.numeric(arr[2, 2, ]), rep(0, 4))
+      }
+    }
+  }
+
+  one <- zeros(2, 3, 1)
+  two <- zeros(2, 3, 2)
+  expect_no_warning(border(one, 1))
+  expect_snapshot(invisible(border(one, 1, border_color = "red")))
+  expect_snapshot(invisible(border(two, 1, border_color = "red")))
+  expect_no_warning(border(two, 1, border_color = "green"))
+})
+
 test_that("pset() writes the same pixels as the equivalent color matrix", {
   x <- c(1, 2, 3, 1)
   y <- c(1, 2, 3, 2)

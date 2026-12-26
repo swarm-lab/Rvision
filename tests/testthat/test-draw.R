@@ -1,3 +1,125 @@
+color_drawers <- list(
+  drawRectangle = function(img, ...) drawRectangle(img, 3, 3, 15, 15, ...),
+  drawRotatedRectangle = function(img, ...) {
+    drawRotatedRectangle(img, 10, 10, 8, 6, 0, ...)
+  },
+  drawCircle = function(img, ...) drawCircle(img, 10, 10, 4, ...),
+  drawEllipse = function(img, ...) drawEllipse(img, 10, 10, 5, 3, 0, ...),
+  drawLine = function(img, ...) drawLine(img, 3, 3, 15, 15, ...),
+  drawArrow = function(img, ...) drawArrow(img, 3, 3, 15, 15, ...),
+  drawPolyline = function(img, ...) {
+    drawPolyline(
+      img,
+      matrix(c(3, 3, 15, 3, 15, 15), ncol = 2, byrow = TRUE),
+      ...
+    )
+  },
+  fillPoly = function(img, ...) {
+    fillPoly(img, matrix(c(3, 3, 15, 3, 15, 15), ncol = 2, byrow = TRUE), ...)
+  },
+  fillConvexPoly = function(img, ...) {
+    fillConvexPoly(
+      img,
+      matrix(c(3, 3, 15, 3, 15, 15), ncol = 2, byrow = TRUE),
+      ...
+    )
+  },
+  setTo = function(img, ...) setTo(img, target = "self", ...)
+)
+
+for (name in names(color_drawers)) {
+  test_that(paste(name, "scales color and alpha on both devices"), {
+    draw <- color_drawers[[name]]
+    for (depth in c("16U", "32F")) {
+      maximum <- if (depth == "16U") 65535 else 1
+      for (gpu in c(FALSE, TRUE)) {
+        img <- on_device(zeros(20, 20, 4, depth), gpu)
+        draw(img, color = "#FFFFFF80", scale = TRUE)
+        arr <- device_array(img)
+        painted <- arr[,, 1] > 0
+        expect_gt(sum(painted), 0)
+        for (channel in 1:3) {
+          expect_equal(unique(arr[,, channel][painted]), maximum)
+        }
+        expect_equal(
+          unique(arr[,, 4][painted]),
+          128 / 255 * maximum,
+          tolerance = if (depth == "32F") 1e-6 else 0
+        )
+      }
+    }
+  })
+
+  test_that(paste(name, "warns for explicit lost colors, not defaults"), {
+    draw <- color_drawers[[name]]
+    for (channels in 1:2) {
+      img <- zeros(20, 20, channels)
+      expect_no_warning(draw(img))
+      expect_snapshot(draw(img, color = "red"))
+      expect_no_warning(draw(img, color = "white"))
+      if (channels == 2) {
+        expect_no_warning(draw(img, color = "blue"))
+      }
+    }
+    img <- zeros(20, 20, 3, "16U")
+    draw(img, color = "white")
+    expect_equal(max(as.array(img)), 255)
+
+    img <- zeros(20, 20, 4, "32F")
+    expect_no_warning(draw(img, scale = TRUE))
+    arr <- as.array(img)
+    expect_equal(max(arr), 1)
+    expect_equal(unique(arr[,, 4][arr[,, 3] > 0]), 1)
+  })
+}
+
+test_that("drawText() keeps 8U scaling unchanged and blends each color channel", {
+  for (gpu in c(FALSE, TRUE)) {
+    mask <- on_device(zeros(20, 20, 1), gpu)
+    drawText(mask, "A", 2, 2, font_scale = 0.5, color = "white")
+    coverage <- device_array(mask)[,, 1]
+    expect_gt(sum(coverage), 0)
+
+    for (channels in c(1, 3, 4)) {
+      color <- if (channels == 1) "#80808080" else "#4080C080"
+      values <- if (channels == 1) 128 else c(192, 128, 64)
+      img <- on_device(zeros(20, 20, channels), gpu)
+      unscaled <- on_device(zeros(20, 20, channels), gpu)
+      drawText(img, "A", 2, 2, font_scale = 0.5, color = color, scale = TRUE)
+      drawText(unscaled, "A", 2, 2, font_scale = 0.5, color = color)
+      arr <- device_array(img)
+
+      expect_identical(arr, device_array(unscaled))
+      for (channel in seq_along(values)) {
+        expect_equal(
+          arr[,, channel],
+          floor((coverage * values[channel] + 127) / 255)
+        )
+      }
+      if (channels == 4) {
+        expect_equal(arr[,, 4], coverage)
+      }
+    }
+  }
+})
+
+test_that("drawText warns for explicit lost colors, not defaults", {
+  draw <- function(img, ...) drawText(img, "A", 2, 2, font_scale = 0.5, ...)
+  img <- zeros(20, 20, 1)
+  expect_no_warning(draw(img))
+  expect_snapshot(draw(img, color = "red"))
+  expect_equal(max(as.array(img)), 0)
+  expect_no_warning(draw(img, color = "white", scale = TRUE))
+  expect_equal(max(as.array(img)), 255)
+})
+
+test_that("setTo() scales a new image without changing its source", {
+  img <- zeros(2, 3, 3, "32F")
+  out <- setTo(img, color = "white", scale = TRUE)
+  expect_equal(as.array(out), array(1, c(2, 3, 3)))
+  expect_equal(as.array(img), array(0, c(2, 3, 3)))
+})
+
 test_that("drawArrow() draws a red arrow on the CPU and on the GPU", {
   for (gpu in c(FALSE, TRUE)) {
     img <- on_device(zeros(20, 30, 3, "8U"), gpu)

@@ -12,7 +12,8 @@ warpAffine(
   border_type = "constant",
   border_color = "#00000000",
   target = "new",
-  output_size = dim(image)[1:2]
+  output_size = dim(image)[1:2],
+  scale = FALSE
 )
 }
 \arguments{
@@ -76,6 +77,9 @@ values:
 \item{output_size}{If \code{target="new"}, a vector of two finite whole
 numbers between 1 and 2147483647, giving the rows and columns of the output
 image. Defaults to the dimensions of \code{image}.}
+
+\item{scale}{A single logical value. If \code{TRUE}, scale R color values
+from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -87,6 +91,20 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 \description{
 \code{warpAffine} applies an affine transformation to an image.
 }
+\section{Image colors}{
+
+With \code{scale = FALSE}, R color values remain between 0 and 255,
+regardless of the image's bit depth. With \code{scale = TRUE}, that range
+maps to 0 to 255 (8U), 0 to 65535 (16U), 0 to the positive type maximum
+(127 for 8S, 32767 for 16S, 2147483647 for 32S), or 0 to 1 (32F and 64F).
+Alpha values use the same scale.
+
+A 1-channel image uses only blue. A 2-channel image uses blue and green.
+A user-supplied color produces a warning if it is not gray on a 1-channel
+image, or if it is not gray and has nonzero red on a 2-channel image.
+Gray means equal blue, green and red values. Default colors do not warn.
+}
+
 \examples{
 file1 <- system.file("sample_img/balloon1.png", package = "Rvision")
 file2 <- system.file("sample_img/balloon2.png", package = "Rvision")

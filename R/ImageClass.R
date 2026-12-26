@@ -1125,6 +1125,13 @@ pget <- function(image, x, y) {
 #'  columns as the number of elements in \code{x} and the same number of rows as
 #'  the number of channels in \code{image}.
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
+#' @details A numeric or logical color matrix supplies channel values
+#'  directly. Its values are not scaled, and it does not produce color-loss
+#'  warnings.
+#'
 #' @return This functions returns nothing and changes the values of the pixels
 #'  in \code{image} in place.
 #'
@@ -1137,7 +1144,7 @@ pget <- function(image, x, y) {
 #' pset(balloon, 1:100, 200:101, "red")
 #'
 #' @export
-pset <- function(image, x, y, color) {
+pset <- function(image, x, y, color, scale = FALSE) {
   invisible({
     if (!isImage(image)) {
       stop("'image' must be an Image object.")
@@ -1175,6 +1182,10 @@ pset <- function(image, x, y, color) {
       )
     }
 
+    if (!is.logical(scale) || length(scale) != 1 || is.na(scale)) {
+      stop("'scale' must be TRUE or FALSE.")
+    }
+
     if (is.matrix(color)) {
       if (!(is.numeric(color) || is.logical(color))) {
         stop("'color' must be numeric or logical when it is a matrix.")
@@ -1194,7 +1205,13 @@ pset <- function(image, x, y, color) {
     } else {
       cr <- rep_len(color, length(x))
       u <- unique(cr)
-      color <- col2bgr(u, alpha = nchan(image) == 4)[,
+      color <- col2bgr(
+        u,
+        alpha = nchan(image) == 4,
+        scale = scale,
+        image = image,
+        warn = !missing(color)
+      )[,
         match(cr, u),
         drop = FALSE
       ]
@@ -1225,9 +1242,11 @@ pset <- function(image, x, y, color) {
 #'  In this case, the function treat that image as an R array and will
 #'  accept/require the same arguments.
 #'
-#' @param value Vector or matrix with the data to replace the pixels. Typically,
-#'  this is a matrix with the same number of rows as the number of channels in
-#'  \code{image}, similar to that produced by \code{\link{col2rgb}}.
+#' @param value A numeric or logical vector or matrix of raw channel values.
+#'  Values use BGR order (blue, green, red, then alpha) for the channels
+#'  present in \code{x}. Values are not scaled to the image's bit depth.
+#'  R color specifications are not accepted. Use \code{\link{pset}} to
+#'  convert and optionally scale R colors.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -1236,7 +1255,7 @@ pset <- function(image, x, y, color) {
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
 #' balloon[1:100, 1:100, ]
-#' balloon[1:100, 1:100] <- col2rgb(c("red", "green", "blue", "yellow"))
+#' balloon[1:100, 1:100] <- col2bgr(c("red", "green", "blue", "yellow"))
 #'
 #' @export
 `[.Rcpp_Image` <- function(x, ...) {
@@ -1369,6 +1388,9 @@ pset <- function(image, x, y, color) {
 #'  "black"). For an image with 4 channels, the border is opaque, unless the
 #'  color has an alpha value (for example "transparent" or "#FF000080").
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
 #'  \describe{
@@ -1407,7 +1429,8 @@ border <- function(
   right = top,
   border_type = "constant",
   border_color = "black",
-  target = "new"
+  target = "new",
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an Image object.")
@@ -1478,7 +1501,13 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = nchan(image) == 4),
+      col2bgr(
+        border_color,
+        alpha = nchan(image) == 4,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       target
     )
   } else if (identical(target, "self")) {
@@ -1489,7 +1518,13 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = nchan(image) == 4),
+      col2bgr(
+        border_color,
+        alpha = nchan(image) == 4,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       image
     )
   } else if (identical(target, "new")) {
@@ -1508,7 +1543,13 @@ border <- function(
       left,
       right,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = nchan(image) == 4),
+      col2bgr(
+        border_color,
+        alpha = nchan(image) == 4,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       out
     )
     out

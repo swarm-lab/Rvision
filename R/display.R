@@ -267,8 +267,7 @@ selectROI <- function(
         pt1_y = ROI$y[nrow(ROI)],
         pt2_x = ROI$x[nrow(ROI) - 1],
         pt2_y = ROI$y[nrow(ROI) - 1],
-        thickness = l,
-        color = "red"
+        thickness = l
       )
     }
 
@@ -279,8 +278,7 @@ selectROI <- function(
         pt1_y = ROI$y[nrow(ROI)],
         pt2_x = ROI$x[1],
         pt2_y = ROI$y[1],
-        thickness = l,
-        color = "red"
+        thickness = l
       )
       done <- TRUE
     }
@@ -298,8 +296,7 @@ selectROI <- function(
       x = ROI$x,
       y = ROI$y,
       radius = r,
-      thickness = -1,
-      color = "red"
+      thickness = -1
     )
 
     display(

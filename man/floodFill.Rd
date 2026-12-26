@@ -10,7 +10,8 @@ floodFill(
   color = "white",
   lo_diff = 0,
   up_diff = 0,
-  connectivity = 4
+  connectivity = 4,
+  scale = FALSE
 )
 }
 \arguments{
@@ -46,6 +47,9 @@ are contiguous. This parameter can take two values:
   4-neighbors and the four pixels along the diagonal directions (northeast,
   northwest, southeast, and southwest).}
 }}
+
+\item{scale}{A single logical value. If \code{TRUE}, scale R color values
+from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
 }
 \value{
 This function returns the number of pixels that were filled and
@@ -80,6 +84,20 @@ The connectivity is determined by the color/brightness closeness of
   \item{Color/brightness of the seed point in case of a fixed range.}
  }
 }
+\section{Image colors}{
+
+With \code{scale = FALSE}, R color values remain between 0 and 255,
+regardless of the image's bit depth. With \code{scale = TRUE}, that range
+maps to 0 to 255 (8U), 0 to 65535 (16U), 0 to the positive type maximum
+(127 for 8S, 32767 for 16S, 2147483647 for 32S), or 0 to 1 (32F and 64F).
+Alpha values use the same scale.
+
+A 1-channel image uses only blue. A 2-channel image uses blue and green.
+A user-supplied color produces a warning if it is not gray on a 1-channel
+image, or if it is not gray and has nonzero red on a 2-channel image.
+Gray means equal blue, green and red values. Default colors do not warn.
+}
+
 \examples{
 dots <- image(system.file("sample_img/dots.jpg", package = "Rvision"))
 floodFill(dots, color = "green")

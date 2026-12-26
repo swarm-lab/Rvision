@@ -6,6 +6,22 @@
       Error in `undistort()`:
       ! 'target' must be an Image object or "new".
 
+# remap() scales border color and alpha for new and Image targets
+
+    Code
+      invisible(remap(one, map, map, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray. A 1-channel image uses only blue.
+
+---
+
+    Code
+      invisible(remap(two, map, map, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
+
 # remap() names the valid values of border_type
 
     Code

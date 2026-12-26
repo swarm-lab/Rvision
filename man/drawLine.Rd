@@ -4,7 +4,16 @@
 \alias{drawLine}
 \title{Draw Lines on an \code{\link{Image}}}
 \usage{
-drawLine(image, pt1_x, pt1_y, pt2_x, pt2_y, color = "red", thickness = 1)
+drawLine(
+  image,
+  pt1_x,
+  pt1_y,
+  pt2_x,
+  pt2_y,
+  color = "red",
+  thickness = 1,
+  scale = FALSE
+)
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -27,6 +36,9 @@ with \code{\link{col2bgr}} representing the color of each line (default:
 
 \item{thickness}{A numeric value or vector representing the thickness in
 pixels of each line (default: 1).}
+
+\item{scale}{A single logical value. If \code{TRUE}, scale R color values
+from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
 }
 \value{
 This function does not return anything. It modifies \code{image} in
@@ -37,6 +49,20 @@ This function does not return anything. It modifies \code{image} in
  This operation is destructive: it changes irreversibly the \code{\link{Image}}
  object and cannot be undone.
 }
+\section{Image colors}{
+
+With \code{scale = FALSE}, R color values remain between 0 and 255,
+regardless of the image's bit depth. With \code{scale = TRUE}, that range
+maps to 0 to 255 (8U), 0 to 65535 (16U), 0 to the positive type maximum
+(127 for 8S, 32767 for 16S, 2147483647 for 32S), or 0 to 1 (32F and 64F).
+Alpha values use the same scale.
+
+A 1-channel image uses only blue. A 2-channel image uses blue and green.
+A user-supplied color produces a warning if it is not gray on a 1-channel
+image, or if it is not gray and has nonzero red on a 2-channel image.
+Gray means equal blue, green and red values. Default colors do not warn.
+}
+
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
 drawLine(balloon, 1, 1, ncol(balloon), nrow(balloon), thickness = 3)

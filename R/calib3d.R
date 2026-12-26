@@ -599,6 +599,9 @@ initUndistortRectifyMap <- function(
 #'   \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 #'  }
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param border_color A value or vector of any kind of R color specification
 #'  compatible with \code{\link{col2bgr}} representing the color of the border
 #'  (default: "#00000000", black that is transparent on 4-channel images).
@@ -623,7 +626,8 @@ remap <- function(
   interpolation = "linear",
   border_type = "constant",
   border_color = "#00000000",
-  target = "new"
+  target = "new",
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
@@ -693,7 +697,13 @@ remap <- function(
       map2,
       interp,
       border_mode,
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       target
     )
   } else if (target == "new") {
@@ -709,7 +719,13 @@ remap <- function(
       map2,
       interp,
       border_mode,
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       out
     )
     out

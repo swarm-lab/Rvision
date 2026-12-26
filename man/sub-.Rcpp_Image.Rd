@@ -21,9 +21,11 @@ numeric vectors which values are coerced to integer as by
 \code{\link{as.integer}} (and hence truncated towards zero) or logical
 vectors which are recycled if necessary to match the dimensions of the image.}
 
-\item{value}{Vector or matrix with the data to replace the pixels. Typically,
-this is a matrix with the same number of rows as the number of channels in
-\code{image}, similar to that produced by \code{\link{col2rgb}}.}
+\item{value}{A numeric or logical vector or matrix of raw channel values.
+Values use BGR order (blue, green, red, then alpha) for the channels
+present in \code{x}. Values are not scaled to the image's bit depth.
+R color specifications are not accepted. Use \code{\link{pset}} to
+convert and optionally scale R colors.}
 }
 \description{
 Operators acting on \code{\link{Image}} objects to extract or
@@ -32,7 +34,7 @@ Operators acting on \code{\link{Image}} objects to extract or
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
 balloon[1:100, 1:100, ]
-balloon[1:100, 1:100] <- col2rgb(c("red", "green", "blue", "yellow"))
+balloon[1:100, 1:100] <- col2bgr(c("red", "green", "blue", "yellow"))
 
 }
 \seealso{

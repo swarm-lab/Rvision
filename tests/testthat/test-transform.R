@@ -297,6 +297,65 @@ test_that("rotate() writes into an Image target", {
   expect_error(rotate(img, "180", zeros(6, 4, 1, "8U")), "dimensions")
 })
 
+test_that("warp borders scale color and alpha for all target forms", {
+  shift <- matrix(c(1, 0, 0, 1, 100, 0), 2, 3)
+  persp <- rbind(c(1, 0, 100), c(0, 1, 0), c(0, 0, 1))
+  for (depth in c("16U", "32F")) {
+    maximum <- if (depth == "16U") 65535 else 1
+    for (warp in list(
+      function(img, ...) warpAffine(img, shift, ...),
+      function(img, ...) warpPerspective(img, persp, ...)
+    )) {
+      for (mode in c("new", "self", "image")) {
+        img <- zeros(3, 4, 4, depth)
+        target <- if (mode == "image") zeros(3, 4, 4, depth) else mode
+        out <- warp(
+          img,
+          border_color = "#FFFFFF80",
+          target = target,
+          scale = TRUE
+        )
+        out <- if (mode == "self") {
+          img
+        } else if (mode == "image") {
+          target
+        } else {
+          out
+        }
+        expect_equal(
+          as.numeric(pget(out, 1, 1)),
+          c(rep(maximum, 3), 128 / 255 * maximum),
+          tolerance = if (depth == "32F") 1e-6 else 0
+        )
+      }
+    }
+  }
+
+  for (warp in list(
+    function(img, ...) warpAffine(img, shift, ...),
+    function(img, ...) warpPerspective(img, persp, ...)
+  )) {
+    one <- zeros(3, 4, 1)
+    two <- zeros(3, 4, 2)
+    expect_no_warning(warp(one))
+    expect_snapshot(invisible(warp(one, border_color = "red")))
+    expect_snapshot(invisible(warp(two, border_color = "red")))
+    expect_no_warning(warp(two, border_color = "green"))
+  }
+})
+
+test_that("floodFill() scales a float color and reports lost colors", {
+  img <- zeros(3, 4, 3, "32F")
+  expect_equal(floodFill(img, color = "white", scale = TRUE), 12)
+  expect_equal(as.array(img), array(1, c(3, 4, 3)))
+
+  one <- zeros(3, 4, 1)
+  expect_no_warning(floodFill(one))
+  expect_equal(as.numeric(pget(one, 1, 1)), 255)
+  expect_snapshot(invisible(floodFill(one, color = "red")))
+  expect_equal(as.numeric(pget(one, 1, 1)), 0)
+})
+
 test_that("warp borders are transparent by default and opaque when given", {
   at <- function(img) as.vector(pget(img, 10, 10))
   img <- zeros(20, 20, 4)

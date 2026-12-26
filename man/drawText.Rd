@@ -14,11 +14,14 @@ drawText(
   italic = FALSE,
   color = "red",
   thickness = 1,
-  bl_orig = TRUE
+  bl_orig = TRUE,
+  scale = FALSE
 )
 }
 \arguments{
-\item{image}{An \code{\link{Image}} object.}
+\item{image}{An 8-bit (8U) \code{\link{Image}} object with 1, 3 or 4
+channels. For this bit depth, \code{scale = TRUE} leaves color values
+unchanged.}
 
 \item{text}{A character string representing the text to be drawn.}
 
@@ -48,6 +51,9 @@ line (default: 1).}
 \item{bl_orig}{A logical specifying the origin of the text drawing (default:
 TRUE). If TRUE, the text is drawn right-side-up. If FALSE, it is drawn
 upside-down.}
+
+\item{scale}{A single logical value. If \code{TRUE}, scale R color values
+from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
 }
 \value{
 This function does not return anything. It modifies \code{image} in
@@ -58,6 +64,25 @@ This function does not return anything. It modifies \code{image} in
  This operation is destructive: it changes irreversibly the \code{\link{Image}}
  object and cannot be undone.
 }
+\details{
+OpenCV 5.1.0 blends text edges with the background. On a
+ 4-channel image, alpha records how much of each pixel the letter covers.
+ The color's alpha value is ignored.
+}
+\section{Image colors}{
+
+With \code{scale = FALSE}, R color values remain between 0 and 255,
+regardless of the image's bit depth. With \code{scale = TRUE}, that range
+maps to 0 to 255 (8U), 0 to 65535 (16U), 0 to the positive type maximum
+(127 for 8S, 32767 for 16S, 2147483647 for 32S), or 0 to 1 (32F and 64F).
+Alpha values use the same scale.
+
+A 1-channel image uses only blue. A 2-channel image uses blue and green.
+A user-supplied color produces a warning if it is not gray on a 1-channel
+image, or if it is not gray and has nonzero red on a 2-channel image.
+Gray means equal blue, green and red values. Default colors do not warn.
+}
+
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
 drawText(balloon, "I'm a balloon", 50, 50, thickness = 3)

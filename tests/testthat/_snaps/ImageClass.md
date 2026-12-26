@@ -84,6 +84,54 @@
       Error in `readMulti()`:
       ! Could not read 'x' as a multi-page image. Check that the file is a valid multi-page image such as a TIFF.
 
+# pset() reports color loss without changing the channel rule
+
+    Code
+      pset(one, 1, 1, "red")
+    Condition
+      Warning:
+      The color is not gray. A 1-channel image uses only blue.
+
+---
+
+    Code
+      pset(two, 1, 1, "red", scale = TRUE)
+    Condition
+      Warning:
+      The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
+
+---
+
+    Code
+      pset(one, 1, 1, "white", scale = NA)
+    Condition
+      Error in `pset()`:
+      ! 'scale' must be TRUE or FALSE.
+
+---
+
+    Code
+      pset(one, 1, 1, matrix(1), scale = NA)
+    Condition
+      Error in `pset()`:
+      ! 'scale' must be TRUE or FALSE.
+
+# border() scales color and alpha for every target and device
+
+    Code
+      invisible(border(one, 1, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray. A 1-channel image uses only blue.
+
+---
+
+    Code
+      invisible(border(two, 1, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
+
 # pget() and pset() reject NA and fractional coordinates
 
     Code

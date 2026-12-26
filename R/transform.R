@@ -597,6 +597,9 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #'   \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 #'  }
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param border_color A value or vector of any kind of R color specification
 #'  compatible with \code{\link{col2bgr}} representing the color of the border
 #'  (default: "#00000000", black that is transparent on 4-channel images).
@@ -646,7 +649,8 @@ warpAffine <- function(
   border_type = "constant",
   border_color = "#00000000",
   target = "new",
-  output_size = dim(image)[1:2]
+  output_size = dim(image)[1:2],
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
@@ -702,7 +706,13 @@ warpAffine <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       target
     )
   } else if (target == "self") {
@@ -711,7 +721,13 @@ warpAffine <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       image
     )
   } else if (target == "new") {
@@ -745,7 +761,13 @@ warpAffine <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       out
     )
     out
@@ -891,6 +913,9 @@ getAffineTransform <- function(from, to, from_dim, to_dim = from_dim) {
 #'   \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 #'  }
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param border_color A value or vector of any kind of R color specification
 #'  compatible with \code{\link{col2bgr}} representing the color of the border
 #'  (default: "#00000000", black that is transparent on 4-channel images).
@@ -941,7 +966,8 @@ warpPerspective <- function(
   border_type = "constant",
   border_color = "#00000000",
   target = "new",
-  output_size = dim(image)[1:2]
+  output_size = dim(image)[1:2],
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
@@ -993,7 +1019,13 @@ warpPerspective <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       target
     )
   } else if (target == "self") {
@@ -1002,7 +1034,13 @@ warpPerspective <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       image
     )
   } else if (target == "new") {
@@ -1036,7 +1074,13 @@ warpPerspective <- function(
       warp_matrix,
       interp_vals[interp_modes == interp_mode] + inverse_map * 16,
       border_vals[border_type == border_types],
-      col2bgr(border_color, alpha = TRUE),
+      col2bgr(
+        border_color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(border_color)
+      ),
       out
     )
     out
@@ -1348,6 +1392,9 @@ distanceTransform <- function(
 #'   \item{Color/brightness of the seed point in case of a fixed range.}
 #'  }
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @return This function returns the number of pixels that were filled and
 #'  modifies \code{image} in place.
 #'
@@ -1366,7 +1413,8 @@ floodFill <- function(
   color = "white",
   lo_diff = 0,
   up_diff = 0,
-  connectivity = 4
+  connectivity = 4,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
@@ -1383,7 +1431,13 @@ floodFill <- function(
   `_floodFill`(
     image,
     c(seed[1] - 1, -seed[2] + nrow(image)),
-    col2bgr(color, alpha = TRUE),
+    col2bgr(
+      color,
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep(lo_diff, length.out = nchan(image)),
     rep(up_diff, length.out = nchan(image)),
     connectivity

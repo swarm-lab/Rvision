@@ -18,6 +18,9 @@
 #' @param pt2_y A numeric value or vector representing the y coordinates of the
 #'  corners opposite to pt1.
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color of each rectangle's outline
 #'  (default: "red").
@@ -45,7 +48,8 @@ drawRectangle <- function(
   pt2_x,
   pt2_y,
   color = "red",
-  thickness = 1
+  thickness = 1,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -62,7 +66,13 @@ drawRectangle <- function(
     -pt1_y + nrow(image),
     pt2_x - 1,
     -pt2_y + nrow(image),
-    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
+    col2bgr(
+      rep_len(color, l[1]),
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep_len(thickness, l[1])
   )
 }
@@ -90,6 +100,9 @@ drawRectangle <- function(
 #'
 #' @param angle A numeric value or vector representing the angle in degrees
 #'  between \code{axis1} and the horizontal.
+#'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
 #'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color of each rectangle's outline
@@ -119,7 +132,8 @@ drawRotatedRectangle <- function(
   axis2,
   angle,
   color = "red",
-  thickness = 1
+  thickness = 1,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -137,7 +151,13 @@ drawRotatedRectangle <- function(
     rep_len(axis1, l[1]),
     rep_len(axis2, l[1]),
     rep_len(-angle, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
+    col2bgr(
+      rep_len(color, l[1]),
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep_len(thickness, l[1])
   )
 }
@@ -159,6 +179,9 @@ drawRotatedRectangle <- function(
 #'
 #' @param radius A numeric value or vector representing the radii of each circle.
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color of each circle's outline
 #'  (default: "red").
@@ -179,7 +202,15 @@ drawRotatedRectangle <- function(
 #' drawCircle(balloon, 365, 245, 90, thickness = 3)
 #'
 #' @export
-drawCircle <- function(image, x, y, radius, color = "red", thickness = 1) {
+drawCircle <- function(
+  image,
+  x,
+  y,
+  radius,
+  color = "red",
+  thickness = 1,
+  scale = FALSE
+) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
@@ -194,7 +225,13 @@ drawCircle <- function(image, x, y, radius, color = "red", thickness = 1) {
     x - 1,
     -y + nrow(image),
     rep_len(radius, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
+    col2bgr(
+      rep_len(color, l[1]),
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep_len(thickness, l[1])
   )
 }
@@ -229,6 +266,9 @@ drawCircle <- function(image, x, y, radius, color = "red", thickness = 1) {
 #' @param end_angle A numeric value or vector representing the end angle in
 #'  degrees of each elliptic arc (default: 360).
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color of each ellipse's outline
 #'  (default: "red").
@@ -259,7 +299,8 @@ drawEllipse <- function(
   start_angle = 0,
   end_angle = 360,
   color = "red",
-  thickness = 1
+  thickness = 1,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -279,7 +320,13 @@ drawEllipse <- function(
     rep_len(-angle, l[1]),
     rep_len(start_angle, l[1]),
     rep_len(end_angle, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
+    col2bgr(
+      rep_len(color, l[1]),
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep_len(thickness, l[1])
   )
 }
@@ -304,6 +351,9 @@ drawEllipse <- function(
 #'
 #' @param pt2_y A numeric value or vector representing the y coordinates of the
 #'  second end of each line.
+#'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
 #'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color of each line (default:
@@ -331,7 +381,8 @@ drawLine <- function(
   pt2_x,
   pt2_y,
   color = "red",
-  thickness = 1
+  thickness = 1,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -348,7 +399,13 @@ drawLine <- function(
     -pt1_y + nrow(image),
     pt2_x - 1,
     -pt2_y + nrow(image),
-    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
+    col2bgr(
+      rep_len(color, l[1]),
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep_len(thickness, l[1])
   )
 }
@@ -377,6 +434,9 @@ drawLine <- function(
 #' @param tip_length A numeric value or vector representing the length of each
 #'  arrow's tip as a fraction of each arrow's length (default: 0.1).
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color of each arrow (default:
 #'  "red").
@@ -404,7 +464,8 @@ drawArrow <- function(
   pt2_y,
   tip_length = 0.1,
   color = "red",
-  thickness = 1
+  thickness = 1,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -422,7 +483,13 @@ drawArrow <- function(
     pt2_x - 1,
     -pt2_y + nrow(image),
     rep_len(tip_length, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
+    col2bgr(
+      rep_len(color, l[1]),
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep_len(thickness, l[1])
   )
 }
@@ -434,7 +501,13 @@ drawArrow <- function(
 #'  This operation is destructive: it changes irreversibly the \code{\link{Image}}
 #'  object and cannot be undone.
 #'
-#' @param image An \code{\link{Image}} object.
+#' @param image An 8-bit (8U) \code{\link{Image}} object with 1, 3 or 4
+#'  channels. For this bit depth, \code{scale = TRUE} leaves color values
+#'  unchanged.
+#'
+#' @details OpenCV 5.1.0 blends text edges with the background. On a
+#'  4-channel image, alpha records how much of each pixel the letter covers.
+#'  The color's alpha value is ignored.
 #'
 #' @param text A character string representing the text to be drawn.
 #'
@@ -454,6 +527,9 @@ drawArrow <- function(
 #'
 #' @param italic A logical specifying whether the text should italicized
 #'  (default: FALSE).
+#'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
 #'
 #' @param color Any kind of R color specification compatible with
 #'  \code{\link{col2bgr}} representing the color of the line (default: "red").
@@ -487,7 +563,8 @@ drawText <- function(
   italic = FALSE,
   color = "red",
   thickness = 1,
-  bl_orig = TRUE
+  bl_orig = TRUE,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -539,7 +616,13 @@ drawText <- function(
       1 +
       rep_len(italic, l[1]) * 16,
     rep_len(font_scale, l[1]),
-    as.matrix(col2bgr(rep_len(color, l[1]), alpha = TRUE)),
+    col2bgr(
+      rep_len(color, l[1]),
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
     rep_len(thickness, l[1]),
     rep_len(!bl_orig, l[1])
   )
@@ -623,6 +706,9 @@ getTextSize <- function(
 #'  not (default: FALSE). If they are closed, the function draws a line from the
 #'  last vertex of each curve to its first vertex.
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color to fill the polygon with
 #'  (default: "white").
@@ -648,7 +734,8 @@ drawPolyline <- function(
   line,
   closed = FALSE,
   color = "red",
-  thickness = 1
+  thickness = 1,
+  scale = FALSE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -674,7 +761,19 @@ drawPolyline <- function(
     l
   })
 
-  `_drawPolyLines`(image, line, closed, col2bgr(color, alpha = TRUE), thickness)
+  `_drawPolyLines`(
+    image,
+    line,
+    closed,
+    col2bgr(
+      color,
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    ),
+    thickness
+  )
 }
 
 
@@ -689,6 +788,9 @@ drawPolyline <- function(
 #'  m x 2 matrix) or a list of m x 2 matrices, with the first column containing
 #'  the x coordinates of the polygons and the second column containing the y
 #'  coordinates of the polygons.
+#'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
 #'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color to fill the polygon with
@@ -707,7 +809,7 @@ drawPolyline <- function(
 #' fillPoly(balloon, poly, color = "red")
 #'
 #' @export
-fillPoly <- function(image, polygon, color = "white") {
+fillPoly <- function(image, polygon, color = "white", scale = FALSE) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
@@ -732,7 +834,17 @@ fillPoly <- function(image, polygon, color = "white") {
     l
   })
 
-  `_fillPoly`(image, polygon, col2bgr(color, alpha = TRUE))
+  `_fillPoly`(
+    image,
+    polygon,
+    col2bgr(
+      color,
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    )
+  )
 }
 
 
@@ -751,6 +863,9 @@ fillPoly <- function(image, polygon, color = "white") {
 #'  m x 2 matrix), with the first column containing the x coordinates of the
 #'  polygon and the second column containing the y coordinates of the polygon.
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color to fill the polygon with
 #'  (default: "white").
@@ -768,7 +883,7 @@ fillPoly <- function(image, polygon, color = "white") {
 #' fillConvexPoly(balloon, poly, color = "red")
 #'
 #' @export
-fillConvexPoly <- function(image, polygon, color = "white") {
+fillConvexPoly <- function(image, polygon, color = "white", scale = FALSE) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
@@ -784,7 +899,17 @@ fillConvexPoly <- function(image, polygon, color = "white") {
   polygon[, 1] <- polygon[, 1] - 1
   polygon[, 2] <- -polygon[, 2] + nrow(image)
 
-  `_fillConvexPoly`(image, polygon, col2bgr(color, alpha = TRUE))
+  `_fillConvexPoly`(
+    image,
+    polygon,
+    col2bgr(
+      color,
+      alpha = TRUE,
+      scale = scale,
+      image = image,
+      warn = !missing(color)
+    )
+  )
 }
 
 
@@ -897,6 +1022,9 @@ inpaint <- function(
 #' @param mask An 8U, single-channel \code{\link{Image}} object. The region to
 #'  be colored should be non-zero.
 #'
+#' @inheritParams col2bgr scale
+#' @inheritSection col2bgr Image colors
+#'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}} representing the color of each rectangle's outline
 #'  (default: "red").
@@ -926,7 +1054,7 @@ inpaint <- function(
 #' balloon_painted <- setTo(balloon, mask, "green")
 #'
 #' @export
-setTo <- function(image, mask, color = "red", target = "new") {
+setTo <- function(image, mask, color = "red", target = "new", scale = FALSE) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
@@ -945,10 +1073,30 @@ setTo <- function(image, mask, color = "red", target = "new") {
   }
 
   if (target == "self") {
-    `_setTo`(image, mask, col2bgr(color, alpha = TRUE))
+    `_setTo`(
+      image,
+      mask,
+      col2bgr(
+        color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(color)
+      )
+    )
   } else {
     out <- cloneImage(image)
-    `_setTo`(out, mask, col2bgr(color, alpha = TRUE))
+    `_setTo`(
+      out,
+      mask,
+      col2bgr(
+        color,
+        alpha = TRUE,
+        scale = scale,
+        image = image,
+        warn = !missing(color)
+      )
+    )
     out
   }
 }

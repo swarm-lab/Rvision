@@ -198,3 +198,43 @@
       Error in `CLAHE()`:
       ! 'image' must be an 8U or 16U Image object.
 
+# warp borders scale color and alpha for all target forms
+
+    Code
+      invisible(warp(one, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray. A 1-channel image uses only blue.
+
+---
+
+    Code
+      invisible(warp(two, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
+
+---
+
+    Code
+      invisible(warp(one, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray. A 1-channel image uses only blue.
+
+---
+
+    Code
+      invisible(warp(two, border_color = "red"))
+    Condition
+      Warning:
+      The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
+
+# floodFill() scales a float color and reports lost colors
+
+    Code
+      invisible(floodFill(one, color = "red"))
+    Condition
+      Warning:
+      The color is not gray. A 1-channel image uses only blue.
+
