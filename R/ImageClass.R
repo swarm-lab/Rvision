@@ -851,11 +851,11 @@ extractChannel <- function(image, channel, target = "new") {
 
   if (isImage(target)) {
     if (nchan(target) > 1) {
-      stop("target must be a single-channel image.")
+      stop("'target' must be a single-channel Image object.")
     }
 
     if (bitdepth(target) != bitdepth(image)) {
-      stop("target must have the same bitdepth as image.")
+      stop("'target' must have the same bit depth as 'image'.")
     }
 
     `_extractChannel`(image, channel - 1L, target)
@@ -915,11 +915,11 @@ insertChannel <- function(image, channel, insert) {
 
   if (isImage(insert)) {
     if (nchan(insert) > 1) {
-      stop("insert must be a single-channel image.")
+      stop("'insert' must be a single-channel Image object.")
     }
 
     if (bitdepth(insert) != bitdepth(image)) {
-      stop("insert must have the same bitdepth as image.")
+      stop("'insert' must have the same bit depth as 'image'.")
     }
 
     if (
@@ -1090,7 +1090,7 @@ pget <- function(image, x, y) {
   }
 
   if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
-    stop("x and y should be vector of the same length.")
+    stop("'x' and 'y' must be vectors of the same length.")
   }
 
   if (anyNA(x) || anyNA(y)) {
@@ -1178,7 +1178,7 @@ pset <- function(image, x, y, color, scale = FALSE) {
     }
 
     if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
-      stop("'x' and 'y' should be vectors of the same length.")
+      stop("'x' and 'y' must be vectors of the same length.")
     }
 
     if (anyNA(x) || anyNA(y)) {
@@ -1457,7 +1457,7 @@ border <- function(
   scale = FALSE
 ) {
   if (!isImage(image)) {
-    stop("image is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   border_types <- c(
@@ -1926,7 +1926,7 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #' @export
 tile <- function(image, ny = 1, nx = 1, target = "new") {
   if (!isImage(image)) {
-    stop("'image' is not an Image object.")
+    stop("'image' must be an Image object.")
   }
 
   if (

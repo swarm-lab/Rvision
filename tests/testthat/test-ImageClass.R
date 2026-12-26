@@ -1378,6 +1378,21 @@ test_that("insertChannel() requires a numeric channel", {
   expect_snapshot(error = TRUE, insertChannel(img, TRUE, insert))
 })
 
+test_that("Image functions name the argument in the required form", {
+  img <- zeros(2, 2, 3, "8U")
+  two <- zeros(2, 2, 2, "8U")
+  deep <- zeros(2, 2, 1, "16U")
+
+  expect_snapshot(error = TRUE, extractChannel(img, 1, target = two))
+  expect_snapshot(error = TRUE, extractChannel(img, 1, target = deep))
+  expect_snapshot(error = TRUE, insertChannel(img, 1, two))
+  expect_snapshot(error = TRUE, insertChannel(img, 1, deep))
+  expect_snapshot(error = TRUE, pget(img, 1:2, 1))
+  expect_snapshot(error = TRUE, pset(img, 1:2, 1, "red"))
+  expect_snapshot(error = TRUE, border(1, 1))
+  expect_snapshot(error = TRUE, tile(1))
+})
+
 test_that("tile() names 'ny' and 'nx' when they are not single positive whole numbers", {
   img <- zeros(3, 4, 1, "8U")
 

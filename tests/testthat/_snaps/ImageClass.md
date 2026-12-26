@@ -1611,6 +1611,70 @@
       Error in `insertChannel()`:
       ! 'channel' must be an integer between 1 and the number of channels of 'image'.
 
+# Image functions name the argument in the required form
+
+    Code
+      extractChannel(img, 1, target = two)
+    Condition
+      Error in `extractChannel()`:
+      ! 'target' must be a single-channel Image object.
+
+---
+
+    Code
+      extractChannel(img, 1, target = deep)
+    Condition
+      Error in `extractChannel()`:
+      ! 'target' must have the same bit depth as 'image'.
+
+---
+
+    Code
+      insertChannel(img, 1, two)
+    Condition
+      Error in `insertChannel()`:
+      ! 'insert' must be a single-channel Image object.
+
+---
+
+    Code
+      insertChannel(img, 1, deep)
+    Condition
+      Error in `insertChannel()`:
+      ! 'insert' must have the same bit depth as 'image'.
+
+---
+
+    Code
+      pget(img, 1:2, 1)
+    Condition
+      Error in `pget()`:
+      ! 'x' and 'y' must be vectors of the same length.
+
+---
+
+    Code
+      pset(img, 1:2, 1, "red")
+    Condition
+      Error in `pset()`:
+      ! 'x' and 'y' must be vectors of the same length.
+
+---
+
+    Code
+      border(1, 1)
+    Condition
+      Error in `border()`:
+      ! 'image' must be an Image object.
+
+---
+
+    Code
+      tile(1)
+    Condition
+      Error in `tile()`:
+      ! 'image' must be an Image object.
+
 # tile() names 'ny' and 'nx' when they are not single positive whole numbers
 
     Code
