@@ -358,3 +358,11 @@
       Warning:
       The color is not gray. A 1-channel image uses only blue.
 
+# the transform functions require a target of the result shape
+
+    Code
+      distanceTransform(img, "L2", target = zeros(4, 6, 1, "8U"))
+    Condition
+      Error in `distanceTransform()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 32F.
+

@@ -321,8 +321,11 @@ test_that("rotate() writes into an Image target", {
     expect_identical(as.array(target), as.array(expected))
   }
 
-  expect_error(rotate(img, "CLOCKWISE", zeros(4, 6, 1, "8U")), "dimensions")
-  expect_error(rotate(img, "180", zeros(6, 4, 1, "8U")), "dimensions")
+  expect_error(
+    rotate(img, "CLOCKWISE", zeros(4, 6, 1, "8U")),
+    "'target' must be"
+  )
+  expect_error(rotate(img, "180", zeros(6, 4, 1, "8U")), "'target' must be")
 })
 
 test_that("warp borders scale color and alpha for all target forms", {
@@ -409,4 +412,39 @@ test_that("warp borders are transparent by default and opaque when given", {
     c(0, 0, 0, 255)
   )
   expect_equal(at(warpAffine(zeros(20, 20, 3), shift)), c(0, 0, 0))
+})
+
+test_that("the transform functions require a target of the result shape", {
+  img <- zeros(4, 6, 1, "8U") + 255
+  pset(img, 2, 2, "black")
+  wrong <- zeros(4, 7, 1, "8U")
+
+  expect_error(rotate(img, target = zeros(4, 6, 1, "8U")), "'target' must be")
+  expect_no_error(rotate(img, target = zeros(6, 4, 1, "8U")))
+  expect_error(rotate(img, "180", target = wrong), "'target' must be")
+  expect_error(CLAHE(img, target = wrong), "'target' must be")
+  expect_error(LUT(img, 0:255, target = wrong), "'target' must be")
+  expect_error(histmatch(img, img, target = wrong), "'target' must be")
+  expect_error(histEq(img, target = wrong), "'target' must be")
+
+  bgra <- zeros(4, 6, 4, "8U")
+  expect_error(histEq(bgra, target = zeros(4, 6, 4, "8U")), "'target' must be")
+  expect_no_error(histEq(bgra, target = zeros(4, 6, 3, "8U")))
+
+  expect_no_error(distanceTransform(img, "L1", target = zeros(4, 6, 1, "8U")))
+  expect_snapshot(
+    error = TRUE,
+    distanceTransform(img, "L2", target = zeros(4, 6, 1, "8U"))
+  )
+
+  expect_error(reduce(img, 1, target = wrong), "'target' must be")
+  for (fun in c("max", "min")) {
+    expect_error(
+      reduce(img, 2, fun, target = zeros(1, 6, 1, "32F")),
+      "'target' must be"
+    )
+  }
+  total <- zeros(1, 6, 1, "32F")
+  reduce(img, 2, target = total)
+  expect_equal(max(as.array(total)), 1020)
 })

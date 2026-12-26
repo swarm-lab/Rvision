@@ -39,9 +39,10 @@ values:
   destructive).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  \code{target} must have the same dimensions as \code{image}, must have a
-  single channel, and its bit depth must be either "8U" or "32F".}
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must be a single-channel \code{\link{Image}} object with the
+  dimensions of \code{image} and a 32F bit depth, or an error is thrown. 8U
+  is also accepted if \code{distance_type = "L1"}.}
 }}
 }
 \value{

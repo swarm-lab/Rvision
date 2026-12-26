@@ -23,10 +23,10 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  \code{target} must have the same bit depth and number of channels as
-  \code{image}. The dimensions must be the same if \code{rotation="CLOCKWISE"},
-  or inverted if \code{rotation="CLOCKWISE"} or \code{rotation="COUNTER"}.}
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must have the number of channels and bit depth of
+  \code{image}, and the dimensions of the rotated image, or an error is
+  thrown.}
 }}
 }
 \value{

@@ -28,15 +28,13 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  \code{target} must have the same number of channels as \code{image},
-  otherwise it will be coerced to the same number of channels. It must also
-  have the same bitdepth as \code{image} if \code{fun} is equal to \code{max}
-  or \code{min}. If \code{fun} is equal to \code{sum} or \code{mean} the
-  bitdepth can be larger to preserve accuracy. If \code{dim=1}, \code{target}
-  must have 1 column and the same number of rows as \code{image}. If
-  \code{dim=2}, \code{target} must have 1 row and the same number of columns
-  as \code{image}.}
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must have the number of channels of \code{image}. It must
+  have 1 column (\code{dim = 1}) or 1 row (\code{dim = 2}), as the result
+  does, or an error is thrown. For \code{fun = "max"} or \code{"min"}, its
+  bit depth must be that of \code{image}. For \code{"sum"} and
+  \code{"mean"}, it sets the bit depth of the result, and not every depth is
+  accepted.}
 }}
 }
 \value{

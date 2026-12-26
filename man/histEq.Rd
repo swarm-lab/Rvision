@@ -18,9 +18,10 @@ values:
   destructive).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  if \code{target} does not have the same dimensions, number of channels,
-  and bit depth as \code{image}, nothing will be stored.}
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must have the dimensions and bit depth of \code{image}, with
+  1 channel if \code{image} has 1 channel, and 3 channels otherwise, or an
+  error is thrown.}
 }}
 }
 \value{
