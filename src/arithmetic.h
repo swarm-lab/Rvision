@@ -328,55 +328,55 @@ void _polarToCart(Image& magnitude, Image& angle, Image& x, Image& y, bool angle
     if (angle.onGPU()) {
       if (x.onGPU()) {
         if (y.onGPU())
-          return cv::cartToPolar(magnitude.umat(), angle.umat(), x.umat(), y.umat(), angleInDegrees);
+          return cv::polarToCart(magnitude.umat(), angle.umat(), x.umat(), y.umat(), angleInDegrees);
 
-        return cv::cartToPolar(magnitude.umat(), angle.umat(), x.umat(), y.mat(), angleInDegrees);
+        return cv::polarToCart(magnitude.umat(), angle.umat(), x.umat(), y.mat(), angleInDegrees);
       }
 
       if (y.onGPU())
-        return cv::cartToPolar(magnitude.umat(), angle.umat(), x.mat(), y.umat(), angleInDegrees);
+        return cv::polarToCart(magnitude.umat(), angle.umat(), x.mat(), y.umat(), angleInDegrees);
 
-      return cv::cartToPolar(magnitude.umat(), angle.umat(), x.mat(), y.mat(), angleInDegrees);
+      return cv::polarToCart(magnitude.umat(), angle.umat(), x.mat(), y.mat(), angleInDegrees);
     }
 
     if (x.onGPU()) {
       if (y.onGPU())
-        return cv::cartToPolar(magnitude.umat(), angle.mat(), x.umat(), y.umat(), angleInDegrees);
+        return cv::polarToCart(magnitude.umat(), angle.mat(), x.umat(), y.umat(), angleInDegrees);
 
-      return cv::cartToPolar(magnitude.umat(), angle.mat(), x.umat(), y.mat(), angleInDegrees);
+      return cv::polarToCart(magnitude.umat(), angle.mat(), x.umat(), y.mat(), angleInDegrees);
     }
 
     if (y.onGPU())
-      return cv::cartToPolar(magnitude.umat(), angle.mat(), x.mat(), y.umat(), angleInDegrees);
+      return cv::polarToCart(magnitude.umat(), angle.mat(), x.mat(), y.umat(), angleInDegrees);
 
-    return cv::cartToPolar(magnitude.umat(), y.mat(), x.mat(), y.mat(), angleInDegrees);
+    return cv::polarToCart(magnitude.umat(), angle.mat(), x.mat(), y.mat(), angleInDegrees);
   }
 
   if (angle.onGPU()) {
     if (x.onGPU()) {
       if (y.onGPU())
-        return cv::cartToPolar(magnitude.mat(), angle.umat(), x.umat(), y.umat(), angleInDegrees);
+        return cv::polarToCart(magnitude.mat(), angle.umat(), x.umat(), y.umat(), angleInDegrees);
 
-      return cv::cartToPolar(magnitude.mat(), angle.umat(), x.umat(), y.mat(), angleInDegrees);
+      return cv::polarToCart(magnitude.mat(), angle.umat(), x.umat(), y.mat(), angleInDegrees);
     }
 
     if (y.onGPU())
-      return cv::cartToPolar(magnitude.mat(), angle.umat(), x.mat(), y.umat(), angleInDegrees);
+      return cv::polarToCart(magnitude.mat(), angle.umat(), x.mat(), y.umat(), angleInDegrees);
 
-    return cv::cartToPolar(magnitude.mat(), angle.umat(), x.mat(), y.mat(), angleInDegrees);
+    return cv::polarToCart(magnitude.mat(), angle.umat(), x.mat(), y.mat(), angleInDegrees);
   }
 
   if (x.onGPU()) {
     if (y.onGPU())
-      return cv::cartToPolar(magnitude.mat(), angle.mat(), x.umat(), y.umat(), angleInDegrees);
+      return cv::polarToCart(magnitude.mat(), angle.mat(), x.umat(), y.umat(), angleInDegrees);
 
-    return cv::cartToPolar(magnitude.mat(), angle.mat(), x.umat(), y.mat(), angleInDegrees);
+    return cv::polarToCart(magnitude.mat(), angle.mat(), x.umat(), y.mat(), angleInDegrees);
   }
 
   if (y.onGPU())
-    return cv::cartToPolar(magnitude.mat(), angle.mat(), x.mat(), y.umat(), angleInDegrees);
+    return cv::polarToCart(magnitude.mat(), angle.mat(), x.mat(), y.umat(), angleInDegrees);
 
-  cv::cartToPolar(magnitude.mat(), angle.mat(), x.mat(), y.mat(), angleInDegrees);
+  cv::polarToCart(magnitude.mat(), angle.mat(), x.mat(), y.mat(), angleInDegrees);
 }
 
 void _sqrt(Image& image, Image& target) {
