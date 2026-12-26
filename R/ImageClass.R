@@ -839,7 +839,11 @@ extractChannel <- function(image, channel, target = "new") {
     stop("'image' must be an Image object.")
   }
 
-  if (length(channel) != 1 || !(channel %in% 1:nchan(image))) {
+  if (
+    length(channel) != 1 ||
+      !is.numeric(channel) ||
+      !(channel %in% 1:nchan(image))
+  ) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )
@@ -1769,7 +1773,7 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     )
   }
 
-  if (!(length(nchan) == 1 && nchan %in% 1:4)) {
+  if (!(is.numeric(nchan) && length(nchan) == 1 && nchan %in% 1:4)) {
     stop("'nchan' must be 1, 2, 3 or 4.")
   }
 
@@ -1852,7 +1856,7 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     )
   }
 
-  if (!(length(nchan) == 1 && nchan %in% 1:4)) {
+  if (!(is.numeric(nchan) && length(nchan) == 1 && nchan %in% 1:4)) {
     stop("'nchan' must be 1, 2, 3 or 4.")
   }
 

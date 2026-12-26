@@ -1563,6 +1563,38 @@
       Error in `[<-.Rcpp_Image`:
       ! 'i' and 'j' must not contain NA.
 
+# extractChannel(), zeros() and ones() require a number
+
+    Code
+      extractChannel(img, "2")
+    Condition
+      Error in `extractChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
+---
+
+    Code
+      extractChannel(img, TRUE)
+    Condition
+      Error in `extractChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
+---
+
+    Code
+      zeros(2, 2, TRUE)
+    Condition
+      Error in `zeros()`:
+      ! 'nchan' must be 1, 2, 3 or 4.
+
+---
+
+    Code
+      ones(2, 2, "3")
+    Condition
+      Error in `ones()`:
+      ! 'nchan' must be 1, 2, 3 or 4.
+
 # tile() names 'ny' and 'nx' when they are not single positive whole numbers
 
     Code

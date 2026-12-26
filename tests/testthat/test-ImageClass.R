@@ -1361,6 +1361,15 @@ test_that("border() and `[<-` name the argument that is not valid", {
   expect_snapshot(error = TRUE, img[1, NA_integer_] <- 1L)
 })
 
+test_that("extractChannel(), zeros() and ones() require a number", {
+  img <- zeros(2, 2, 3, "8U")
+
+  expect_snapshot(error = TRUE, extractChannel(img, "2"))
+  expect_snapshot(error = TRUE, extractChannel(img, TRUE))
+  expect_snapshot(error = TRUE, zeros(2, 2, TRUE))
+  expect_snapshot(error = TRUE, ones(2, 2, "3"))
+})
+
 test_that("tile() names 'ny' and 'nx' when they are not single positive whole numbers", {
   img <- zeros(3, 4, 1, "8U")
 
