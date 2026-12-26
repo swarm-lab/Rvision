@@ -9,11 +9,11 @@ pget(image, x, y)
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
 
-\item{x}{A vector of x locations (columns) in the image. The values must be
-whole numbers and must not be \code{NA}.}
+\item{x}{A vector of x locations (columns) in the image, counted from 1 at
+the left. The values must be whole numbers and must not be \code{NA}.}
 
-\item{y}{A vector of y locations (rows) in the image. The values must be
-whole numbers and must not be \code{NA}.}
+\item{y}{A vector of y locations (rows) in the image, counted from 1 at the
+bottom. The values must be whole numbers and must not be \code{NA}.}
 }
 \value{
 A matrix with one row for each channel of the image (for example

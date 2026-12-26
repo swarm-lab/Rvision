@@ -19,8 +19,8 @@ depth as \code{image}.}
 The function returns nothing and modifies \code{image} in place.
 }
 \description{
-\code{insertChannel} insert a single color channel into the
- target image.
+\code{insertChannel} replaces one channel of \code{image} with a
+ single-channel image.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))

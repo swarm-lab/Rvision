@@ -27,6 +27,11 @@ An \code{\link{Image}} object.
  file, an array, a video file or a video stream. This image can be
  manipulated using the functions of \pkg{\link{Rvision}}.
 
+ Pixel coordinates count from 1, and the origin is at the bottom left. The x
+ value is the column and increases to the right. The y value is the row and
+ increases upward. Row 1 of \code{as.array} and \code{[} is the bottom row of
+ the image.
+
 Function for creating \code{\link{Image}} objects from arrays
  and image files.
 }

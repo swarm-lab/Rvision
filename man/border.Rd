@@ -30,7 +30,7 @@ use when filling empty pixels created during the transformation. It can be
 any of the following:
 \describe{
  \item{"constant" (the default):}{\code{iiiiii|abcdefgh|iiiiii} with \code{i}
-  specified by \code{border_value}.}
+  specified by \code{border_color}.}
  \item{"replicate":}{\code{aaaaaa|abcdefgh|hhhhhh}.}
  \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}
  \item{"wrap":}{\code{cdefgh|abcdefgh|abcdef}.}

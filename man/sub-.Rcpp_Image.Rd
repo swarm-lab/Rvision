@@ -19,7 +19,9 @@ accept/require the same arguments.}
 \item{i, j}{Indices specifying elements to extract or replace. Indices are
 numeric vectors which values are coerced to integer as by
 \code{\link{as.integer}} (and hence truncated towards zero) or logical
-vectors which are recycled if necessary to match the dimensions of the image.}
+vectors which are recycled if necessary to match the dimensions of the image.
+\code{i} counts rows from the bottom of the image, and \code{j} counts
+columns from the left.}
 
 \item{value}{A numeric or logical vector or matrix of raw channel values.
 Values use BGR order (blue, green, red, then alpha) for the channels

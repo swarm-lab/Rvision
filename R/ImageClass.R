@@ -12,6 +12,11 @@
 #'  file, an array, a video file or a video stream. This image can be
 #'  manipulated using the functions of \pkg{\link{Rvision}}.
 #'
+#'  Pixel coordinates count from 1, and the origin is at the bottom left. The x
+#'  value is the column and increases to the right. The y value is the row and
+#'  increases upward. Row 1 of \code{as.array} and \code{[} is the bottom row of
+#'  the image.
+#'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
 #' @seealso \code{\link{image}}
@@ -630,7 +635,9 @@ as.matrix.Rcpp_Image <- function(x, ...) {
 #'    and bit depth as \code{image}, an error may be thrown.}
 #'  }
 #'
-#' @return An \code{\link{Image}} object.
+#' @return If \code{target="new"}, the function returns an \code{\link{Image}}
+#'  object. If \code{target} is an \code{\link{Image}} object, the function
+#'  returns nothing and modifies that \code{\link{Image}} object in place.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -874,8 +881,8 @@ extractChannel <- function(image, channel, target = "new") {
 
 #' @title Insert Single Channel into Image
 #'
-#' @description \code{insertChannel} insert a single color channel into the
-#'  target image.
+#' @description \code{insertChannel} replaces one channel of \code{image} with a
+#'  single-channel image.
 #'
 #' @param image An \code{\link{Image}} object.
 #'
@@ -1059,11 +1066,11 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param x A vector of x locations (columns) in the image. The values must be
-#'  whole numbers and must not be \code{NA}.
+#' @param x A vector of x locations (columns) in the image, counted from 1 at
+#'  the left. The values must be whole numbers and must not be \code{NA}.
 #'
-#' @param y A vector of y locations (rows) in the image. The values must be
-#'  whole numbers and must not be \code{NA}.
+#' @param y A vector of y locations (rows) in the image, counted from 1 at the
+#'  bottom. The values must be whole numbers and must not be \code{NA}.
 #'
 #' @return A matrix with one row for each channel of the image (for example
 #'  blue, green and red) and one column for each pair of x/y coordinates.
@@ -1134,11 +1141,11 @@ pget <- function(image, x, y) {
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param x A vector of x locations (columns) in the image. The values must be
-#'  whole numbers and must not be \code{NA}.
+#' @param x A vector of x locations (columns) in the image, counted from 1 at
+#'  the left. The values must be whole numbers and must not be \code{NA}.
 #'
-#' @param y A vector of y locations (rows) in the image. The values must be
-#'  whole numbers and must not be \code{NA}.
+#' @param y A vector of y locations (rows) in the image, counted from 1 at the
+#'  bottom. The values must be whole numbers and must not be \code{NA}.
 #'
 #' @param color A value or vector of any kind of R color specification compatible
 #'  with \code{\link{col2bgr}}. It can also be a matrix with the same number of
@@ -1257,6 +1264,8 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #'  numeric vectors which values are coerced to integer as by
 #'  \code{\link{as.integer}} (and hence truncated towards zero) or logical
 #'  vectors which are recycled if necessary to match the dimensions of the image.
+#'  \code{i} counts rows from the bottom of the image, and \code{j} counts
+#'  columns from the left.
 #'
 #' @param ... Other arguments passed to \code{\link{[}} when extracting parts.
 #'  In this case, the function treat that image as an R array and will
@@ -1400,7 +1409,7 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #'  any of the following:
 #'  \describe{
 #'   \item{"constant" (the default):}{\code{iiiiii|abcdefgh|iiiiii} with \code{i}
-#'    specified by \code{border_value}.}
+#'    specified by \code{border_color}.}
 #'   \item{"replicate":}{\code{aaaaaa|abcdefgh|hhhhhh}.}
 #'   \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}
 #'   \item{"wrap":}{\code{cdefgh|abcdefgh|abcdef}.}
