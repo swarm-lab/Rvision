@@ -15,9 +15,9 @@
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -52,6 +52,13 @@ filter2D <- function(image, kernel, target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_filter2D`(image, kernel, target)
   } else if (target == "self") {
     `_filter2D`(image, kernel, image)
@@ -86,9 +93,9 @@ filter2D <- function(image, kernel, target = "new") {
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -125,6 +132,13 @@ sepFilter2D <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_sepFilter2D`(image, kernel_x, kernel_y, target)
   } else if (target == "self") {
     `_sepFilter2D`(image, kernel_x, kernel_y, image)
@@ -165,9 +179,9 @@ sepFilter2D <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -198,6 +212,13 @@ gaussianBlur <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_gaussianBlur`(image, k_height, k_width, sigma_x, sigma_y, target)
   } else if (target == "self") {
     `_gaussianBlur`(image, k_height, k_width, sigma_x, sigma_y, image)
@@ -232,9 +253,9 @@ gaussianBlur <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -263,6 +284,13 @@ boxFilter <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_boxFilter`(image, k_height, k_width, target)
   } else if (target == "self") {
     `_boxFilter`(image, k_height, k_width, image)
@@ -297,9 +325,9 @@ boxFilter <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -328,6 +356,13 @@ blur <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_blur`(image, k_height, k_width, target)
   } else if (target == "self") {
     `_blur`(image, k_height, k_width, image)
@@ -362,9 +397,9 @@ blur <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -403,6 +438,13 @@ medianBlur <- function(image, k_size = 2, target = "new") {
   #   stop("This is not an 8-bit (8U) Image object.")
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_medianBlur`(image, k_size, target)
   } else if (target == "self") {
     `_medianBlur`(image, k_size, image)
@@ -440,9 +482,10 @@ medianBlur <- function(image, k_size = 2, target = "new") {
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the dimensions and number of channels of
+#'    \code{image}, and a 64F bit depth if \code{image} is 32F or 64F, and 32F
+#'    otherwise, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -472,6 +515,13 @@ sqrBoxFilter <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      if (bitdepth(image) %in% c("32F", "64F")) "64F" else "32F"
+    )
     `_sqrBoxFilter`(image, k_height, k_width, normalize, target)
   } else if (target == "self") {
     `_sqrBoxFilter`(image, k_height, k_width, normalize, image)
@@ -509,9 +559,9 @@ sqrBoxFilter <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -545,6 +595,13 @@ scharr <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_scharr`(image, dx, dy, scale, target)
   } else if (target == "self") {
     `_scharr`(image, dx, dy, scale, image)
@@ -582,9 +639,9 @@ scharr <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -615,6 +672,13 @@ sobel <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_sobel`(image, dx, dy, k_size, scale, target)
   } else if (target == "self") {
     `_sobel`(image, dx, dy, k_size, scale, image)
@@ -648,9 +712,9 @@ sobel <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -679,6 +743,13 @@ laplacian <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_laplacian`(image, k_size, scale, target)
   } else if (target == "self") {
     `_laplacian`(image, k_size, scale, image)
@@ -748,9 +819,9 @@ spatialGradient <- function(image, k_size = 5) {
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -795,6 +866,13 @@ bilateralFilter <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_bilateralFilter`(image, d, sigma_color, sigma_space, target)
   } else if (target == "new") {
     out <- cloneImage(image)
@@ -843,9 +921,9 @@ bilateralFilter <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must be a single-channel 8U \code{\link{Image}} object with
+#'    the dimensions of \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -898,6 +976,7 @@ adaptiveThreshold <- function(
   }
 
   if (isImage(target)) {
+    check_target(target, nrow(image), ncol(image), 1, "8U")
     `_adaptiveThreshold`(
       image,
       max_value,
@@ -1008,9 +1087,9 @@ adaptiveThreshold <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -1141,6 +1220,13 @@ threshold <- function(
   )
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     void <- `_threshold`(image, thresh, max_value, t_type, target)
   } else if (target == "self") {
     void <- `_threshold`(image, thresh, max_value, t_type, image)
@@ -1309,9 +1395,9 @@ autothreshold <- function(image, method = "ImageJ", mask = NULL) {
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -1335,6 +1421,13 @@ invert <- function(image, target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_not`(image, target)
   } else if (target == "self") {
     `_not`(image, image)
@@ -1457,15 +1550,10 @@ getStructuringElement <- function(
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same number of channels, and bit depth
-#'    as \code{image}, an error may be thrown. The dimensions of \code{target}
-#'    must satisfy the following conditions:
-#'      \itemize{
-#'        \item{\code{ abs(ncol(target) * 2 - ncol(image)) <= 2 }}
-#'        \item{\code{ abs(nrow(target) * 2 - nrow(image)) <= 2 }}
-#'      }
-#'    }
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have half the rows and columns of \code{image}, rounded
+#'    up, with the same number of channels and bit depth, or an error is
+#'    thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -1487,9 +1575,13 @@ pyrDown <- function(image, target = "new") {
   }
 
   if (isImage(target)) {
-    if (nchan(target) != nchan(image) | bitdepth(target) != bitdepth(image)) {
-      stop("target is not of the same type and depth as image.")
-    }
+    check_target(
+      target,
+      (nrow(image) + 1) %/% 2,
+      (ncol(image) + 1) %/% 2,
+      nchan(image),
+      bitdepth(image)
+    )
 
     `_pyrDown`(image, target)
   } else if (target == "new") {
@@ -1519,16 +1611,16 @@ pyrDown <- function(image, target = "new") {
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same number of channels, and bit depth
-#'    as \code{image}, an error may be thrown. The dimensions of \code{target}
-#'    must satisfy the following conditions:
-#'      \itemize{
-#'        \item{\code{ abs(ncol(target) - ncol(image) * 2) <= ncol(target) \%\% 2 }}
-#'        \item{\code{ abs(nrow(target) - nrow(image) * 2) <= nrow(target) \%\% 2 }}
-#'      }
-#'    }
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the rows and columns given by \code{output_size},
+#'    with the same number of channels and bit depth as \code{image}, or an
+#'    error is thrown.}
 #'  }
+#'
+#' @param output_size A vector of two whole numbers, giving the rows and columns
+#'  of the output image. Defaults to twice those of \code{image}. Each value can
+#'  also be 1 less or 1 more than twice that of \code{image}, which gives an odd
+#'  size.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target} is an \code{\link{Image}} object, the function
@@ -1543,21 +1635,44 @@ pyrDown <- function(image, target = "new") {
 #' big_balloon <- pyrUp(balloon)
 #'
 #' @export
-pyrUp <- function(image, target = "new") {
+pyrUp <- function(
+  image,
+  target = "new",
+  output_size = 2 * dim(image)[1:2]
+) {
   if (!isImage(image)) {
     stop("'image' must be an Image object.")
   }
 
+  double_size <- 2 * dim(image)[1:2]
+
+  if (
+    length(output_size) != 2 ||
+      !is.numeric(output_size) ||
+      !all(is.finite(output_size)) ||
+      !all(output_size %% 1 == 0) ||
+      !all(abs(output_size - double_size) == output_size %% 2)
+  ) {
+    stop(
+      "'output_size' must contain two whole numbers, each equal to twice the ",
+      "size of 'image', or 1 less or 1 more than that if it is odd."
+    )
+  }
+
   if (isImage(target)) {
-    if (nchan(target) != nchan(image) | bitdepth(target) != bitdepth(image)) {
-      stop("target is not of the same type and depth as image.")
-    }
+    check_target(
+      target,
+      output_size[1],
+      output_size[2],
+      nchan(image),
+      bitdepth(image)
+    )
 
     `_pyrUp`(image, target)
   } else if (target == "new") {
     out <- zeros(
-      nrow(image) * 2,
-      ncol(image) * 2,
+      output_size[1],
+      output_size[2],
       nchan(image),
       bitdepth(image)
     )

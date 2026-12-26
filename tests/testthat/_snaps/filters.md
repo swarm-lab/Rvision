@@ -262,3 +262,11 @@
       Error in `pyrUp()`:
       ! 'target' must be an Image object or "new".
 
+# pyrUp() returns the size given by output_size
+
+    Code
+      pyrUp(small, output_size = c(4, 8))
+    Condition
+      Error in `pyrUp()`:
+      ! 'output_size' must contain two whole numbers, each equal to twice the size of 'image', or 1 less or 1 more than that if it is odd.
+

@@ -16,15 +16,10 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  if \code{target} does not have the same number of channels, and bit depth
-  as \code{image}, an error may be thrown. The dimensions of \code{target}
-  must satisfy the following conditions:
-    \itemize{
-      \item{\code{ abs(ncol(target) * 2 - ncol(image)) <= 2 }}
-      \item{\code{ abs(nrow(target) * 2 - nrow(image)) <= 2 }}
-    }
-  }
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must have half the rows and columns of \code{image}, rounded
+  up, with the same number of channels and bit depth, or an error is
+  thrown.}
 }}
 }
 \value{

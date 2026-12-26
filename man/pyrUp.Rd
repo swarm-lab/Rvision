@@ -4,7 +4,7 @@
 \alias{pyrUp}
 \title{Pyramid Upsampling}
 \usage{
-pyrUp(image, target = "new")
+pyrUp(image, target = "new", output_size = 2 * dim(image)[1:2])
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -16,16 +16,16 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  if \code{target} does not have the same number of channels, and bit depth
-  as \code{image}, an error may be thrown. The dimensions of \code{target}
-  must satisfy the following conditions:
-    \itemize{
-      \item{\code{ abs(ncol(target) - ncol(image) * 2) <= ncol(target) \%\% 2 }}
-      \item{\code{ abs(nrow(target) - nrow(image) * 2) <= nrow(target) \%\% 2 }}
-    }
-  }
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must have the rows and columns given by \code{output_size},
+  with the same number of channels and bit depth as \code{image}, or an
+  error is thrown.}
 }}
+
+\item{output_size}{A vector of two whole numbers, giving the rows and columns
+of the output image. Defaults to twice those of \code{image}. Each value can
+also be 1 less or 1 more than twice that of \code{image}, which gives an odd
+size.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

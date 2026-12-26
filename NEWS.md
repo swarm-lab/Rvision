@@ -62,12 +62,14 @@
 * border, cloneImage, subImage and tile: a target of another size now gives an error. Before, the target was resized, or for subImage, width and height were ignored. extractChannel now also gives an error instead of resizing.
 * changeBitDepth and changeColorSpace: a target must now have the shape and bit depth of the result. It used to be resized.
 * add, subtract, multiply, divide, absdiff, compare, bitAnd, bitOr, bitNot, bitMin and bitMax: a target of the wrong shape now gives an error. It used to be resized. For add, subtract, multiply and divide, the bit depth of target still sets that of the result.
+* The filtering functions of filters.R, such as blur, sobel, threshold, invert, pyrDown and pyrUp: a target of the wrong shape or bit depth now gives an error. Before, it was resized, or for pyrDown and pyrUp, a size close to the default was used as given. pyrUp now takes another size from output_size. sqrBoxFilter requires the bit depth of its result, 32F or 64F.
 * warpAffine and warpPerspective, also through rotateScale: a target must now have the rows and columns of output_size, and the channels and bit depth of image. Before, a target of another size set the size of the result.
 
 ## New features
 
 * Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Explicit colors now warn when a 1- or 2-channel image loses color information. Default colors do not warn.
 * Add createHanningWindow and phaseCorrelate functions.
+* pyrUp: the new argument output_size gives an odd size, such as that of an image before pyrDown.
 * Add warpPolar function. The argument output_size sets the size of the result, and a target must have that size.
 * Add toGPU and fromGPU functions to move an Image between the CPU and the GPU.
 * Add the argument range to plot. With the default "auto", plot prints the range that it uses. With range = c(low, high), the pixels outside the range are clipped.
