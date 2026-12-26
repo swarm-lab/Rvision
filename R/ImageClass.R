@@ -637,8 +637,8 @@ as.matrix.Rcpp_Image <- function(x, ...) {
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels,
-#'    and bit depth as \code{image}, an error may be thrown.}
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{x}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -660,6 +660,7 @@ cloneImage <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
     `_cloneImage`(x, target)
   } else if (identical(target, "new")) {
     out <- `_emptyImage`()
@@ -826,10 +827,9 @@ mergeChannels <- function(x, target = "new") {
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions and bit depth as
-#'    \code{image}, an error may be thrown. \code{target} should also be a
-#'    single-channel \code{\link{Image}} object or an error will be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must be a single-channel \code{\link{Image}} object with the
+#'    same dimensions and bit depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns a single-channel
@@ -863,14 +863,7 @@ extractChannel <- function(image, channel, target = "new") {
   }
 
   if (isImage(target)) {
-    if (nchan(target) > 1) {
-      stop("'target' must be a single-channel Image object.")
-    }
-
-    if (bitdepth(target) != bitdepth(image)) {
-      stop("'target' must have the same bit depth as 'image'.")
-    }
-
+    check_target(target, nrow(image), ncol(image), 1, bitdepth(image))
     `_extractChannel`(image, channel - 1L, target)
   } else if (identical(target, "new")) {
     out <- zeros(nrow(image), ncol(image), 1, bitdepth(image))
@@ -1445,10 +1438,9 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #'    destructive). \code{image} will be resized accordingly.}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same number of channels and bit depth
-#'    as \code{image}, an error will be thrown. If \code{target} does not have
-#'    the appropriate dimensions, it will be resized accordingly.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the dimensions of the bordered image, and the
+#'    number of channels and bit depth of \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -1537,11 +1529,13 @@ border <- function(
   }
 
   if (isImage(target)) {
-    if (nchan(image) != nchan(target) || bitdepth(image) != bitdepth(target)) {
-      stop(
-        "'target' must have the same number of channels and bit depth as 'image'."
-      )
-    }
+    check_target(
+      target,
+      nrow(image) + top + bottom,
+      ncol(image) + left + right,
+      nchan(image),
+      bitdepth(image)
+    )
 
     `_copyMakeBorder`(
       image,
@@ -1618,13 +1612,13 @@ border <- function(
 #' @param x,y The coordinates of the bottom-left corner of the subimage within
 #'  the original image. The values must be finite whole numbers.
 #'
-#' @param width The width of the subimage. Ignored if \code{target} is an
-#'  \code{\link{Image}} object. Otherwise, it must be a finite whole number
-#'  from 1 to 2147483647.
+#' @param width The width of the subimage, a finite whole number from 1 to
+#'  2147483647. If \code{target} is an \code{\link{Image}} object, it can be
+#'  omitted, and it is then the width of \code{target}.
 #'
-#' @param height The height of the subimage. Ignored if \code{target} is an
-#'  \code{\link{Image}} object. Otherwise, it must be a finite whole number
-#'  from 1 to 2147483647.
+#' @param height The height of the subimage, a finite whole number from 1 to
+#'  2147483647. If \code{target} is an \code{\link{Image}} object, it can be
+#'  omitted, and it is then the height of \code{target}.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -1633,9 +1627,9 @@ border <- function(
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that if \code{target} does not have the
-#'    same number of channels and bit depth as \code{image}, an error will be
-#'    thrown.}
+#'    content of \code{target}. \code{target} must have the number of channels
+#'    and bit depth of \code{image}, and the rows and columns given by
+#'    \code{height} and \code{width}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -1658,8 +1652,12 @@ subImage <- function(image, x, y, width, height, target = "new") {
   }
 
   if (isImage(target)) {
-    width <- ncol(target)
-    height <- nrow(target)
+    if (missing(width)) {
+      width <- ncol(target)
+    }
+    if (missing(height)) {
+      height <- nrow(target)
+    }
   }
 
   if (
@@ -1712,12 +1710,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
   }
 
   if (isImage(target)) {
-    if (nchan(image) != nchan(target) || bitdepth(image) != bitdepth(target)) {
-      stop(
-        "'target' must have the same number of channels and bit depth as 'image'."
-      )
-    }
-
+    check_target(target, height, width, nchan(image), bitdepth(image))
     `_subimage`(image, x, y, width, height, target)
   } else if (identical(target, "new")) {
     out <- `_zeros`(
@@ -1927,10 +1920,10 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the appropriate dimensions, number of
-#'    channels, or bitdepth, it will be coerced automatically into the
-#'    appropriate format.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have \code{ny} times the rows and \code{nx} times the
+#'    columns of \code{image}, with the same number of channels and bit depth,
+#'    or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -1985,6 +1978,13 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
       stop("'image' and 'target' cannot be the same Image object.")
     }
 
+    check_target(
+      target,
+      nrow(image) * ny,
+      ncol(image) * nx,
+      nchan(image),
+      bitdepth(image)
+    )
     `_repeat`(image, ny, nx, target)
   } else if (identical(target, "new")) {
     out <- zeros(

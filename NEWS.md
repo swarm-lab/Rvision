@@ -59,6 +59,7 @@
 * autothreshold and threshold: the histogram now has one bin of width 1 for each integer value of the pixel range. On a 32F image with non-integer pixel values, the threshold can differ from earlier versions (seen with method = "Triangle"). Results for 8U images are the same.
 * image: an array with more than 4 channels now gives an error that names the argument. It used to build an image that most functions could not use, with unclear errors such as "Unknown image type". splitChannels() and extractChannel() worked on such an image. Split the array in R before you call image().
 * border: on an image with 4 channels, the border is now opaque by default, and the color can have an alpha value, such as "transparent" or "#FF000080". It used to be always transparent, whatever the color.
+* border, cloneImage, subImage and tile: a target of another size now gives an error. Before, the target was resized, or for subImage, width and height were ignored. extractChannel now also gives an error instead of resizing.
 * warpAffine and warpPerspective, also through rotateScale: a target must now have the rows and columns of output_size, and the channels and bit depth of image. Before, a target of another size set the size of the result.
 
 ## New features

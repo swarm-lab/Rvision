@@ -1617,7 +1617,7 @@
       extractChannel(img, 1, target = two)
     Condition
       Error in `extractChannel()`:
-      ! 'target' must be a single-channel Image object.
+      ! 'target' must be an Image object with 2 rows, 2 columns, 1 channel(s) and bit depth 8U.
 
 ---
 
@@ -1625,7 +1625,7 @@
       extractChannel(img, 1, target = deep)
     Condition
       Error in `extractChannel()`:
-      ! 'target' must have the same bit depth as 'image'.
+      ! 'target' must be an Image object with 2 rows, 2 columns, 1 channel(s) and bit depth 8U.
 
 ---
 
@@ -1674,6 +1674,46 @@
     Condition
       Error in `tile()`:
       ! 'image' must be an Image object.
+
+# Image functions require a target of the expected shape
+
+    Code
+      cloneImage(img, target = wrong)
+    Condition
+      Error in `cloneImage()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 3 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      extractChannel(img, 1, target = zeros(2, 2, 1, "8U"))
+    Condition
+      Error in `extractChannel()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      border(img, 1, target = wrong)
+    Condition
+      Error in `border()`:
+      ! 'target' must be an Image object with 6 rows, 8 columns, 3 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      tile(img, 2, 2, target = wrong)
+    Condition
+      Error in `tile()`:
+      ! 'target' must be an Image object with 8 rows, 12 columns, 3 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      subImage(img, 1, 1, 3, 3, target = wrong)
+    Condition
+      Error in `subImage()`:
+      ! 'target' must be an Image object with 3 rows, 3 columns, 3 channel(s) and bit depth 8U.
 
 # tile() names 'ny' and 'nx' when they are not single positive whole numbers
 

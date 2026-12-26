@@ -12,13 +12,13 @@ subImage(image, x, y, width, height, target = "new")
 \item{x, y}{The coordinates of the bottom-left corner of the subimage within
 the original image. The values must be finite whole numbers.}
 
-\item{width}{The width of the subimage. Ignored if \code{target} is an
-\code{\link{Image}} object. Otherwise, it must be a finite whole number
-from 1 to 2147483647.}
+\item{width}{The width of the subimage, a finite whole number from 1 to
+2147483647. If \code{target} is an \code{\link{Image}} object, it can be
+omitted, and it is then the width of \code{target}.}
 
-\item{height}{The height of the subimage. Ignored if \code{target} is an
-\code{\link{Image}} object. Otherwise, it must be a finite whole number
-from 1 to 2147483647.}
+\item{height}{The height of the subimage, a finite whole number from 1 to
+2147483647. If \code{target} is an \code{\link{Image}} object, it can be
+omitted, and it is then the height of \code{target}.}
 
 \item{target}{The location where the results should be stored. It can take 2
 values:
@@ -27,9 +27,9 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. Note that if \code{target} does not have the
-  same number of channels and bit depth as \code{image}, an error will be
-  thrown.}
+  content of \code{target}. \code{target} must have the number of channels
+  and bit depth of \code{image}, and the rows and columns given by
+  \code{height} and \code{width}, or an error is thrown.}
 }}
 }
 \value{

@@ -511,7 +511,7 @@ test_that("subImage() requires positive whole dimensions", {
     subImage(img, 1, 1, .Machine$integer.max + 1, 2)
   )
 
-  subImage(source, 1, 1, 0, 0, target = target)
+  subImage(source, 1, 1, target = target)
   expect_equal(as.array(target), array(1L, c(2, 2, 1)))
 })
 
@@ -1139,7 +1139,7 @@ test_that("border() pads the same way on every device pair", {
   for (src_gpu in c(FALSE, TRUE)) {
     for (dst_gpu in c(FALSE, TRUE)) {
       src <- on_device(sample_image(), src_gpu)
-      dst <- on_device(zeros(1, 1, 3, "8U"), dst_gpu)
+      dst <- on_device(zeros(6, 7, 3, "8U"), dst_gpu)
       border(src, 1, 2, 1, 2, target = dst)
 
       expect_equal(
@@ -1195,8 +1195,13 @@ test_that("changeColorSpace(), changeBitDepth() and border() work in place", {
     expect_equal(device_array(img), padded, info = paste("GPU:", gpu))
 
     img <- on_device(sample_image(), gpu)
-    border(img, 1, 2, 1, 2, target = img)
-    expect_equal(device_array(img), padded, info = paste("GPU:", gpu))
+    border(img, 0, target = img)
+    expect_equal(
+      device_array(img),
+      as.array(sample_image()),
+      info = paste("GPU:", gpu)
+    )
+    expect_error(border(img, 1, target = img), "'target' must be")
   }
 })
 
@@ -1391,6 +1396,24 @@ test_that("Image functions name the argument in the required form", {
   expect_snapshot(error = TRUE, pset(img, 1:2, 1, "red"))
   expect_snapshot(error = TRUE, border(1, 1))
   expect_snapshot(error = TRUE, tile(1))
+})
+
+test_that("Image functions require a target of the expected shape", {
+  img <- zeros(4, 6, 3, "8U")
+  wrong <- zeros(2, 2, 3, "8U")
+
+  expect_snapshot(error = TRUE, cloneImage(img, target = wrong))
+  expect_snapshot(
+    error = TRUE,
+    extractChannel(img, 1, target = zeros(2, 2, 1, "8U"))
+  )
+  expect_snapshot(error = TRUE, border(img, 1, target = wrong))
+  expect_snapshot(error = TRUE, tile(img, 2, 2, target = wrong))
+  expect_snapshot(error = TRUE, subImage(img, 1, 1, 3, 3, target = wrong))
+
+  target <- zeros(2, 2, 3, "8U")
+  subImage(img, 1, 1, target = target)
+  expect_equal(dim(target), c(2, 2, 3))
 })
 
 test_that("tile() names 'ny' and 'nx' when they are not single positive whole numbers", {

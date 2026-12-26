@@ -18,10 +18,9 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  if \code{target} does not have the same dimensions and bit depth as
-  \code{image}, an error may be thrown. \code{target} should also be a
-  single-channel \code{\link{Image}} object or an error will be thrown.}
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must be a single-channel \code{\link{Image}} object with the
+  same dimensions and bit depth as \code{image}, or an error is thrown.}
 }}
 }
 \value{

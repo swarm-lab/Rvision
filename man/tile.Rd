@@ -22,10 +22,10 @@ values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{image} but will replace that of \code{target}. Note that
-  if \code{target} does not have the appropriate dimensions, number of
-  channels, or bitdepth, it will be coerced automatically into the
-  appropriate format.}
+  content of \code{image} but will replace that of \code{target}.
+  \code{target} must have \code{ny} times the rows and \code{nx} times the
+  columns of \code{image}, with the same number of channels and bit depth,
+  or an error is thrown.}
 }}
 }
 \value{
