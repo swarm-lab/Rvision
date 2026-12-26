@@ -32,9 +32,9 @@
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels,
-#'    and bit depth as \code{image}, an error will be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -117,6 +117,13 @@ morph <- function(
     )
 
     if (isImage(target)) {
+      check_target(
+        target,
+        nrow(image),
+        ncol(image),
+        nchan(image),
+        bitdepth(image)
+      )
       `_morph`(image, op, sh, k_height, k_width, iterations, target)
     } else if (target == "self") {
       `_morph`(image, op, sh, k_height, k_width, iterations, image)
@@ -133,6 +140,13 @@ morph <- function(
     }
 
     if (isImage(target)) {
+      check_target(
+        target,
+        nrow(image),
+        ncol(image),
+        nchan(image),
+        bitdepth(image)
+      )
       `_morphCustom`(image, op, kernel, iterations, target)
     } else if (target == "self") {
       `_morphCustom`(image, op, kernel, iterations, image)

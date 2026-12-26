@@ -21,9 +21,9 @@
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -61,6 +61,13 @@ anisotropicDiffusion <- function(
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_anisotropicDiffusion`(image, alpha, K, n_iters, target)
   } else if (target == "self") {
     `_anisotropicDiffusion`(image, alpha, K, n_iters, image)
@@ -102,9 +109,9 @@ anisotropicDiffusion <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -147,6 +154,13 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_edgePreservingFilter`(image, d, threshold, target)
   } else if (target == "self") {
     `_edgePreservingFilter`(image, d, threshold, image)
@@ -221,9 +235,9 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -292,6 +306,13 @@ niBlackThreshold <- function(
   )
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, target)
   } else if (target == "self") {
     `_niBlackThreshold`(image, max_value, t_type, block_size, k, m, r, image)
@@ -333,9 +354,9 @@ niBlackThreshold <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -376,6 +397,13 @@ thinning <- function(image, method = "Zhang-Suen", target = "new") {
   )
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_thinning`(image, m, target)
   } else if (target == "self") {
     `_thinning`(image, m, image)

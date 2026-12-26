@@ -64,6 +64,7 @@
 * add, subtract, multiply, divide, absdiff, compare, bitAnd, bitOr, bitNot, bitMin and bitMax: a target of the wrong shape now gives an error. It used to be resized. For add, subtract, multiply and divide, the bit depth of target still sets that of the result.
 * The filtering functions of filters.R, such as blur, sobel, threshold, invert, pyrDown and pyrUp: a target of the wrong shape or bit depth now gives an error. Before, it was resized, or for pyrDown and pyrUp, a size close to the default was used as given. pyrUp now takes another size from output_size. sqrBoxFilter requires the bit depth of its result, 32F or 64F.
 * CLAHE, distanceTransform, histEq, histmatch, LUT, reduce and rotate: a target of the wrong shape now gives an error.
+* morph, anisotropicDiffusion, edgePreservingFilter, niBlackThreshold and thinning: a target of the wrong shape or bit depth now gives an error.
 * warpAffine and warpPerspective, also through rotateScale: a target must now have the rows and columns of output_size, and the channels and bit depth of image. Before, a target of another size set the size of the result.
 
 ## New features

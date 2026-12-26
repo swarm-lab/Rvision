@@ -26,3 +26,16 @@ test_that("morph() names the valid values of target (custom kernel)", {
     morph(img, "erode", kernel = matrix(1, 3, 3), target = "x")
   )
 })
+
+test_that("morph() requires a target of the shape of the image", {
+  img <- zeros(9, 7, 1, "8U")
+  calls <- list(
+    function(t) morph(img, "erode", target = t),
+    function(t) morph(img, "erode", kernel = matrix(1, 3, 3), target = t)
+  )
+
+  for (f in calls) {
+    expect_error(f(zeros(9, 8, 1, "8U")), "'target' must be")
+    expect_no_error(f(zeros(9, 7, 1, "8U")))
+  }
+})
