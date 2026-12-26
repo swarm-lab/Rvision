@@ -1411,6 +1411,22 @@
       Error in `image()`:
       ! The numeric argument of image() must not be empty. All its dimensions must be greater than 0.
 
+# image() names the path of a file that it cannot open
+
+    Code
+      image("missing.png")
+    Condition
+      Error:
+      ! '...' must be the path to a readable image file. Could not open 'missing.png'.
+
+---
+
+    Code
+      image("")
+    Condition
+      Error:
+      ! '...' must be the path to a readable image file. Could not open ''.
+
 # tile() names 'ny' and 'nx' when they are not single positive whole numbers
 
     Code

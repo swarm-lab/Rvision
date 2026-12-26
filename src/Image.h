@@ -69,7 +69,7 @@ Image::Image(std::string filename) {
   cv::Mat tmp = cv::imread(filename, cv::IMREAD_UNCHANGED);
 
   if (!tmp.data) {
-    Rcpp::stop("Could not open the image file.");
+    Rcpp::stop("'...' must be the path to a readable image file. Could not open '%s'.", filename);
   }
 
   this->data_.emplace<cv::Mat>(swapPam(filename, tmp));

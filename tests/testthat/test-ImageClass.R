@@ -1332,6 +1332,11 @@ test_that("image() names the problem when the matrix or array is empty", {
   expect_snapshot(error = TRUE, image(array(1L, c(2, 2, 0))))
 })
 
+test_that("image() names the path of a file that it cannot open", {
+  expect_snapshot(error = TRUE, image("missing.png"))
+  expect_snapshot(error = TRUE, image(""))
+})
+
 test_that("tile() names 'ny' and 'nx' when they are not single positive whole numbers", {
   img <- zeros(3, 4, 1, "8U")
 
