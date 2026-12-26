@@ -471,9 +471,8 @@ polarToCart <- function(
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} should have the same
-#'    dimensions, bitdepth, and number of channels as \code{x}, otherwise an
-#'    error will be thrown.}
+#'    content of \code{target}. \code{target} must have the same dimensions,
+#'    number of channels and bit depth as \code{x}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -502,9 +501,7 @@ pow <- function(x, y = 2, target = "new") {
   }
 
   if (isImage(target)) {
-    if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
-      stop("target must be a 32F or 64F image object.")
-    }
+    check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
     `_pow`(x, y, target)
   } else if (target == "self") {

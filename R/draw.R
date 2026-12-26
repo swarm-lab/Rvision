@@ -944,9 +944,9 @@ fillConvexPoly <- function(image, polygon, color = "white", scale = FALSE) {
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    \code{target} must have the same dimensions, number of channels, and bit
-#'    depth,  as \code{image}, otherwise an error will be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -998,6 +998,13 @@ inpaint <- function(
   )
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_inpaint`(image, mask, radius, meth, target)
   } else if (target == "self") {
     `_inpaint`(image, mask, radius, meth, image)

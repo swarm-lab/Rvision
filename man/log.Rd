@@ -18,9 +18,8 @@ sum of images to the function. It can take 3 values:
   destructive).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. Note that \code{target} should have the same
-  dimensions, bitdepth, and number of channels as \code{x}, otherwise an
-  error will be thrown.}
+  content of \code{target}. \code{target} must have the same dimensions,
+  number of channels and bit depth as \code{x}, or an error is thrown.}
 }}
 
 \item{...}{Ignored.}

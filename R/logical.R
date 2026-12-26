@@ -75,9 +75,9 @@ setGeneric("bitNot", function(e1, target) {
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
-#'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not have the same dimensions, number of channels, and
-#'    bit depth as \code{image}, an error may be thrown.}
+#'    content of \code{image} but will replace that of \code{target}.
+#'    \code{target} must have the same dimensions, number of channels and bit
+#'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
 #' @return The operators do not return anything. They modify the image in place
@@ -126,6 +126,13 @@ not <- function(image, target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      bitdepth(image)
+    )
     `_not`(image, target)
   } else if (target == "self") {
     `_not`(image, image)

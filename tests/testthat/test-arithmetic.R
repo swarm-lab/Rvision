@@ -25,3 +25,39 @@ test_that("polarToCart() returns the x and y coordinates", {
     expect_equal(range(device_array(y)), c(2, 2), tolerance = 1e-5, info = info)
   }
 })
+
+test_that("pow(), sqrt(), exp() and log() require a target like x", {
+  img <- zeros(4, 6, 1, "32F") + 2
+  calls <- list(
+    function(t) pow(img, 2, target = t),
+    function(t) sqrt(img, target = t),
+    function(t) exp(img, target = t),
+    function(t) log(img, target = t)
+  )
+
+  for (f in calls) {
+    expect_snapshot(error = TRUE, f(zeros(4, 7, 1, "32F")))
+    expect_error(f(zeros(4, 6, 1, "64F")), "'target' must be")
+    expect_no_error(f(zeros(4, 6, 1, "32F")))
+  }
+  expect_snapshot(error = TRUE, log(img, target = zeros(4, 7, 1, "32F")))
+  expect_snapshot(error = TRUE, log(img, base = 2))
+})
+
+test_that("flip(), not(), inpaint() and undistort() require a target like image", {
+  img <- zeros(9, 7, 1, "8U") + 100
+  mask <- zeros(9, 7, 1, "8U")
+  camera <- diag(3)
+  dist <- matrix(0, 1, 5)
+  calls <- list(
+    function(t) flip(img, target = t),
+    function(t) not(img, target = t),
+    function(t) inpaint(img, mask, target = t),
+    function(t) undistort(img, camera, dist, target = t)
+  )
+
+  for (f in calls) {
+    expect_error(f(zeros(9, 8, 1, "8U")), "'target' must be")
+    expect_no_error(f(zeros(9, 7, 1, "8U")))
+  }
+})

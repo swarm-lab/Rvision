@@ -924,9 +924,8 @@ methods::evalqOnLoad({
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} should have the same
-#'    dimensions, bitdepth, and number of channels as \code{x}, otherwise an
-#'    error will be thrown.}
+#'    content of \code{target}. \code{target} must have the same dimensions,
+#'    number of channels and bit depth as \code{x}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -967,9 +966,7 @@ methods::evalqOnLoad({
     }
 
     if (isImage(target)) {
-      if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
-        stop("target must be a 32F or 64F image object.")
-      }
+      check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
       `_exp`(x, target)
     } else if (target == "self") {
@@ -1005,9 +1002,8 @@ methods::evalqOnLoad({
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} should have the same
-#'    dimensions, bitdepth, and number of channels as \code{x}, otherwise an
-#'    error will be thrown.}
+#'    content of \code{target}. \code{target} must have the same dimensions,
+#'    number of channels and bit depth as \code{x}, or an error is thrown.}
 #'  }
 #'
 #' @param ... Ignored.
@@ -1040,7 +1036,11 @@ setGeneric(
 methods::evalqOnLoad({
   #' @name log
   #' @rdname log
-  setMethod("log", "Rcpp_Image", function(x, target = "new") {
+  setMethod("log", "Rcpp_Image", function(x, target = "new", ...) {
+    if (...length() > 0) {
+      stop("'log()' on an Image object accepts only 'x' and 'target'.")
+    }
+
     if (!isImage(x)) {
       stop("x must be an Image object.")
     }
@@ -1050,9 +1050,7 @@ methods::evalqOnLoad({
     }
 
     if (isImage(target)) {
-      if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
-        stop("target must be a 32F or 64F image object.")
-      }
+      check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
       `_log`(x, target)
     } else if (target == "self") {
@@ -1088,9 +1086,8 @@ methods::evalqOnLoad({
 #'    destructive).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} should have the same
-#'    dimensions, bitdepth, and number of channels as \code{x}, otherwise an
-#'    error will be thrown.}
+#'    content of \code{target}. \code{target} must have the same dimensions,
+#'    number of channels and bit depth as \code{x}, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -1131,9 +1128,7 @@ methods::evalqOnLoad({
     }
 
     if (isImage(target)) {
-      if (bitdepth(target) != "32F" & bitdepth(target) != "64F") {
-        stop("target must be a 32F or 64F image object.")
-      }
+      check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
       `_sqrt`(x, target)
     } else if (target == "self") {

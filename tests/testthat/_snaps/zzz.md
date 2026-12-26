@@ -99,7 +99,7 @@
     Code
       log(img, target = "x")
     Condition
-      Error in `.local()`:
+      Error in `log()`:
       ! 'target' must be an Image object, "self" or "new".
 
 ---
