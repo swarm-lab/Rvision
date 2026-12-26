@@ -915,8 +915,8 @@ methods::evalqOnLoad({
 #'
 #' @param x A 32- or 64-bit (32F or 64F) \code{\link{Image}} object.
 #'
-#' @param target The location where the results should be stored when passing a
-#'  sum of images to the function. It can take 3 values:
+#' @param target The location where the results should be stored. It can take 3
+#'  values:
 #'  \describe{
 #'   \item{"new":}{a new \code{\link{Image}} object is created and the results
 #'    are stored inside (the default).}
@@ -993,8 +993,8 @@ methods::evalqOnLoad({
 #'
 #' @param x A 32- or 64-bit (32F or 64F) \code{\link{Image}} object.
 #'
-#' @param target The location where the results should be stored when passing a
-#'  sum of images to the function. It can take 3 values:
+#' @param target The location where the results should be stored. It can take 3
+#'  values:
 #'  \describe{
 #'   \item{"new":}{a new \code{\link{Image}} object is created and the results
 #'    are stored inside (the default).}
@@ -1084,8 +1084,8 @@ methods::evalqOnLoad({
 #'
 #' @param x A 32- or 64-bit (32F or 64F) \code{\link{Image}} object.
 #'
-#' @param target The location where the results should be stored when passing a
-#'  sum of images to the function. It can take 3 values:
+#' @param target The location where the results should be stored. It can take 3
+#'  values:
 #'  \describe{
 #'   \item{"new":}{a new \code{\link{Image}} object is created and the results
 #'    are stored inside (the default).}
@@ -1165,7 +1165,7 @@ methods::evalqOnLoad({
 #'  objects.
 #'
 #' @param target The location where the results should be stored when passing a
-#'  sum of images to the function. It can take 2 values:
+#'  list of images to the function. It can take 2 values:
 #'  \describe{
 #'   \item{"new":}{a new \code{\link{Image}} object is created and the results
 #'    are stored inside (the default).}

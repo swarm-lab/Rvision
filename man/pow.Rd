@@ -13,8 +13,8 @@ pow(x, y = 2, target = "new")
 a non-integer power exponent, the absolute values of the \code{\link{Image}}
 object are used.}
 
-\item{target}{The location where the results should be stored when passing a
-sum of images to the function. It can take 3 values:
+\item{target}{The location where the results should be stored. It can take 3
+values:
 \describe{
  \item{"new":}{a new \code{\link{Image}} object is created and the results
   are stored inside (the default).}
