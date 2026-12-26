@@ -1029,7 +1029,10 @@ methods::evalqOnLoad({
 setGeneric(
   "log",
   function(x, target = "new", ...) standardGeneric("log"),
-  useAsDefault = function(x, target, ...) base::log(x, ...),
+  # a positional second argument is the base, and arrives here as 'target'
+  useAsDefault = function(x, target, ...) {
+    if (missing(target)) base::log(x, ...) else base::log(x, target, ...)
+  },
   group = "Math"
 )
 
@@ -1064,8 +1067,12 @@ methods::evalqOnLoad({
     }
   })
 
-  setMethod("log", "array", function(x, base = exp(1)) {
-    base::log(x, base)
+  setMethod("log", "array", function(x, target, ..., base = exp(1)) {
+    # the generic fills in "new" when no second argument is given
+    if (!missing(target) && !identical(target, "new")) {
+      base <- target
+    }
+    base::log(x, base, ...)
   })
 })
 

@@ -61,3 +61,15 @@ test_that("flip(), not(), inpaint() and undistort() require a target like image"
     expect_no_error(f(zeros(9, 7, 1, "8U")))
   }
 })
+
+test_that("log() keeps the base for numbers and arrays", {
+  m <- matrix(c(8, 16), 1)
+
+  expect_equal(log(8), base::log(8))
+  expect_equal(log(8, 2), 3)
+  expect_equal(log(8, base = 2), 3)
+  expect_equal(log(c(8, 16), 2), c(3, 4))
+  expect_equal(log(m), base::log(m))
+  expect_equal(log(m, 2), base::log(m, 2))
+  expect_equal(log(m, base = 2), base::log(m, 2))
+})

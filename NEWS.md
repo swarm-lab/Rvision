@@ -131,6 +131,7 @@
 * plot: a fractional xlim or ylim no longer stretches or shifts the pixels.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
+* log: with Rvision loaded, a base given as the second argument, as in log(8, 2), is used again. It used to be ignored, and the natural logarithm was returned.
 * polarToCart: now returns the x and y coordinates. It used to run the reverse conversion and return wrong values.
 * readHIS, readMulti, write.Image and writeMulti: a path that is not one string now gives an error that names the argument.
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.
