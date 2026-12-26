@@ -45,7 +45,8 @@
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
-#'    \code{target} must have the same dimensions as \code{image}.}
+#'    \code{target} must have the rows, columns, channels and bit depth of the
+#'    result, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -79,6 +80,16 @@ changeColorSpace <- function(image, from, to, target = "new") {
   }
 
   if (isImage(target)) {
+    # convert a small probe to learn the shape of the result from OpenCV
+    probe <- zeros(12, 12, nchan(image), bitdepth(image))
+    out <- zeros(12, 12, nchan(image), bitdepth(image))
+    `_changeColorSpace`(probe, from, to, out)
+    rows <- nrow(image) * nrow(out) / 12
+    cols <- ncol(image) * ncol(out) / 12
+    if (rows %% 1 != 0 || cols %% 1 != 0) {
+      stop("'image' does not have a size that this conversion accepts.")
+    }
+    check_target(target, rows, cols, nchan(out), bitdepth(out))
     `_changeColorSpace`(image, from, to, target)
   } else if (target == "self") {
     `_changeColorSpace`(image, from, to, image)
@@ -116,7 +127,8 @@ changeColorSpace <- function(image, from, to, target = "new") {
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
-#'    \code{target} must have the same dimensions as \code{image}.}
+#'    \code{target} must have the rows, columns, channels and bit depth of the
+#'    result, or an error is thrown.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -157,6 +169,13 @@ changeBitDepth <- function(
   )
 
   if (isImage(target)) {
+    check_target(
+      target,
+      nrow(image),
+      ncol(image),
+      nchan(image),
+      c("8U", "8S", "16U", "16S", "32S", "32F", "64F")[bitdepth + 1L]
+    )
     `_changeBitDepth`(image, bitdepth, scale, target)
   } else if (target == "self") {
     `_changeBitDepth`(image, bitdepth, scale, image)

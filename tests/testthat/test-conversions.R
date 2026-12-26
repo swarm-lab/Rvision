@@ -63,3 +63,45 @@ test_that("changeBitDepth() names the argument that is not valid", {
   expect_snapshot(changeBitDepth(1, "8U"), error = TRUE)
   expect_snapshot(changeBitDepth(img, "8U", target = "bad"), error = TRUE)
 })
+
+test_that("changeColorSpace() and changeBitDepth() require a target of the result", {
+  img <- zeros(4, 6, 3, "8U")
+
+  expect_snapshot(
+    error = TRUE,
+    changeColorSpace(img, "BGR", "GRAY", target = zeros(4, 6, 3, "8U"))
+  )
+  expect_snapshot(
+    error = TRUE,
+    changeColorSpace(img, "BGR", "YUV_I420", target = zeros(4, 6, 1, "8U"))
+  )
+  expect_snapshot(
+    error = TRUE,
+    changeColorSpace(
+      zeros(5, 6, 3, "8U"),
+      "BGR",
+      "YUV_I420",
+      target = zeros(6, 6, 1, "8U")
+    )
+  )
+  expect_error(changeColorSpace(
+    zeros(4, 5, 3, "8U"),
+    "BGR",
+    "YUV_I420",
+    target = zeros(6, 5, 1, "8U")
+  ))
+  expect_snapshot(
+    error = TRUE,
+    changeBitDepth(img, "16U", target = zeros(4, 6, 3, "8U"))
+  )
+
+  yuv <- zeros(6, 6, 1, "8U")
+  changeColorSpace(img, "BGR", "YUV_I420", target = yuv)
+  bgr <- zeros(4, 6, 3, "8U")
+  changeColorSpace(yuv, "YUV", "BGR_I420", target = bgr)
+  expect_equal(dim(bgr), c(4, 6, 3))
+
+  deep <- zeros(4, 6, 3, "16U")
+  changeBitDepth(img, "16U", target = deep)
+  expect_equal(bitdepth(deep), "16U")
+})

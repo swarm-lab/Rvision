@@ -62,3 +62,36 @@
       Error in `changeBitDepth()`:
       ! 'target' must be an Image object, "self" or "new".
 
+# changeColorSpace() and changeBitDepth() require a target of the result
+
+    Code
+      changeColorSpace(img, "BGR", "GRAY", target = zeros(4, 6, 3, "8U"))
+    Condition
+      Error in `changeColorSpace()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      changeColorSpace(img, "BGR", "YUV_I420", target = zeros(4, 6, 1, "8U"))
+    Condition
+      Error in `changeColorSpace()`:
+      ! 'target' must be an Image object with 6 rows, 6 columns, 1 channel(s) and bit depth 8U.
+
+---
+
+    Code
+      changeColorSpace(zeros(5, 6, 3, "8U"), "BGR", "YUV_I420", target = zeros(6, 6,
+        1, "8U"))
+    Condition
+      Error in `changeColorSpace()`:
+      ! 'image' does not have a size that this conversion accepts.
+
+---
+
+    Code
+      changeBitDepth(img, "16U", target = zeros(4, 6, 3, "8U"))
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'target' must be an Image object with 4 rows, 6 columns, 3 channel(s) and bit depth 16U.
+
