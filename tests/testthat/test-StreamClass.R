@@ -30,3 +30,19 @@ test_that("stream() keeps a string of class AsIs", {
     )
   )
 })
+
+test_that("readNext() on a stream requires a target of the frame size", {
+  reads <- 0
+  local_mocked_bindings(
+    `_isOpenedStream` = function(stream) TRUE,
+    `_dimStream` = function(stream) c(4, 6),
+    `_readNextStream` = function(stream, target) reads <<- reads + 1
+  )
+  s <- structure(list(), class = "Rcpp_Stream")
+
+  expect_error(readNext(s, target = zeros(2, 6, 3, "8U")), "'target'")
+  expect_error(readNext(s, target = zeros(4, 2, 3, "8U")), "'target'")
+  expect_equal(reads, 0)
+  readNext(s, target = zeros(4, 6, 3, "8U"))
+  expect_equal(reads, 1)
+})

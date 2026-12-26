@@ -150,6 +150,8 @@ test_that("a rejected target moves no frame position in a VideoStack", {
   withr::defer(release(s))
   small <- zeros(2, 2, 3, "8U")
   invisible(readFrame(s, 5))
+  # a later video that moved, which readNext() rewinds
+  setProp(s[[2]], "POS_FRAMES", 7)
   before <- sapply(s, frame)
 
   expect_error(readFrame(s, nframes(s), target = small), "'target'")
