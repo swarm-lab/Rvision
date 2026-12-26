@@ -143,3 +143,16 @@ test_that("a released video in a VideoStack can be replaced", {
   s[[1]] <- u
   expect_true(isVideoStack(s))
 })
+
+test_that("a rejected target moves no frame position in a VideoStack", {
+  path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
+  s <- videoStack(c(path, path))
+  withr::defer(release(s))
+  small <- zeros(2, 2, 3, "8U")
+  invisible(readFrame(s, 5))
+  before <- sapply(s, frame)
+
+  expect_error(readFrame(s, nframes(s), target = small), "'target'")
+  expect_error(readNext(s, target = small), "'target'")
+  expect_equal(sapply(s, frame), before)
+})

@@ -16,18 +16,21 @@ addWeighted(e1, e2, weight = c(0.5, 0.5), target = "new")
 rescaled accordingly.}
 
 \item{target}{The location where the results should be stored. It can take 3
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{"self":}{the results are stored back into \code{e1} (faster but
-  destructive).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{e1} but will replace that of \code{target}. Note that
-  if \code{target} does not have the same dimensions, number of channels, and
-  bit depth as \code{e1}, nothing will be stored.}
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{"self":}{the results are stored back into \code{e1} (faster but
+   destructive).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing \code{\link{Image}} object. This is fast and will not replace the
+   content of \code{e1} but will replace that of \code{target}. Note that
+   if \code{target} does not have the same dimensions, number of channels, and
+   bit depth as \code{e1}, nothing will be stored.}
+ }
+
+ An Image \code{target} must have the rows, columns and channels of
+ \code{e1}. Its bit depth sets that of the result.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

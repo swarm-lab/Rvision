@@ -156,6 +156,9 @@ setGeneric("%i^%", function(e1, e2) {
 #'    bit depth as \code{e1}, nothing will be stored.}
 #'  }
 #'
+#'  An Image \code{target} must have the rows, columns and channels of
+#'  \code{e1}. Its bit depth sets that of the result.
+#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
 #'  \code{e1} in place. If \code{target} is an \code{\link{Image}} object,
@@ -182,6 +185,7 @@ addWeighted <- function(e1, e2, weight = c(0.5, 0.5), target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
     `_addWeighted`(e1, weight[1], e2, weight[2], target)
   } else if (target == "self") {
     `_addWeighted`(e1, weight[1], e2, weight[2], e1)

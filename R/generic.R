@@ -16,8 +16,8 @@
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This will replace the content of
-#'    \code{target}. Note that \code{target} must have the same dimensions as
-#'    \code{x}.}
+#'    \code{target}. It must be an 8U 3-channel
+#'    image with the rows and columns of \code{x}.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -53,8 +53,8 @@ readFrame <- function(x, pos, target = "new") UseMethod("readFrame")
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This will replace the content of
-#'    \code{target}. Note that \code{target} must have the same dimensions as
-#'    \code{x}.}
+#'    \code{target}. It must be an 8U 3-channel
+#'    image with the rows and columns of \code{x}.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}

@@ -49,3 +49,19 @@ test_that("minMaxLoc(), countNonZero() and imhist() name the Image object", {
 test_that("imhist() names the depths it accepts", {
   expect_snapshot(error = TRUE, imhist(zeros(2, 2, 1, "8S")))
 })
+
+test_that("mean() of images replaces the content of target", {
+  a <- zeros(4, 6, 1, "32F") + 10
+  b <- zeros(4, 6, 1, "32F") + 20
+  target <- zeros(4, 6, 1, "32F") + 100
+
+  mean(list(a, b), target = target)
+  expect_equal(range(as.array(target)), c(15, 15))
+  mean(list(a, b), target = target)
+  expect_equal(range(as.array(target)), c(15, 15))
+  mean(list(a, b), target = a)
+  expect_equal(range(as.array(a)), c(15, 15))
+
+  expect_error(mean(list(a, b), target = zeros(2, 2, 1, "32F")), "'target'")
+  expect_error(mean(list(a, b), target = zeros(4, 6, 1, "8U")), "'target'")
+})

@@ -17,9 +17,8 @@ list of images to the function. It can take 3 values:
   are stored inside (the default).}
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. Note that \code{target} should have the same
-  dimensions and number of channels as the images in the list, otherwise an
-  error will be thrown.}
+  content of \code{target}. It must be 32F or 64F, with
+  the rows, columns and channels of the images in the list.}
 }}
 
 \item{...}{Further arguments passed to summary methods. Unused if \code{x} is

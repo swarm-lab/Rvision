@@ -192,9 +192,8 @@ mean.Rcpp_Image <- function(x, ..., mask = NA) {
 #'    are stored inside (the default).}
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast but will replace the
-#'    content of \code{target}. Note that \code{target} should have the same
-#'    dimensions and number of channels as the images in the list, otherwise an
-#'    error will be thrown.}
+#'    content of \code{target}. It must be 32F or 64F, with
+#'    the rows, columns and channels of the images in the list.}
 #'  }
 #'
 #' @param ... Further arguments passed to summary methods. Unused if \code{x} is
@@ -225,8 +224,14 @@ mean.list <- function(x, target = "new", ...) {
     }
 
     if (isImage(target)) {
-      lapply(x, `_plus`, image2 = target, target = target)
-      divide(target, length(x), "self")
+      depth <- if (bitdepth(target) == "64F") "64F" else "32F"
+      check_target(target, nrow(x[[1]]), ncol(x[[1]]), nchan(x[[1]]), depth)
+
+      # not summed in 'target', which holds old values and can be one of 'x'
+      out <- zeros(nrow(target), ncol(target), nchan(target), depth)
+      lapply(x, `_plus`, image2 = out, target = out)
+      divide(out, length(x), "self")
+      cloneImage(out, target)
     } else if (target == "new") {
       out <- zeros(
         nrow(x[[1]]),

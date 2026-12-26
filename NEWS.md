@@ -67,6 +67,7 @@
 * morph, anisotropicDiffusion, edgePreservingFilter, niBlackThreshold and thinning: a target of the wrong shape or bit depth now gives an error.
 * flip, not, inpaint, undistort, pow, sqrt, exp and log: a target of the wrong shape or bit depth now gives an error.
 * resize, canny, inRange, farneback, connectedComponents and createHanningWindow: a target of the wrong shape now gives an error. createHanningWindow also rejects a win_size or bitdepth that differs from the target.
+* addWeighted, mean, readFrame and readNext: a target of the wrong shape now gives an error.
 * warpAffine and warpPerspective, also through rotateScale: a target must now have the rows and columns of output_size, and the channels and bit depth of image. Before, a target of another size set the size of the result.
 
 ## New features
@@ -133,6 +134,7 @@
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.
 * log: with Rvision loaded, a base given as the second argument, as in log(8, 2), is used again. It used to be ignored, and the natural logarithm was returned.
+* mean: for a list of images, the old values of target are no longer added to the result.
 * polarToCart: now returns the x and y coordinates. It used to run the reverse conversion and return wrong values.
 * readHIS, readMulti, write.Image and writeMulti: a path that is not one string now gives an error that names the argument.
 * readHIS: the pixel data of a HIS file now starts where the header says (68 bytes plus ImageHeaderSize). It used to start at byte 98 whatever ImageHeaderSize said. With an image header of 32 bytes, this shifted every pixel by one and dropped the last pixel. A file that is shorter than its header states now gives an error.

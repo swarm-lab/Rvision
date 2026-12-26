@@ -92,3 +92,12 @@ test_that("video() and getProp() reject an unknown name", {
   expect_snapshot(error = TRUE, video(path, api = "FOO"))
   expect_snapshot(error = TRUE, getProp(v, "FOO"))
 })
+
+test_that("readFrame() and readNext() require a target of the frame shape", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(`_releaseVideo`(v))
+  small <- zeros(2, 2, 3, "8U")
+
+  expect_error(readFrame(v, 1, target = small), "'target'")
+  expect_error(readNext(v, target = small), "'target'")
+})

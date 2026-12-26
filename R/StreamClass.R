@@ -192,6 +192,7 @@ readNext.Rcpp_Stream <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(target, nrow(x), ncol(x), 3, "8U")
     `_readNextStream`(x, target)
   } else if (target == "new") {
     out <- zeros(nrow(x), ncol(x), 3)

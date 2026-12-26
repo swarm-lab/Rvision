@@ -317,6 +317,7 @@ readNext.Rcpp_Queue <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
+    check_target(target, nrow(x), ncol(x), 3, "8U")
     check <- `_readNextQueue`(x, target)
     if (check == 1) {
       stop("No more frames available.")

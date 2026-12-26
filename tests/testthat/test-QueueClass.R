@@ -134,3 +134,12 @@ test_that("queue() rejects a wrong overflow", {
   expect_snapshot(error = TRUE, queue(v, overflow = 2))
   expect_snapshot(error = TRUE, queue(v, overflow = 5))
 })
+
+test_that("readNext() on a queue requires a target of the frame shape", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(`_releaseVideo`(v))
+  q <- queue(v, size = 3)
+  withr::defer(release(q))
+
+  expect_error(readNext(q, target = zeros(2, 2, 3, "8U")), "'target'")
+})

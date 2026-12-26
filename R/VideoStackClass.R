@@ -446,6 +446,11 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
     stop("No more frames available.")
   }
 
+  # checked before any frame position moves
+  if (isImage(target)) {
+    check_target(target, nrow(x), ncol(x), 3, "8U")
+  }
+
   test <- which(pos <= cumsum(x@nframes))
   vid <- test[1]
   before <- which(1:length(x) < vid)
@@ -471,6 +476,11 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
 readNext.VideoStack <- function(x, target = "new") {
   if (!isVideoStack(x)) {
     stop("This is not a VideoStack object.")
+  }
+
+  # checked before any frame position moves
+  if (isImage(target)) {
+    check_target(target, nrow(x), ncol(x), 3, "8U")
   }
 
   pos <- sapply(x, function(x) frame(x))

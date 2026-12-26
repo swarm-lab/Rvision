@@ -73,3 +73,12 @@ test_that("log() keeps the base for numbers and arrays", {
   expect_equal(log(m, 2), base::log(m, 2))
   expect_equal(log(m, base = 2), base::log(m, 2))
 })
+
+test_that("addWeighted() requires a target of the input shape", {
+  img <- zeros(4, 6, 3, "8U") + 10
+
+  expect_error(addWeighted(img, img, target = zeros(2, 2, 3, "8U")), "'target'")
+  target <- zeros(4, 6, 3, "16U")
+  addWeighted(img, img, target = target)
+  expect_equal(range(as.array(target)), c(10, 10))
+})
