@@ -17,7 +17,8 @@ A list of \code{\link{Image}} objects.
  \code{\link{Image}} objects, each corresponding to a different page.
 }
 \examples{
-balloon <- readMulti(system.file("sample_img/multipage.tif", package = "Rvision"))
+balloon <- readMulti(system.file("sample_img/multipage.tif",
+                                 package = "Rvision"))
 
 }
 \seealso{

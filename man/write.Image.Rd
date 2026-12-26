@@ -26,10 +26,8 @@ The function will guess the format of the output file using the file
  hold the bit depth of the image. The file is still written.
 }
 \examples{
-\dontrun{
-noise <- image(array(sample(0:255, 100 * 100 * 3, replace = TRUE), dim = c(100, 100, 3)))
-write.Image(noise, "noise.png")
-}
+balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
+write.Image(balloon, tempfile(fileext = ".png"))
 
 }
 \seealso{

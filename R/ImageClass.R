@@ -46,7 +46,8 @@
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' noise <- image(array(sample(0:255, 100 * 100 * 3, replace = TRUE), dim = c(100, 100, 3)))
+#' noise <- image(array(sample(0:255, 100 * 100 * 3, replace = TRUE),
+#'                      dim = c(100, 100, 3)))
 #'
 #' @export
 image <- function(...) {
@@ -107,8 +108,9 @@ image <- function(...) {
 #'
 #' @aliases plot.Rcpp_Image
 #'
-#' @description Plotting method for objects inheriting from class \code{\link{Image}}.
-#'  A 2-channel image is drawn with channel 1 in blue and channel 2 in green.
+#' @description Plotting method for objects inheriting from class
+#'  \code{\link{Image}}. A 2-channel image is drawn with channel 1 in blue and
+#'  channel 2 in green.
 #'
 #' @param x An \code{\link{Image}} object.
 #'
@@ -405,10 +407,8 @@ warn_depth_loss <- function(file, depths) {
 #' @seealso \code{\link{Image}}, \code{\link{image}}
 #'
 #' @examples
-#' \dontrun{
-#' noise <- image(array(sample(0:255, 100 * 100 * 3, replace = TRUE), dim = c(100, 100, 3)))
-#' write.Image(noise, "noise.png")
-#' }
+#' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
+#' write.Image(balloon, tempfile(fileext = ".png"))
 #'
 #' @export
 write.Image <- function(x, file, overwrite = FALSE) {
@@ -621,7 +621,8 @@ as.matrix.Rcpp_Image <- function(x, ...) {
 #'  stored in memory. When copying an \code{\link{Image}} object using an
 #'  assignment operator, this creates a copy of the pointer, but not a copy of
 #'  the C++ object. Any operation on the copied \code{\link{Image}} object will
-#'  therefore result in a modification of the orginal \code{\link{Image}} object.
+#'  therefore result in a modification of the original \code{\link{Image}}
+#'  object.
 #'  This function duplicates the original \code{\link{Image}} object instead,
 #'  allowing safe operations on it while maintaining the integrity of the
 #'  original \code{\link{Image}} object.
@@ -962,7 +963,8 @@ insertChannel <- function(image, channel, insert) {
 #' @seealso \code{\link{Image}}
 #'
 #' @examples
-#' balloon <- readMulti(system.file("sample_img/multipage.tif", package = "Rvision"))
+#' balloon <- readMulti(system.file("sample_img/multipage.tif",
+#'                                  package = "Rvision"))
 #'
 #' @export
 readMulti <- function(x) {
@@ -1013,10 +1015,9 @@ readMulti <- function(x) {
 #' @seealso \code{\link{Image}}
 #'
 #' @examples
-#' balloon <- readMulti(system.file("sample_img/multipage.tif", package = "Rvision"))
-#' \dontrun{
-#' writeMulti("~/Desktop/balloon.tiff", balloon)
-#' }
+#' balloon <- readMulti(system.file("sample_img/multipage.tif",
+#'                                  package = "Rvision"))
+#' writeMulti(tempfile(fileext = ".tiff"), balloon)
 #'
 #'
 #' @export
@@ -1152,8 +1153,9 @@ pget <- function(image, x, y) {
 #' @param y A vector of y locations (rows) in the image, counted from 1 at the
 #'  bottom. The values must be whole numbers and must not be \code{NA}.
 #'
-#' @param color A value or vector of any kind of R color specification compatible
-#'  with \code{\link{col2bgr}}. It can also be a matrix with the same number of
+#' @param color A value or vector of any kind of R color specification
+#'  compatible with \code{\link{col2bgr}}. It can also be a matrix with the same
+#'  number of
 #'  columns as the number of elements in \code{x} and the same number of rows as
 #'  the number of channels in \code{image}.
 #'
@@ -1268,7 +1270,8 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #' @param i,j Indices specifying elements to extract or replace. Indices are
 #'  numeric vectors which values are coerced to integer as by
 #'  \code{\link{as.integer}} (and hence truncated towards zero) or logical
-#'  vectors which are recycled if necessary to match the dimensions of the image.
+#'  vectors which are recycled if necessary to match the dimensions of the
+#'  image.
 #'  \code{i} counts rows from the bottom of the image, and \code{j} counts
 #'  columns from the left. A single index differs between the two. In
 #'  \code{x[i]}, \code{i} counts the elements of the array, over all channels.
@@ -1416,7 +1419,8 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #'  use when filling empty pixels created during the transformation. It can be
 #'  any of the following:
 #'  \describe{
-#'   \item{"constant" (the default):}{\code{iiiiii|abcdefgh|iiiiii} with \code{i}
+#'   \item{"constant" (the default):}{
+#'    \code{iiiiii|abcdefgh|iiiiii} with \code{i}
 #'    specified by \code{border_color}.}
 #'   \item{"replicate":}{\code{aaaaaa|abcdefgh|hhhhhh}.}
 #'   \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}
@@ -1744,7 +1748,8 @@ subImage <- function(image, x, y, width, height, target = "new") {
 #' @param ncol A single finite whole number between 1 and 2147483647,
 #'  giving the number of columns.
 #'
-#' @param nchan An integer indicating the desired number of channels for the image.
+#' @param nchan An integer indicating the desired number of channels for the
+#'  image.
 #'
 #' @param bitdepth A string indicating the desired bit depth for the image.
 #'  Options are "8U" (the default), "8S", "16U", "16S", "32S", "32F", and "64F".
@@ -1827,7 +1832,8 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #' @param ncol A single finite whole number between 1 and 2147483647,
 #'  giving the number of columns.
 #'
-#' @param nchan An integer indicating the desired number of channels for the image.
+#' @param nchan An integer indicating the desired number of channels for the
+#'  image.
 #'
 #' @param bitdepth A string indicating the desired bit depth for the image.
 #'  Options are "8U" (the default), "8S", "16U", "16S", "32S", "32F", and "64F".
@@ -1922,8 +1928,9 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{image} but will replace that of \code{target}. Note that
-#'    if \code{target} does not the appropriate dimensions, number of channels,
-#'    or bitdepth, it will be coerced automatically into the appropriate format.}
+#'    if \code{target} does not have the appropriate dimensions, number of
+#'    channels, or bitdepth, it will be coerced automatically into the
+#'    appropriate format.}
 #'  }
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
@@ -2121,9 +2128,7 @@ randn <- function(image, mean = 127, sd = 1) {
 #' @seealso \code{\link{Image}}
 #'
 #' @examples
-#' \dontrun{
-#' img <- readHIS("path/to/file.HIS")
-#' }
+#' img <- readHIS(system.file("sample_img/sample.his", package = "Rvision"))
 #'
 #' @export
 readHIS <- function(x) {

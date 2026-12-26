@@ -18,9 +18,7 @@ A 16U grayscale \code{\link{Image}} object.
  be processed by this package.
 }
 \examples{
-\dontrun{
-img <- readHIS("path/to/file.HIS")
-}
+img <- readHIS(system.file("sample_img/sample.his", package = "Rvision"))
 
 }
 \seealso{

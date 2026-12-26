@@ -29,7 +29,8 @@ not exceed 2147483647.}
 use when filling empty pixels created during the transformation. It can be
 any of the following:
 \describe{
- \item{"constant" (the default):}{\code{iiiiii|abcdefgh|iiiiii} with \code{i}
+ \item{"constant" (the default):}{
+  \code{iiiiii|abcdefgh|iiiiii} with \code{i}
   specified by \code{border_color}.}
  \item{"replicate":}{\code{aaaaaa|abcdefgh|hhhhhh}.}
  \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}

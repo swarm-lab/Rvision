@@ -44,15 +44,15 @@ RCPP_MODULE(class_Image) {
   Rcpp::function("_split", &_split, List::create(_["image"]), "");
   Rcpp::function("_merge", &_merge, List::create(_["channels"], _["target"]), "");
   Rcpp::function("_extractChannel", &_extractChannel, List::create(_["image"], _["channel"], _["target"]), "");
-  Rcpp::function("_insertChannel", &_insertChannel, List::create(_["image"], _["channel"], _["target"]), "");
+  Rcpp::function("_insertChannel", &_insertChannel, List::create(_["image"], _["channel"], _["insert"]), "");
   Rcpp::function("_readMulti", &_readMulti, List::create(_["file"]), "");
   Rcpp::function("_writeMulti", &_writeMulti, List::create(_["file"], _["imgList"]), "");
   Rcpp::function("_subimage", &_subimage, List::create(_["image"], _["x"], _["y"],
     _["width"], _["height"], _["target"]), "");
   Rcpp::function("_copyMakeBorder", &_copyMakeBorder, List::create(_["image"], _["top"],
-    _["bottom"], _["left"], _["right"], _["borderType"], _["borderValue"], _["target"]), "");
+    _["bottom"], _["left"], _["right"], _["borderType"], _["borderColor"], _["target"]), "");
   Rcpp::function("_zeros", &_zeros, List::create(_["nrow"], _["ncol"], _["type"]), "");
-  Rcpp::function("_repeat", &_repeat, List::create(_["image"], _["nx"], _["ny"], _["target"]), "");
+  Rcpp::function("_repeat", &_repeat, List::create(_["image"], _["ny"], _["nx"], _["target"]), "");
   Rcpp::function("_randu", &_randu, List::create(_["image"], _["low"], _["high"]), "");
   Rcpp::function("_randn", &_randn, List::create(_["image"], _["mean"], _["stddev"]), "");
   Rcpp::function("_readHIS", &_readHIS, List::create(_["filename"]), "");

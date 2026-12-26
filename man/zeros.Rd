@@ -13,7 +13,8 @@ giving the number of rows.}
 \item{ncol}{A single finite whole number between 1 and 2147483647,
 giving the number of columns.}
 
-\item{nchan}{An integer indicating the desired number of channels for the image.}
+\item{nchan}{An integer indicating the desired number of channels for the
+image.}
 
 \item{bitdepth}{A string indicating the desired bit depth for the image.
 Options are "8U" (the default), "8S", "16U", "16S", "32S", "32F", and "64F".}

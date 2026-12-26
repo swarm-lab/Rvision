@@ -15,8 +15,9 @@ the left. The values must be whole numbers and must not be \code{NA}.}
 \item{y}{A vector of y locations (rows) in the image, counted from 1 at the
 bottom. The values must be whole numbers and must not be \code{NA}.}
 
-\item{color}{A value or vector of any kind of R color specification compatible
-with \code{\link{col2bgr}}. It can also be a matrix with the same number of
+\item{color}{A value or vector of any kind of R color specification
+compatible with \code{\link{col2bgr}}. It can also be a matrix with the same
+number of
 columns as the number of elements in \code{x} and the same number of rows as
 the number of channels in \code{image}.}
 

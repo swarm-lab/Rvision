@@ -23,8 +23,9 @@ values:
  \item{An \code{\link{Image}} object:}{the results are stored in another
   existing \code{\link{Image}} object. This is fast and will not replace the
   content of \code{image} but will replace that of \code{target}. Note that
-  if \code{target} does not the appropriate dimensions, number of channels,
-  or bitdepth, it will be coerced automatically into the appropriate format.}
+  if \code{target} does not have the appropriate dimensions, number of
+  channels, or bitdepth, it will be coerced automatically into the
+  appropriate format.}
 }}
 }
 \value{

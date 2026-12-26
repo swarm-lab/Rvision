@@ -31,7 +31,8 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
  stored in memory. When copying an \code{\link{Image}} object using an
  assignment operator, this creates a copy of the pointer, but not a copy of
  the C++ object. Any operation on the copied \code{\link{Image}} object will
- therefore result in a modification of the orginal \code{\link{Image}} object.
+ therefore result in a modification of the original \code{\link{Image}}
+ object.
  This function duplicates the original \code{\link{Image}} object instead,
  allowing safe operations on it while maintaining the integrity of the
  original \code{\link{Image}} object.

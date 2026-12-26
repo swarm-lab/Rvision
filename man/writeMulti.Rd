@@ -28,10 +28,9 @@ A warning is given if the file format cannot hold the bit depth of an
  image. The file is still written.
 }
 \examples{
-balloon <- readMulti(system.file("sample_img/multipage.tif", package = "Rvision"))
-\dontrun{
-writeMulti("~/Desktop/balloon.tiff", balloon)
-}
+balloon <- readMulti(system.file("sample_img/multipage.tif",
+                                 package = "Rvision"))
+writeMulti(tempfile(fileext = ".tiff"), balloon)
 
 
 }

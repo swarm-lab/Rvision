@@ -24,8 +24,9 @@ black.}
 numbers, the first not above the second, that overlap the image.}
 }
 \description{
-Plotting method for objects inheriting from class \code{\link{Image}}.
- A 2-channel image is drawn with channel 1 in blue and channel 2 in green.
+Plotting method for objects inheriting from class
+ \code{\link{Image}}. A 2-channel image is drawn with channel 1 in blue and
+ channel 2 in green.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
