@@ -1595,6 +1595,22 @@
       Error in `ones()`:
       ! 'nchan' must be 1, 2, 3 or 4.
 
+# insertChannel() requires a numeric channel
+
+    Code
+      insertChannel(img, "2", insert)
+    Condition
+      Error in `insertChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
+---
+
+    Code
+      insertChannel(img, TRUE, insert)
+    Condition
+      Error in `insertChannel()`:
+      ! 'channel' must be an integer between 1 and the number of channels of 'image'.
+
 # tile() names 'ny' and 'nx' when they are not single positive whole numbers
 
     Code

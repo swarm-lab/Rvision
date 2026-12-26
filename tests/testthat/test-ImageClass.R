@@ -1370,6 +1370,14 @@ test_that("extractChannel(), zeros() and ones() require a number", {
   expect_snapshot(error = TRUE, ones(2, 2, "3"))
 })
 
+test_that("insertChannel() requires a numeric channel", {
+  img <- zeros(2, 2, 3, "8U")
+  insert <- zeros(2, 2, 1, "8U")
+
+  expect_snapshot(error = TRUE, insertChannel(img, "2", insert))
+  expect_snapshot(error = TRUE, insertChannel(img, TRUE, insert))
+})
+
 test_that("tile() names 'ny' and 'nx' when they are not single positive whole numbers", {
   img <- zeros(3, 4, 1, "8U")
 

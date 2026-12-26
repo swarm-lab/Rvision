@@ -903,7 +903,11 @@ insertChannel <- function(image, channel, insert) {
     stop("'image' must be an Image object.")
   }
 
-  if (length(channel) != 1 || !(channel %in% 1:nchan(image))) {
+  if (
+    length(channel) != 1 ||
+      !is.numeric(channel) ||
+      !(channel %in% 1:nchan(image))
+  ) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )
