@@ -61,6 +61,7 @@
 * border: on an image with 4 channels, the border is now opaque by default, and the color can have an alpha value, such as "transparent" or "#FF000080". It used to be always transparent, whatever the color.
 * border, cloneImage, subImage and tile: a target of another size now gives an error. Before, the target was resized, or for subImage, width and height were ignored. extractChannel now also gives an error instead of resizing.
 * changeBitDepth and changeColorSpace: a target must now have the shape and bit depth of the result. It used to be resized.
+* add, subtract, multiply, divide, absdiff, compare, bitAnd, bitOr, bitNot, bitMin and bitMax: a target of the wrong shape now gives an error. It used to be resized. For add, subtract, multiply and divide, the bit depth of target still sets that of the result.
 * warpAffine and warpPerspective, also through rotateScale: a target must now have the rows and columns of output_size, and the channels and bit depth of image. Before, a target of another size set the size of the result.
 
 ## New features

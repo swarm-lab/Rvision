@@ -51,3 +51,31 @@ test_that("bitMin() and bitMax() reject two different bit depths", {
     expect_error(op(a, b, zeros(2, 2, 1, "8U")), "bit depth")
   }
 })
+
+test_that("the operator functions require a target of the result shape", {
+  img <- zeros(4, 6, 3, "8U")
+  wrong <- zeros(4, 5, 3, "8U")
+  binary <- list(add, subtract, multiply, divide, absdiff)
+  binary <- c(binary, list(bitAnd, bitOr, bitMin, bitMax))
+
+  for (f in binary) {
+    expect_error(f(img, img, wrong), "'target' must be")
+    expect_error(f(img, 1, wrong), "'target' must be")
+    expect_error(f(1, img, wrong), "'target' must be")
+  }
+  expect_error(compare(img, img, "==", wrong), "'target' must be")
+  expect_error(compare(img, 1, "==", wrong), "'target' must be")
+  expect_error(compare(1, img, "==", wrong), "'target' must be")
+  expect_error(bitNot(img, wrong), "'target' must be")
+  expect_snapshot(error = TRUE, add(img, img, wrong))
+  expect_snapshot(error = TRUE, compare(img, 1, "==", zeros(4, 6, 3, "16U")))
+  expect_snapshot(error = TRUE, absdiff(img, 1, zeros(4, 6, 3, "16U")))
+
+  deep <- zeros(4, 6, 3, "16U")
+  add(changeBitDepth(img, "8U") + 200, 100, deep)
+  expect_equal(range(as.array(deep)), c(300, 300))
+
+  mask <- zeros(4, 6, 3, "8U")
+  compare(changeBitDepth(img, "16U"), 0, "==", mask)
+  expect_equal(range(as.array(mask)), c(255, 255))
+})

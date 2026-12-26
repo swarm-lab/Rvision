@@ -90,6 +90,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_plus`(e1, e2, target)
     }
   )
@@ -118,6 +119,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -145,6 +147,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -209,6 +212,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_minus`(e1, e2, target)
     }
   )
@@ -237,6 +241,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, target)
     }
   )
@@ -264,6 +269,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, target)
     }
   )
@@ -328,6 +334,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_multiply`(e1, e2, target)
     }
   )
@@ -356,6 +363,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -383,6 +391,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -447,6 +456,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_divide`(e1, e2, target)
     }
   )
@@ -475,6 +485,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, target)
     }
   )
@@ -502,6 +513,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, target)
     }
   )
@@ -780,6 +792,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_absdiff`(e1, e2, target)
     }
   )
@@ -808,6 +821,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -835,6 +849,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -1248,6 +1263,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1294,6 +1310,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
@@ -1327,6 +1344,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       if (any(dim(e2) != dim(target)) | bitdepth(e2) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e2'."
@@ -1403,6 +1421,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1449,6 +1468,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       if (any(dim(e1) != dim(target)) | bitdepth(e1) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e1'."
@@ -1482,6 +1502,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       if (any(dim(e2) != dim(target)) | bitdepth(e2) != bitdepth(target)) {
         stop(
           "'target' must have the same dimensions, number of channels, and bit depth as 'e2'."
@@ -1573,6 +1594,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), "8U")
       `_compare`(e1, e2, comparison(comparison), target)
     }
   )
@@ -1613,6 +1635,7 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), "8U")
       `_compareScalar`(
         e1,
         rep(e2, length.out = nchan(e1)),
@@ -1671,6 +1694,7 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), "8U")
       `_compareScalar`(
         e2,
         rep(e1, length.out = nchan(e2)),
@@ -2049,6 +2073,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_and`(e1, e2, target)
     }
   )
@@ -2077,6 +2102,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_andScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -2104,6 +2130,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_andScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -2168,6 +2195,7 @@ methods::evalqOnLoad({
       check_restored(e1, "e1")
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_or`(e1, e2, target)
     }
   )
@@ -2196,6 +2224,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_orScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -2223,6 +2252,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       check_restored(e2, "e2")
       check_restored(target, "target")
+      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_orScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -2286,6 +2316,7 @@ methods::evalqOnLoad({
     function(e1, target) {
       check_restored(e1, "e1")
       check_restored(target, "target")
+      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_not`(e1, target)
     }
   )
