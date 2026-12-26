@@ -30,7 +30,10 @@
 #'  that is a character string indicating the path to the image file. When
 #'  created from an array (e.g. a matrix), it takes this array as its single
 #'  argument. A numeric array must be a matrix or have 3 dimensions. Its third
-#'  dimension cannot be greater than 4.
+#'  dimension cannot be greater than 4. An integer matrix or array gives a 32S
+#'  image. A numeric (double) matrix gives a 64F image. A numeric (double) array
+#'  with 3 dimensions gives a 32F image, which loses precision. Logical input is
+#'  rejected.
 #'
 #' @return An \code{\link{Image}} object.
 #'
@@ -277,7 +280,8 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 #' @param object Any R object.
 #'
 #' @return A logical indicating whether the object is of class
-#'  \code{\link{Image}} (TRUE) or not (FALSE).
+#'  \code{\link{Image}} (TRUE) or not (FALSE). An empty Image gives
+#'  \code{FALSE}.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -566,8 +570,9 @@ bitdepth <- function(x) {
 #'
 #' @param ... Ignored.
 #'
-#' @return A matrix or array of the same dimensions as the \code{\link{Image}}
-#'  object.
+#' @return An array with the same dimensions as the \code{\link{Image}} object.
+#'  \code{as.matrix} also returns a 3-dimensional array, even for a
+#'  single-channel image.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -1265,7 +1270,10 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #'  \code{\link{as.integer}} (and hence truncated towards zero) or logical
 #'  vectors which are recycled if necessary to match the dimensions of the image.
 #'  \code{i} counts rows from the bottom of the image, and \code{j} counts
-#'  columns from the left.
+#'  columns from the left. A single index differs between the two. In
+#'  \code{x[i]}, \code{i} counts the elements of the array, over all channels.
+#'  In \code{x[i] <- value}, \code{i} counts pixels, down each column, and sets
+#'  all channels of the pixel.
 #'
 #' @param ... Other arguments passed to \code{\link{[}} when extracting parts.
 #'  In this case, the function treat that image as an R array and will
@@ -1901,10 +1909,10 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
 #' @param image An \code{\link{Image}} object.
 #'
 #' @param ny A non-zero, positive integer specifying how many times the image is
-#'  repeated along the vertical axis.
+#'  repeated along the vertical axis. The default is 1.
 #'
 #' @param nx A non-zero, positive integer specifying how many times the image is
-#'  repeated along the horizontal axis.
+#'  repeated along the horizontal axis. The default is 1.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:

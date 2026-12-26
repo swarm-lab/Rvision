@@ -10,10 +10,10 @@ tile(image, ny = 1, nx = 1, target = "new")
 \item{image}{An \code{\link{Image}} object.}
 
 \item{ny}{A non-zero, positive integer specifying how many times the image is
-repeated along the vertical axis.}
+repeated along the vertical axis. The default is 1.}
 
 \item{nx}{A non-zero, positive integer specifying how many times the image is
-repeated along the horizontal axis.}
+repeated along the horizontal axis. The default is 1.}
 
 \item{target}{The location where the results should be stored. It can take 2
 values:

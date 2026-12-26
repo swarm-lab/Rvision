@@ -15,7 +15,10 @@ image(...)
 that is a character string indicating the path to the image file. When
 created from an array (e.g. a matrix), it takes this array as its single
 argument. A numeric array must be a matrix or have 3 dimensions. Its third
-dimension cannot be greater than 4.}
+dimension cannot be greater than 4. An integer matrix or array gives a 32S
+image. A numeric (double) matrix gives a 64F image. A numeric (double) array
+with 3 dimensions gives a 32F image, which loses precision. Logical input is
+rejected.}
 }
 \value{
 An \code{\link{Image}} object.

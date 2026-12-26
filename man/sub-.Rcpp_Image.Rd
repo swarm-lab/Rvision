@@ -21,7 +21,10 @@ numeric vectors which values are coerced to integer as by
 \code{\link{as.integer}} (and hence truncated towards zero) or logical
 vectors which are recycled if necessary to match the dimensions of the image.
 \code{i} counts rows from the bottom of the image, and \code{j} counts
-columns from the left.}
+columns from the left. A single index differs between the two. In
+\code{x[i]}, \code{i} counts the elements of the array, over all channels.
+In \code{x[i] <- value}, \code{i} counts pixels, down each column, and sets
+all channels of the pixel.}
 
 \item{value}{A numeric or logical vector or matrix of raw channel values.
 Values use BGR order (blue, green, red, then alpha) for the channels

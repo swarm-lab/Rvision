@@ -11,7 +11,8 @@ isImage(object)
 }
 \value{
 A logical indicating whether the object is of class
- \code{\link{Image}} (TRUE) or not (FALSE).
+ \code{\link{Image}} (TRUE) or not (FALSE). An empty Image gives
+ \code{FALSE}.
 }
 \description{
 Tests whether the object is of class \code{\link{Image}}

@@ -13,8 +13,9 @@
 \item{...}{Ignored.}
 }
 \value{
-A matrix or array of the same dimensions as the \code{\link{Image}}
- object.
+An array with the same dimensions as the \code{\link{Image}} object.
+ \code{as.matrix} also returns a 3-dimensional array, even for a
+ single-channel image.
 }
 \description{
 Attempts to turn its argument into a matrix or an array.
