@@ -40,6 +40,10 @@
 #'    resized image, it is resized to that size.}
 #'  }
 #'
+#'  An Image \code{target} must have the size given by \code{height},
+#'  \code{width}, \code{fx} and \code{fy}, and the channels and bit depth of
+#'  \code{image}.
+#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target} is an \code{\link{Image}} object, the function
 #'  returns nothing and modifies that \code{\link{Image}} object in place.
@@ -151,6 +155,7 @@ resize <- function(
   )
 
   if (isImage(target)) {
+    check_target(target, size[1], size[2], nchan(image), bitdepth(image))
     `_resize`(image, height, width, fx, fy, interp, target)
   } else if (target == "new") {
     out <- zeros(1, 1, bitdepth = bitdepth(image), nchan = nchan(image))

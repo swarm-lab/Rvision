@@ -29,15 +29,18 @@ should be used to calculate the image gradient magnitude, or whether the
 default L1 norm is enough (default: FALSE).}
 
 \item{target}{The location where the results should be stored. It can take 3
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing \code{\link{Image}} object. Note that \code{target} has to be an
-  8-bit ("8U") single-channel image with the same dimensions as \code{image},
-  otherwise an error will be thrown.}
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing \code{\link{Image}} object. Note that \code{target} has to be an
+   8-bit ("8U") single-channel image with the same dimensions as \code{image},
+   otherwise an error will be thrown.}
+ }
+
+ An Image \code{target} must be an 8U single-channel image with the
+ rows and columns of \code{image}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

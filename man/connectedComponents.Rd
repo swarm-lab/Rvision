@@ -44,15 +44,18 @@ each component should be returned.}
 components should be returned.}
 
 \item{target}{The location where the results should be stored. It can take 2
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing \code{\link{Image}} object. In this case, \code{target} must be a
-  single channel image with a 16U or 32S bit depth. Note that this will
-  replace the content of \code{target}. }
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing \code{\link{Image}} object. In this case, \code{target} must be a
+   single channel image with a 16U or 32S bit depth. Note that this will
+   replace the content of \code{target}. }
+ }
+
+ An Image \code{target} must have the rows and columns of
+ \code{image}.}
 }
 \value{
 A list with 1 to 4 items:

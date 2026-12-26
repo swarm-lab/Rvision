@@ -17,3 +17,10 @@ test_that("inRange() names the valid values of target", {
   img <- zeros(10, 10, 3, "8U")
   expect_snapshot(error = TRUE, inRange(img, target = "x"))
 })
+
+test_that("inRange() requires an 8U single-channel target", {
+  img <- zeros(4, 6, 3, "8U")
+
+  expect_error(inRange(img, target = zeros(4, 6, 3, "8U")), "'target'")
+  expect_no_error(inRange(img, target = zeros(4, 6, 1, "8U")))
+})

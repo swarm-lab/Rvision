@@ -6,11 +6,17 @@ test_that("createHanningWindow() rejects fractional new window sizes", {
   expect_snapshot(error = TRUE, createHanningWindow(c(3.5, 4.5)))
 })
 
-test_that("createHanningWindow() ignores fractional size for an Image target", {
+test_that("createHanningWindow() requires win_size and bitdepth to match target", {
   target <- zeros(10, 20, 1, "32F")
-  createHanningWindow(c(3.5, 4.5), target = target)
 
-  expect_equal(dim(target), c(10, 20, 1))
+  expect_error(createHanningWindow(c(3.5, 4.5), target = target), "'target'")
+  expect_error(createHanningWindow(c(10, 20), target = target), "'target'")
+  expect_error(
+    createHanningWindow(target = target, bitdepth = "64F"),
+    "'target'"
+  )
+  createHanningWindow(c(20, 10), target = target, bitdepth = "32F")
+  expect_gt(max(target), 0)
 })
 
 test_that("createHanningWindow() keeps the dimensions of target", {

@@ -17,7 +17,7 @@ test_that("resize() accepts fractional computed dimensions", {
 
   for (case in cases) {
     result <- do.call(resize, c(list(image = img), case$args))
-    target <- zeros(1, 1, 1, "8U")
+    target <- zeros(case$dim[1], case$dim[2], 1, "8U")
     do.call(resize, c(list(image = img), case$args, list(target = target)))
 
     expect_equal(dim(result), case$dim)
@@ -50,4 +50,16 @@ test_that("flip() names the Image object it needs", {
 test_that("flip() names the valid values of target", {
   img <- zeros(10, 10, 1, "8U")
   expect_snapshot(error = TRUE, flip(img, target = "x"))
+})
+
+test_that("resize() requires a target of the requested size", {
+  img <- zeros(4, 6, 3, "8U")
+
+  expect_error(
+    resize(img, fx = 2, fy = 2, target = zeros(4, 6, 3, "8U")),
+    "'target'"
+  )
+  target <- zeros(8, 12, 3, "8U")
+  resize(img, fx = 2, fy = 2, target = target)
+  expect_equal(dim(target), c(8, 12, 3))
 })

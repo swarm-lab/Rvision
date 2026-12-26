@@ -27,6 +27,9 @@
 #'    otherwise an error will be thrown.}
 #'  }
 #'
+#'  An Image \code{target} must be an 8U single-channel image with the
+#'  rows and columns of \code{image}.
+#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target} is an \code{\link{Image}} object, the function
 #'  returns nothing and modifies that \code{\link{Image}} object in place.
@@ -54,6 +57,7 @@ canny <- function(
   }
 
   if (isImage(target)) {
+    check_target(target, nrow(image), ncol(image), 1, "8U")
     `_canny`(image, threshold1, threshold2, aperture_size, L2_gradient, target)
   } else if (target == "new") {
     out <- cloneImage(image)

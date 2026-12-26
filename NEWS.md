@@ -66,6 +66,7 @@
 * CLAHE, distanceTransform, histEq, histmatch, LUT, reduce and rotate: a target of the wrong shape now gives an error.
 * morph, anisotropicDiffusion, edgePreservingFilter, niBlackThreshold and thinning: a target of the wrong shape or bit depth now gives an error.
 * flip, not, inpaint, undistort, pow, sqrt, exp and log: a target of the wrong shape or bit depth now gives an error.
+* resize, canny, inRange, farneback, connectedComponents and createHanningWindow: a target of the wrong shape now gives an error. createHanningWindow also rejects a win_size or bitdepth that differs from the target.
 * warpAffine and warpPerspective, also through rotateScale: a target must now have the rows and columns of output_size, and the channels and bit depth of image. Before, a target of another size set the size of the result.
 
 ## New features

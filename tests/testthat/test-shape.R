@@ -95,3 +95,13 @@ test_that("minAreaRect() and fitEllipse() return the angle of the width axis", {
     expect_equal(ell$angle %% 180, 120, tolerance = 1e-4, info = method)
   }
 })
+
+test_that("connectedComponents() requires a target of the image size", {
+  img <- zeros(4, 6, 1, "8U")
+
+  expect_error(
+    connectedComponents(img, target = zeros(2, 2, 1, "32S")),
+    "'target'"
+  )
+  expect_no_error(connectedComponents(img, target = zeros(4, 6, 1, "16U")))
+})

@@ -22,15 +22,18 @@ the number of channels. If it has more elements than the number of channels,
 the extra elements are ignored without warning (default: 255).}
 
 \item{target}{The location where the results should be stored. It can take 2
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing \code{\link{Image}} object. In this case, \code{target} must be a
-  single channel image with an 8U bit depth. Note that this will replace the
-  content of \code{target}. }
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing \code{\link{Image}} object. In this case, \code{target} must be a
+   single channel image with an 8U bit depth. Note that this will replace the
+   content of \code{target}. }
+ }
+
+ An Image \code{target} must be an 8U single-channel image with the
+ rows and columns of \code{image}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

@@ -10,23 +10,26 @@ createHanningWindow(win_size = c(10, 10), target = "new", bitdepth = "32F")
 \item{win_size}{A numeric vector of length 2 giving the width and height
 in pixels (default: c(10, 10)). Both values must be larger than 1. If
 \code{target="new"}, both must also be finite whole numbers no greater
-than 2147483647. An Image target determines the window size.}
+than 2147483647. With an Image
+\code{target}, it can be omitted. If given, it must match \code{target}.}
 
 \item{target}{The location where the results should be stored. It can take 2
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing single channel \code{\link{Image}} object. This is fast and will
-  replace the content of \code{target}. The size and the bit depth of
-  \code{target} set the size and the bit depth of the window.}
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing single channel \code{\link{Image}} object. This is fast and will
+   replace the content of \code{target}. The size and the bit depth of
+   \code{target} set the size and the bit depth of the window.}
+ }
+
+ An Image \code{target} must be a single-channel image.}
 
 \item{bitdepth}{A character string indicating the bit depth of the new
 \code{\link{Image}} object. It can be "8U", "8S", "16U", "16S", "32S", "32F"
-(the default) or "64F". This parameter is ignored if \code{target} is an
-\code{\link{Image}} object.}
+(the default) or "64F". With an Image \code{target}, it
+can be omitted. If given, it must match \code{target}.}
 }
 \value{
 If \code{target="new"}, the function returns a single channel

@@ -322,6 +322,9 @@ matchTemplate <- function(
 #'    content of \code{target}. }
 #'  }
 #'
+#'  An Image \code{target} must be an 8U single-channel image with the
+#'  rows and columns of \code{image}.
+#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target} is an \code{\link{Image}} object, the function
 #'  returns nothing and modifies that \code{\link{Image}} object in place.
@@ -346,6 +349,7 @@ inRange <- function(image, low = 0, up = 255, target = "new") {
   up <- rep(up, length.out = nchan(image))
 
   if (isImage(target)) {
+    check_target(target, nrow(image), ncol(image), 1, "8U")
     `_inRange`(image, low, up, target)
   } else if (target == "new") {
     out <- zeros(nrow(image), ncol(image), 1, "8U")

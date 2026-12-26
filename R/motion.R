@@ -7,7 +7,8 @@
 #' @param win_size A numeric vector of length 2 giving the width and height
 #'  in pixels (default: c(10, 10)). Both values must be larger than 1. If
 #'  \code{target="new"}, both must also be finite whole numbers no greater
-#'  than 2147483647. An Image target determines the window size.
+#'  than 2147483647. With an Image
+#'  \code{target}, it can be omitted. If given, it must match \code{target}.
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -20,10 +21,12 @@
 #'    \code{target} set the size and the bit depth of the window.}
 #'  }
 #'
+#'  An Image \code{target} must be a single-channel image.
+#'
 #' @param bitdepth A character string indicating the bit depth of the new
 #'  \code{\link{Image}} object. It can be "8U", "8S", "16U", "16S", "32S", "32F"
-#'  (the default) or "64F". This parameter is ignored if \code{target} is an
-#'  \code{\link{Image}} object.
+#'  (the default) or "64F". With an Image \code{target}, it
+#'  can be omitted. If given, it must match \code{target}.
 #'
 #' @return If \code{target="new"}, the function returns a single channel
 #'  \code{\link{Image}} object. If \code{target} is an \code{\link{Image}}
@@ -44,6 +47,10 @@ createHanningWindow <- function(
   target = "new",
   bitdepth = "32F"
 ) {
+  if (isImage(target) && missing(win_size)) {
+    win_size <- dim(target)[2:1]
+  }
+
   if (any(win_size <= 1)) {
     stop("All elements in 'win_size' must be > 1.")
   }
@@ -73,7 +80,10 @@ createHanningWindow <- function(
       stop("'target' must be a single channel Image object.")
     }
 
-    `_createHanningWindow`(dim(target)[2:1], type, target)
+    depth <- if (missing(bitdepth)) bitdepth(target) else bitdepth
+    check_target(target, win_size[2], win_size[1], 1, depth)
+
+    `_createHanningWindow`(win_size, type, target)
   } else if (target == "new") {
     type <- switch(
       bitdepth,

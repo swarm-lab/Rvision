@@ -48,6 +48,9 @@
 #'    \code{\link{Image}} object with the same dimensions as \code{image1}.}
 #'  }
 #'
+#'  An Image \code{target} must be a 32F 2-channel image with the
+#'  rows and columns of \code{image1}.
+#'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target} is an \code{\link{Image}} object, the function
 #'  returns nothing and modifies that \code{\link{Image}} object in place. The
@@ -102,6 +105,7 @@ farneback <- function(
   }
 
   if (isImage(target)) {
+    check_target(target, nrow(image1), ncol(image1), 2, "32F")
     `_farneback`(
       image1,
       image2,

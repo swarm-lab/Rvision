@@ -212,6 +212,9 @@ contourArea <- function(x, y, oriented = FALSE) {
 #'    replace the content of \code{target}. }
 #'  }
 #'
+#'  An Image \code{target} must have the rows and columns of
+#'  \code{image}.
+#'
 #' @return A list with 1 to 4 items:
 #'  \describe{
 #'   \item{n: }{the number of connected components in the image. It is always
@@ -300,6 +303,8 @@ connectedComponents <- function(
     ) {
       stop("'target' must be a 16U or 32S single-channel (GRAY) Image object.")
     }
+
+    check_target(target, nrow(image), ncol(image), 1, bitdepth(target))
 
     if (table) {
       if (stats) {

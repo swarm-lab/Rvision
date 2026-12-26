@@ -55,15 +55,18 @@ normally, \code{winsize} for a Gaussian window should be set to a larger
 value to achieve the same level of robustness.}
 
 \item{target}{The location where the results should be stored. It can take 3
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing \code{\link{Image}} object. This is fast but will replace the
-  content of \code{target}. \code{target} must be a two-channel, 32F
-  \code{\link{Image}} object with the same dimensions as \code{image1}.}
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing \code{\link{Image}} object. This is fast but will replace the
+   content of \code{target}. \code{target} must be a two-channel, 32F
+   \code{\link{Image}} object with the same dimensions as \code{image1}.}
+ }
+
+ An Image \code{target} must be a 32F 2-channel image with the
+ rows and columns of \code{image1}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}
