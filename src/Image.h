@@ -39,6 +39,8 @@ private:
   std::variant<cv::Mat, cv::UMat> data_;
 };
 
+// Intent: the CPU pixels, without a copy. It stops for an image on the GPU and
+// never moves the pixels.
 cv::Mat& Image::mat() {
   cv::Mat* m = std::get_if<cv::Mat>(&this->data_);
   if (!m)

@@ -1633,3 +1633,10 @@ test_that("mergeChannels() merges multi-channel images", {
   mergeChannels(x, target)
   expect_equal(as.array(target), as.array(out))
 })
+
+test_that("a CPU-only operation on a GPU image says to call fromGPU()", {
+  img <- zeros(4, 4, 1, "8U")
+  toGPU(img)
+
+  expect_error(moments(img), "needs the image on the CPU. Call fromGPU")
+})
