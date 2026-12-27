@@ -35,6 +35,18 @@ test_that("setProp() and getProp() round-trip POS_FRAMES on a video", {
   expect_equal(getProp(v, "POS_FRAMES"), 5)
 })
 
+test_that("readFrame() keeps the position when it rejects target", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(`_releaseVideo`(v))
+  before <- frame(v)
+
+  expect_error(
+    readFrame(v, 10, target = zeros(nrow(v), ncol(v), 1)),
+    "channels and bit depth"
+  )
+  expect_equal(frame(v), before)
+})
+
 test_that("readFrame(), getProp() and setProp() on a video check their arguments", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
   withr::defer(`_releaseVideo`(v))

@@ -86,7 +86,8 @@ std::string Video::codec() {
 void Video::readFrame(int frameId, Image& target) {
   this->check_free();
   std::lock_guard<std::mutex> lock(this->state->mutex);
+  double pos = this->cap.get(cv::CAP_PROP_POS_FRAMES);
   this->cap.set(cv::CAP_PROP_POS_FRAMES, frameId - 1);
 
-  read_frame(this->cap, target);
+  read_frame(this->cap, target, pos);
 }

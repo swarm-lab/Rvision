@@ -449,6 +449,8 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
   # checked before any frame position moves
   if (isImage(target)) {
     check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+  } else if (!identical(target, "new")) {
+    stop("'target' must be an Image object or \"new\".")
   }
 
   test <- which(pos <= cumsum(x@nframes))
@@ -456,17 +458,22 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
   before <- which(1:length(x) < vid)
   after <- which(1:length(x) > vid)
   pos <- pos - sum(x@nframes[before])
+
+  old <- lapply(x, getProp, "POS_FRAMES")
+  restore <- function(e) {
+    for (i in seq_along(old)) {
+      setProp(x[[i]], "POS_FRAMES", old[[i]])
+    }
+  }
   void <- lapply(x[before], function(x) setProp(x, "POS_FRAMES", nframes(x)))
   void <- lapply(x[after], function(x) setProp(x, "POS_FRAMES", 0))
 
   if (isImage(target)) {
-    `_readFrame`(x[[vid]], pos, target)
-  } else if (target == "new") {
+    withCallingHandlers(`_readFrame`(x[[vid]], pos, target), error = restore)
+  } else {
     out <- `_emptyImage`()
     `_readFrame`(x[[vid]], pos, out)
     out
-  } else {
-    stop("'target' must be an Image object or \"new\".")
   }
 }
 
@@ -481,6 +488,8 @@ readNext.VideoStack <- function(x, target = "new") {
   # checked before any frame position moves
   if (isImage(target)) {
     check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+  } else if (!identical(target, "new")) {
+    stop("'target' must be an Image object or \"new\".")
   }
 
   pos <- sapply(x, function(x) frame(x))
@@ -493,15 +502,20 @@ readNext.VideoStack <- function(x, target = "new") {
   vid <- test[1]
   after <- which(1:length(x) > vid)
   repos <- after[pos[after] > 1]
+
+  old <- lapply(x, getProp, "POS_FRAMES")
+  restore <- function(e) {
+    for (i in seq_along(old)) {
+      setProp(x[[i]], "POS_FRAMES", old[[i]])
+    }
+  }
   void <- lapply(x[repos], function(x) setProp(x, "POS_FRAMES", 0))
 
   if (isImage(target)) {
-    `_readNextVideo`(x[[vid]], target)
-  } else if (target == "new") {
+    withCallingHandlers(`_readNextVideo`(x[[vid]], target), error = restore)
+  } else {
     out <- `_emptyImage`()
     `_readNextVideo`(x[[vid]], out)
     out
-  } else {
-    stop("'target' must be an Image object or \"new\".")
   }
 }

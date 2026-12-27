@@ -28,6 +28,24 @@ test_that("readFrame() on a VideoStack checks pos", {
   expect_snapshot(error = TRUE, readFrame(s, 0))
 })
 
+test_that("a rejected target moves no video of a VideoStack", {
+  path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
+  s <- videoStack(c(path, path))
+  gray <- zeros(nrow(s), ncol(s), 1)
+  setProp(s[[2]], "POS_FRAMES", 5)
+  before <- sapply(s, frame)
+  past_first <- nframes(s[[1]]) + 10
+
+  expect_error(
+    readFrame(s, past_first, target = gray),
+    "channels and bit depth"
+  )
+  expect_error(readNext(s, target = gray), "channels and bit depth")
+  expect_error(readFrame(s, past_first, target = "x"), "'target' must be")
+  expect_error(readNext(s, target = "x"), "'target' must be")
+  expect_equal(sapply(s, frame), before)
+})
+
 test_that("[<- on a VideoStack assigns a Video, a list of Videos or NULL", {
   path <- system.file("sample_vid/Balloon.mp4", package = "Rvision")
   s <- videoStack(path)

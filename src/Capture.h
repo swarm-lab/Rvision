@@ -72,8 +72,8 @@ inline bool frame_fits(Image& target, const cv::Mat& frame) {
 }
 
 // Read into a local matrix, so that a failure leaves 'target' unchanged
-inline void read_frame(cv::VideoCapture& cap, Image& target) {
-  double pos = cap.get(cv::CAP_PROP_POS_FRAMES);
+// 'pos' is the position to restore when 'target' is rejected
+inline void read_frame(cv::VideoCapture& cap, Image& target, double pos) {
   cv::Mat frame;
   if (!cap.read(frame))
     Rcpp::stop("No more frames available.");
@@ -91,5 +91,5 @@ void Capture::readNext(Image& target) {
   this->check_free();
   std::lock_guard<std::mutex> lock(this->state->mutex);
 
-  read_frame(this->cap, target);
+  read_frame(this->cap, target, this->cap.get(cv::CAP_PROP_POS_FRAMES));
 }
