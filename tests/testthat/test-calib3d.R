@@ -114,13 +114,64 @@ test_that("calibrateCamera() returns the intrinsics and one pose for each view",
 
   expect_named(
     out,
-    c("camera_matrix", "dist_coeffs", "r_vecs", "t_vecs", "new_ref_points")
+    c(
+      "camera_matrix",
+      "dist_coeffs",
+      "r_vecs",
+      "t_vecs",
+      "new_ref_points",
+      "rms"
+    )
   )
   expect_equal(dim(out$camera_matrix), c(3, 3))
   expect_equal(dim(out$dist_coeffs), c(1, 5))
   expect_equal(dim(out$r_vecs), c(4, 3))
   expect_equal(dim(out$t_vecs), c(4, 3))
   expect_equal(dim(out$new_ref_points), c(54, 3))
+})
+
+test_that("calibrateCamera() rejects input that it cannot use", {
+  grid <- expand.grid(x = 0:2, y = 0:2)
+  ref <- cbind(grid$x, grid$y, 0)
+  img <- cbind(grid$x + 1, grid$y + 1)
+  run <- function(
+    r = list(ref),
+    i = list(img),
+    nr = 10,
+    nc = 10,
+    ...
+  ) {
+    calibrateCamera(r, i, nr, nc, ...)
+  }
+
+  expect_snapshot(error = TRUE, {
+    run(r = list(), i = list())
+    run(r = ref, i = img)
+    run(r = "a")
+    run(i = "a")
+    run(i = list(array(img, c(9, 2, 1))))
+    run(fixed_point = TRUE)
+    run(i = list(img, img))
+    run(r = list(ref[, 1:2]))
+    run(r = list(cbind(ref, 1)))
+    run(r = list(replace(ref, 1, NA)))
+    run(r = list(ref[0, ]))
+    run(i = list(img[, 1, drop = FALSE]))
+    run(i = list(replace(img, 1, Inf)))
+    run(i = list(as.data.frame(img)))
+    run(i = list(img == 1))
+    run(i = list(img[-1, ]))
+    run(nr = c(10, 10))
+    run(nr = 0)
+    run(nc = 1.5)
+    run(nc = "10")
+    run(maxit = 0)
+    run(maxit = 1e10)
+    run(fixed_point = 1.7)
+    run(fixed_point = NA)
+    run(eps = NA_real_)
+    run(eps = c(1, 2))
+  })
 })
 
 test_that("calibrateCamera() recovers the intrinsics of a non-square image", {
@@ -145,7 +196,36 @@ test_that("calibrateCamera() recovers the intrinsics of a non-square image", {
   )
   out <- calibrateCamera(rep(list(ref), 4), img, nrow = 480, ncol = 640)
 
-  expect_equal(out$camera_matrix, k, tolerance = 1e-3)
+  # 1e-5: a shift of 1 pixel in the principal point must fail
+  expect_equal(out$camera_matrix, k, tolerance = 1e-5)
+
+  # fixed_point, maxit and eps reach OpenCV
+  run <- function(...) {
+    calibrateCamera(rep(list(ref), 4), img, nrow = 480, ncol = 640, ...)
+  }
+  expect_identical(run(fixed_point = -1)$new_ref_points, NaN)
+  expect_lt(out$rms, 1e-3)
+  expect_lt(run(fixed_point = -1)$rms, 1e-3)
+
+  # Points rounded to whole pixels leave an error of a fraction of a pixel
+  noisy <- calibrateCamera(rep(list(ref), 4), lapply(img, round), 480, 640)
+  expect_gt(noisy$rms, 0.2)
+  expect_lt(noisy$rms, 0.5)
+  noisy <- calibrateCamera(rep(list(ref), 4), lapply(img, round), 480, 640, -1)
+  expect_gt(noisy$rms, 0.2)
+  expect_lt(noisy$rms, 0.5)
+
+  # The releasing method keeps row 1 and row fixed_point as they were
+  held <- function(...) {
+    out <- calibrateCamera(rep(list(ref), 4), lapply(img, round), 480, 640, ...)
+    which(rowSums(abs(out$new_ref_points - ref)) < 1e-4)
+  }
+  expect_identical(held(), c(1L, 2L))
+  expect_identical(held(fixed_point = 6), c(1L, 6L))
+  expect_identical(run(fixed_point = 1)$new_ref_points, NaN)
+  for (early in list(run(maxit = 1), run(eps = 1e10))) {
+    expect_gt(max(abs(early$camera_matrix - out$camera_matrix)), 0.01)
+  }
 })
 
 test_that("calibrateCamera() returns the poses in the order of the views", {

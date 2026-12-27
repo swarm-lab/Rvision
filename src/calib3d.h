@@ -73,9 +73,9 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
     }
   }
 
-  cv::calibrateCameraRO(referencePoints, imagePoints, cv::Size(imgSize(1), imgSize(0)),
-                        iFixedPoint, cameraMatrix, distCoeffs, rvecs, tvecs, newRefPoints,
-                        flags, termcrit);
+  double rms = cv::calibrateCameraRO(referencePoints, imagePoints, cv::Size(imgSize(1), imgSize(0)),
+                                     iFixedPoint, cameraMatrix, distCoeffs, rvecs, tvecs,
+                                     newRefPoints, flags, termcrit);
 
   Rcpp::NumericVector rvecsOut = points2r< double >(rvecs);
   rvecsOut.attr("dim") = Rcpp::Dimension(rvecs.rows, 3);
@@ -91,7 +91,8 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                               Rcpp::Named("dist_coeffs") = cv2r(distCoeffs),
                               Rcpp::Named("r_vecs") = rvecsOut,
                               Rcpp::Named("t_vecs") = tvecsOut,
-                              Rcpp::Named("new_ref_points") = newRefPointsOut);
+                              Rcpp::Named("new_ref_points") = newRefPointsOut,
+                              Rcpp::Named("rms") = rms);
   }
   else
   {
@@ -99,7 +100,8 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                               Rcpp::Named("dist_coeffs") = cv2r(distCoeffs),
                               Rcpp::Named("r_vecs") = rvecsOut,
                               Rcpp::Named("t_vecs") = tvecsOut,
-                              Rcpp::Named("new_ref_points") = R_NaN);
+                              Rcpp::Named("new_ref_points") = R_NaN,
+                              Rcpp::Named("rms") = rms);
   }
 }
 

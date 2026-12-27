@@ -148,6 +148,9 @@ cornerSubPix <- function(
 }
 
 
+# Intent: estimate the camera matrix, the distortion coefficients, one pose for
+# each view and the reprojection error from views of a calibration pattern. Image
+# points use Rvision coordinates. Bad input stops with an R error.
 #' @title Find a Camera's Intrinsic and Extrinsic Parameters
 #'
 #' @description \code{calibrateCamera} finds a camera's intrinsic and extrinsic
@@ -171,12 +174,11 @@ cornerSubPix <- function(
 #' @param nrow,ncol The number of rows and columns of the images used to capture
 #'  different views of the calibration pattern.
 #'
-#' @param fixed_point The index of the point in \code{ref_points[[1]]} to be
-#'  fixed (default: 1). The index starts at 0: \code{fixed_point = 1} fixes the
-#'  second row of \code{ref_points[[1]]}. A value from 1 to
-#'  \code{nrow(ref_points[[1]]) - 2} selects the object-releasing method.
+#' @param fixed_point The row of \code{ref_points[[1]]} with the point to be
+#'  fixed (default: 2). A value from 2 to \code{nrow(ref_points[[1]]) - 1}
+#'  selects the object-releasing method, which also always fixes the first row.
 #'  Usually the top-right corner point of the calibration pattern is
-#'  recommended to be fixed. Any other value, such as \code{-1}, selects the
+#'  recommended to be fixed. Any other whole number, such as \code{-1}, selects the
 #'  standard calibration method. It fixes no point and is less precise when the
 #'  calibration pattern is inaccurate.
 #'
@@ -207,6 +209,11 @@ cornerSubPix <- function(
 #'    above. The returned coordinates are accurate only if the above mentioned
 #'    fixed point is accurate. With the standard method, \code{NaN} is returned
 #'    instead.}
+#'   \item{\code{rms:}}{the reprojection error, in pixels: the root mean square
+#'    of the distances between \code{img_points} and the points that the
+#'    estimated model predicts. A smaller value means a closer fit to the points,
+#'    not more accurate parameters. Do not use it to compare the two calibration
+#'    methods.}
 #'  }
 #'
 #' @references Bouguet, J.-Y. (2022). Camera Calibration Toolbox for Matlab.
@@ -239,25 +246,74 @@ calibrateCamera <- function(
   img_points,
   nrow,
   ncol,
-  fixed_point = 1,
+  fixed_point = 2,
   maxit = 30,
   eps = .Machine$double.eps
 ) {
-  if (length(ref_points) != length(img_points)) {
-    stop("'ref_points' and 'img_points' should have the same length.")
+  if (
+    !is.list(ref_points) ||
+      !is.list(img_points) ||
+      length(ref_points) == 0 ||
+      length(ref_points) != length(img_points)
+  ) {
+    stop(
+      "'ref_points' and 'img_points' must be lists that are not empty and have ",
+      "the same length."
+    )
   }
 
-  if (!all(sapply(ref_points, nrow) == sapply(img_points, nrow))) {
+  is_points <- function(x, columns) {
+    is.matrix(x) &&
+      is.numeric(x) &&
+      base::ncol(x) == columns &&
+      base::nrow(x) > 0 &&
+      all(is.finite(x))
+  }
+
+  if (!all(vapply(ref_points, is_points, logical(1), columns = 3))) {
     stop(
-      "Each matrix in 'ref_points' should have the same number of rows as the corresponding matrix in 'img_points'."
+      "Each element of 'ref_points' must be a numeric matrix with 3 columns, ",
+      "at least 1 row and only finite values."
     )
+  }
+
+  if (!all(vapply(img_points, is_points, logical(1), columns = 2))) {
+    stop(
+      "Each element of 'img_points' must be a numeric matrix with 2 columns, ",
+      "at least 1 row and only finite values."
+    )
+  }
+
+  if (any(vapply(ref_points, NROW, 1L) != vapply(img_points, NROW, 1L))) {
+    stop(
+      "Each matrix in 'ref_points' must have the same number of rows as the ",
+      "corresponding matrix in 'img_points'."
+    )
+  }
+
+  is_number <- function(x) is.numeric(x) && length(x) == 1 && is.finite(x)
+  is_whole <- function(x) {
+    is_number(x) && x %% 1 == 0 && abs(x) <= .Machine$integer.max
+  }
+  is_count <- function(x) is_whole(x) && x > 0
+
+  if (!is_count(nrow) || !is_count(ncol) || !is_count(maxit)) {
+    stop("'nrow', 'ncol' and 'maxit' must each be one positive whole number.")
+  }
+
+  if (!is_whole(fixed_point)) {
+    stop("'fixed_point' must be one whole number.")
+  }
+
+  if (!is_number(eps)) {
+    stop("'eps' must be one finite number.")
   }
 
   `_calibrateCameraRO`(
     ref_points,
     img_points,
     c(nrow, ncol),
-    fixed_point,
+    fixed_point - 1, # OpenCV counts from 0
     0,
     maxit,
     eps

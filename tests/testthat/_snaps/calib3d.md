@@ -6,6 +6,139 @@
       Error in `undistort()`:
       ! 'target' must be an Image object or "new".
 
+# calibrateCamera() rejects input that it cannot use
+
+    Code
+      run(r = list(), i = list())
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'ref_points' and 'img_points' must be lists that are not empty and have the same length.
+    Code
+      run(r = ref, i = img)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'ref_points' and 'img_points' must be lists that are not empty and have the same length.
+    Code
+      run(r = "a")
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'ref_points' and 'img_points' must be lists that are not empty and have the same length.
+    Code
+      run(i = "a")
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'ref_points' and 'img_points' must be lists that are not empty and have the same length.
+    Code
+      run(i = list(array(img, c(9, 2, 1))))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'img_points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      run(fixed_point = TRUE)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'fixed_point' must be one whole number.
+    Code
+      run(i = list(img, img))
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'ref_points' and 'img_points' must be lists that are not empty and have the same length.
+    Code
+      run(r = list(ref[, 1:2]))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'ref_points' must be a numeric matrix with 3 columns, at least 1 row and only finite values.
+    Code
+      run(r = list(cbind(ref, 1)))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'ref_points' must be a numeric matrix with 3 columns, at least 1 row and only finite values.
+    Code
+      run(r = list(replace(ref, 1, NA)))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'ref_points' must be a numeric matrix with 3 columns, at least 1 row and only finite values.
+    Code
+      run(r = list(ref[0, ]))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'ref_points' must be a numeric matrix with 3 columns, at least 1 row and only finite values.
+    Code
+      run(i = list(img[, 1, drop = FALSE]))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'img_points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      run(i = list(replace(img, 1, Inf)))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'img_points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      run(i = list(as.data.frame(img)))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'img_points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      run(i = list(img == 1))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each element of 'img_points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      run(i = list(img[-1, ]))
+    Condition
+      Error in `calibrateCamera()`:
+      ! Each matrix in 'ref_points' must have the same number of rows as the corresponding matrix in 'img_points'.
+    Code
+      run(nr = c(10, 10))
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'nrow', 'ncol' and 'maxit' must each be one positive whole number.
+    Code
+      run(nr = 0)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'nrow', 'ncol' and 'maxit' must each be one positive whole number.
+    Code
+      run(nc = 1.5)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'nrow', 'ncol' and 'maxit' must each be one positive whole number.
+    Code
+      run(nc = "10")
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'nrow', 'ncol' and 'maxit' must each be one positive whole number.
+    Code
+      run(maxit = 0)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'nrow', 'ncol' and 'maxit' must each be one positive whole number.
+    Code
+      run(maxit = 1e+10)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'nrow', 'ncol' and 'maxit' must each be one positive whole number.
+    Code
+      run(fixed_point = 1.7)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'fixed_point' must be one whole number.
+    Code
+      run(fixed_point = NA)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'fixed_point' must be one whole number.
+    Code
+      run(eps = NA_real_)
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'eps' must be one finite number.
+    Code
+      run(eps = c(1, 2))
+    Condition
+      Error in `calibrateCamera()`:
+      ! 'eps' must be one finite number.
+
 # remap() scales border color and alpha for new and Image targets
 
     Code

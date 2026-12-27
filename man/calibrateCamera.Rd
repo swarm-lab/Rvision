@@ -9,7 +9,7 @@ calibrateCamera(
   img_points,
   nrow,
   ncol,
-  fixed_point = 1,
+  fixed_point = 2,
   maxit = 30,
   eps = .Machine$double.eps
 )
@@ -33,12 +33,11 @@ matrices from images of the calibration pattern.}
 \item{nrow, ncol}{The number of rows and columns of the images used to capture
 different views of the calibration pattern.}
 
-\item{fixed_point}{The index of the point in \code{ref_points[[1]]} to be
-fixed (default: 1). The index starts at 0: \code{fixed_point = 1} fixes the
-second row of \code{ref_points[[1]]}. A value from 1 to
-\code{nrow(ref_points[[1]]) - 2} selects the object-releasing method.
+\item{fixed_point}{The row of \code{ref_points[[1]]} with the point to be
+fixed (default: 2). A value from 2 to \code{nrow(ref_points[[1]]) - 1}
+selects the object-releasing method, which also always fixes the first row.
 Usually the top-right corner point of the calibration pattern is
-recommended to be fixed. Any other value, such as \code{-1}, selects the
+recommended to be fixed. Any other whole number, such as \code{-1}, selects the
 standard calibration method. It fixes no point and is less precise when the
 calibration pattern is inaccurate.}
 
@@ -70,6 +69,11 @@ A list of matrices:
    above. The returned coordinates are accurate only if the above mentioned
    fixed point is accurate. With the standard method, \code{NaN} is returned
    instead.}
+  \item{\code{rms:}}{the reprojection error, in pixels: the root mean square
+   of the distances between \code{img_points} and the points that the
+   estimated model predicts. A smaller value means a closer fit to the points,
+   not more accurate parameters. Do not use it to compare the two calibration
+   methods.}
  }
 }
 \description{

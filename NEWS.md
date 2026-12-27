@@ -2,6 +2,8 @@
 
 ## Breaking changes
 
+* calibrateCamera(): fixed_point now counts rows from 1, and its default is 2. Calls that use the default give the same result. Add 1 to a value of 1 or more that you passed before.
+* calibrateCamera() now gives an error for input that it cannot use, such as points with NA or with the wrong number of columns, or a fixed_point that is not a whole number. Before, some of these inputs gave a wrong result without a message.
 * The in-place operators %i+%, %i-%, %i*%, %i/%, %i^%, %i>%, %i<%, %i>=%, %i<=%, %i==%, %i!=%, %i&% and %i|% are removed. Use add(), subtract(), multiply(), divide(), compare(), bitAnd() or bitOr() with target = "self". %i^% had no method, so use pow(x, y, "self") for that operation.
 * as.matrix() on an Image now returns a matrix, and stops for an image with more than 1 channel. Before, it returned a 3-dimensional array. Use as.array() for that.
 * Assigning pixels with x[...] <- value now gives an error if the length of value does not divide the number of values to set, or if value has NA and the image has an integer depth. Before, it recycled or cut value, and wrote NA as 0.
@@ -92,6 +94,7 @@
 
 ## New features
 
+* calibrateCamera() now also returns rms, the reprojection error in pixels.
 * Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Colors now warn when a 1- or 2-channel image loses color information. A function's default color warns too, such as the default "red", which draws black on a 1-channel image.
 * Add createHanningWindow and phaseCorrelate functions.
 * image() has a new argument bitdepth, which sets the depth of an image created from a matrix or an array.
