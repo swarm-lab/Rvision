@@ -4,7 +4,9 @@
 
 * as.matrix() on an Image now returns a matrix, and stops for an image with more than 1 channel. Before, it returned a 3-dimensional array. Use as.array() for that.
 * Assigning pixels with x[...] <- value now gives an error if the length of value does not divide the number of values to set, or if value has NA and the image has an integer depth. Before, it recycled or cut value, and wrote NA as 0.
-* pget() now gives an error for coordinates that are not numeric. Before, it read TRUE as 1.
+* pget() and pset() now give an error for coordinates that are not numeric. Before, they read TRUE as 1.
+* pset() now gives an error for NA in a color matrix when the image has an integer depth. Before, it wrote NA as 0.
+* pset() now gives an error if the number of colors does not divide the number of points. Before, it dropped or unevenly recycled colors, and painted an empty color white.
 * col2bgr() now gives an error if alpha is not TRUE or FALSE. Before, it accepted values such as 1, 0 or "TRUE".
 * zeros() now gives an error if bitdepth is a factor. Before, it accepted it.
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).

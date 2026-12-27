@@ -1192,6 +1192,8 @@ pget <- function(image, x, y) {
 }
 
 
+# Intent: set the pixels at (x, y) of a CPU Image to an R color or to the values
+# of a channel x point matrix. It stops for coordinates outside the image.
 #' @title Set Pixel Value at Specified Locations
 #'
 #' @description \code{pset} sets the values of the pixels at the specified x
@@ -1206,7 +1208,8 @@ pget <- function(image, x, y) {
 #'  bottom. The values must be whole numbers and must not be \code{NA}.
 #'
 #' @param color A value or vector of any kind of R color specification
-#'  compatible with \code{\link{col2bgr}}. It can also be a matrix with the same
+#'  compatible with \code{\link{col2bgr}}. The number of colors must divide the
+#'  number of points. It can also be a matrix with the same
 #'  number of
 #'  columns as the number of elements in \code{x} and the same number of rows as
 #'  the number of channels in \code{image}.
@@ -1216,7 +1219,7 @@ pget <- function(image, x, y) {
 #'
 #' @details A numeric or logical color matrix supplies channel values
 #'  directly. Its values are not scaled, and it does not produce color-loss
-#'  warnings.
+#'  warnings. \code{NA} is accepted only by 32F and 64F images.
 #'
 #' @return This functions returns nothing and changes the values of the pixels
 #'  in \code{image} in place.
@@ -1231,8 +1234,6 @@ pget <- function(image, x, y) {
 #'
 #' @export
 pset <- function(image, x, y, color, scale = FALSE) {
-  # To fix: NA in a 'color' matrix is written as 0 in integer depths, without a
-  # message. image() rejects it.
   invisible({
     if (!isImage(image)) {
       stop("'image' must be an Image object.")
@@ -1243,6 +1244,11 @@ pset <- function(image, x, y, color, scale = FALSE) {
         "'pset' is not available when 'image' is on the GPU. ",
         "Call fromGPU() on 'image' first."
       )
+    }
+
+    # a logical NA passes here and gets the NA message below
+    if (!(is.numeric(x) || anyNA(x)) || !(is.numeric(y) || anyNA(y))) {
+      stop("'x' and 'y' must be numeric.")
     }
 
     if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {
@@ -1290,7 +1296,21 @@ pset <- function(image, x, y, color, scale = FALSE) {
           "The number of rows of 'color' should be equal to the number of channels of 'image'."
         )
       }
+
+      if (anyNA(color) && !(bitdepth(image) %in% c("32F", "64F"))) {
+        stop("'color' must not contain NA or NaN for an integer bit depth.")
+      }
     } else {
+      if (
+        length(x) > 0 &&
+          (length(color) == 0 || length(x) %% length(color) != 0)
+      ) {
+        stop(
+          "'color' must have at least 1 value, and its length must divide ",
+          "the number of points."
+        )
+      }
+
       cr <- rep_len(color, length(x))
       u <- unique(cr)
       color <- col2bgr(

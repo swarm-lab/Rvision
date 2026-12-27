@@ -385,9 +385,7 @@ test_that("pset() writes the same pixels as the equivalent color matrix", {
   same_pixels(factor(c("red", "blue", "red", "green")))
   same_pixels(NA)
   same_pixels(c(a = "red", b = "blue", c = "green", d = "black"))
-  same_pixels(c("red", "blue", "green", "black", "white"))
   same_pixels(c("red", "blue", "red", "blue"))
-  same_pixels(character(0))
 
   same_pixels("#FF800080", 4)
   same_pixels(NA, 4)
@@ -405,6 +403,42 @@ test_that("pget() names its rows by channel and rejects non-numeric input", {
     expect_error(pget(img, bad, 1), "'x' and 'y' must be numeric")
     expect_error(pget(img, 1, bad), "'x' and 'y' must be numeric")
   }
+})
+
+test_that("pset() rejects non-numeric coordinates and NA in an integer image", {
+  img <- zeros(2, 2, 1, "8U")
+  for (bad in list("1", TRUE, factor(1), NULL)) {
+    expect_error(pset(img, bad, 1, "white"), "'x' and 'y' must be numeric")
+    expect_error(pset(img, 1, bad, "white"), "'x' and 'y' must be numeric")
+  }
+
+  for (na in list(NA, NA_real_, NaN)) {
+    expect_error(pset(img, 1, 1, matrix(na)), "'color' must not contain NA")
+  }
+  expect_identical(as.matrix(img), matrix(0, 2, 2))
+
+  float <- zeros(1, 1, 1, "32F")
+  pset(float, 1, 1, matrix(NA))
+  expect_true(is.nan(as.matrix(float)))
+})
+
+test_that("pset() rejects a color matrix of the wrong shape", {
+  img <- zeros(2, 2, 3, "8U")
+
+  expect_error(pset(img, 1, 1, matrix(1, 2, 1)), "number of rows of 'color'")
+  expect_error(pset(img, 1, 1, matrix(1, 3, 2)), "number of columns of 'color'")
+})
+
+test_that("pset() rejects a number of colors that does not divide the points", {
+  img <- zeros(1, 4, 3, "8U")
+
+  for (bad in list(c("red", "blue", "green"), character(0), NULL)) {
+    expect_error(pset(img, 1:2, c(1, 1), bad), "must divide")
+  }
+  expect_identical(sum(as.array(img)), 0)
+
+  pset(img, 1:4, rep(1, 4), c("red", "blue"))
+  expect_identical(as.array(img)[1, , 3], c(255, 0, 255, 0))
 })
 
 test_that("pget() and pset() reject NA and fractional coordinates", {
