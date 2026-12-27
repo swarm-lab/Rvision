@@ -31,7 +31,9 @@ all channels of the pixel.}
 Values use BGR order (blue, green, red, then alpha) for the channels
 present in \code{x}. Values are not scaled to the image's bit depth.
 R color specifications are not accepted. Use \code{\link{pset}} to
-convert and optionally scale R colors.}
+convert and optionally scale R colors. The length of \code{value} must
+divide the number of values to set. \code{NA} is accepted only by 32F and
+64F images.}
 }
 \description{
 Operators acting on \code{\link{Image}} objects to extract or

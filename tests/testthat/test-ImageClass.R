@@ -1575,6 +1575,29 @@ test_that("fromGPU() returns the image invisibly", {
   expect_identical(out, img)
 })
 
+test_that("[<- rejects a value of the wrong length or with NA", {
+  img <- zeros(2, 2, 1, "8U")
+  img[] <- 7
+
+  expect_error(img[1:2, 1:2] <- 1:3, "must divide")
+  expect_error(img[1, 1] <- numeric(0), "must divide")
+  expect_error(img[1, 1] <- NA, "must not contain NA")
+  expect_identical(as.matrix(img), matrix(7, 2, 2))
+
+  float <- zeros(1, 1, 1, "32F")
+  float[1, 1] <- NA_integer_
+  expect_true(is.nan(as.matrix(float)))
+})
+
+test_that("[<- recycles logical indices over rows and columns", {
+  img <- zeros(4, 4, 1, "8U")
+  img[c(TRUE, FALSE), c(FALSE, TRUE)] <- 9
+
+  expected <- matrix(0, 4, 4)
+  expected[c(1, 3), c(2, 4)] <- 9
+  expect_identical(as.matrix(img), expected)
+})
+
 test_that("toGPU() returns the image invisibly", {
   img <- zeros(2, 3)
 

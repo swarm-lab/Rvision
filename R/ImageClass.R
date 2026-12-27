@@ -1335,7 +1335,9 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #'  Values use BGR order (blue, green, red, then alpha) for the channels
 #'  present in \code{x}. Values are not scaled to the image's bit depth.
 #'  R color specifications are not accepted. Use \code{\link{pset}} to
-#'  convert and optionally scale R colors.
+#'  convert and optionally scale R colors. The length of \code{value} must
+#'  divide the number of values to set. \code{NA} is accepted only by 32F and
+#'  64F images.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -1359,6 +1361,8 @@ pset <- function(image, x, y, color, scale = FALSE) {
 }
 
 
+# Intent: set pixels of a CPU Image in place. It stops if 'value' does not divide
+# the number of values, or has NA in an integer depth.
 #' @title Extract or Replace Parts of an Image
 #' @rdname sub-.Rcpp_Image
 #' @method [<- Rcpp_Image
@@ -1440,8 +1444,18 @@ pset <- function(image, x, y, color, scale = FALSE) {
     stop("'value' must be numeric or logical.")
   }
 
-  # To fix: NA is written as 0 in integer depths, and a 'value' of the wrong
-  # length (also 0) is recycled or becomes NA, without a message.
+  total <- as.double(nchan(x)) * nrow(pixel)
+  if (total > 0 && (length(value) == 0 || total %% length(value) != 0)) {
+    stop(
+      "The length of 'value' must be at least 1 and must divide the number ",
+      "of values to set (", format(total, scientific = FALSE), ")."
+    )
+  }
+
+  if (anyNA(value) && !(bitdepth(x) %in% c("32F", "64F"))) {
+    stop("'value' must not contain NA or NaN for an integer bit depth.")
+  }
+
   color <- matrix(value, nrow = nchan(x), ncol = nrow(pixel))
 
   `_pset`(x, pixel$column, pixel$row, color)
