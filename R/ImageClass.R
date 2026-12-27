@@ -562,6 +562,8 @@ nchan <- function(x) {
 }
 
 
+# Intent: the depth of an Image as a string such as "8U", on CPU or GPU. It
+# stops for anything that isImage() rejects.
 #' @title The Bit Depth of an Image
 #'
 #' @description This function returns the bit depth of an \code{\link{Image}}
