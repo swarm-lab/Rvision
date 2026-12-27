@@ -1491,6 +1491,13 @@ test_that("image() names the invalid argument", {
   expect_snapshot(error = TRUE, image(NA_character_))
 })
 
+test_that("toGPU() warns and keeps a GPU image on the GPU", {
+  img <- toGPU(zeros(2, 3))
+
+  expect_warning(toGPU(img), "already on the GPU")
+  expect_true(onGPU(img))
+})
+
 test_that("dim() returns integers, and size arithmetic does not overflow", {
   img <- zeros(3, 5, 2)
 

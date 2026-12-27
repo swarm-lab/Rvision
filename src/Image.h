@@ -122,6 +122,8 @@ void Image::cloneTo(Image& target) const {
   }
 }
 
+// Intent: move the pixels to GPU memory, unchanged. It warns and does nothing
+// for an image that is already there.
 void Image::toGPU() {
   if (this->onGPU()) {
     Rcpp::warning("The image is already on the GPU.");

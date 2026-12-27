@@ -21,9 +21,10 @@ fromGPU(x)
  back to CPU memory. Both functions change \code{x} in place.
 }
 \details{
-\code{toGPU} may stop with an error when OpenCL is not available on
- the computer. Both functions give a warning when the image is already on
- the requested device.
+When OpenCL is not available, \code{toGPU} gives no error.
+ \code{onGPU} then returns \code{TRUE}, but OpenCV runs the operations on the
+ CPU. Both functions give a warning when the image is already on the
+ requested device.
 }
 \examples{
 \dontrun{
