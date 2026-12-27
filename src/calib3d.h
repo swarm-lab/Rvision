@@ -1,3 +1,4 @@
+// To fix: cv2r3 reverses the order of the points. Point lists must keep it.
 Rcpp::NumericVector _findChessboardCorners(Image &image, int pprow, int ppcol, int flags)
 {
   cv::Mat_<cv::Vec2f> cornersCV;
@@ -26,6 +27,7 @@ Rcpp::NumericVector _findChessboardCorners(Image &image, int pprow, int ppcol, i
   return cv2r3< float >(cornersCV);
 }
 
+// To fix: r2cv3/cv2r3 reverse the order of the points. Point lists must keep it.
 Rcpp::NumericVector _cornerSubPix(Image &image, Rcpp::NumericVector corners,
                                   Rcpp::NumericVector winSize, Rcpp::NumericVector zeroZone,
                                   int maxit, double eps)
@@ -47,6 +49,8 @@ Rcpp::NumericVector _cornerSubPix(Image &image, Rcpp::NumericVector corners,
   return cv2r3< float >(cornersCV);
 }
 
+// When cv2r3 stops reversing point lists, remove the two cv::flip calls below.
+// They cancel its reversal.
 Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                               Rcpp::NumericVector imgSize, int iFixedPoint,
                               int flags, int maxit, double eps)
@@ -150,6 +154,7 @@ void _undistort(Image &image, Rcpp::NumericMatrix cameraMatrix, Rcpp::NumericMat
   cv::undistort(image.mat(), target.mat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
 }
 
+// To fix: r2cv3/cv2r3 reverse the order of the points. Point lists must keep it.
 Rcpp::NumericVector _undistortPoints(Rcpp::NumericVector points,
                                      Rcpp::NumericMatrix cameraMatrix,
                                      Rcpp::NumericMatrix distCoeffs,

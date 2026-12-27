@@ -1321,6 +1321,24 @@ test_that("image() builds a 32F image from a double array", {
   expect_equal(as.array(img), a, tolerance = 1e-6)
 })
 
+test_that("image() puts row 1 of an array at the bottom of the image", {
+  a <- array(1:18, c(2, 3, 3))
+  f <- withr::local_tempfile(fileext = ".ppm")
+  write.Image(changeBitDepth(image(a), "8U"), f)
+
+  # A PPM file stores the top row first, pixel by pixel, as red, green, blue.
+  stored <- tail(as.integer(readBin(f, "raw", 100)), 18)
+
+  expect_equal(stored, c(aperm(a[2:1, , 3:1], c(3, 2, 1))))
+})
+
+test_that("image() keeps the values of an array with 1, 2 or 4 channels", {
+  for (nch in c(1, 2, 4)) {
+    a <- array(seq_len(3 * 5 * nch), c(3, 5, nch))
+    expect_equal(as.array(image(a)), a)
+  }
+})
+
 test_that("image() rejects a logical matrix", {
   expect_error(image(matrix(TRUE, 2, 2)), "'...' must be one string")
 })

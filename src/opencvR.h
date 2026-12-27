@@ -26,24 +26,26 @@ cv::Mat_<T> r2cv(const Rcpp::NumericMatrix &src) {
   return out;
 }
 
-// Copy the values of an R array with nr x nc x ns elements to an OpenCV matrix with one channel for each slice.
-// Row 1 of the R array becomes the last row of the OpenCV matrix.
+// Intent: copy an nr x nc x ns R array to an ns-channel OpenCV image, converting
+// values to T. Row 1 of the array becomes the bottom row of the image.
+// For images only.
+// The loops follow R's column-major order, which was the fastest or close to it.
 template <typename T, int RTYPE>
 cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src, int nr, int nc, int ns) {
-  std::vector<cv::Mat_<T>> channels(ns);
+  if (ns < 1 || ns > CV_CN_MAX)
+    Rcpp::stop("The third dimension of the array must be between 1 and %d.", CV_CN_MAX);
+
+  cv::Mat dst(nr, nc, CV_MAKETYPE(cv::DataType<T>::depth, ns));
+  R_xlen_t idx = 0;
 
   for (int k = 0; k < ns; k++) {
-    channels[k] = cv::Mat_<T>(nr, nc);
-
-    for (int i = 0; i < nr; i++) {
-      for (int j = 0; j < nc; j++) {
-        channels[k](nr - 1 - i, j) = src[i + (R_xlen_t) nr * j + (R_xlen_t) nr * nc * k];
+    for (int j = 0; j < nc; j++) {
+      for (int i = 0; i < nr; i++) {
+        dst.ptr<T>(nr - 1 - i)[(R_xlen_t) j * ns + k] = src[idx++];
       }
     }
   }
 
-  cv::Mat dst;
-  cv::merge(channels, dst);
   return dst;
 }
 
