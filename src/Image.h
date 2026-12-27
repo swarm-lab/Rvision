@@ -52,6 +52,8 @@ Image::Image() {
 
 }
 
+// Intent: read an image file with the depth and channels that OpenCV returns for
+// it, in BGR(A) order. OpenCV decides, so a gray + alpha PNG has 4 channels.
 Image::Image(std::string filename) {
   cv::Mat tmp = cv::imread(filename, cv::IMREAD_UNCHANGED);
 
