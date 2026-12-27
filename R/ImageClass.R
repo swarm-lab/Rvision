@@ -295,6 +295,8 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 }
 
 
+# Intent: TRUE if object is an Image with a C++ object behind it and pixels, on
+# CPU or GPU. It never stops.
 #' @title Test for an Image Object
 #'
 #' @description Tests whether the object is of class \code{\link{Image}}
@@ -317,7 +319,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 isImage <- function(object) {
   inherits(object, "Rcpp_Image") &&
     !isNullPointer(object) &&
-    (tryCatch(ncol(object), error = function(e) 0) > 0)
+    tryCatch(`_dimImage`(object)[2L], error = function(e) 0L) > 0L
 }
 
 
