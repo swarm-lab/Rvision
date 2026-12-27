@@ -27,7 +27,8 @@ largerImage <- function(e1, e2) {
 }
 
 
-# `_depth`() stops for a depth that Rvision does not handle
+# Intent: return an image read from a file, or stop, naming 'arg', if Rvision
+# does not handle its depth. It relies on _depth() stopping for that depth.
 checkFileDepth <- function(image, arg) {
   force(image) # a load error must not reach the handler
   tryCatch(`_depth`(image), error = function(e) {
