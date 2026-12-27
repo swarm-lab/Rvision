@@ -1568,6 +1568,13 @@ test_that("cloneImage() keeps the device of an existing target", {
   }
 })
 
+test_that("fromGPU() returns the image invisibly", {
+  img <- toGPU(zeros(2, 3))
+
+  out <- expect_invisible(fromGPU(img))
+  expect_identical(out, img)
+})
+
 test_that("toGPU() warns and keeps a GPU image on the GPU", {
   img <- toGPU(zeros(2, 3))
 

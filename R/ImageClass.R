@@ -360,6 +360,8 @@ toGPU <- function(x) {
   invisible(x)
 }
 
+# Intent: move an Image to the CPU in place and return it invisibly. It stops
+# for anything that is not an Image.
 #' @rdname toGPU
 #' @export
 fromGPU <- function(x) {
