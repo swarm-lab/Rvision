@@ -121,6 +121,9 @@ methods::evalqOnLoad({
     }
   )
 
+  # To fix: in the operators with a number, an empty value or NA turns the image
+  # black without a message. Reject them. Decide what other lengths than 1 and
+  # nchan() should do: rep() now recycles or drops values.
   setMethod(
     "add",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),

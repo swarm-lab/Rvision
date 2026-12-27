@@ -183,6 +183,8 @@ int getAPIId(std::string APIId) {
   Rcpp::stop("'api' must be a known API name.");
 }
 
+// Intent: copy up to 4 values to a Scalar, one for each channel. Value 1 goes to
+// channel 1 (blue in a color image). Channels without a value get 0.
 cv::Scalar col2Scalar(Rcpp::NumericVector color) {
   if (color.size() > 4) {
     Rcpp::stop("A color vector cannot have more than 4 numerical values.");
