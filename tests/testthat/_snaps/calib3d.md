@@ -54,6 +54,11 @@
       Error in `calibrateCamera()`:
       ! Each element of 'ref_points' must be a numeric matrix with 3 columns, at least 1 row and only finite values.
     Code
+      run(r = list(cbind(ref[, 1:2], 1)))
+    Condition
+      Error in `calibrateCamera()`:
+      ! The third column (z) of each matrix in 'ref_points' must be 0.
+    Code
       run(r = list(replace(ref, 1, NA)))
     Condition
       Error in `calibrateCamera()`:

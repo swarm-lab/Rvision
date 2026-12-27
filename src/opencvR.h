@@ -83,15 +83,22 @@ cv::Mat r2points(const Rcpp::Vector<RTYPE> &src) {
   return dst;
 }
 
-// Intent: copy an n x 2 R matrix of points to a vector of P, such as cv::Point
-// or cv::Point2f, in the same order. Integer points are rounded.
+// Intent: copy an R matrix of points, one in each row, to a vector of P, in the
+// same order. It reads 2 columns for a 2D type, such as cv::Point, and 3 for a
+// 3D type, such as cv::Point3f. The caller checks the number of columns. Integer
+// points are rounded.
 template <typename P>
 std::vector<P> r2points(const Rcpp::NumericMatrix &src) {
   using T = typename P::value_type;
   std::vector<P> out(src.nrow());
 
-  for (int i = 0; i < src.nrow(); i++)
-    out[i] = P(cv::saturate_cast<T>(src(i, 0)), cv::saturate_cast<T>(src(i, 1)));
+  for (int i = 0; i < src.nrow(); i++) {
+    if constexpr (cv::DataType<P>::channels == 3)
+      out[i] = P(cv::saturate_cast<T>(src(i, 0)), cv::saturate_cast<T>(src(i, 1)),
+                 cv::saturate_cast<T>(src(i, 2)));
+    else
+      out[i] = P(cv::saturate_cast<T>(src(i, 0)), cv::saturate_cast<T>(src(i, 1)));
+  }
 
   return out;
 }

@@ -154,6 +154,7 @@ test_that("calibrateCamera() rejects input that it cannot use", {
     run(i = list(img, img))
     run(r = list(ref[, 1:2]))
     run(r = list(cbind(ref, 1)))
+    run(r = list(cbind(ref[, 1:2], 1)))
     run(r = list(replace(ref, 1, NA)))
     run(r = list(ref[0, ]))
     run(i = list(img[, 1, drop = FALSE]))
@@ -198,6 +199,22 @@ test_that("calibrateCamera() recovers the intrinsics of a non-square image", {
 
   # 1e-5: a shift of 1 pixel in the principal point must fail
   expect_equal(out$camera_matrix, k, tolerance = 1e-5)
+
+  # The third column reaches OpenCV, which needs z = 0 without a first guess
+  # Called directly, because R rejects a nonzero z before OpenCV sees it
+  lifted <- cbind(ref[, 1:2], 1)
+  expect_error(
+    `_calibrateCameraRO`(
+      rep(list(lifted), 4),
+      img,
+      c(480, 640),
+      1,
+      0,
+      30,
+      .Machine$double.eps
+    ),
+    "non-planar"
+  )
 
   # fixed_point, maxit and eps reach OpenCV
   run <- function(...) {

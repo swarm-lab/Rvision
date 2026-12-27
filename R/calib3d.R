@@ -157,8 +157,10 @@ cornerSubPix <- function(
 #'  parameters from several views of a calibration pattern.
 #'
 #' @param ref_points List of matrices of calibration pattern points for each
-#'  view, in the calibration pattern coordinate space. Each matrix should have
-#'  the same dimensions as the corresponding matrix in \code{img_points}.
+#'  view, in the calibration pattern coordinate space, with one point in each row
+#'  and the columns x, y and z. The pattern must be flat: z must be 0 for every
+#'  point. Each matrix must have the same number of rows as the corresponding
+#'  matrix in \code{img_points}.
 #'
 #' @param img_points List of matrices of the projections of the calibration
 #'  pattern points in each view. With the object-releasing method (see
@@ -275,6 +277,10 @@ calibrateCamera <- function(
       "Each element of 'ref_points' must be a numeric matrix with 3 columns, ",
       "at least 1 row and only finite values."
     )
+  }
+
+  if (any(vapply(ref_points, function(x) any(x[, 3] != 0), logical(1)))) {
+    stop("The third column (z) of each matrix in 'ref_points' must be 0.")
   }
 
   if (!all(vapply(img_points, is_points, logical(1), columns = 2))) {

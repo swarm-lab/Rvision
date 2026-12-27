@@ -16,8 +16,10 @@ calibrateCamera(
 }
 \arguments{
 \item{ref_points}{List of matrices of calibration pattern points for each
-view, in the calibration pattern coordinate space. Each matrix should have
-the same dimensions as the corresponding matrix in \code{img_points}.}
+view, in the calibration pattern coordinate space, with one point in each row
+and the columns x, y and z. The pattern must be flat: z must be 0 for every
+point. Each matrix must have the same number of rows as the corresponding
+matrix in \code{img_points}.}
 
 \item{img_points}{List of matrices of the projections of the calibration
 pattern points in each view. With the object-releasing method (see

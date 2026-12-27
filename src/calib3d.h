@@ -49,7 +49,6 @@ Rcpp::NumericVector _cornerSubPix(Image &image, Rcpp::NumericVector corners,
   return points2r< float >(cornersCV);
 }
 
-// To fix: convert the points with r2points instead of the loops below.
 Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                               Rcpp::NumericVector imgSize, int iFixedPoint,
                               int flags, int maxit, double eps)
@@ -66,11 +65,12 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
     Rcpp::NumericMatrix refTmp = Rcpp::as<Rcpp::NumericMatrix>(refPoints[i]);
     Rcpp::NumericMatrix imgTmp = Rcpp::as<Rcpp::NumericMatrix>(imgPoints[i]);
 
-    for (int j = 0; j < refTmp.nrow(); j++)
-    {
-      referencePoints[i].push_back(cv::Point3f(refTmp(j, 0), refTmp(j, 1), refTmp(j, 2)));
-      imagePoints[i].push_back(cv::Point2f(imgTmp(j, 0) - 1, -imgTmp(j, 1) + imgSize(0)));
-    }
+    referencePoints[i] = r2points<cv::Point3f>(refTmp);
+    imagePoints[i] = r2points<cv::Point2f>(imgTmp);
+
+    // Rvision to OpenCV coordinates
+    for (cv::Point2f &p : imagePoints[i])
+      p = cv::Point2f(p.x - 1, imgSize(0) - p.y);
   }
 
   double rms = cv::calibrateCameraRO(referencePoints, imagePoints, cv::Size(imgSize(1), imgSize(0)),
