@@ -16,6 +16,8 @@ void _morph(Image& image, int operation, int k_shape, int k_height, int k_width,
   cv::morphologyEx(image.mat(), target.mat(), operation, k, p, iterations);
 }
 
+// To fix: negative kernel values become 0, so "hitmiss" ignores them. Take a
+// NumericMatrix and convert it with r2cv to a signed type.
 void _morphCustom(Image& image, int operation, Rcpp::RawMatrix kernel,
                   int iterations, Image& target) {
   cv::Mat_<uchar> k(kernel.nrow(), kernel.ncol());
