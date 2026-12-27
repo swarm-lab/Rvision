@@ -6,6 +6,7 @@
 * Assigning pixels with x[...] <- value now gives an error if the length of value does not divide the number of values to set, or if value has NA and the image has an integer depth. Before, it recycled or cut value, and wrote NA as 0.
 * pget() now gives an error for coordinates that are not numeric. Before, it read TRUE as 1.
 * col2bgr() now gives an error if alpha is not TRUE or FALSE. Before, it accepted values such as 1, 0 or "TRUE".
+* zeros() now gives an error if bitdepth is a factor. Before, it accepted it.
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).
 * cloneImage() now keeps the device of an existing target. Before, it moved target to the device of the source.
 * findChessboardCorners() now returns the corners in the order of OpenCV, which is the reverse of the order before.
@@ -51,7 +52,6 @@
 * subImage() now gives an error when x or y is not a finite whole number. Before, it truncated a fraction.
 * write.Image() and writeMulti() now give a warning when the file format cannot hold the bit depth of an image. The file is still written.
 * write.Image() and writeMulti() now write .pam files that can be read back. A missing folder and a failed write now give a clear error.
-* image() and zeros() now name 'bitdepth' in their error when it is a factor.
 * write.Image() now keeps an existing file when writing fails. Before, some failed writes deleted it.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * A failure on the Queue thread now stops the queue, and readNext() gives an R error after the queued frames. Before, such a failure could end the R session.
