@@ -242,6 +242,8 @@ int Image::nchan() {
   return inArr(*this).channels();
 }
 
+// Intent: the bit depth as a string such as "8U". CPU or GPU, no copy. It stops
+// for a depth that Rvision does not handle.
 std::string Image::depth() {
   return depth2str(inArr(*this).depth());
 }
