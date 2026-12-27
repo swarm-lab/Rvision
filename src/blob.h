@@ -1,4 +1,4 @@
-Rcpp::DataFrame _simpleBlobDetector(Image image,
+Rcpp::DataFrame _simpleBlobDetector(Image& image,
                                     float min_threshold, float max_threshold,
                                     float threshold_step, size_t min_repeatability,
                                     float min_dist_between_blobs,

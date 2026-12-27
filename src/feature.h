@@ -133,10 +133,10 @@ Rcpp::List _ORBkeypoints(Image& image, Image& mask, int nfeatures, float scaleFa
   }
 
   return Rcpp::List::create(Rcpp::Named("keypoints") = keypoints,
-                            Rcpp::Named("descriptors") = Image(descriptors));
+                            Rcpp::Named("descriptors") = Rcpp::object<Image>(new Image(descriptors)));
 }
 
-Rcpp::NumericMatrix _matchKeypoints(Image source, Image target,
+Rcpp::NumericMatrix _matchKeypoints(Image& source, Image& target,
                                     String descriptorMatcher, double matchFrac) {
   std::vector<cv::DMatch> matches;
   cv::Ptr<cv::DescriptorMatcher> matcher = cv::DescriptorMatcher::create(descriptorMatcher);

@@ -9,7 +9,7 @@ public:
               int height, int width, bool isColor, std::string api);
   bool isOpened();
   void release();
-  void write(Image image);
+  void write(Image& image);
   bool set(std::string propId, double value);
   double get(std::string propId);
   Rcpp::NumericVector dim();
@@ -81,7 +81,7 @@ double VideoWriter::get(std::string propId) {
   return this->writer.get(getVWPropId(propId));
 }
 
-void VideoWriter::write(Image image) {
+void VideoWriter::write(Image& image) {
   if (image.onGPU()) {
     this->writer << image.umat();
   } else {

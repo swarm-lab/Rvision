@@ -16,7 +16,10 @@ public:
   Image(cv::Mat inputImage);
   Image(cv::UMat inputImage);
   Image(SEXP inputArray, std::string bitdepth);
-  Image(const Image& image);
+  // An image is never copied: hand it over with Rcpp::object<Image> or a
+  // reference. Use cloneTo() for a copy of the pixels.
+  Image(const Image&) = delete;
+  Image& operator=(const Image&) = delete;
   cv::Mat& mat();
   cv::UMat& umat();
   bool onGPU() const { return this->data_.index() == 1; }
@@ -99,11 +102,6 @@ Image::Image(SEXP inputArray, std::string bitdepth) {
     this->data_.emplace<cv::Mat>(r2image<INTSXP>(inputArray, depth));
   else
     this->data_.emplace<cv::Mat>(r2image<REALSXP>(inputArray, depth));
-}
-
-// Copy constructor
-Image::Image(const Image& image) {
-  image.cloneTo(*this);
 }
 
 void Image::cloneTo(Image& target) const {
@@ -282,13 +280,13 @@ Rcpp::List _split(Image& image) {
     std::vector<cv::UMat> channels(image.nchan());
     cv::split(image.umat(), channels);
     for (int i = 0; i < image.nchan(); i++) {
-      out[i] = Image(channels[i]);
+      out[i] = Rcpp::object<Image>(new Image(channels[i]));
     }
   } else {
     std::vector<cv::Mat> channels(image.nchan());
     cv::split(image.mat(), channels);
     for (int i = 0; i < image.nchan(); i++) {
-      out[i] = Image(channels[i]);
+      out[i] = Rcpp::object<Image>(new Image(channels[i]));
     }
   }
 
@@ -299,19 +297,21 @@ void _merge(Rcpp::List& channels, Image& target) {
   if (target.onGPU()) {
     std::vector<cv::UMat> tomerge(channels.size());
     for (int i = 0; i < channels.size(); i++) {
-      if (!Rcpp::as<Image>(channels[i]).onGPU())
+      Image* channel = Rcpp::as<Image*>(channels[i]);
+      if (!channel->onGPU())
         Rcpp::stop("All images in x must be on the GPU.");
 
-      tomerge[i] = Rcpp::as<Image>(channels[i]).umat();
+      tomerge[i] = channel->umat();
     }
     cv::merge(tomerge, target.umat());
   } else {
     std::vector<cv::Mat> tomerge(channels.size());
     for (int i = 0; i < channels.size(); i++) {
-      if (Rcpp::as<Image>(channels[i]).onGPU())
+      Image* channel = Rcpp::as<Image*>(channels[i]);
+      if (channel->onGPU())
         Rcpp::stop("All images in x must be on the CPU.");
 
-      tomerge[i] = Rcpp::as<Image>(channels[i]).mat();
+      tomerge[i] = channel->mat();
     }
     cv::merge(tomerge, target.mat());
   }
@@ -332,7 +332,7 @@ Rcpp::List _readMulti(std::string file) {
   Rcpp::List out(mats.size());
 
   for (unsigned int i = 0; i < mats.size(); i++) {
-    out[i] = Image(mats[i]);
+    out[i] = Rcpp::object<Image>(new Image(mats[i]));
   }
 
   return out;
@@ -341,7 +341,7 @@ Rcpp::List _readMulti(std::string file) {
 bool _writeMulti(std::string file, Rcpp::List imgList) {
   std::vector<cv::Mat> mats;
   for (unsigned int i = 0; i < imgList.size(); i++) {
-    mats.push_back(Rcpp::as<Image>(imgList[i]).mat());
+    mats.push_back(Rcpp::as<Image*>(imgList[i])->mat());
   }
 
   try {
@@ -372,8 +372,9 @@ void _copyMakeBorder(Image &image, int top, int bottom, int left, int right,
                      borderType, r2scalar(borderColor));
 }
 
-Image _zeros(int nrow, int ncol, std::string bitdepth, int nchan) {
-  return Image(cv::Mat::zeros(nrow, ncol, CV_MAKETYPE(str2depth(bitdepth), nchan)));
+Rcpp::object<Image> _zeros(int nrow, int ncol, std::string bitdepth, int nchan) {
+  return Rcpp::object<Image>(
+      new Image(cv::Mat::zeros(nrow, ncol, CV_MAKETYPE(str2depth(bitdepth), nchan))));
 }
 
 void _repeat(Image& image, int ny, int nx, Image& target) {
@@ -388,7 +389,7 @@ void _randn(Image& image, Rcpp::NumericVector mean, Rcpp::NumericVector stddev) 
   cv::randn(ioArr(image), r2scalar(mean), r2scalar(stddev));
 }
 
-Image _readHIS(std::string filename) {
+Rcpp::object<Image> _readHIS(std::string filename) {
   std::ifstream his(filename.c_str(), std::ios::in|std::ios::binary);
 
   if (!his.is_open()) {
@@ -405,11 +406,11 @@ Image _readHIS(std::string filename) {
   his.seekg(9 * sizeof(int16_t), his.beg);
   his.read(reinterpret_cast<char*>(&ncol), sizeof(int16_t));
 
-  Image out = _zeros(nrow, ncol, "16U", 1);
+  cv::Mat out = cv::Mat::zeros(nrow, ncol, CV_16UC1);
   his.seekg(68 + header_size, his.beg);
 
   for (int i = 0; i < nrow; ++i) {
-    ushort* row_ptr = out.mat().ptr<ushort>(nrow - 1 - i);
+    ushort* row_ptr = out.ptr<ushort>(nrow - 1 - i);
     for (int j = 0; j < ncol; ++j) {
       his.read(reinterpret_cast<char*>(&row_ptr[j]), sizeof(int16_t));
     }
@@ -417,5 +418,5 @@ Image _readHIS(std::string filename) {
 
   his.close();
 
-  return out;
+  return Rcpp::object<Image>(new Image(out));
 }
