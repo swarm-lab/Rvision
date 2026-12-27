@@ -138,7 +138,8 @@ void Image::fromGPU() {
   this->data_.emplace<cv::Mat>(std::move(cpu));
 }
 
-// OpenCV cannot read a .pam file back without its tuple type
+// Intent: the tuple type of a .pam file with 1, 3 or 4 channels. Without it,
+// OpenCV cannot read back 4-channel or 16-bit files. Nothing for other files.
 std::vector<int> writeParams(const std::string& file, int channels) {
   if (isPam(file)) {
     if (channels == 1) return {cv::IMWRITE_PAM_TUPLETYPE, cv::IMWRITE_PAM_FORMAT_GRAYSCALE};
