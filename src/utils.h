@@ -45,66 +45,24 @@ int getCapPropId(const std::string &propId) {
   return it->second;
 }
 
-int getVWPropId(std::string propId) {
-  int numPropId = 8;
+// Intent: the OpenCV number of a video writer property, named as in
+// cv::VideoWriterProperties without the "VIDEOWRITER_PROP_" prefix.
+int getVWPropId(const std::string &propId) {
+#define VW_PROP(name) {#name, cv::VIDEOWRITER_PROP_##name}
+  static const std::unordered_map<std::string, int> ids = {
+    VW_PROP(QUALITY), VW_PROP(FRAMEBYTES), VW_PROP(NSTRIPES),
+    VW_PROP(IS_COLOR), VW_PROP(DEPTH), VW_PROP(HW_ACCELERATION),
+    VW_PROP(HW_DEVICE), VW_PROP(HW_ACCELERATION_USE_OPENCL)
+  };
+#undef VW_PROP
 
-  int enum_ints[] = {cv::VIDEOWRITER_PROP_QUALITY, cv::VIDEOWRITER_PROP_FRAMEBYTES,
-                     cv::VIDEOWRITER_PROP_NSTRIPES, cv::VIDEOWRITER_PROP_IS_COLOR,
-                     cv::VIDEOWRITER_PROP_DEPTH, cv::VIDEOWRITER_PROP_HW_ACCELERATION,
-                     cv::VIDEOWRITER_PROP_HW_DEVICE, cv::VIDEOWRITER_PROP_HW_ACCELERATION_USE_OPENCL};
+  const auto it = ids.find(propId);
 
-  std::string enum_strings[] = {"QUALITY", "FRAMEBYTES", "NSTRIPES", "IS_COLOR",
-                                "DEPTH", "HW_ACCELERATION", "HW_DEVICE",
-                                "HW_ACCELERATION_USE_OPENCL"};
+  if (it == ids.end())
+    Rcpp::stop("'property' must be a known property name.");
 
-  for(int i = 0; i < numPropId; i++) {
-    if(propId == enum_strings[i]) return enum_ints[i];
-  }
-
-  Rcpp::stop("'property' must be a known property name.");
+  return it->second;
 }
-
-// int getPropId(std::string propId) {
-//   int numPropId = 49;
-//
-//   int enum_ints[] = {cv::CAP_PROP_DC1394_OFF, cv::CAP_PROP_DC1394_MODE_MANUAL,
-//                      cv::CAP_PROP_DC1394_MODE_AUTO, cv::CAP_PROP_DC1394_MODE_ONE_PUSH_AUTO,
-//                      cv::CAP_PROP_POS_MSEC, cv::CAP_PROP_POS_FRAMES, cv::CAP_PROP_POS_AVI_RATIO,
-//                      cv::CAP_PROP_FRAME_WIDTH, cv::CAP_PROP_FRAME_HEIGHT, cv::CAP_PROP_FPS,
-//                      cv::CAP_PROP_FOURCC, cv::CAP_PROP_FRAME_COUNT, cv::CAP_PROP_FORMAT,
-//                      cv::CAP_PROP_MODE, cv::CAP_PROP_BRIGHTNESS, cv::CAP_PROP_CONTRAST,
-//                      cv::CAP_PROP_SATURATION, cv::CAP_PROP_HUE, cv::CAP_PROP_GAIN,
-//                      cv::CAP_PROP_EXPOSURE, cv::CAP_PROP_CONVERT_RGB,
-//                      cv::CAP_PROP_WHITE_BALANCE_BLUE_U, cv::CAP_PROP_RECTIFICATION,
-//                      cv::CAP_PROP_MONOCHROME, cv::CAP_PROP_SHARPNESS, cv::CAP_PROP_AUTO_EXPOSURE,
-//                      cv::CAP_PROP_GAMMA, cv::CAP_PROP_TEMPERATURE, cv::CAP_PROP_TRIGGER,
-//                      cv::CAP_PROP_TRIGGER_DELAY, cv::CAP_PROP_WHITE_BALANCE_RED_V,
-//                      cv::CAP_PROP_ZOOM, cv::CAP_PROP_FOCUS, cv::CAP_PROP_GUID,
-//                      cv::CAP_PROP_ISO_SPEED, cv::CAP_PROP_BACKLIGHT,
-//                      cv::CAP_PROP_PAN, cv::CAP_PROP_TILT, cv::CAP_PROP_ROLL, cv::CAP_PROP_IRIS,
-//                      cv::CAP_PROP_SETTINGS, cv::CAP_PROP_BUFFERSIZE, cv::CAP_PROP_AUTOFOCUS,
-//                      cv::CAP_PROP_SAR_NUM, cv::CAP_PROP_SAR_DEN, cv::VIDEOWRITER_PROP_QUALITY,
-//                      cv::VIDEOWRITER_PROP_FRAMEBYTES, cv::VIDEOWRITER_PROP_NSTRIPES};
-//
-//   std::string enum_strings[] = {"DC1394_OFF", "DC1394_MODE_MANUAL", "DC1394_MODE_AUTO",
-//                                 "DC1394_MODE_ONE_PUSH_AUTO", "POS_MSEC", "POS_FRAMES",
-//                                 "POS_AVI_RATIO", "FRAME_WIDTH", "FRAME_HEIGHT", "FPS",
-//                                 "FOURCC", "FRAME_COUNT", "FORMAT", "MODE", "BRIGHTNESS",
-//                                 "CONTRAST", "SATURATION", "HUE", "GAIN", "EXPOSURE",
-//                                 "CONVERT_RGB", "WHITE_BALANCE_BLUE_U", "RECTIFICATION",
-//                                 "MONOCHROME", "SHARPNESS", "AUTO_EXPOSURE", "GAMMA",
-//                                 "TEMPERATURE", "TRIGGER", "TRIGGER_DELAY",
-//                                 "WHITE_BALANCE_RED_V", "ZOOM", "FOCUS", "GUID",
-//                                 "ISO_SPEED", "BACKLIGHT", "PAN", "TILT",
-//                                 "ROLL", "IRIS", "SETTINGS", "BUFFERSIZE", "AUTOFOCUS",
-//                                 "SAR_NUM", "SAR_DEN", "QUALITY", "FRAMEBYTES", "NSTRIPES"};
-//
-//   for(int i = 0; i < numPropId; i++) {
-//     if(propId == enum_strings[i]) return enum_ints[i];
-//   }
-//
-//   Rcpp::stop("Unknown property.");
-// }
 
 // Intent: name an OpenCV bit depth, "8U" to "64F". It does not name channels.
 std::string depth2str(int depth) {

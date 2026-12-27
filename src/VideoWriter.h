@@ -1,3 +1,5 @@
+// To improve: let videoWriter() accept settings that OpenCV takes only when the
+// writer is opened, such as bitrate, CRF and preset.
 class VideoWriter {
 public:
   VideoWriter();
