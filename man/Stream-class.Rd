@@ -42,23 +42,19 @@ Hereafter is a list of all supported APIs. Note that not all APIs will
  be available on your computer (actually most of them will not be).
  \describe{
   \item{"ANY": }{automatically select an API.}
-  \item{"VFW": }{Video For Windows.}
   \item{"V4L", "V4L2": }{Video For Linux.}
   \item{"FIREWIRE", "FIREWARE", "IEEE1394", "DC1394", "CMU1394": }{IEEE 1394 drivers.}
-  \item{"QT": }{Quicktime.}
-  \item{"UNICAP": }{Unicap drivers.}
   \item{"DSHOW": }{DirectShow.}
   \item{"PVAPI": }{PvAPI, Prosilica GigE SDK.}
-  \item{"OPENNI": }{OpenNI (for Kinect).}
-  \item{"OPENNI_ASUS": }{OpenNI (for Asus Xtion).}
+  \item{"ANDROID": }{MediaNDK (API level 21) and NDK Camera (API level 24).}
   \item{"XIAPI": }{XIMEA Camera API.}
   \item{"AVFOUNDATION": }{AVFoundation framework for iOS and OSX > Lion.}
-  \item{"GIGANETIX": }{Smartek Giganetix GigEVisionSDK.}
   \item{"MSMF": }{Microsoft Media Foundation.}
   \item{"WINRT": }{Microsoft Windows Runtime using Media Foundation.}
-  \item{"INTELPERC": }{Intel Perceptual Computing SDK.}
+  \item{"INTELPERC", "REALSENSE": }{Intel Perceptual Computing and RealSense.}
   \item{"OPENNI2": }{OpenNI2 (for Kinect).}
   \item{"OPENNI2_ASUS": }{OpenNI2 (for Asus Xtion and Occipital Structure sensors).}
+  \item{"OPENNI2_ASTRA": }{OpenNI2 (for Orbbec Astra).}
   \item{"GPHOTO2": }{gPhoto2 connection.}
   \item{"GSTREAMER": }{GStreamer.}
   \item{"FFMPEG": }{FFMPEG library.}
@@ -66,6 +62,9 @@ Hereafter is a list of all supported APIs. Note that not all APIs will
   \item{"ARAVIS": }{Aravis SDK.}
   \item{"OPENCV_MJPEG": }{Built-in OpenCV MotionJPEG codec.}
   \item{"INTEL_MFX": }{Intel MediaSDK.}
+  \item{"XINE": }{XINE engine (Linux).}
+  \item{"UEYE": }{uEye Camera API.}
+  \item{"OBSENSOR": }{Orbbec 3D sensors.}
  }
 }
 \examples{

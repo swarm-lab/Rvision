@@ -95,26 +95,27 @@ int str2depth(const std::string &str) {
   Rcpp::stop("Invalid bit depth.");
 }
 
-int getAPIId(std::string APIId) {
-  int numAPIId = 30;
+// Intent: the OpenCV number of a video backend, named as in
+// cv::VideoCaptureAPIs without the "CAP_" prefix. The help of video() lists the
+// same names.
+int getAPIId(const std::string &APIId) {
+#define API(name) {#name, cv::CAP_##name}
+  static const std::unordered_map<std::string, int> ids = {
+    API(ANY), API(V4L), API(V4L2), API(FIREWIRE), API(FIREWARE), API(IEEE1394),
+    API(DC1394), API(CMU1394), API(DSHOW), API(PVAPI), API(ANDROID), API(XIAPI),
+    API(AVFOUNDATION), API(MSMF), API(WINRT), API(INTELPERC), API(REALSENSE),
+    API(OPENNI2), API(OPENNI2_ASUS), API(OPENNI2_ASTRA), API(GPHOTO2),
+    API(GSTREAMER), API(FFMPEG), API(IMAGES), API(ARAVIS), API(OPENCV_MJPEG),
+    API(INTEL_MFX), API(XINE), API(UEYE), API(OBSENSOR)
+  };
+#undef API
 
-  int enum_ints[] = {0, 200, 200, 200, 300, 300, 300, 300, 300, 500, 600, 700,
-                     800, 900, 910, 1100, 1200, 1300, 1400, 1410, 1500,
-                     1600, 1610, 1700, 1800, 1900, 2000, 2100, 2200, 2300};
+  const auto it = ids.find(APIId);
 
-  std::string enum_strings[] = {"ANY", "VFW", "V4L", "V4L2", "FIREWIRE", "FIREWARE",
-                                "IEEE1394", "DC1394", "CMU1394", "QT", "UNICAP",
-                                "DSHOW", "PVAPI", "OPENNI", "OPENNI_ASUS",
-                                "XIAPI", "AVFOUNDATION", "GIGANETIX", "MSMF", "WINRT",
-                                "INTELPERC", "OPENNI2", "OPENNI2_ASUS", "GPHOTO2",
-                                "GSTREAMER", "FFMPEG", "IMAGES", "ARAVIS",
-                                "OPENCV_MJPEG", "INTEL_MFX"};
+  if (it == ids.end())
+    Rcpp::stop("'api' must be a known API name.");
 
-  for(int i = 0; i < numAPIId; i++) {
-    if(APIId == enum_strings[i]) return enum_ints[i];
-  }
-
-  Rcpp::stop("'api' must be a known API name.");
+  return it->second;
 }
 
 // Intent: copy up to 4 values to a Scalar, one for each channel. Value 1 goes to

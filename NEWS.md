@@ -5,6 +5,7 @@
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).
 * findChessboardCorners() now returns the corners in the order of OpenCV, which is the reverse of the order before.
 * fillPoly(), fillConvexPoly() and drawPolyline() now round fractional coordinates to the nearest pixel. Before, they cut off the decimals.
+* video(), stream(), videoStack() and videoWriter() no longer accept the APIs "VFW", "QT", "UNICAP", "OPENNI", "OPENNI_ASUS" and "GIGANETIX", which OpenCV removed.
 * While a Video or Stream object is in a queue, readNext(), readFrame(), setProp(), release() and queue() now give an error for it. Before, a read at the same time as the queue could crash R. nframes() gives NA if the frames of the video were not counted before. Call release() on the Queue object to use the source again.
 * Video, Stream and VideoWriter objects no longer have the methods $open(), $openStr() and $openInt(). Create a new object with video(), stream() or videoWriter() instead.
 * Image objects no longer have the methods $pget(), $pset() and $write(). Use pget(), pset() and write.Image() instead.
@@ -79,6 +80,7 @@
 
 * Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Explicit colors now warn when a 1- or 2-channel image loses color information. Default colors do not warn.
 * Add createHanningWindow and phaseCorrelate functions.
+* video(), stream(), videoStack() and videoWriter() now accept the APIs "ANDROID", "REALSENSE", "OPENNI2_ASTRA", "XINE", "UEYE" and "OBSENSOR".
 * getProp() and setProp() of Video and Stream objects now accept the properties "PTS", "DTS_DELAY" and "IMAGE_SEQ_START".
 * pyrUp: the new argument output_size gives an odd size, such as that of an image before pyrDown.
 * Add warpPolar function. The argument output_size sets the size of the result, and a target must have that size.
