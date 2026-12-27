@@ -12,7 +12,8 @@ Rcpp::NumericMatrix cv2r(const cv::Mat_<T> &src) {
   return out;
 }
 
-// Copy an R matrix to an OpenCV matrix. The values convert to the type T.
+// Intent: copy a numeric R matrix (not an image or a point list) to a 1-channel
+// OpenCV matrix, converting values to T. Rows and columns are kept.
 template <typename T>
 cv::Mat_<T> r2cv(const Rcpp::NumericMatrix &src) {
   cv::Mat_<T> out(src.nrow(), src.ncol());
