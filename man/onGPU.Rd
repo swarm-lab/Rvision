@@ -15,3 +15,7 @@ onGPU(x)
 \description{
 Check Whether an Image Is on the GPU
 }
+\details{
+\code{TRUE} does not guarantee that a GPU is used. When OpenCL is
+ not available, OpenCV runs the operations on the CPU.
+}

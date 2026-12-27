@@ -510,9 +510,14 @@ dim.Rcpp_Image <- function(x) {
 }
 
 
+# Intent: TRUE for an image stored as cv::UMat, FALSE for cv::Mat. It stops for
+# anything that is not an Image with a C++ object behind it.
 #' @title Check Whether an Image Is on the GPU
 #'
 #' @param x An \code{\link{Image}} object.
+#'
+#' @details \code{TRUE} does not guarantee that a GPU is used. When OpenCL is
+#'  not available, OpenCV runs the operations on the CPU.
 #'
 #' @return \code{TRUE} if the image is on the GPU, otherwise \code{FALSE}.
 #'
