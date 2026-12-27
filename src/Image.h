@@ -214,6 +214,9 @@ inline cv::_InputArray inArr(Image &im) {
   return im.onGPU() ? cv::_InputArray(im.umat()) : cv::_InputArray(im.mat());
 }
 
+// Intent: an image as the output of an OpenCV function, on the device that
+// holds its pixels. OpenCV replaces the buffer if the size or type differ, so R
+// must check a 'target' before the call.
 inline cv::_OutputArray outArr(Image &im) {
   return im.onGPU() ? cv::_OutputArray(im.umat()) : cv::_OutputArray(im.mat());
 }
