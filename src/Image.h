@@ -32,7 +32,7 @@ public:
   Rcpp::NumericVector toR();
   void toGPU(), fromGPU();
   Rcpp::NumericVector dim();
-  int nrow(), ncol(), nchan();
+  int nrow(), nchan();
   std::string depth();
 
 private:
@@ -235,10 +235,6 @@ Rcpp::NumericVector Image::dim() {
 // Intent: the height of the image in pixels, 0 for an empty image. CPU or GPU.
 int Image::nrow() {
   return inArr(*this).rows();
-}
-
-int Image::ncol() {
-  return inArr(*this).cols();
 }
 
 int Image::nchan() {
