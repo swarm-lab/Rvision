@@ -48,6 +48,8 @@ cv::Mat& Image::mat() {
   return *m;
 }
 
+// Intent: the GPU pixels, without a copy. It stops for an image on the CPU and
+// never moves the pixels.
 cv::UMat& Image::umat() {
   cv::UMat* m = std::get_if<cv::UMat>(&this->data_);
   if (!m)
