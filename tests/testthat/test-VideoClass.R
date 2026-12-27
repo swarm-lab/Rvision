@@ -115,7 +115,8 @@ test_that("readFrame() and readNext() require a target of the frame shape", {
 })
 
 test_that("readNext() accepts a gray target and keeps it past the end", {
-  f <- withr::local_tempfile(fileext = ".png")
+  # A random temp name can hold a digit run that OpenCV reads as a frame number.
+  f <- file.path(withr::local_tempdir(), "frame.png")
   write.Image(zeros(20, 30, 1) + 7, f)
   v <- video(f, api = "IMAGES")
   withr::defer(`_releaseVideo`(v))
