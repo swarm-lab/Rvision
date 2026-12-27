@@ -157,6 +157,8 @@ bool _write(Image& image, std::string outputFile) {
   }
 }
 
+// Intent: column i of 'out' gets all channels of pixel (x[i], y[i]), counted
+// from 1 at the bottom left. The caller checks the coordinates.
 template <typename T>
 void getPixels(const cv::Mat &m, const Rcpp::IntegerVector &x,
                const Rcpp::IntegerVector &y, Rcpp::NumericMatrix &out) {
