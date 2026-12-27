@@ -28,9 +28,6 @@ public:
   // in CPU memory (cv::Mat).
   bool onGPU() const { return std::holds_alternative<cv::UMat>(this->data_); }
   void cloneTo(Image& target) const;
-  bool write(std::string outputFile);
-  Rcpp::NumericMatrix pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y);
-  void pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color);
   Rcpp::NumericVector toR();
   void toGPU(), fromGPU();
   Rcpp::IntegerVector dim();
@@ -151,9 +148,9 @@ std::vector<int> writeParams(const std::string& file, int channels) {
 
 // Intent: write the image in the format of the file extension, without changing
 // it. False if OpenCV cannot write it, which can delete an existing file.
-bool Image::write(std::string outputFile) {
+bool _write(Image& image, std::string outputFile) {
   try {
-    cv::Mat m = this->onGPU() ? this->umat().getMat(cv::ACCESS_READ) : this->mat();
+    cv::Mat m = image.onGPU() ? image.umat().getMat(cv::ACCESS_READ) : image.mat();
     return cv::imwrite(outputFile, m, writeParams(outputFile, m.channels()));
   } catch (const cv::Exception&) {
     return false;
@@ -184,24 +181,26 @@ void setPixels(cv::Mat &m, const Rcpp::IntegerVector &x,
   }
 }
 
-Rcpp::NumericMatrix Image::pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y) {
-  if (this->mat().channels() > 4)
+Rcpp::NumericMatrix _pget(Image& image, Rcpp::IntegerVector x, Rcpp::IntegerVector y) {
+  const cv::Mat& m = image.mat();
+  if (m.channels() > 4)
     Rcpp::stop("Images with more than 4 channels are not supported yet.");
 
-  Rcpp::NumericMatrix out(this->mat().channels(), x.length());
-  dispatchDepth(this->mat().depth(), [&](auto t) {
-    getPixels<decltype(t)>(this->mat(), x, y, out);
+  Rcpp::NumericMatrix out(m.channels(), x.length());
+  dispatchDepth(m.depth(), [&](auto t) {
+    getPixels<decltype(t)>(m, x, y, out);
   });
 
   return out;
 }
 
-void Image::pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color) {
-  if (this->mat().channels() > 4)
+void _pset(Image& image, Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color) {
+  cv::Mat& m = image.mat();
+  if (m.channels() > 4)
     Rcpp::stop("Images with more than 4 channels are not supported yet.");
 
-  dispatchDepth(this->mat().depth(), [&](auto t) {
-    setPixels<decltype(t)>(this->mat(), x, y, color);
+  dispatchDepth(m.depth(), [&](auto t) {
+    setPixels<decltype(t)>(m, x, y, color);
   });
 }
 
@@ -275,18 +274,6 @@ void _changeColorSpace(Image& image, std::string from, std::string to, Image& ta
 
 void _cloneImage(Image& image, Image& target) {
   image.cloneTo(target);
-}
-
-bool _write(Image& image, std::string outputFile) {
-  return image.write(outputFile);
-}
-
-Rcpp::NumericMatrix _pget(Image& image, Rcpp::IntegerVector x, Rcpp::IntegerVector y) {
-  return image.pget(x, y);
-}
-
-void _pset(Image& image, Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color) {
-  image.pset(x, y, color);
 }
 
 void _toGPU(Image& image) { image.toGPU(); }
