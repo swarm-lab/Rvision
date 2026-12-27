@@ -1110,6 +1110,8 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
 }
 
 
+# Intent: the values of the pixels at (x, y) of a CPU Image, one column per
+# point, rows named by channel. It stops for coordinates outside the image.
 #' @title Return Pixel Value at Specified Locations
 #'
 #' @description \code{pget} returns the values of the pixels at the specified x
@@ -1145,6 +1147,11 @@ pget <- function(image, x, y) {
       "'pget' is not available when 'image' is on the GPU. ",
       "Call fromGPU() on 'image' first."
     )
+  }
+
+  # a logical NA passes here and gets the NA message below
+  if (!(is.numeric(x) || anyNA(x)) || !(is.numeric(y) || anyNA(y))) {
+    stop("'x' and 'y' must be numeric.")
   }
 
   if (length(x) != length(y) || !is.vector(x) || !is.vector(y)) {

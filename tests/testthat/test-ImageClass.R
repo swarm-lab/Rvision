@@ -394,6 +394,19 @@ test_that("pset() writes the same pixels as the equivalent color matrix", {
   same_pixels(c("#FF000080", "#0000FF40", "#FF000080", "#0000FF40"), 4)
 })
 
+test_that("pget() names its rows by channel and rejects non-numeric input", {
+  rows <- list("I", c("I1", "I2"), c("B", "G", "R"), c("B", "G", "R", "A"))
+  for (n in 1:4) {
+    expect_identical(rownames(pget(zeros(2, 2, n), 1, 1)), rows[[n]])
+  }
+
+  img <- zeros(2, 2)
+  for (bad in list("1", TRUE, factor(1), NULL)) {
+    expect_error(pget(img, bad, 1), "'x' and 'y' must be numeric")
+    expect_error(pget(img, 1, bad), "'x' and 'y' must be numeric")
+  }
+})
+
 test_that("pget() and pset() reject NA and fractional coordinates", {
   img <- zeros(3, 3, 1, "8U")
 
