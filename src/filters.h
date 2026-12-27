@@ -231,6 +231,7 @@ double _threshold(Image& image, double thresh, double max_value, int threshold_t
                        threshold_type);
 }
 
+// To fix: the result is stored as float and loses precision. Use double.
 Rcpp::NumericMatrix _getGaborKernel(int width, int height, double sigma, double theta,
                                     double lambda, double gamma, double psi) {
   cv::Mat_< float > k;

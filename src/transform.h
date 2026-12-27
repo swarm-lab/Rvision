@@ -1,3 +1,4 @@
+// To fix: the result is stored as float and loses precision. Use double.
 Rcpp::NumericMatrix _findHomography(Rcpp::NumericVector from, Rcpp::NumericVector to,
                                     int method, double ransacReprojThreshold,
                                     const int maxIters, const double confidence) {
@@ -96,6 +97,7 @@ Rcpp::NumericMatrix _findTransformECC(Image &image1, Image &image2,
   return cv2r(CVwarpMatrix);
 }
 
+// To fix: the result is stored as float and loses precision. Use double.
 Rcpp::NumericMatrix _findTransformORB(Image &image1, Image &image2, int warpMode,
                                       int maxFeatures, String descriptorMatcher,
                                       double matchFrac, int homographyMethod) {
@@ -150,6 +152,7 @@ Rcpp::NumericMatrix _findTransformORB(Image &image1, Image &image2, int warpMode
   return cv2r(warpMatrix);
 }
 
+// To fix: the result is stored as float and loses precision. Use double.
 Rcpp::NumericMatrix _getRotationMatrix2D(Rcpp::NumericVector center, double angle,
                                          double scale) {
   cv::Mat_<float> warpMatrix =
@@ -206,6 +209,7 @@ Rcpp::NumericMatrix _getPerspectiveTransform(Rcpp::NumericMatrix from,
       cv::Point2f(to(0, 0), to(0, 1)), cv::Point2f(to(1, 0), to(1, 1)),
       cv::Point2f(to(2, 0), to(2, 1)), cv::Point2f(to(3, 0), to(3, 1))};
 
+  // To fix: the result is stored as float and loses precision. Use double.
   cv::Mat_<float> perspMatrix = cv::getPerspectiveTransform(from_p, to_p);
   return cv2r(perspMatrix);
 }
@@ -220,6 +224,7 @@ Rcpp::NumericMatrix _getAffineTransform(Rcpp::NumericMatrix from,
       cv::Point2f(to(0, 0), to(0, 1)), cv::Point2f(to(1, 0), to(1, 1)),
       cv::Point2f(to(2, 0), to(2, 1)), cv::Point2f(to(3, 0), to(3, 1))};
 
+  // To fix: the result is stored as float and loses precision. Use double.
   cv::Mat_<float> affineMatrix = cv::getAffineTransform(from_p, to_p);
   return cv2r(affineMatrix);
 }

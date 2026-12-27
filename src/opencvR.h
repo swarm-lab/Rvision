@@ -1,4 +1,5 @@
-// Copy an OpenCV matrix to an R matrix. The values widen to double.
+// Intent: copy a 1-channel OpenCV matrix (not an image or a point list) to an R
+// matrix of doubles. Rows and columns are kept.
 template <typename T>
 Rcpp::NumericMatrix cv2r(const cv::Mat_<T> &src) {
   Rcpp::NumericMatrix out(src.rows, src.cols);
