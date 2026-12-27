@@ -14,9 +14,6 @@ template <class T>
 std::string _depth(T& x) { return x.depth(); }
 
 template <class T>
-auto _toR(T& x) { return x.toR(); }
-
-template <class T>
 bool _full(T& x) { return x.full(); }
 
 template <class T>

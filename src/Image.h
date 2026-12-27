@@ -28,7 +28,6 @@ public:
   // in CPU memory (cv::Mat).
   bool onGPU() const { return std::holds_alternative<cv::UMat>(this->data_); }
   void cloneTo(Image& target) const;
-  Rcpp::NumericVector toR();
   void toGPU(), fromGPU();
   Rcpp::IntegerVector dim();
   int nrow(), nchan();
@@ -258,11 +257,10 @@ std::string Image::depth() {
   return depth2str(inArr(*this).depth());
 }
 
-Rcpp::NumericVector Image::toR() {
-  if (this->onGPU())
-    Rcpp::stop("Conversion to R array is not available when 'image' is on the GPU.");
-
-  return cv2r3(this->mat());
+// Intent: a copy of the pixels as a rows x columns x channels array of doubles.
+// Row 1 is y = 1. The image must be on the CPU.
+Rcpp::NumericVector _toR(Image& image) {
+  return cv2r3(image.mat());
 }
 
 void _changeBitDepth(Image& image, int depth, double scale, Image& target) {
