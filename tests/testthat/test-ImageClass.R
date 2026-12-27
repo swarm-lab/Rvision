@@ -1491,6 +1491,13 @@ test_that("image() names the invalid argument", {
   expect_snapshot(error = TRUE, image(NA_character_))
 })
 
+test_that("dim() returns integers, and size arithmetic does not overflow", {
+  img <- zeros(3, 5, 2)
+
+  expect_identical(dim(img), c(3L, 5L, 2L))
+  expect_error(tile(img, 1000000000L, 1L), "2147483647")
+})
+
 test_that("nchan() names the argument when x is not an Image", {
   expect_snapshot(error = TRUE, nchan(1))
 })

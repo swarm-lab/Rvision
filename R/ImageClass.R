@@ -479,8 +479,8 @@ write.Image <- function(x, file, overwrite = FALSE) {
 #'
 #' @param x An \code{\link{Image}} object.
 #'
-#' @return A vector with 3 values corresponding to the number of rows, columns
-#'  and channels of the image (in this order).
+#' @return An integer vector with 3 values corresponding to the number of rows,
+#'  columns and channels of the image (in this order).
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -1362,14 +1362,14 @@ pset <- function(image, x, y, color, scale = FALSE) {
       }
 
       if (is.logical(i)) {
-        i <- which(rep_len(i, nrow(x) * ncol(x)))
+        i <- which(rep_len(i, prod(dim(x)[1:2])))
       }
 
       if (anyNA(i)) {
         stop("'i' must not contain NA.")
       }
 
-      if (any(i < 1 | i > nrow(x) * ncol(x))) {
+      if (any(i < 1 | i > prod(dim(x)[1:2]))) {
         stop("'i' must be between 1 and nrow('x') * ncol('x').")
       }
 
@@ -1987,8 +1987,8 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
   }
 
   if (
-    nrow(image) * ny > .Machine$integer.max ||
-      ncol(image) * nx > .Machine$integer.max
+    as.double(nrow(image)) * ny > .Machine$integer.max ||
+      as.double(ncol(image)) * nx > .Machine$integer.max
   ) {
     stop("'ny' and 'nx' must not give more than 2147483647 rows or columns.")
   }

@@ -98,7 +98,7 @@ resize <- function(
       }
 
       fy <- 0
-      width <- ncol(image) * fx
+      width <- as.double(ncol(image)) * fx
       fx <- 0
     } else {
       if (test[3]) {
@@ -110,7 +110,7 @@ resize <- function(
       }
 
       fx <- 0
-      height <- nrow(image) * fy
+      height <- as.double(nrow(image)) * fy
       fy <- 0
     }
   } else if (sum(test[3:4]) == 2) {
@@ -133,7 +133,7 @@ resize <- function(
 
   # OpenCV rounds a size from 'fx' and 'fy', and Rcpp truncates the others
   size <- if (height == 0) {
-    round(c(nrow(image) * fy, ncol(image) * fx))
+    round(c(as.double(nrow(image)) * fy, as.double(ncol(image)) * fx))
   } else {
     trunc(c(height, width))
   }

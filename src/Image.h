@@ -31,7 +31,7 @@ public:
   void pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatrix color);
   Rcpp::NumericVector toR();
   void toGPU(), fromGPU();
-  Rcpp::NumericVector dim();
+  Rcpp::IntegerVector dim();
   int nrow(), nchan();
   std::string depth();
 
@@ -227,9 +227,10 @@ inline cv::_InputOutputArray ioArr(Image &im) {
   return im.onGPU() ? cv::_InputOutputArray(im.umat()) : cv::_InputOutputArray(im.mat());
 }
 
-Rcpp::NumericVector Image::dim() {
+// Intent: rows, columns and channels as integers. CPU or GPU, no copy.
+Rcpp::IntegerVector Image::dim() {
   const cv::_InputArray a = inArr(*this);
-  return Rcpp::NumericVector::create(a.rows(), a.cols(), a.channels());
+  return Rcpp::IntegerVector::create(a.rows(), a.cols(), a.channels());
 }
 
 // Intent: the height of the image in pixels, 0 for an empty image. CPU or GPU.

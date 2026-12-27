@@ -10,8 +10,8 @@
 \item{x}{An \code{\link{Image}} object.}
 }
 \value{
-A vector with 3 values corresponding to the number of rows, columns
- and channels of the image (in this order).
+An integer vector with 3 values corresponding to the number of rows,
+ columns and channels of the image (in this order).
 }
 \description{
 Retrieve the dimensions of an \code{\link{Image}} object.
