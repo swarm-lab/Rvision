@@ -266,87 +266,11 @@ std::string Image::depth() {
   return type2str(inArr(*this).depth());
 }
 
-// Fill an R array (column-major, with row 1 at the bottom of the image) from a
-// cv::Mat in a single pass. Values are converted to double.
-template <typename T, int NC>
-void fillR(const cv::Mat &src, double *out) {
-  const int nr = src.rows;
-  const int nc = src.cols;
-  const R_xlen_t plane = static_cast<R_xlen_t>(nr) * nc;
-
-  for (int r = 0; r < nr; ++r) {
-    const T *row = src.ptr<T>(r);
-    double *dst = out + (nr - 1 - r);
-    for (int c = 0; c < nc; ++c) {
-      for (int k = 0; k < NC; ++k)
-        dst[static_cast<R_xlen_t>(c) * nr + k * plane] =
-          static_cast<double>(row[c * NC + k]);
-    }
-  }
-}
-
-template <typename T>
-void fillRByChannels(const cv::Mat &src, double *out) {
-  switch (src.channels()) {
-  case 1:
-    fillR<T, 1>(src, out);
-    break;
-  case 2:
-    fillR<T, 2>(src, out);
-    break;
-  case 3:
-    fillR<T, 3>(src, out);
-    break;
-  case 4:
-    fillR<T, 4>(src, out);
-    break;
-  default:
-    Rcpp::stop("Images with more than 4 channels are not supported yet.");
-  }
-}
-
 Rcpp::NumericVector Image::toR() {
   if (this->onGPU())
     Rcpp::stop("Conversion to R array is not available when 'image' is on the GPU.");
 
-  const int nr = this->mat().rows;
-  const int nc = this->mat().cols;
-  const int nch = this->mat().channels();
-
-  if (nch > 4)
-    Rcpp::stop("Images with more than 4 channels are not supported yet.");
-
-  Rcpp::NumericVector out(Rcpp::no_init(static_cast<R_xlen_t>(nr) * nc * nch));
-  out.attr("dim") = Rcpp::IntegerVector::create(nr, nc, nch);
-  double *ptr = out.begin();
-
-  switch (this->mat().depth()) {
-  case CV_8U:
-    fillRByChannels<uchar>(this->mat(), ptr);
-    break;
-  case CV_8S:
-    fillRByChannels<schar>(this->mat(), ptr);
-    break;
-  case CV_16U:
-    fillRByChannels<ushort>(this->mat(), ptr);
-    break;
-  case CV_16S:
-    fillRByChannels<short>(this->mat(), ptr);
-    break;
-  case CV_32S:
-    fillRByChannels<int>(this->mat(), ptr);
-    break;
-  case CV_32F:
-    fillRByChannels<float>(this->mat(), ptr);
-    break;
-  case CV_64F:
-    fillRByChannels<double>(this->mat(), ptr);
-    break;
-  default:
-    Rcpp::stop("Invalid bit depth.");
-  }
-
-  return out;
+  return cv2r3(this->mat());
 }
 
 void _changeBitDepth(Image& image, int depth, double scale, Image& target) {

@@ -114,22 +114,85 @@ Rcpp::NumericVector points2r(const cv::Mat &src) {
   return out;
 }
 
-// Copy an OpenCV matrix with several channels to an R array with one slice for each channel.
-// The last row of the OpenCV matrix becomes row 1 of the R array.
-template <typename T>
-Rcpp::NumericVector cv2r3(const cv::Mat &src) {
-  std::vector<cv::Mat> channels;
-  cv::split(src, channels);
+// Fill an R array (column-major, with row 1 at the bottom of the image) from a
+// cv::Mat in a single pass. Values are converted to double.
+template <typename T, int NC>
+void fillR(const cv::Mat &src, double *out) {
+  const int nr = src.rows;
+  const int nc = src.cols;
+  const R_xlen_t plane = static_cast<R_xlen_t>(nr) * nc;
 
-  int nr = src.rows, nc = src.cols, ns = src.channels();
-  Rcpp::NumericVector out(Rcpp::Dimension(nr, nc, ns));
-
-  for (int k = 0; k < ns; k++) {
-    for (int i = 0; i < nr; i++) {
-      for (int j = 0; j < nc; j++) {
-        out[i + (R_xlen_t) nr * j + (R_xlen_t) nr * nc * k] = channels[k].at< T >(nr - 1 - i, j);
-      }
+  for (int r = 0; r < nr; ++r) {
+    const T *row = src.ptr<T>(r);
+    double *dst = out + (nr - 1 - r);
+    for (int c = 0; c < nc; ++c) {
+      for (int k = 0; k < NC; ++k)
+        dst[static_cast<R_xlen_t>(c) * nr + k * plane] =
+          static_cast<double>(row[c * NC + k]);
     }
+  }
+}
+
+template <typename T>
+void fillRByChannels(const cv::Mat &src, double *out) {
+  switch (src.channels()) {
+  case 1:
+    fillR<T, 1>(src, out);
+    break;
+  case 2:
+    fillR<T, 2>(src, out);
+    break;
+  case 3:
+    fillR<T, 3>(src, out);
+    break;
+  case 4:
+    fillR<T, 4>(src, out);
+    break;
+  default:
+    Rcpp::stop("Images with more than 4 channels are not supported yet.");
+  }
+}
+
+// Intent: copy an image of 1 to 4 channels to an nr x nc x ns R array of
+// doubles. The bottom row of the image becomes row 1 of the array.
+// For images only.
+// To improve: replace the depth switch with dispatchDepth (now in Image.h).
+Rcpp::NumericVector cv2r3(const cv::Mat &src) {
+  const int nr = src.rows;
+  const int nc = src.cols;
+  const int nch = src.channels();
+
+  if (nch > 4)
+    Rcpp::stop("Images with more than 4 channels are not supported yet.");
+
+  Rcpp::NumericVector out(Rcpp::no_init(static_cast<R_xlen_t>(nr) * nc * nch));
+  out.attr("dim") = Rcpp::IntegerVector::create(nr, nc, nch);
+  double *ptr = out.begin();
+
+  switch (src.depth()) {
+  case CV_8U:
+    fillRByChannels<uchar>(src, ptr);
+    break;
+  case CV_8S:
+    fillRByChannels<schar>(src, ptr);
+    break;
+  case CV_16U:
+    fillRByChannels<ushort>(src, ptr);
+    break;
+  case CV_16S:
+    fillRByChannels<short>(src, ptr);
+    break;
+  case CV_32S:
+    fillRByChannels<int>(src, ptr);
+    break;
+  case CV_32F:
+    fillRByChannels<float>(src, ptr);
+    break;
+  case CV_64F:
+    fillRByChannels<double>(src, ptr);
+    break;
+  default:
+    Rcpp::stop("Invalid bit depth.");
   }
 
   return out;
