@@ -94,7 +94,7 @@ createHanningWindow <- function(
     }
 
     depth <- if (missing(bitdepth)) bitdepth(target) else bitdepth
-    check_target(target, win_size[2], win_size[1], 1, depth)
+    checkTarget(target, win_size[2], win_size[1], 1, depth)
 
     `_createHanningWindow`(win_size, type, target)
   } else if (target == "new") {

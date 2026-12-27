@@ -349,7 +349,7 @@ inRange <- function(image, low = 0, up = 255, target = "new") {
   up <- rep(up, length.out = nchan(image))
 
   if (isImage(target)) {
-    check_target(target, nrow(image), ncol(image), 1, "8U")
+    checkTarget(target, nrow(image), ncol(image), 1, "8U")
     `_inRange`(image, low, up, target)
   } else if (target == "new") {
     out <- zeros(nrow(image), ncol(image), 1, "8U")

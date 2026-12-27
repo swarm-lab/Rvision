@@ -89,7 +89,7 @@ changeColorSpace <- function(image, from, to, target = "new") {
     if (rows %% 1 != 0 || cols %% 1 != 0) {
       stop("'image' does not have a size that this conversion accepts.")
     }
-    check_target(target, rows, cols, nchan(out), bitdepth(out))
+    checkTarget(target, rows, cols, nchan(out), bitdepth(out))
     `_changeColorSpace`(image, from, to, target)
   } else if (target == "self") {
     `_changeColorSpace`(image, from, to, image)
@@ -169,7 +169,7 @@ changeBitDepth <- function(
   )
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),

@@ -57,7 +57,7 @@ canny <- function(
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(image), ncol(image), 1, "8U")
+    checkTarget(target, nrow(image), ncol(image), 1, "8U")
     `_canny`(image, threshold1, threshold2, aperture_size, L2_gradient, target)
   } else if (target == "new") {
     out <- cloneImage(image)

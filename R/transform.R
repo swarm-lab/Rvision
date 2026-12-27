@@ -520,7 +520,7 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
   )
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       if (code %in% c(0, 2)) ncol(image) else nrow(image),
       if (code %in% c(0, 2)) nrow(image) else ncol(image),
@@ -717,7 +717,7 @@ warpAffine <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       output_size[1],
       output_size[2],
@@ -1034,7 +1034,7 @@ warpPerspective <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       output_size[1],
       output_size[2],
@@ -1233,7 +1233,7 @@ warpPolar <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       output_size[1],
       output_size[2],
@@ -1360,7 +1360,7 @@ distanceTransform <- function(
     } else {
       "32F"
     }
-    check_target(target, nrow(image), ncol(image), 1, depth)
+    checkTarget(target, nrow(image), ncol(image), 1, depth)
     `_distanceTransform`(image, dt, mask_size, target)
   } else if (target == "self") {
     `_distanceTransform`(image, dt, mask_size, image)
@@ -1567,7 +1567,7 @@ LUT <- function(image, lut, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -1726,7 +1726,7 @@ histEq <- function(image, target = "new") {
 
   if (nchan(image) == 1) {
     if (isImage(target)) {
-      check_target(target, nrow(image), ncol(image), 1, bitdepth(image))
+      checkTarget(target, nrow(image), ncol(image), 1, bitdepth(image))
       `_histEqGRAY`(image, target)
     } else if (target == "self") {
       `_histEqGRAY`(image, image)
@@ -1739,7 +1739,7 @@ histEq <- function(image, target = "new") {
     }
   } else if (nchan(image) >= 3) {
     if (isImage(target)) {
-      check_target(target, nrow(image), ncol(image), 3, bitdepth(image))
+      checkTarget(target, nrow(image), ncol(image), 3, bitdepth(image))
       `_histEqBGR`(image, target)
     } else if (target == "self") {
       `_histEqBGR`(image, image)
@@ -2088,7 +2088,7 @@ reduce <- function(image, dim, fun = "sum", target = "new") {
   )
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       if (dim == 0) 1 else nrow(image),
       if (dim == 0) ncol(image) else 1,
@@ -2187,7 +2187,7 @@ CLAHE <- function(image, clip_limit = 40, n_tiles = c(8, 8), target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),

@@ -105,7 +105,7 @@ farneback <- function(
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(image1), ncol(image1), 2, "32F")
+    checkTarget(target, nrow(image1), ncol(image1), 2, "32F")
     `_farneback`(
       image1,
       image2,

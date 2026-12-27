@@ -61,7 +61,7 @@ anisotropicDiffusion <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -154,7 +154,7 @@ edgePreservingFilter <- function(image, d = 11, threshold = 5, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -306,7 +306,7 @@ niBlackThreshold <- function(
   )
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -397,7 +397,7 @@ thinning <- function(image, method = "Zhang-Suen", target = "new") {
   )
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),

@@ -75,8 +75,8 @@ image <- function(..., bitdepth = NULL) {
     stop("'bitdepth' must be NULL unless image() creates an image from data.")
   }
 
-  if (...length() == 1 && is_string(..1)) {
-    return(check_file_depth(`_imageFromFile`(path.expand(..1)), "..."))
+  if (...length() == 1 && isString(..1)) {
+    return(checkFileDepth(`_imageFromFile`(path.expand(..1)), "..."))
   }
 
   if (...length() > 1 || !is.numeric(..1)) {
@@ -376,7 +376,7 @@ fromGPU <- function(x) {
 
 
 # TIFF keeps every depth. Other formats keep only 8U for 2 or more images.
-warn_depth_loss <- function(file, depths) {
+warnDepthLoss <- function(file, depths) {
   all_depths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
   ext <- tolower(sub(".*\\.", "", file))
   kept <- if (ext %in% c("tif", "tiff")) {
@@ -443,7 +443,7 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("'x' must be an Image object.")
   }
 
-  if (!is_string(file)) {
+  if (!isString(file)) {
     stop("'file' must be one string that is not NA.")
   }
 
@@ -477,7 +477,7 @@ write.Image <- function(x, file, overwrite = FALSE) {
     )
   }
 
-  warn_depth_loss(file, bitdepth(x))
+  warnDepthLoss(file, bitdepth(x))
   message("Image saved successfully.")
 }
 
@@ -696,7 +696,7 @@ cloneImage <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
+    checkTarget(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
     `_cloneImage`(x, target)
   } else if (identical(target, "new")) {
     out <- `_emptyImage`()
@@ -899,7 +899,7 @@ extractChannel <- function(image, channel, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(image), ncol(image), 1, bitdepth(image))
+    checkTarget(target, nrow(image), ncol(image), 1, bitdepth(image))
     `_extractChannel`(image, channel - 1L, target)
   } else if (identical(target, "new")) {
     out <- zeros(nrow(image), ncol(image), 1, bitdepth(image))
@@ -997,7 +997,7 @@ insertChannel <- function(image, channel, insert) {
 #'
 #' @export
 readMulti <- function(x) {
-  if (!is_string(x)) {
+  if (!isString(x)) {
     stop("'x' must be one string that is not NA.")
   }
 
@@ -1016,7 +1016,7 @@ readMulti <- function(x) {
     )
   }
 
-  lapply(out, check_file_depth, arg = "x")
+  lapply(out, checkFileDepth, arg = "x")
 }
 
 
@@ -1051,7 +1051,7 @@ readMulti <- function(x) {
 #'
 #' @export
 writeMulti <- function(x, img_list, overwrite = FALSE) {
-  if (!is_string(x)) {
+  if (!isString(x)) {
     stop("'x' must be one string that is not NA.")
   }
 
@@ -1089,7 +1089,7 @@ writeMulti <- function(x, img_list, overwrite = FALSE) {
     )
   }
 
-  warn_depth_loss(x, vapply(img_list, bitdepth, character(1)))
+  warnDepthLoss(x, vapply(img_list, bitdepth, character(1)))
   message("Image saved successfully.")
 }
 
@@ -1521,7 +1521,7 @@ border <- function(
     "reflect_101"
   )
   border_vals <- 0:4
-  if (!is_string(border_type) || !(border_type %in% border_types)) {
+  if (!isString(border_type) || !(border_type %in% border_types)) {
     stop(
       "'border_type' must be one of: ",
       toString(border_types),
@@ -1556,7 +1556,7 @@ border <- function(
     stop("The dimensions of the bordered image must not exceed 2147483647.")
   }
 
-  check_image_size(
+  checkImageSize(
     as.double(nrow(image)) + top + bottom,
     as.double(ncol(image)) + left + right,
     nchan(image),
@@ -1569,7 +1569,7 @@ border <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image) + top + bottom,
       ncol(image) + left + right,
@@ -1751,7 +1751,7 @@ subImage <- function(image, x, y, width, height, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, height, width, nchan(image), bitdepth(image))
+    checkTarget(target, height, width, nchan(image), bitdepth(image))
     `_subimage`(image, x, y, width, height, target)
   } else if (identical(target, "new")) {
     out <- `_zeros`(
@@ -1843,7 +1843,7 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     stop("'bitdepth' must be one of: ", toString(bitdepths), ".")
   }
 
-  check_image_size(
+  checkImageSize(
     nrow,
     ncol,
     nchan,
@@ -1927,7 +1927,7 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     stop("'bitdepth' must be one of: ", toString(bitdepths), ".")
   }
 
-  check_image_size(
+  checkImageSize(
     nrow,
     ncol,
     nchan,
@@ -2007,7 +2007,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
   ) {
     stop("'ny' and 'nx' must not give more than 2147483647 rows or columns.")
   }
-  check_image_size(
+  checkImageSize(
     nrow(image) * ny,
     ncol(image) * nx,
     nchan(image),
@@ -2020,7 +2020,7 @@ tile <- function(image, ny = 1, nx = 1, target = "new") {
       stop("'image' and 'target' cannot be the same Image object.")
     }
 
-    check_target(
+    checkTarget(
       target,
       nrow(image) * ny,
       ncol(image) * nx,
@@ -2174,7 +2174,7 @@ randn <- function(image, mean = 127, sd = 1) {
 #'
 #' @export
 readHIS <- function(x) {
-  if (!is_string(x)) {
+  if (!isString(x)) {
     stop("'x' must be one string that is not NA.")
   }
 

@@ -106,7 +106,7 @@ isNullPointer <- function(x) {
   is.environment(pointer) || identical(pointer, new("externalptr"))
 }
 
-check_restored <- function(x, arg) {
+checkRestored <- function(x, arg) {
   if (isNullPointer(x)) {
     msg <- sprintf(
       "'%s' must be an Image object that was not restored from a file.",

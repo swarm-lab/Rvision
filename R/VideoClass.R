@@ -61,11 +61,11 @@
 #'
 #' @export
 video <- function(filename, api = "ANY") {
-  if (!is_string(filename)) {
+  if (!isString(filename)) {
     stop("'filename' must be one string that is not NA.")
   }
 
-  if (!is_string(api)) {
+  if (!isString(api)) {
     stop("'api' must be one string that is not NA.")
   }
 
@@ -237,7 +237,7 @@ readFrame.Rcpp_Video <- function(x, pos, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+    checkTarget(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
     `_readFrame`(x, pos, target)
   } else if (target == "new") {
     out <- `_emptyImage`()
@@ -257,7 +257,7 @@ readNext.Rcpp_Video <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+    checkTarget(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
     `_readNextVideo`(x, target)
   } else if (target == "new") {
     out <- `_emptyImage`()

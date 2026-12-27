@@ -117,7 +117,7 @@ morph <- function(
     )
 
     if (isImage(target)) {
-      check_target(
+      checkTarget(
         target,
         nrow(image),
         ncol(image),
@@ -140,7 +140,7 @@ morph <- function(
     }
 
     if (isImage(target)) {
-      check_target(
+      checkTarget(
         target,
         nrow(image),
         ncol(image),

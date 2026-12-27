@@ -304,7 +304,7 @@ connectedComponents <- function(
       stop("'target' must be a 16U or 32S single-channel (GRAY) Image object.")
     }
 
-    check_target(target, nrow(image), ncol(image), 1, bitdepth(target))
+    checkTarget(target, nrow(image), ncol(image), 1, bitdepth(target))
 
     if (table) {
       if (stats) {

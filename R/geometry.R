@@ -143,7 +143,7 @@ resize <- function(
       "and columns."
     )
   }
-  check_image_size(
+  checkImageSize(
     size[1],
     size[2],
     nchan(image),
@@ -152,7 +152,7 @@ resize <- function(
   )
 
   if (isImage(target)) {
-    check_target(target, size[1], size[2], nchan(image), bitdepth(image))
+    checkTarget(target, size[1], size[2], nchan(image), bitdepth(image))
     `_resize`(image, height, width, fx, fy, interp, target)
   } else if (target == "new") {
     out <- zeros(1, 1, bitdepth = bitdepth(image), nchan = nchan(image))
@@ -212,7 +212,7 @@ flip <- function(image, type = 0, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),

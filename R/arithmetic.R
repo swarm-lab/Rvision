@@ -183,8 +183,8 @@ addWeighted <- function(e1, e2, weight = c(0.5, 0.5), target = "new") {
   }
 
   if (isImage(target)) {
-    big <- larger_image(e1, e2)
-    check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
+    big <- largerImage(e1, e2)
+    checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
     `_addWeighted`(e1, weight[1], e2, weight[2], target)
   } else if (target == "self") {
     `_addWeighted`(e1, weight[1], e2, weight[2], e1)
@@ -504,7 +504,7 @@ pow <- function(x, y = 2, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
+    checkTarget(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
     `_pow`(x, y, target)
   } else if (target == "self") {

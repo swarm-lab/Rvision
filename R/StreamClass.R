@@ -50,7 +50,7 @@
 stream <- function(..., api = "ANY") {
   args <- list(...)
 
-  if (length(args) == 0 || !(is_string(args[[1]]) || is_whole(args[[1]]))) {
+  if (length(args) == 0 || !(isString(args[[1]]) || isWhole(args[[1]]))) {
     stop("'...' must start with one whole number or one string.")
   }
 
@@ -66,7 +66,7 @@ stream <- function(..., api = "ANY") {
     }
   }
 
-  if (!is_string(api)) {
+  if (!isString(api)) {
     stop("'api' must be one string that is not NA.")
   }
 
@@ -164,7 +164,7 @@ readNext.Rcpp_Stream <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+    checkTarget(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
     `_readNextStream`(x, target)
   } else if (target == "new") {
     out <- `_emptyImage`()

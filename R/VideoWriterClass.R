@@ -62,13 +62,13 @@ videoWriter <- function(
   isColor = TRUE,
   api = "ANY"
 ) {
-  if (!is_string(outputFile)) {
+  if (!isString(outputFile)) {
     stop("'outputFile' must be one string that is not NA.")
   }
 
   if (
-    !(is_whole(fourcc) ||
-      (is_string(fourcc) && nchar(fourcc) == 4 && nchar(fourcc, "bytes") == 4))
+    !(isWhole(fourcc) ||
+      (isString(fourcc) && nchar(fourcc) == 4 && nchar(fourcc, "bytes") == 4))
   ) {
     stop("'fourcc' must be a string of 4 ASCII characters or one whole number.")
   }
@@ -85,11 +85,11 @@ videoWriter <- function(
     )
   }
 
-  if (!is_whole(height) || height < 1) {
+  if (!isWhole(height) || height < 1) {
     stop("'height' must be one whole number, at least 1.")
   }
 
-  if (!is_whole(width) || width < 1) {
+  if (!isWhole(width) || width < 1) {
     stop("'width' must be one whole number, at least 1.")
   }
 
@@ -97,7 +97,7 @@ videoWriter <- function(
     stop("'isColor' must be TRUE or FALSE.")
   }
 
-  if (!is_string(api)) {
+  if (!isString(api)) {
     stop("'api' must be one string that is not NA.")
   }
 
@@ -380,7 +380,7 @@ writerOuput <- function(x) {
 #'
 #' @export
 fourcc <- function(x) {
-  if (!is_string(x) || nchar(x) != 4 || nchar(x, "bytes") != 4) {
+  if (!isString(x) || nchar(x) != 4 || nchar(x, "bytes") != 4) {
     stop("'x' must be a string of 4 ASCII characters.")
   }
 
@@ -410,7 +410,7 @@ fourcc <- function(x) {
 #'
 #' @export
 invertFourcc <- function(x) {
-  if (!is_whole(x)) {
+  if (!isWhole(x)) {
     stop("'x' must be one whole number.")
   }
 

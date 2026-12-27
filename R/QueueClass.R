@@ -69,16 +69,16 @@ queue <- function(x, size = 10, delay = 1000, overflow = "pause") {
     stop("'x' must be a Video or Stream object.")
   }
 
-  if (!is_whole(size) || size < 1) {
+  if (!isWhole(size) || size < 1) {
     stop("'size' must be one whole number, at least 1.")
   }
 
-  if (!is_whole(delay) || delay < 0) {
+  if (!isWhole(delay) || delay < 0) {
     stop("'delay' must be one whole number, at least 0.")
   }
 
   overflows <- c("pause", "replace", "grow")
-  if (!is_string(overflow) || !overflow %in% overflows) {
+  if (!isString(overflow) || !overflow %in% overflows) {
     stop("'overflow' must be one of: ", toString(overflows))
   }
   ovrflw <- match(overflow, overflows) - 1
@@ -317,7 +317,7 @@ readNext.Rcpp_Queue <- function(x, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+    checkTarget(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
     check <- `_readNextQueue`(x, target)
     if (check == 1) {
       stop("No more frames available.")

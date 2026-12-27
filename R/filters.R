@@ -52,7 +52,7 @@ filter2D <- function(image, kernel, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -132,7 +132,7 @@ sepFilter2D <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -212,7 +212,7 @@ gaussianBlur <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -284,7 +284,7 @@ boxFilter <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -356,7 +356,7 @@ blur <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -438,7 +438,7 @@ medianBlur <- function(image, k_size = 2, target = "new") {
   #   stop("This is not an 8-bit (8U) Image object.")
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -515,7 +515,7 @@ sqrBoxFilter <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -595,7 +595,7 @@ scharr <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -672,7 +672,7 @@ sobel <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -743,7 +743,7 @@ laplacian <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -866,7 +866,7 @@ bilateralFilter <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -976,7 +976,7 @@ adaptiveThreshold <- function(
   }
 
   if (isImage(target)) {
-    check_target(target, nrow(image), ncol(image), 1, "8U")
+    checkTarget(target, nrow(image), ncol(image), 1, "8U")
     `_adaptiveThreshold`(
       image,
       max_value,
@@ -1220,7 +1220,7 @@ threshold <- function(
   )
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -1421,7 +1421,7 @@ invert <- function(image, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       nrow(image),
       ncol(image),
@@ -1575,7 +1575,7 @@ pyrDown <- function(image, target = "new") {
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       (nrow(image) + 1) %/% 2,
       (ncol(image) + 1) %/% 2,
@@ -1662,7 +1662,7 @@ pyrUp <- function(
   }
 
   if (isImage(target)) {
-    check_target(
+    checkTarget(
       target,
       output_size[1],
       output_size[2],

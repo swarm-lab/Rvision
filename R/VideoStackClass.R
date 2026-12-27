@@ -420,7 +420,7 @@ readFrame.VideoStack <- function(x, pos, target = "new") {
 
   # checked before any frame position moves
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+    checkTarget(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
   } else if (!identical(target, "new")) {
     stop("'target' must be an Image object or \"new\".")
   }
@@ -459,7 +459,7 @@ readNext.VideoStack <- function(x, target = "new") {
 
   # checked before any frame position moves
   if (isImage(target)) {
-    check_target(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
+    checkTarget(target, nrow(x), ncol(x), nchan(target), bitdepth(target))
   } else if (!identical(target, "new")) {
     stop("'target' must be an Image object or \"new\".")
   }

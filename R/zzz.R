@@ -7,11 +7,11 @@
 #' @importFrom stats median.default
 #' @importFrom grDevices col2rgb
 
-is_string <- function(x) {
+isString <- function(x) {
   is.character(x) && length(x) == 1 && !is.na(x)
 }
 
-is_whole <- function(x) {
+isWhole <- function(x) {
   is.numeric(x) &&
     length(x) == 1 &&
     is.finite(x) &&
@@ -21,13 +21,13 @@ is_whole <- function(x) {
 
 # OpenCV treats a very small input as a scalar, and sizes the result from the
 # other one
-larger_image <- function(e1, e2) {
+largerImage <- function(e1, e2) {
   if (prod(dim(e2)) > prod(dim(e1))) e2 else e1
 }
 
 
 # `_depth`() stops for a depth that Rvision does not handle
-check_file_depth <- function(image, arg) {
+checkFileDepth <- function(image, arg) {
   force(image) # a load error must not reach the handler
   tryCatch(`_depth`(image), error = function(e) {
     stop(
@@ -41,7 +41,7 @@ check_file_depth <- function(image, arg) {
 }
 
 
-check_target <- function(target, nrow, ncol, nchan, bitdepth) {
+checkTarget <- function(target, nrow, ncol, nchan, bitdepth) {
   if (
     !identical(as.double(dim(target)), as.double(c(nrow, ncol, nchan))) ||
       bitdepth(target) != bitdepth
@@ -63,7 +63,7 @@ check_target <- function(target, nrow, ncol, nchan, bitdepth) {
 }
 
 # OpenCV does not check the byte count, which can wrap around and crash R
-check_image_size <- function(nrow, ncol, nchan, bitdepth, args) {
+checkImageSize <- function(nrow, ncol, nchan, bitdepth, args) {
   bytes <- as.double(nrow) *
     ncol *
     nchan *
@@ -109,11 +109,11 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_plus`(e1, e2, target)
     }
   )
@@ -122,8 +122,8 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_plus`(e1, e2, e1)
       } else if (target == "new") {
@@ -143,9 +143,9 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -154,7 +154,7 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
@@ -171,9 +171,9 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -182,7 +182,7 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
@@ -199,8 +199,8 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_plus`(e1, e2, out)
       out
@@ -211,7 +211,7 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
@@ -222,7 +222,7 @@ methods::evalqOnLoad({
     "add",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
@@ -235,11 +235,11 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_minus`(e1, e2, target)
     }
   )
@@ -248,8 +248,8 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_minus`(e1, e2, e1)
       } else if (target == "new") {
@@ -266,9 +266,9 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, target)
     }
   )
@@ -277,7 +277,7 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, e1)
       } else if (target == "new") {
@@ -294,9 +294,9 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, target)
     }
   )
@@ -305,7 +305,7 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, e2)
       } else if (target == "new") {
@@ -322,8 +322,8 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_minus`(e1, e2, out)
       out
@@ -334,7 +334,7 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_minusScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, out)
       out
@@ -345,7 +345,7 @@ methods::evalqOnLoad({
     "subtract",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_minusScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, out)
       out
@@ -358,11 +358,11 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_multiply`(e1, e2, target)
     }
   )
@@ -371,8 +371,8 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_multiply`(e1, e2, e1)
       } else if (target == "new") {
@@ -389,9 +389,9 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -400,7 +400,7 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
@@ -417,9 +417,9 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -428,7 +428,7 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
@@ -445,8 +445,8 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_multiply`(e1, e2, out)
       out
@@ -457,7 +457,7 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_multiplyScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
@@ -468,7 +468,7 @@ methods::evalqOnLoad({
     "multiply",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_multiplyScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
@@ -481,11 +481,11 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
       `_divide`(e1, e2, target)
     }
   )
@@ -494,8 +494,8 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_divide`(e1, e2, e1)
       } else if (target == "new") {
@@ -512,9 +512,9 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
       `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, target)
     }
   )
@@ -523,7 +523,7 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, e1)
       } else if (target == "new") {
@@ -540,9 +540,9 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
       `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, target)
     }
   )
@@ -551,7 +551,7 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, e2)
       } else if (target == "new") {
@@ -568,8 +568,8 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_divide`(e1, e2, out)
       out
@@ -580,7 +580,7 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_divideScalar`(e1, rep(e2, length.out = nchan(e1)), TRUE, out)
       out
@@ -591,7 +591,7 @@ methods::evalqOnLoad({
     "divide",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_divideScalar`(e2, rep(e1, length.out = nchan(e2)), FALSE, out)
       out
@@ -818,11 +818,11 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       `_absdiff`(e1, e2, target)
     }
   )
@@ -831,8 +831,8 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_absdiff`(e1, e2, e1)
       } else if (target == "new") {
@@ -849,9 +849,9 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -860,7 +860,7 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
@@ -877,9 +877,9 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -888,7 +888,7 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
@@ -905,8 +905,8 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_absdiff`(e1, e2, out)
       out
@@ -917,7 +917,7 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
@@ -928,7 +928,7 @@ methods::evalqOnLoad({
     "absdiff",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
@@ -996,7 +996,7 @@ methods::evalqOnLoad({
     }
 
     if (isImage(target)) {
-      check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
+      checkTarget(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
       `_exp`(x, target)
     } else if (target == "self") {
@@ -1085,7 +1085,7 @@ methods::evalqOnLoad({
     }
 
     if (isImage(target)) {
-      check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
+      checkTarget(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
       `_log`(x, target)
     } else if (target == "self") {
@@ -1099,7 +1099,7 @@ methods::evalqOnLoad({
     }
   })
 
-  log_other <- function(x, target, ..., base) {
+  logOther <- function(x, target, ..., base) {
     # the generic fills in "new" when no second argument is given
     if (!missing(target) && !identical(target, "new")) {
       base::log(x, target, ...)
@@ -1109,9 +1109,9 @@ methods::evalqOnLoad({
       base::log(x, base, ...)
     }
   }
-  setMethod("log", "array", log_other)
+  setMethod("log", "array", logOther)
   # for a 'ts', which else reaches a method that drops the base
-  setMethod("log", "structure", log_other)
+  setMethod("log", "structure", logOther)
 })
 
 
@@ -1173,7 +1173,7 @@ methods::evalqOnLoad({
     }
 
     if (isImage(target)) {
-      check_target(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
+      checkTarget(target, nrow(x), ncol(x), nchan(x), bitdepth(x))
 
       `_sqrt`(x, target)
     } else if (target == "self") {
@@ -1255,15 +1255,15 @@ methods::evalqOnLoad({
     test <- sapply(x, function(x) class(x) == "Rcpp_Image")
     if (all(test)) {
       for (img in x) {
-        check_restored(img, "x")
+        checkRestored(img, "x")
       }
       if (inherits(target, "Rcpp_Image")) {
-        check_restored(target, "target")
+        checkRestored(target, "target")
       }
 
       if (isImage(target)) {
         depth <- bitdepth(target)
-        check_target(
+        checkTarget(
           target,
           nrow(x[[1]]),
           ncol(x[[1]]),
@@ -1297,7 +1297,7 @@ methods::evalqOnLoad({
   })
 
   setMethod("sum", "Rcpp_Image", function(x, ...) {
-    check_restored(x, "x")
+    checkRestored(x, "x")
     sum <- `_sumPx`(x)
     names(sum) <- switch(
       nchan(x),
@@ -1316,11 +1316,11 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1335,8 +1335,8 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1359,9 +1359,9 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -1370,7 +1370,7 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
@@ -1387,9 +1387,9 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -1398,7 +1398,7 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
@@ -1415,8 +1415,8 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1433,7 +1433,7 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_bitMinScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
@@ -1444,7 +1444,7 @@ methods::evalqOnLoad({
     "bitMin",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_bitMinScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
@@ -1457,11 +1457,11 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1476,8 +1476,8 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1500,9 +1500,9 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -1511,7 +1511,7 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
@@ -1528,9 +1528,9 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -1539,7 +1539,7 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
@@ -1556,8 +1556,8 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (any(dim(e1) != dim(e2)) | bitdepth(e1) != bitdepth(e2)) {
         stop(
           "'e1' and 'e2' must be Image objects with same dimensions, number of channels, and bit depth."
@@ -1574,7 +1574,7 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_bitMaxScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
@@ -1585,7 +1585,7 @@ methods::evalqOnLoad({
     "bitMax",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_bitMaxScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
@@ -1613,11 +1613,11 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, comparison, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), "8U")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), "8U")
       `_compare`(e1, e2, comparison(comparison), target)
     }
   )
@@ -1626,8 +1626,8 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, comparison, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_compare`(e1, e2, comparison(comparison), e1)
       } else if (target == "new") {
@@ -1644,8 +1644,8 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, comparison, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_compare`(e1, e2, comparison(comparison), out)
       out
@@ -1656,9 +1656,9 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, comparison, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), "8U")
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), "8U")
       `_compareScalar`(
         e1,
         rep(e2, length.out = nchan(e1)),
@@ -1672,7 +1672,7 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, comparison, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_compareScalar`(
           e1,
@@ -1699,7 +1699,7 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, comparison, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_compareScalar`(
         e1,
@@ -1715,9 +1715,9 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, comparison, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), "8U")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), "8U")
       `_compareScalar`(
         e2,
         rep(e1, length.out = nchan(e2)),
@@ -1731,7 +1731,7 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, comparison, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_compareScalar`(
           e2,
@@ -1758,7 +1758,7 @@ methods::evalqOnLoad({
     "compare",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, comparison, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_compareScalar`(
         e2,
@@ -2093,11 +2093,11 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       `_and`(e1, e2, target)
     }
   )
@@ -2106,8 +2106,8 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_and`(e1, e2, e1)
       } else if (target == "new") {
@@ -2124,9 +2124,9 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_andScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -2135,7 +2135,7 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_andScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
@@ -2152,9 +2152,9 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_andScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -2163,7 +2163,7 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_andScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
@@ -2180,8 +2180,8 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_and`(e1, e2, out)
       out
@@ -2192,7 +2192,7 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_andScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
@@ -2203,7 +2203,7 @@ methods::evalqOnLoad({
     "bitAnd",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_andScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
@@ -2216,11 +2216,11 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      big <- larger_image(e1, e2)
-      check_target(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      big <- largerImage(e1, e2)
+      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
       `_or`(e1, e2, target)
     }
   )
@@ -2229,8 +2229,8 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_or`(e1, e2, e1)
       } else if (target == "new") {
@@ -2247,9 +2247,9 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_orScalar`(e1, rep(e2, length.out = nchan(e1)), target)
     }
   )
@@ -2258,7 +2258,7 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_orScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
       } else if (target == "new") {
@@ -2275,9 +2275,9 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
-      check_restored(target, "target")
-      check_target(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
+      checkRestored(e2, "e2")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
       `_orScalar`(e2, rep(e1, length.out = nchan(e2)), target)
     }
   )
@@ -2286,7 +2286,7 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       if (target == "self") {
         `_orScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
       } else if (target == "new") {
@@ -2303,8 +2303,8 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
-      check_restored(e2, "e2")
+      checkRestored(e1, "e1")
+      checkRestored(e2, "e2")
       out <- cloneImage(e1)
       `_or`(e1, e2, out)
       out
@@ -2315,7 +2315,7 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_orScalar`(e1, rep(e2, length.out = nchan(e1)), out)
       out
@@ -2326,7 +2326,7 @@ methods::evalqOnLoad({
     "bitOr",
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
-      check_restored(e2, "e2")
+      checkRestored(e2, "e2")
       out <- cloneImage(e2)
       `_orScalar`(e2, rep(e1, length.out = nchan(e2)), out)
       out
@@ -2339,9 +2339,9 @@ methods::evalqOnLoad({
     "bitNot",
     signature(e1 = "Rcpp_Image", target = "Rcpp_Image"),
     function(e1, target) {
-      check_restored(e1, "e1")
-      check_restored(target, "target")
-      check_target(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
+      checkRestored(e1, "e1")
+      checkRestored(target, "target")
+      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
       `_not`(e1, target)
     }
   )
@@ -2350,7 +2350,7 @@ methods::evalqOnLoad({
     "bitNot",
     signature(e1 = "Rcpp_Image", target = "character"),
     function(e1, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       if (target == "self") {
         `_not`(e1, e1)
       } else if (target == "new") {
@@ -2367,7 +2367,7 @@ methods::evalqOnLoad({
     "bitNot",
     signature(e1 = "Rcpp_Image", target = "missing"),
     function(e1, target) {
-      check_restored(e1, "e1")
+      checkRestored(e1, "e1")
       out <- cloneImage(e1)
       `_not`(e1, out)
       out

@@ -218,15 +218,15 @@ mean.list <- function(x, target = "new", ...) {
   test <- sapply(x, function(x) class(x) == "Rcpp_Image")
   if (all(test)) {
     for (img in x) {
-      check_restored(img, "x")
+      checkRestored(img, "x")
     }
     if (inherits(target, "Rcpp_Image")) {
-      check_restored(target, "target")
+      checkRestored(target, "target")
     }
 
     if (isImage(target)) {
       depth <- if (bitdepth(target) == "64F") "64F" else "32F"
-      check_target(target, nrow(x[[1]]), ncol(x[[1]]), nchan(x[[1]]), depth)
+      checkTarget(target, nrow(x[[1]]), ncol(x[[1]]), nchan(x[[1]]), depth)
 
       # not summed in 'target', which holds old values and can be one of 'x'
       out <- zeros(nrow(target), ncol(target), nchan(target), depth)
