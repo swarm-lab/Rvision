@@ -4,6 +4,7 @@ using namespace Rcpp;
 
 #include "opencv2/opencv.hpp"
 #include "opencv2/ximgproc.hpp"
+#include <unordered_map>
 #include "utils.h"
 #include "opencvR.h"
 #include "helpers.h"

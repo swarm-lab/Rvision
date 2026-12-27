@@ -1,72 +1,48 @@
-int getCapPropId(std::string propId) {
-  int numPropId = 79;
+// Intent: the OpenCV number of a video or stream property, named as in
+// cv::VideoCaptureProperties without the "CAP_PROP_" prefix.
+int getCapPropId(const std::string &propId) {
+#define CAP_PROP(name) {#name, cv::CAP_PROP_##name}
+  static const std::unordered_map<std::string, int> ids = {
+    CAP_PROP(POS_MSEC), CAP_PROP(POS_FRAMES), CAP_PROP(POS_AVI_RATIO),
+    CAP_PROP(FRAME_WIDTH), CAP_PROP(FRAME_HEIGHT), CAP_PROP(FPS),
+    CAP_PROP(FOURCC), CAP_PROP(FRAME_COUNT), CAP_PROP(FORMAT), CAP_PROP(MODE),
+    CAP_PROP(BRIGHTNESS), CAP_PROP(CONTRAST), CAP_PROP(SATURATION),
+    CAP_PROP(HUE), CAP_PROP(GAIN), CAP_PROP(EXPOSURE), CAP_PROP(CONVERT_RGB),
+    CAP_PROP(WHITE_BALANCE_BLUE_U), CAP_PROP(RECTIFICATION),
+    CAP_PROP(MONOCHROME), CAP_PROP(SHARPNESS), CAP_PROP(AUTO_EXPOSURE),
+    CAP_PROP(GAMMA), CAP_PROP(TEMPERATURE), CAP_PROP(TRIGGER),
+    CAP_PROP(TRIGGER_DELAY), CAP_PROP(WHITE_BALANCE_RED_V), CAP_PROP(ZOOM),
+    CAP_PROP(FOCUS), CAP_PROP(GUID), CAP_PROP(ISO_SPEED), CAP_PROP(BACKLIGHT),
+    CAP_PROP(PAN), CAP_PROP(TILT), CAP_PROP(ROLL), CAP_PROP(IRIS),
+    CAP_PROP(SETTINGS), CAP_PROP(BUFFERSIZE), CAP_PROP(AUTOFOCUS),
+    CAP_PROP(SAR_NUM), CAP_PROP(SAR_DEN), CAP_PROP(BACKEND), CAP_PROP(CHANNEL),
+    CAP_PROP(AUTO_WB), CAP_PROP(WB_TEMPERATURE), CAP_PROP(CODEC_PIXEL_FORMAT),
+    CAP_PROP(BITRATE), CAP_PROP(ORIENTATION_META), CAP_PROP(ORIENTATION_AUTO),
+    CAP_PROP(HW_ACCELERATION), CAP_PROP(HW_DEVICE),
+    CAP_PROP(HW_ACCELERATION_USE_OPENCL), CAP_PROP(OPEN_TIMEOUT_MSEC),
+    CAP_PROP(READ_TIMEOUT_MSEC), CAP_PROP(STREAM_OPEN_TIME_USEC),
+    CAP_PROP(VIDEO_TOTAL_CHANNELS), CAP_PROP(VIDEO_STREAM),
+    CAP_PROP(AUDIO_STREAM), CAP_PROP(AUDIO_POS), CAP_PROP(AUDIO_SHIFT_NSEC),
+    CAP_PROP(AUDIO_DATA_DEPTH), CAP_PROP(AUDIO_SAMPLES_PER_SECOND),
+    CAP_PROP(AUDIO_BASE_INDEX), CAP_PROP(AUDIO_TOTAL_CHANNELS),
+    CAP_PROP(AUDIO_TOTAL_STREAMS), CAP_PROP(AUDIO_SYNCHRONIZE),
+    CAP_PROP(LRF_HAS_KEY_FRAME), CAP_PROP(CODEC_EXTRADATA_INDEX),
+    CAP_PROP(FRAME_TYPE), CAP_PROP(N_THREADS), CAP_PROP(PTS),
+    CAP_PROP(DTS_DELAY), CAP_PROP(IMAGE_SEQ_START),
+    CAP_PROP(DC1394_OFF), CAP_PROP(DC1394_MODE_MANUAL),
+    CAP_PROP(DC1394_MODE_AUTO), CAP_PROP(DC1394_MODE_ONE_PUSH_AUTO),
+    CAP_PROP(IOS_DEVICE_FOCUS), CAP_PROP(IOS_DEVICE_EXPOSURE),
+    CAP_PROP(IOS_DEVICE_FLASH), CAP_PROP(IOS_DEVICE_WHITEBALANCE),
+    CAP_PROP(IOS_DEVICE_TORCH)
+  };
+#undef CAP_PROP
 
-  int enum_ints[] = {cv::CAP_PROP_DC1394_OFF, cv::CAP_PROP_DC1394_MODE_MANUAL,
-                     cv::CAP_PROP_DC1394_MODE_AUTO, cv::CAP_PROP_DC1394_MODE_ONE_PUSH_AUTO,
-                     cv::CAP_PROP_POS_MSEC, cv::CAP_PROP_POS_FRAMES, cv::CAP_PROP_POS_AVI_RATIO,
-                     cv::CAP_PROP_FRAME_WIDTH, cv::CAP_PROP_FRAME_HEIGHT, cv::CAP_PROP_FPS,
-                     cv::CAP_PROP_FOURCC, cv::CAP_PROP_FRAME_COUNT, cv::CAP_PROP_FORMAT,
-                     cv::CAP_PROP_MODE, cv::CAP_PROP_BRIGHTNESS, cv::CAP_PROP_CONTRAST,
-                     cv::CAP_PROP_SATURATION, cv::CAP_PROP_HUE, cv::CAP_PROP_GAIN,
-                     cv::CAP_PROP_EXPOSURE, cv::CAP_PROP_CONVERT_RGB,
-                     cv::CAP_PROP_WHITE_BALANCE_BLUE_U, cv::CAP_PROP_RECTIFICATION,
-                     cv::CAP_PROP_MONOCHROME, cv::CAP_PROP_SHARPNESS, cv::CAP_PROP_AUTO_EXPOSURE,
-                     cv::CAP_PROP_GAMMA, cv::CAP_PROP_TEMPERATURE, cv::CAP_PROP_TRIGGER,
-                     cv::CAP_PROP_TRIGGER_DELAY, cv::CAP_PROP_WHITE_BALANCE_RED_V,
-                     cv::CAP_PROP_ZOOM, cv::CAP_PROP_FOCUS, cv::CAP_PROP_GUID,
-                     cv::CAP_PROP_ISO_SPEED, cv::CAP_PROP_BACKLIGHT,
-                     cv::CAP_PROP_PAN, cv::CAP_PROP_TILT, cv::CAP_PROP_ROLL, cv::CAP_PROP_IRIS,
-                     cv::CAP_PROP_SETTINGS, cv::CAP_PROP_BUFFERSIZE, cv::CAP_PROP_AUTOFOCUS,
-                     cv::CAP_PROP_SAR_NUM, cv::CAP_PROP_SAR_DEN, cv::CAP_PROP_BACKEND,
-                     cv::CAP_PROP_CHANNEL, cv::CAP_PROP_AUTO_WB, cv::CAP_PROP_WB_TEMPERATURE,
-                     cv::CAP_PROP_CODEC_PIXEL_FORMAT, cv::CAP_PROP_BITRATE, cv::CAP_PROP_ORIENTATION_META,
-                     cv::CAP_PROP_ORIENTATION_AUTO, cv::CAP_PROP_HW_ACCELERATION,
-                     cv::CAP_PROP_HW_DEVICE, cv::CAP_PROP_HW_ACCELERATION_USE_OPENCL,
-                     cv::CAP_PROP_OPEN_TIMEOUT_MSEC, cv::CAP_PROP_READ_TIMEOUT_MSEC,
-                     cv::CAP_PROP_STREAM_OPEN_TIME_USEC, cv::CAP_PROP_VIDEO_TOTAL_CHANNELS,
-                     cv::CAP_PROP_VIDEO_STREAM, cv::CAP_PROP_AUDIO_STREAM,
-                     cv::CAP_PROP_AUDIO_POS, cv::CAP_PROP_AUDIO_SHIFT_NSEC,
-                     cv::CAP_PROP_AUDIO_DATA_DEPTH, cv::CAP_PROP_AUDIO_SAMPLES_PER_SECOND,
-                     cv::CAP_PROP_AUDIO_BASE_INDEX, cv::CAP_PROP_AUDIO_TOTAL_CHANNELS,
-                     cv::CAP_PROP_AUDIO_TOTAL_STREAMS, cv::CAP_PROP_AUDIO_SYNCHRONIZE,
-                     cv::CAP_PROP_LRF_HAS_KEY_FRAME, cv::CAP_PROP_CODEC_EXTRADATA_INDEX,
-                     cv::CAP_PROP_FRAME_TYPE, cv::CAP_PROP_N_THREADS, 
-                     cv::CAP_PROP_IOS_DEVICE_FOCUS, cv::CAP_PROP_IOS_DEVICE_EXPOSURE,
-                     cv::CAP_PROP_IOS_DEVICE_FLASH, cv::CAP_PROP_IOS_DEVICE_WHITEBALANCE,
-                     cv::CAP_PROP_IOS_DEVICE_TORCH
-};
+  const auto it = ids.find(propId);
 
-  std::string enum_strings[] = {"DC1394_OFF", "DC1394_MODE_MANUAL", "DC1394_MODE_AUTO",
-                                "DC1394_MODE_ONE_PUSH_AUTO", "POS_MSEC", "POS_FRAMES",
-                                "POS_AVI_RATIO", "FRAME_WIDTH", "FRAME_HEIGHT", "FPS",
-                                "FOURCC", "FRAME_COUNT", "FORMAT", "MODE", "BRIGHTNESS",
-                                "CONTRAST", "SATURATION", "HUE", "GAIN", "EXPOSURE",
-                                "CONVERT_RGB", "WHITE_BALANCE_BLUE_U", "RECTIFICATION",
-                                "MONOCHROME", "SHARPNESS", "AUTO_EXPOSURE", "GAMMA",
-                                "TEMPERATURE", "TRIGGER", "TRIGGER_DELAY",
-                                "WHITE_BALANCE_RED_V", "ZOOM", "FOCUS", "GUID",
-                                "ISO_SPEED", "BACKLIGHT", "PAN", "TILT",
-                                "ROLL", "IRIS", "SETTINGS", "BUFFERSIZE", "AUTOFOCUS",
-                                "SAR_NUM", "SAR_DEN", "BACKEND", "CHANNEL", "AUTO_WB",
-                                "WB_TEMPERATURE", "CODEC_PIXEL_FORMAT", "BITRATE",
-                                "ORIENTATION_META", "ORIENTATION_AUTO", "HW_ACCELERATION",
-                                "HW_DEVICE", "HW_ACCELERATION_USE_OPENCL",
-                                "OPEN_TIMEOUT_MSEC", "READ_TIMEOUT_MSEC",
-                                "STREAM_OPEN_TIME_USEC", "VIDEO_TOTAL_CHANNELS",
-                                "VIDEO_STREAM", "AUDIO_STREAM", "AUDIO_POS",
-                                "AUDIO_SHIFT_NSEC", "AUDIO_DATA_DEPTH",
-                                "AUDIO_SAMPLES_PER_SECOND", "AUDIO_BASE_INDEX",
-                                "AUDIO_TOTAL_CHANNELS", "AUDIO_TOTAL_STREAMS",
-                                "AUDIO_SYNCHRONIZE", "LRF_HAS_KEY_FRAME",
-                                "CODEC_EXTRADATA_INDEX", "FRAME_TYPE", "N_THREADS",
-                                "IOS_DEVICE_FOCUS", "IOS_DEVICE_EXPOSURE", "IOS_DEVICE_FLASH",
-                                "IOS_DEVICE_WHITEBALANCE", "IOS_DEVICE_TORCH"};
+  if (it == ids.end())
+    Rcpp::stop("'property' must be a known property name.");
 
-  for(int i = 0; i < numPropId; i++) {
-    if(propId == enum_strings[i]) return enum_ints[i];
-  }
-
-  Rcpp::stop("'property' must be a known property name.");
+  return it->second;
 }
 
 int getVWPropId(std::string propId) {

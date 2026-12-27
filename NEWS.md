@@ -79,6 +79,7 @@
 
 * Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Explicit colors now warn when a 1- or 2-channel image loses color information. Default colors do not warn.
 * Add createHanningWindow and phaseCorrelate functions.
+* getProp() and setProp() of Video and Stream objects now accept the properties "PTS", "DTS_DELAY" and "IMAGE_SEQ_START".
 * pyrUp: the new argument output_size gives an odd size, such as that of an image before pyrDown.
 * Add warpPolar function. The argument output_size sets the size of the result, and a target must have that size.
 * Add toGPU and fromGPU functions to move an Image between the CPU and the GPU.

@@ -114,6 +114,14 @@ test_that("readFrame() and readNext() require a target of the frame shape", {
   expect_error(readNext(v, target = small), "'target'")
 })
 
+test_that("getProp() reads the property that its name says", {
+  v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
+  withr::defer(`_releaseVideo`(v))
+
+  expect_equal(getProp(v, "FRAME_WIDTH"), ncol(v))
+  expect_equal(getProp(v, "FRAME_HEIGHT"), nrow(v))
+})
+
 test_that("readNext() accepts a gray target and keeps it past the end", {
   # A random temp name can hold a digit run that OpenCV reads as a frame number.
   f <- file.path(withr::local_tempdir(), "frame.png")
