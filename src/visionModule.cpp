@@ -51,7 +51,7 @@ RCPP_MODULE(class_Image) {
     _["width"], _["height"], _["target"]), "");
   Rcpp::function("_copyMakeBorder", &_copyMakeBorder, List::create(_["image"], _["top"],
     _["bottom"], _["left"], _["right"], _["borderType"], _["borderColor"], _["target"]), "");
-  Rcpp::function("_zeros", &_zeros, List::create(_["nrow"], _["ncol"], _["type"]), "");
+  Rcpp::function("_zeros", &_zeros, List::create(_["nrow"], _["ncol"], _["bitdepth"], _["nchan"]), "");
   Rcpp::function("_repeat", &_repeat, List::create(_["image"], _["ny"], _["nx"], _["target"]), "");
   Rcpp::function("_randu", &_randu, List::create(_["image"], _["low"], _["high"]), "");
   Rcpp::function("_randn", &_randn, List::create(_["image"], _["mean"], _["stddev"]), "");

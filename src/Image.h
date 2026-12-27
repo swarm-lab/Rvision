@@ -263,7 +263,7 @@ int Image::nchan() {
 }
 
 std::string Image::depth() {
-  return type2str(inArr(*this).depth());
+  return depth2str(inArr(*this).depth());
 }
 
 Rcpp::NumericVector Image::toR() {
@@ -401,8 +401,8 @@ void _copyMakeBorder(Image &image, int top, int bottom, int left, int right,
                      borderType, col2Scalar(borderColor));
 }
 
-Image _zeros(int nrow, int ncol, std::string type) {
-  return Image(cv::Mat::zeros(nrow, ncol, str2type(type)));
+Image _zeros(int nrow, int ncol, std::string bitdepth, int nchan) {
+  return Image(cv::Mat::zeros(nrow, ncol, CV_MAKETYPE(str2depth(bitdepth), nchan)));
 }
 
 void _repeat(Image& image, int ny, int nx, Image& target) {
@@ -434,7 +434,7 @@ Image _readHIS(std::string filename) {
   his.seekg(9 * sizeof(int16_t), his.beg);
   his.read(reinterpret_cast<char*>(&ncol), sizeof(int16_t));
 
-  Image out = _zeros(nrow, ncol, "16UC1");
+  Image out = _zeros(nrow, ncol, "16U", 1);
   his.seekg(68 + header_size, his.beg);
 
   for (int i = 0; i < nrow; ++i) {

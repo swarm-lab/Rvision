@@ -1574,7 +1574,8 @@ border <- function(
     out <- `_zeros`(
       nrow(image) + top + bottom,
       ncol(image) + left + right,
-      paste0(bitdepth(image), "C", nchan(image))
+      bitdepth(image),
+      nchan(image)
     )
     if (onGPU(image)) {
       toGPU(out)
@@ -1716,7 +1717,8 @@ subImage <- function(image, x, y, width, height, target = "new") {
     out <- `_zeros`(
       height,
       width,
-      paste0(bitdepth(image), "C", nchan(image))
+      bitdepth(image),
+      nchan(image)
     )
     if (onGPU(image)) {
       toGPU(out)
@@ -1809,7 +1811,7 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     "'nrow', 'ncol', 'nchan' and 'bitdepth'"
   )
 
-  `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
+  `_zeros`(nrow, ncol, bitdepth, nchan)
 }
 
 
@@ -1893,7 +1895,7 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
     "'nrow', 'ncol', 'nchan' and 'bitdepth'"
   )
 
-  out <- `_zeros`(nrow, ncol, paste0(bitdepth, "C", nchan))
+  out <- `_zeros`(nrow, ncol, bitdepth, nchan)
   out %i+% 1
   out
 }
