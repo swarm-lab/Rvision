@@ -323,6 +323,8 @@ isImage <- function(object) {
 }
 
 
+# Intent: make an Image a GPU image in place and return it invisibly. It stops
+# for anything that is not an Image.
 #' @title Move an Image Between the CPU and the GPU
 #'
 #' @description \code{toGPU} copies the pixels of an \code{\link{Image}} object

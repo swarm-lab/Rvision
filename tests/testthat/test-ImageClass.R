@@ -1575,6 +1575,13 @@ test_that("fromGPU() returns the image invisibly", {
   expect_identical(out, img)
 })
 
+test_that("toGPU() returns the image invisibly", {
+  img <- zeros(2, 3)
+
+  out <- expect_invisible(toGPU(img))
+  expect_identical(out, img)
+})
+
 test_that("toGPU() warns and keeps a GPU image on the GPU", {
   img <- toGPU(zeros(2, 3))
 
