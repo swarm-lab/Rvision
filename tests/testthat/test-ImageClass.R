@@ -894,6 +894,33 @@ test_that("write.Image() and writeMulti() write .pam files that can be read back
   }
 })
 
+test_that("write.Image() writes a GPU image and leaves it on the GPU", {
+  file <- withr::local_tempfile(fileext = ".png")
+  img <- zeros(2, 3, 3, "8U")
+  pset(img, 2, 1, matrix(c(10, 20, 30)))
+  pixels <- as.array(img)
+  toGPU(img)
+
+  write.Image(img, file)
+
+  expect_true(onGPU(img))
+  expect_identical(as.array(image(file)), pixels)
+})
+
+test_that("write.Image() keeps the old file when writing fails", {
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "a.jpg")
+  writeLines("old", file)
+
+  # More rows than the JPEG format holds
+  expect_error(
+    write.Image(zeros(70000, 1), file, overwrite = TRUE),
+    "could not be saved"
+  )
+  expect_identical(readLines(file), "old")
+  expect_identical(list.files(dir), "a.jpg")
+})
+
 test_that("write.Image() and writeMulti() say why a file was not saved", {
   img <- zeros(4, 4, 3, "8U")
   no_folder <- file.path(withr::local_tempfile(), "a.png")

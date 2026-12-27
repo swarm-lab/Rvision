@@ -149,6 +149,8 @@ std::vector<int> writeParams(const std::string& file, int channels) {
   return {};
 }
 
+// Intent: write the image in the format of the file extension, without changing
+// it. False if OpenCV cannot write it, which can delete an existing file.
 bool Image::write(std::string outputFile) {
   try {
     cv::Mat m = this->onGPU() ? this->umat().getMat(cv::ACCESS_READ) : this->mat();
@@ -356,6 +358,8 @@ Rcpp::List _readMulti(std::string file) {
   return out;
 }
 
+// To fix: a failed cv::imwritemulti() probably deletes an existing file, as
+// cv::imwrite() does (not tested). See write.Image().
 bool _writeMulti(std::string file, Rcpp::List imgList) {
   std::vector<cv::Mat> mats;
   for (unsigned int i = 0; i < imgList.size(); i++) {

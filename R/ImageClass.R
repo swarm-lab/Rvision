@@ -426,7 +426,8 @@ warn_depth_loss <- function(file, depths) {
 #'
 #' @note The function will guess the format of the output file using the file
 #'  extension provided by the user. A warning is given if the file format cannot
-#'  hold the bit depth of the image. The file is still written.
+#'  hold the bit depth of the image. The file is still written. An existing file
+#'  is replaced only if writing succeeds.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -456,7 +457,16 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("The folder of 'file' does not exist.")
   }
 
-  if (!`_write`(x, file)) {
+  # OpenCV deletes its file when some writes fail: write next to 'file', with the
+  # same extension, and replace 'file' only on success
+  tmp <- tempfile(
+    "rvision",
+    dirname(file),
+    sub("^.*(?=\\.)", "", basename(file), perl = TRUE)
+  )
+  on.exit(unlink(tmp))
+
+  if (!`_write`(x, tmp) || !file.rename(tmp, file)) {
     stop(
       "The image could not be saved. Check that OpenCV can write the format of ",
       "'file' with bit depth ",
