@@ -174,6 +174,31 @@ test_that("readMulti() reports a file that is not an image", {
   expect_snapshot(readMulti(file), error = TRUE)
 })
 
+test_that("image() and readMulti() reject a file of unsupported depth", {
+  # A 1 x 1 unsigned 32-bit TIFF: OpenCV reads it, and cannot write it
+  file <- withr::local_tempfile(fileext = ".tiff")
+  con <- file(file, "wb")
+  int <- function(x, size = 2L) writeBin(as.integer(x), con, size, "little")
+  writeBin(charToRaw("II"), con)
+  int(42)
+  int(12, 4L) # offset of the tag table
+  int(0, 4L) # the pixel
+  # width, height, bits, compression, photometric, offset, channels, rows,
+  # bytes, sample format
+  tags <- c(256, 257, 258, 259, 262, 273, 277, 278, 279, 339)
+  values <- c(1, 1, 32, 1, 1, 8, 1, 1, 4, 1)
+  int(length(tags))
+  for (i in seq_along(tags)) {
+    int(c(tags[i], 4)) # type 4: 32-bit value
+    int(c(1, values[i]), 4L)
+  }
+  int(0, 4L)
+  close(con)
+
+  expect_error(image(file), "'...' must be a file with depth", fixed = TRUE)
+  expect_error(readMulti(file), "'x' must be a file with depth", fixed = TRUE)
+})
+
 test_that("readMulti() keeps all four channels of each page", {
   file <- withr::local_tempfile(fileext = ".tif")
   page <- zeros(2, 3, 4, "8U")

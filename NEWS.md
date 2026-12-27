@@ -28,6 +28,7 @@
 * video(), stream(), queue() and videoWriter() now check their arguments and name the invalid one. Before, some wrong arguments stopped R.
 * queue() now rejects a number for overflow, and invertFourcc() rejects a fraction. fourcc(), videoWriter() and plotOF() give a clear error for an invalid argument, and so do unknown property and API names. stream() no longer turns a string of class AsIs into NA.
 * image() now gives an error for NA_character_ instead of reading a file named NA.
+* image() and readMulti() now give an error for a file with an unsupported depth, such as 32-bit unsigned or 64-bit integer. Before, they gave an image that Rvision could not use.
 
 * Image, Video, Stream, Queue and VideoWriter objects restored from a file now give an error instead of crashing R.
 * mean(), cartToPolar(), polarToCart() and phaseCorrelate() now give an error for an invalid mask, window or output argument instead of ignoring it.

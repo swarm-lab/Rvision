@@ -26,6 +26,21 @@ larger_image <- function(e1, e2) {
 }
 
 
+# `_depth`() stops for a depth that Rvision does not handle
+check_file_depth <- function(image, arg) {
+  force(image) # a load error must not reach the handler
+  tryCatch(`_depth`(image), error = function(e) {
+    stop(
+      "'",
+      arg,
+      "' must be a file with depth 8U, 8S, 16U, 16S, 32S, 32F or 64F.",
+      call. = FALSE
+    )
+  })
+  image
+}
+
+
 check_target <- function(target, nrow, ncol, nchan, bitdepth) {
   if (
     !identical(as.double(dim(target)), as.double(c(nrow, ncol, nchan))) ||

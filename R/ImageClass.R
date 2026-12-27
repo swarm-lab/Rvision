@@ -76,7 +76,7 @@ image <- function(..., bitdepth = NULL) {
   }
 
   if (...length() == 1 && is_string(..1)) {
-    return(`_imageFromFile`(path.expand(..1)))
+    return(check_file_depth(`_imageFromFile`(path.expand(..1)), "..."))
   }
 
   if (...length() > 1 || !is.numeric(..1)) {
@@ -1005,7 +1005,7 @@ readMulti <- function(x) {
     )
   }
 
-  out
+  lapply(out, check_file_depth, arg = "x")
 }
 
 
