@@ -1297,8 +1297,7 @@ pset <- function(image, x, y, color, scale = FALSE) {
         u,
         alpha = nchan(image) == 4,
         scale = scale,
-        image = image,
-        warn = !missing(color)
+        image = image
       )[,
         match(cr, u),
         drop = FALSE
@@ -1623,8 +1622,7 @@ border <- function(
         border_color,
         alpha = nchan(image) == 4,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       target
     )
@@ -1640,8 +1638,7 @@ border <- function(
         border_color,
         alpha = nchan(image) == 4,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       image
     )
@@ -1666,8 +1663,7 @@ border <- function(
         border_color,
         alpha = nchan(image) == 4,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       out
     )

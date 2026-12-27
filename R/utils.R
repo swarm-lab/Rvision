@@ -6,6 +6,8 @@
 }
 
 
+# Intent: R colors as BGR values, scaled to the depth of 'image' on request.
+# It warns when 'image' cannot hold a color.
 #' @title Color to BGR Conversion
 #'
 #' @description Convert R colors to BGR (blue/green/red) channel values.
@@ -25,10 +27,6 @@
 #'  \code{scale = TRUE}. Its bit depth determines the scale, and its number
 #'  of channels determines whether a color-loss warning is needed.
 #'
-#' @param warn A single logical value. If \code{TRUE}, warn when a color
-#'  loses information in a 1- or 2-channel image. Use \code{FALSE} for a
-#'  function's default color.
-#'
 #' @details \code{\link{NA}} (as integer or character) and "NA" mean transparent.
 #'
 #' Values of \code{col} not of one of these types are coerced: real vectors are
@@ -45,9 +43,10 @@
 #' Alpha values use the same scale.
 #'
 #' A 1-channel image uses only blue. A 2-channel image uses blue and green.
-#' A user-supplied color produces a warning if it is not gray on a 1-channel
-#' image, or if it is not gray and has nonzero red on a 2-channel image.
-#' Gray means equal blue, green and red values. Default colors do not warn.
+#' With \code{image}, a color produces a warning if it is not gray on a
+#' 1-channel image, or if it is not gray and has nonzero red on a 2-channel
+#' image. Gray means equal blue, green and red values. A function's default
+#' color warns too.
 #'
 #' @return A matrix with three or four (for \code{alpha = TRUE}) rows and
 #'  one column per color. The matrix is integer when \code{scale = FALSE}
@@ -67,15 +66,14 @@ col2bgr <- function(
   col,
   alpha = FALSE,
   scale = FALSE,
-  image = NULL,
-  warn = TRUE
+  image = NULL
 ) {
-  if (!is.logical(scale) || length(scale) != 1 || is.na(scale)) {
-    stop("'scale' must be TRUE or FALSE.")
+  if (!is.logical(alpha) || length(alpha) != 1 || is.na(alpha)) {
+    stop("'alpha' must be TRUE or FALSE.")
   }
 
-  if (!is.logical(warn) || length(warn) != 1 || is.na(warn)) {
-    stop("'warn' must be TRUE or FALSE.")
+  if (!is.logical(scale) || length(scale) != 1 || is.na(scale)) {
+    stop("'scale' must be TRUE or FALSE.")
   }
 
   if ((!is.null(image) || scale) && !isImage(image)) {
@@ -88,7 +86,7 @@ col2bgr <- function(
     col2rgb(col, alpha)[3:1, , drop = FALSE]
   }
 
-  if (!is.null(image) && warn) {
+  if (!is.null(image)) {
     channels <- nchan(image)
     if (channels < 3) {
       not_gray <- color[1, ] != color[2, ] | color[2, ] != color[3, ]

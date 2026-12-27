@@ -733,8 +733,7 @@ warpAffine <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       target
     )
@@ -748,8 +747,7 @@ warpAffine <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       image
     )
@@ -769,8 +767,7 @@ warpAffine <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       out
     )
@@ -1050,8 +1047,7 @@ warpPerspective <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       target
     )
@@ -1065,8 +1061,7 @@ warpPerspective <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       image
     )
@@ -1086,8 +1081,7 @@ warpPerspective <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       out
     )
@@ -1479,8 +1473,7 @@ floodFill <- function(
       color,
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep(lo_diff, length.out = nchan(image)),
     rep(up_diff, length.out = nchan(image)),

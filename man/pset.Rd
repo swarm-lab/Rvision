@@ -46,9 +46,10 @@ maps to 0 to 255 (8U), 0 to 65535 (16U), 0 to the positive type maximum
 Alpha values use the same scale.
 
 A 1-channel image uses only blue. A 2-channel image uses blue and green.
-A user-supplied color produces a warning if it is not gray on a 1-channel
-image, or if it is not gray and has nonzero red on a 2-channel image.
-Gray means equal blue, green and red values. Default colors do not warn.
+With \code{image}, a color produces a warning if it is not gray on a
+1-channel image, or if it is not gray and has nonzero red on a 2-channel
+image. Gray means equal blue, green and red values. A function's default
+color warns too.
 }
 
 \examples{

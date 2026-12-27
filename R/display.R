@@ -243,6 +243,8 @@ selectROI <- function(
   }
 
   image_copy <- cloneImage(image)
+  # red is black on 1 channel, and warns on 1 or 2
+  mark <- if (nchan(image) < 3) "white" else "red"
   ROI <- data.frame()
   done <- FALSE
 
@@ -267,6 +269,7 @@ selectROI <- function(
         pt1_y = ROI$y[nrow(ROI)],
         pt2_x = ROI$x[nrow(ROI) - 1],
         pt2_y = ROI$y[nrow(ROI) - 1],
+        color = mark,
         thickness = l
       )
     }
@@ -278,6 +281,7 @@ selectROI <- function(
         pt1_y = ROI$y[nrow(ROI)],
         pt2_x = ROI$x[1],
         pt2_y = ROI$y[1],
+        color = mark,
         thickness = l
       )
       done <- TRUE
@@ -296,6 +300,7 @@ selectROI <- function(
       x = ROI$x,
       y = ROI$y,
       radius = r,
+      color = mark,
       thickness = -1
     )
 

@@ -1,4 +1,4 @@
-# drawRectangle warns for explicit lost colors, not defaults
+# drawRectangle warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -14,7 +14,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# drawRotatedRectangle warns for explicit lost colors, not defaults
+# drawRotatedRectangle warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -30,7 +30,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# drawCircle warns for explicit lost colors, not defaults
+# drawCircle warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -46,7 +46,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# drawEllipse warns for explicit lost colors, not defaults
+# drawEllipse warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -62,7 +62,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# drawLine warns for explicit lost colors, not defaults
+# drawLine warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -78,7 +78,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# drawArrow warns for explicit lost colors, not defaults
+# drawArrow warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -94,7 +94,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# drawPolyline warns for explicit lost colors, not defaults
+# drawPolyline warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -110,7 +110,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# fillPoly warns for explicit lost colors, not defaults
+# fillPoly warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -126,7 +126,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# fillConvexPoly warns for explicit lost colors, not defaults
+# fillConvexPoly warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -142,7 +142,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# setTo warns for explicit lost colors, not defaults
+# setTo warns for lost colors, the default included
 
     Code
       draw(img, color = "red")
@@ -158,7 +158,7 @@
       Warning:
       The color is not gray and has nonzero red. A 2-channel image uses only blue and green.
 
-# drawText warns for explicit lost colors, not defaults
+# drawText warns for lost colors, the default included
 
     Code
       draw(img, color = "red")

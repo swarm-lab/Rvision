@@ -708,8 +708,7 @@ remap <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       target
     )
@@ -730,8 +729,7 @@ remap <- function(
         border_color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(border_color)
+        image = image
       ),
       out
     )

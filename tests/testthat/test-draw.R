@@ -50,11 +50,16 @@ for (name in names(color_drawers)) {
     }
   })
 
-  test_that(paste(name, "warns for explicit lost colors, not defaults"), {
+  test_that(paste(name, "warns for lost colors, the default included"), {
     draw <- color_drawers[[name]]
     for (channels in 1:2) {
       img <- zeros(20, 20, channels)
-      expect_no_warning(draw(img))
+      # the fill functions default to white, the others to red
+      if (name %in% c("fillPoly", "fillConvexPoly")) {
+        expect_no_warning(draw(img))
+      } else {
+        expect_warning(draw(img), "not gray")
+      }
       expect_snapshot(draw(img, color = "red"))
       expect_no_warning(draw(img, color = "white"))
       if (channels == 2) {
@@ -103,10 +108,10 @@ test_that("drawText() keeps 8U scaling unchanged and blends each color channel",
   }
 })
 
-test_that("drawText warns for explicit lost colors, not defaults", {
+test_that("drawText warns for lost colors, the default included", {
   draw <- function(img, ...) drawText(img, "A", 2, 2, font_scale = 0.5, ...)
   img <- zeros(20, 20, 1)
-  expect_no_warning(draw(img))
+  expect_warning(draw(img), "not gray")
   expect_snapshot(draw(img, color = "red"))
   expect_equal(max(as.array(img)), 0)
   expect_no_warning(draw(img, color = "white", scale = TRUE))

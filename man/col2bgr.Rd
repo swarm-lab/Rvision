@@ -4,7 +4,7 @@
 \alias{col2bgr}
 \title{Color to BGR Conversion}
 \usage{
-col2bgr(col, alpha = FALSE, scale = FALSE, image = NULL, warn = TRUE)
+col2bgr(col, alpha = FALSE, scale = FALSE, image = NULL)
 }
 \arguments{
 \item{col}{Vector of any of the three kinds of R color specifications, i.e.,
@@ -21,10 +21,6 @@ from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
 \item{image}{An optional \code{\link{Image}} object. Required when
 \code{scale = TRUE}. Its bit depth determines the scale, and its number
 of channels determines whether a color-loss warning is needed.}
-
-\item{warn}{A single logical value. If \code{TRUE}, warn when a color
-loses information in a 1- or 2-channel image. Use \code{FALSE} for a
-function's default color.}
 }
 \value{
 A matrix with three or four (for \code{alpha = TRUE}) rows and
@@ -53,9 +49,10 @@ maps to 0 to 255 (8U), 0 to 65535 (16U), 0 to the positive type maximum
 Alpha values use the same scale.
 
 A 1-channel image uses only blue. A 2-channel image uses blue and green.
-A user-supplied color produces a warning if it is not gray on a 1-channel
-image, or if it is not gray and has nonzero red on a 2-channel image.
-Gray means equal blue, green and red values. Default colors do not warn.
+With \code{image}, a color produces a warning if it is not gray on a
+1-channel image, or if it is not gray and has nonzero red on a 2-channel
+image. Gray means equal blue, green and red values. A function's default
+color warns too.
 }
 
 \examples{

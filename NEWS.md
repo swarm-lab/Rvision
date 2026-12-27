@@ -5,6 +5,7 @@
 * as.matrix() on an Image now returns a matrix, and stops for an image with more than 1 channel. Before, it returned a 3-dimensional array. Use as.array() for that.
 * Assigning pixels with x[...] <- value now gives an error if the length of value does not divide the number of values to set, or if value has NA and the image has an integer depth. Before, it recycled or cut value, and wrote NA as 0.
 * pget() now gives an error for coordinates that are not numeric. Before, it read TRUE as 1.
+* col2bgr() now gives an error if alpha is not TRUE or FALSE. Before, it accepted values such as 1, 0 or "TRUE".
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).
 * cloneImage() now keeps the device of an existing target. Before, it moved target to the device of the source.
 * findChessboardCorners() now returns the corners in the order of OpenCV, which is the reverse of the order before.
@@ -88,7 +89,7 @@
 
 ## New features
 
-* Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Explicit colors now warn when a 1- or 2-channel image loses color information. Default colors do not warn.
+* Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Colors now warn when a 1- or 2-channel image loses color information. A function's default color warns too, such as the default "red", which draws black on a 1-channel image.
 * Add createHanningWindow and phaseCorrelate functions.
 * image() has a new argument bitdepth, which sets the depth of an image created from a matrix or an array.
 * changeColorSpace() now accepts 68 more conversions, among them conversions to packed YUV and to and from "Oklab". cc_table lists them.

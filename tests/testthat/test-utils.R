@@ -36,10 +36,15 @@ test_that("col2bgr() warns only for the specified color-loss cases", {
   expect_snapshot(invisible(col2bgr("red", image = two)))
   expect_no_warning(col2bgr(c("black", "white", "gray50"), image = one))
   expect_no_warning(col2bgr(c("black", "white", "blue", "green"), image = two))
-  expect_no_warning(col2bgr("red", image = one, warn = FALSE))
   expect_no_warning(col2bgr(character(), image = one))
   for (n in 3:4) {
     expect_no_warning(col2bgr("red", image = zeros(1, 1, n)))
+  }
+})
+
+test_that("col2bgr() rejects an invalid 'alpha'", {
+  for (alpha in list(NA, NULL, c(TRUE, FALSE), 1, "yes")) {
+    expect_error(col2bgr("white", alpha = alpha), "'alpha' must be TRUE or FALSE")
   }
 })
 
@@ -49,5 +54,4 @@ test_that("col2bgr() rejects invalid scaling arguments", {
   }
   expect_snapshot(error = TRUE, col2bgr("white", scale = TRUE))
   expect_snapshot(error = TRUE, col2bgr("white", image = 1))
-  expect_snapshot(error = TRUE, col2bgr("white", warn = NA))
 })

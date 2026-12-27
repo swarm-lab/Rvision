@@ -70,8 +70,7 @@ drawRectangle <- function(
       rep_len(color, l[1]),
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep_len(thickness, l[1])
   )
@@ -155,8 +154,7 @@ drawRotatedRectangle <- function(
       rep_len(color, l[1]),
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep_len(thickness, l[1])
   )
@@ -229,8 +227,7 @@ drawCircle <- function(
       rep_len(color, l[1]),
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep_len(thickness, l[1])
   )
@@ -324,8 +321,7 @@ drawEllipse <- function(
       rep_len(color, l[1]),
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep_len(thickness, l[1])
   )
@@ -403,8 +399,7 @@ drawLine <- function(
       rep_len(color, l[1]),
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep_len(thickness, l[1])
   )
@@ -487,8 +482,7 @@ drawArrow <- function(
       rep_len(color, l[1]),
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep_len(thickness, l[1])
   )
@@ -620,8 +614,7 @@ drawText <- function(
       rep_len(color, l[1]),
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     rep_len(thickness, l[1]),
     rep_len(!bl_orig, l[1])
@@ -769,8 +762,7 @@ drawPolyline <- function(
       color,
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     ),
     thickness
   )
@@ -841,8 +833,7 @@ fillPoly <- function(image, polygon, color = "white", scale = FALSE) {
       color,
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     )
   )
 }
@@ -906,8 +897,7 @@ fillConvexPoly <- function(image, polygon, color = "white", scale = FALSE) {
       color,
       alpha = TRUE,
       scale = scale,
-      image = image,
-      warn = !missing(color)
+      image = image
     )
   )
 }
@@ -1087,8 +1077,7 @@ setTo <- function(image, mask, color = "red", target = "new", scale = FALSE) {
         color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(color)
+        image = image
       )
     )
   } else {
@@ -1100,8 +1089,7 @@ setTo <- function(image, mask, color = "red", target = "new", scale = FALSE) {
         color,
         alpha = TRUE,
         scale = scale,
-        image = image,
-        warn = !missing(color)
+        image = image
       )
     )
     out

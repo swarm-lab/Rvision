@@ -70,11 +70,3 @@
       Error in `col2bgr()`:
       ! 'image' must be an Image object.
 
----
-
-    Code
-      col2bgr("white", warn = NA)
-    Condition
-      Error in `col2bgr()`:
-      ! 'warn' must be TRUE or FALSE.
-
