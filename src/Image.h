@@ -171,6 +171,8 @@ void getPixels(const cv::Mat &m, const Rcpp::IntegerVector &x,
   }
 }
 
+// Intent: write column i of 'color' into pixel (x[i], y[i]), limited to the
+// range of the depth. The caller checks the coordinates and the size.
 template <typename T>
 void setPixels(cv::Mat &m, const Rcpp::IntegerVector &x,
                const Rcpp::IntegerVector &y, const Rcpp::NumericMatrix &color) {

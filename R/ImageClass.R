@@ -1208,6 +1208,8 @@ pget <- function(image, x, y) {
 #'
 #' @export
 pset <- function(image, x, y, color, scale = FALSE) {
+  # To fix: NA in a 'color' matrix is written as 0 in integer depths, without a
+  # message. image() rejects it.
   invisible({
     if (!isImage(image)) {
       stop("'image' must be an Image object.")
@@ -1424,6 +1426,8 @@ pset <- function(image, x, y, color, scale = FALSE) {
     stop("'value' must be numeric or logical.")
   }
 
+  # To fix: NA is written as 0 in integer depths, and a 'value' of the wrong
+  # length (also 0) is recycled or becomes NA, without a message.
   color <- matrix(value, nrow = nchan(x), ncol = nrow(pixel))
 
   `_pset`(x, pixel$column, pixel$row, color)
