@@ -64,6 +64,8 @@ Image::Image(std::string filename) {
   this->data_.emplace<cv::Mat>(tmp);
 }
 
+// Intent: wrap an OpenCV result as an image. The pixels are shared, not copied,
+// so the caller must not change the Mat afterwards.
 Image::Image(cv::Mat inputMat) {
   this->data_.emplace<cv::Mat>(inputMat);
 }
