@@ -48,6 +48,8 @@ cv::UMat& Image::umat() {
   return *m;
 }
 
+// Intent: an image with no pixels, used as an output that OpenCV fills. R does
+// not accept it as an Image until it has pixels.
 Image::Image() {
 
 }

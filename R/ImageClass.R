@@ -67,12 +67,12 @@ image <- function(..., bitdepth = NULL) {
     stop("'bitdepth' must be NULL or one of: ", toString(bitdepths), ".")
   }
 
-  if (!is.null(bitdepth) && (...length() == 0 || is.character(..1))) {
-    stop("'bitdepth' must be NULL unless image() creates an image from data.")
+  if (...length() == 0) {
+    stop("image() needs a file path, a matrix or an array with 3 dimensions.")
   }
 
-  if (...length() == 0) {
-    return(`_emptyImage`())
+  if (!is.null(bitdepth) && is.character(..1)) {
+    stop("'bitdepth' must be NULL unless image() creates an image from data.")
   }
 
   if (...length() == 1 && is_string(..1)) {

@@ -1316,7 +1316,8 @@ test_that("image() keeps NA as NaN in float images and rejects it otherwise", {
 test_that("image() rejects an unknown bit depth and a depth for a file", {
   expect_error(image(diag(2), bitdepth = "9U"), "'bitdepth' must be")
   expect_error(image("a.png", bitdepth = "8U"), "'bitdepth' must be NULL")
-  expect_error(image(bitdepth = "8U"), "'bitdepth' must be NULL")
+  expect_error(image(), "image\\(\\) needs a file path")
+  expect_error(image(bitdepth = "8U"), "image\\(\\) needs a file path")
 })
 
 test_that("image() puts row 1 of an array at the bottom of the image", {
