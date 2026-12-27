@@ -1291,6 +1291,8 @@ pset <- function(image, x, y, color, scale = FALSE) {
 }
 
 
+# Intent: index a CPU Image like a rows x columns x channels array. onGPU()
+# rejects empty objects.
 #' @title Extract or Replace Parts of an Image
 #'
 #' @description Operators acting on \code{\link{Image}} objects to extract or
@@ -1334,10 +1336,6 @@ pset <- function(image, x, y, color, scale = FALSE) {
 #'
 #' @export
 `[.Rcpp_Image` <- function(x, ...) {
-  if (isNullPointer(x)) {
-    stop("'x' must be an Image object that was not restored from a file.")
-  }
-
   if (onGPU(x)) {
     stop(
       "'[' is not available when 'x' is on the GPU. ",
