@@ -21,6 +21,9 @@
 #'
 #' @seealso \code{\link{image}}
 
+# Intent: an Image from a file path, with the file's depth and channels, or from
+# a numeric matrix or 3-D array. Anything else stops with an error that names the
+# argument.
 #' @title Create an Object of Class \code{Image}
 #'
 #' @description Function for creating \code{\link{Image}} objects from arrays
@@ -60,10 +63,7 @@
 #' @export
 image <- function(..., bitdepth = NULL) {
   bitdepths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
-  if (
-    !is.null(bitdepth) &&
-      !(length(bitdepth) == 1 && bitdepth %in% bitdepths)
-  ) {
+  if (!is.null(bitdepth) && !(isString(bitdepth) && bitdepth %in% bitdepths)) {
     stop("'bitdepth' must be NULL or one of: ", toString(bitdepths), ".")
   }
 
@@ -85,24 +85,19 @@ image <- function(..., bitdepth = NULL) {
     )
   }
 
-  if (...length() == 1 && is.numeric(..1) && !(length(dim(..1)) %in% 2:3)) {
+  if (!(length(dim(..1)) %in% 2:3)) {
     stop(
       "The numeric argument of image() must be a matrix or an array with 3 dimensions. Use dim() or array() to set the dimensions."
     )
   }
 
-  if (...length() == 1 && is.numeric(..1) && any(dim(..1) == 0)) {
+  if (any(dim(..1) == 0)) {
     stop(
       "The numeric argument of image() must not be empty. All its dimensions must be greater than 0."
     )
   }
 
-  if (
-    ...length() == 1 &&
-      is.numeric(..1) &&
-      length(dim(..1)) == 3 &&
-      dim(..1)[3] > 4
-  ) {
+  if (length(dim(..1)) == 3 && dim(..1)[3] > 4) {
     stop(
       "The numeric argument of image() must have 4 channels or fewer. Its third dimension cannot be greater than 4."
     )

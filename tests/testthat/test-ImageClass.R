@@ -174,6 +174,19 @@ test_that("readMulti() reports a file that is not an image", {
   expect_snapshot(readMulti(file), error = TRUE)
 })
 
+test_that("image() rejects a factor for 'bitdepth'", {
+  expect_error(
+    image(matrix(1, 2, 2), bitdepth = factor("8U")),
+    "'bitdepth' must be NULL or one of"
+  )
+})
+
+test_that("image() expands ~ in a file path", {
+  file <- "~/no-such-rvision-file.png"
+
+  expect_error(image(file), path.expand(file), fixed = TRUE)
+})
+
 test_that("image() and readMulti() reject a file of unsupported depth", {
   # A 1 x 1 unsigned 32-bit TIFF: OpenCV reads it, and cannot write it
   file <- withr::local_tempfile(fileext = ".tiff")

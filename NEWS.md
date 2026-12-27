@@ -47,6 +47,7 @@
 * subImage() now gives an error when x or y is not a finite whole number. Before, it truncated a fraction.
 * write.Image() and writeMulti() now give a warning when the file format cannot hold the bit depth of an image. The file is still written.
 * write.Image() and writeMulti() now write .pam files that can be read back. A missing folder and a failed write now give a clear error.
+* image() now names 'bitdepth' in its error when it is a factor.
 * write.Image() now keeps an existing file when writing fails. Before, some failed writes deleted it.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * A failure on the Queue thread now stops the queue, and readNext() gives an R error after the queued frames. Before, such a failure could end the R session.
