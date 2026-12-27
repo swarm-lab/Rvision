@@ -394,11 +394,11 @@ void _copyMakeBorder(Image &image, int top, int bottom, int left, int right,
   if (&image == &target && image.onGPU()) {
     cv::UMat src = image.umat().clone();
     cv::copyMakeBorder(src, target.umat(), top, bottom, left, right,
-                       borderType, col2Scalar(borderColor));
+                       borderType, r2scalar(borderColor));
     return;
   }
   cv::copyMakeBorder(inArr(image), outArr(target), top, bottom, left, right,
-                     borderType, col2Scalar(borderColor));
+                     borderType, r2scalar(borderColor));
 }
 
 Image _zeros(int nrow, int ncol, std::string bitdepth, int nchan) {
@@ -410,11 +410,11 @@ void _repeat(Image& image, int ny, int nx, Image& target) {
 }
 
 void _randu(Image& image, Rcpp::NumericVector low, Rcpp::NumericVector high) {
-  cv::randu(ioArr(image), col2Scalar(low), col2Scalar(high));
+  cv::randu(ioArr(image), r2scalar(low), r2scalar(high));
 }
 
 void _randn(Image& image, Rcpp::NumericVector mean, Rcpp::NumericVector stddev) {
-  cv::randn(ioArr(image), col2Scalar(mean), col2Scalar(stddev));
+  cv::randn(ioArr(image), r2scalar(mean), r2scalar(stddev));
 }
 
 Image _readHIS(std::string filename) {

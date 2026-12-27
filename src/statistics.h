@@ -1,29 +1,29 @@
 Rcpp::NumericVector _sumPx(Image& image) {
   if (image.onGPU())
-    return scalar2Col(cv::sum(image.umat()), image.umat().channels());
+    return scalar2r(cv::sum(image.umat()), image.umat().channels());
 
-  return scalar2Col(cv::sum(image.mat()), image.mat().channels());
+  return scalar2r(cv::sum(image.mat()), image.mat().channels());
 }
 
 Rcpp::NumericVector _meanPx(Image& image, Image& mask) {
   if (image.onGPU()) {
     if (mask.onGPU())
-      return scalar2Col(cv::mean(image.umat(), mask.umat()), image.umat().channels());
+      return scalar2r(cv::mean(image.umat(), mask.umat()), image.umat().channels());
 
-    return scalar2Col(cv::mean(image.umat(), mask.mat()), image.umat().channels());
+    return scalar2r(cv::mean(image.umat(), mask.mat()), image.umat().channels());
   }
 
   if (mask.onGPU())
-    return scalar2Col(cv::mean(image.mat(), mask.umat()), image.mat().channels());
+    return scalar2r(cv::mean(image.mat(), mask.umat()), image.mat().channels());
 
-  return scalar2Col(cv::mean(image.mat(), mask.mat()), image.mat().channels());
+  return scalar2r(cv::mean(image.mat(), mask.mat()), image.mat().channels());
 }
 
 Rcpp::NumericVector _meanPxNOMASK(Image& image) {
   if (image.onGPU())
-    return scalar2Col(cv::mean(image.umat(), cv::noArray()), image.umat().channels());
+    return scalar2r(cv::mean(image.umat(), cv::noArray()), image.umat().channels());
 
-  return scalar2Col(cv::mean(image.mat(), cv::noArray()), image.mat().channels());
+  return scalar2r(cv::mean(image.mat(), cv::noArray()), image.mat().channels());
 }
 
 int _countNonZero(Image& image) {
@@ -120,15 +120,15 @@ void _bitMin(Image& image1, Image& image2, Image& target) {
 void _bitMinScalar(Image& image, Rcpp::NumericVector value, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::min(image.umat(), col2Scalar(value), target.umat());
+      return cv::min(image.umat(), r2scalar(value), target.umat());
 
-    return cv::min(image.umat(), col2Scalar(value), target.mat());
+    return cv::min(image.umat(), r2scalar(value), target.mat());
   }
 
   if (target.onGPU())
-    return cv::min(image.mat(), col2Scalar(value), target.umat());
+    return cv::min(image.mat(), r2scalar(value), target.umat());
 
-  cv::min(image.mat(), col2Scalar(value), target.mat());
+  cv::min(image.mat(), r2scalar(value), target.mat());
 }
 
 void _bitMax(Image& image1, Image& image2, Image& target) {
@@ -164,15 +164,15 @@ void _bitMax(Image& image1, Image& image2, Image& target) {
 void _bitMaxScalar(Image& image, Rcpp::NumericVector value, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::max(image.umat(), col2Scalar(value), target.umat());
+      return cv::max(image.umat(), r2scalar(value), target.umat());
 
-    return cv::max(image.umat(), col2Scalar(value), target.mat());
+    return cv::max(image.umat(), r2scalar(value), target.mat());
   }
 
   if (target.onGPU())
-    return cv::max(image.mat(), col2Scalar(value), target.umat());
+    return cv::max(image.mat(), r2scalar(value), target.umat());
 
-  cv::max(image.mat(), col2Scalar(value), target.mat());
+  cv::max(image.mat(), r2scalar(value), target.mat());
 }
 
 Rcpp::NumericMatrix _imhist(Image& image, int nbins, Rcpp::NumericVector range, Image& mask) {

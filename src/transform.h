@@ -183,20 +183,20 @@ void _warpAffine(Image &image, Rcpp::NumericMatrix m, int interpMode,
     if (target.onGPU())
       return cv::warpAffine(image.umat(), target.umat(), warpMatrix,
                             target.umat().size(), interpMode, borderType,
-                            col2Scalar(borderColor));
+                            r2scalar(borderColor));
 
     return cv::warpAffine(image.umat(), target.mat(), warpMatrix,
                           target.mat().size(), interpMode, borderType,
-                          col2Scalar(borderColor));
+                          r2scalar(borderColor));
   }
 
   if (target.onGPU())
     return cv::warpAffine(image.mat(), target.umat(), warpMatrix,
                           target.umat().size(), interpMode, borderType,
-                          col2Scalar(borderColor));
+                          r2scalar(borderColor));
 
   cv::warpAffine(image.mat(), target.mat(), warpMatrix, target.mat().size(),
-                 interpMode, borderType, col2Scalar(borderColor));
+                 interpMode, borderType, r2scalar(borderColor));
 }
 
 Rcpp::NumericMatrix _getPerspectiveTransform(Rcpp::NumericMatrix from,
@@ -238,21 +238,21 @@ void _warpPerspective(Image &image, Rcpp::NumericMatrix m, int interpMode,
     if (target.onGPU())
       return cv::warpPerspective(image.umat(), target.umat(), warpMatrix,
                                  target.umat().size(), interpMode, borderType,
-                                 col2Scalar(borderColor));
+                                 r2scalar(borderColor));
 
     return cv::warpPerspective(image.umat(), target.mat(), warpMatrix,
                                target.mat().size(), interpMode, borderType,
-                               col2Scalar(borderColor));
+                               r2scalar(borderColor));
   }
 
   if (target.onGPU())
     return cv::warpPerspective(image.mat(), target.umat(), warpMatrix,
                                target.umat().size(), interpMode, borderType,
-                               col2Scalar(borderColor));
+                               r2scalar(borderColor));
 
   cv::warpPerspective(image.mat(), target.mat(), warpMatrix,
                       target.mat().size(), interpMode, borderType,
-                      col2Scalar(borderColor));
+                      r2scalar(borderColor));
 }
 
 void _warpPolar(Image &image, Rcpp::NumericVector center, double maxRadius,
@@ -301,12 +301,12 @@ int _floodFill(Image &image, IntegerVector seedPoint, NumericVector newVal,
 
   if (image.onGPU()) {
     area = cv::floodFill(image.umat(), cv::Point(seedPoint(0), seedPoint(1)),
-                         col2Scalar(newVal), 0, col2Scalar(loDiff),
-                         col2Scalar(upDiff), connectivity);
+                         r2scalar(newVal), 0, r2scalar(loDiff),
+                         r2scalar(upDiff), connectivity);
   } else {
     area = cv::floodFill(image.mat(), cv::Point(seedPoint(0), seedPoint(1)),
-                         col2Scalar(newVal), 0, col2Scalar(loDiff),
-                         col2Scalar(upDiff), connectivity);
+                         r2scalar(newVal), 0, r2scalar(loDiff),
+                         r2scalar(upDiff), connectivity);
   }
 
   return area;

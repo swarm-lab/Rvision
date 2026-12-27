@@ -29,15 +29,15 @@ void _plus(Image& image1, Image& image2, Image& target) {
 void _plusScalar(Image& image, Rcpp::NumericVector value, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::add(image.umat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
+      return cv::add(image.umat(), r2scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::add(image.umat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
+    return cv::add(image.umat(), r2scalar(value), target.mat(), cv::noArray(), target.mat().depth());
   }
 
   if (target.onGPU())
-    return cv::add(image.mat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
+    return cv::add(image.mat(), r2scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-  cv::add(image.mat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
+  cv::add(image.mat(), r2scalar(value), target.mat(), cv::noArray(), target.mat().depth());
 }
 
 void _minus(Image& image1, Image& image2, Image& target) {
@@ -72,28 +72,28 @@ void _minusScalar(Image& image, Rcpp::NumericVector value, bool order, Image& ta
   if (order) {
     if (image.onGPU()) {
       if (target.onGPU())
-        return cv::subtract(image.umat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
+        return cv::subtract(image.umat(), r2scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-      return cv::subtract(image.umat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
+      return cv::subtract(image.umat(), r2scalar(value), target.mat(), cv::noArray(), target.mat().depth());
     }
 
     if (target.onGPU())
-      return cv::subtract(image.mat(), col2Scalar(value), target.umat(), cv::noArray(), target.umat().depth());
+      return cv::subtract(image.mat(), r2scalar(value), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::subtract(image.mat(), col2Scalar(value), target.mat(), cv::noArray(), target.mat().depth());
+    return cv::subtract(image.mat(), r2scalar(value), target.mat(), cv::noArray(), target.mat().depth());
   }
 
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::subtract(col2Scalar(value), image.umat(), target.umat(), cv::noArray(), target.umat().depth());
+      return cv::subtract(r2scalar(value), image.umat(), target.umat(), cv::noArray(), target.umat().depth());
 
-    return cv::subtract(col2Scalar(value), image.umat(), target.mat(), cv::noArray(), target.mat().depth());
+    return cv::subtract(r2scalar(value), image.umat(), target.mat(), cv::noArray(), target.mat().depth());
   }
 
   if (target.onGPU())
-    return cv::subtract(col2Scalar(value), image.mat(), target.umat(), cv::noArray(), target.umat().depth());
+    return cv::subtract(r2scalar(value), image.mat(), target.umat(), cv::noArray(), target.umat().depth());
 
-  cv::subtract(col2Scalar(value), image.mat(), target.mat(), cv::noArray(), target.mat().depth());
+  cv::subtract(r2scalar(value), image.mat(), target.mat(), cv::noArray(), target.mat().depth());
 }
 
 void _multiply(Image& image1, Image& image2, Image& target) {
@@ -127,15 +127,15 @@ void _multiply(Image& image1, Image& image2, Image& target) {
 void _multiplyScalar(Image& image, Rcpp::NumericVector value, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::multiply(image.umat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
+      return cv::multiply(image.umat(), r2scalar(value), target.umat(), 1, target.umat().depth());
 
-    return cv::multiply(image.umat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
+    return cv::multiply(image.umat(), r2scalar(value), target.mat(), 1, target.mat().depth());
   }
 
   if (target.onGPU())
-    return cv::multiply(image.mat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
+    return cv::multiply(image.mat(), r2scalar(value), target.umat(), 1, target.umat().depth());
 
-  cv::multiply(image.mat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
+  cv::multiply(image.mat(), r2scalar(value), target.mat(), 1, target.mat().depth());
 }
 
 void _divide(Image& image1, Image& image2, Image& target) {
@@ -170,28 +170,28 @@ void _divideScalar(Image& image, Rcpp::NumericVector value, bool order, Image& t
   if (order) {
     if (image.onGPU()) {
       if (target.onGPU())
-        return cv::divide(image.umat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
+        return cv::divide(image.umat(), r2scalar(value), target.umat(), 1, target.umat().depth());
 
-      return cv::divide(image.umat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
+      return cv::divide(image.umat(), r2scalar(value), target.mat(), 1, target.mat().depth());
     }
 
     if (target.onGPU())
-      return cv::divide(image.mat(), col2Scalar(value), target.umat(), 1, target.umat().depth());
+      return cv::divide(image.mat(), r2scalar(value), target.umat(), 1, target.umat().depth());
 
-    return cv::divide(image.mat(), col2Scalar(value), target.mat(), 1, target.mat().depth());
+    return cv::divide(image.mat(), r2scalar(value), target.mat(), 1, target.mat().depth());
   }
 
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::divide(col2Scalar(value), image.umat(), target.umat(), 1, target.umat().depth());
+      return cv::divide(r2scalar(value), image.umat(), target.umat(), 1, target.umat().depth());
 
-    return cv::divide(col2Scalar(value), image.umat(), target.mat(), 1, target.mat().depth());
+    return cv::divide(r2scalar(value), image.umat(), target.mat(), 1, target.mat().depth());
   }
 
   if (target.onGPU())
-    return cv::divide(col2Scalar(value), image.mat(), target.umat(), 1, target.umat().depth());
+    return cv::divide(r2scalar(value), image.mat(), target.umat(), 1, target.umat().depth());
 
-  cv::divide(col2Scalar(value), image.mat(), target.mat(), 1, target.mat().depth());
+  cv::divide(r2scalar(value), image.mat(), target.mat(), 1, target.mat().depth());
 }
 
 void _absdiff(Image& image1, Image& image2, Image& target) {
@@ -225,15 +225,15 @@ void _absdiff(Image& image1, Image& image2, Image& target) {
 void _absdiffScalar(Image& image, Rcpp::NumericVector value, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::absdiff(image.umat(), col2Scalar(value), target.umat());
+      return cv::absdiff(image.umat(), r2scalar(value), target.umat());
 
-    return cv::absdiff(image.umat(), col2Scalar(value), target.mat());
+    return cv::absdiff(image.umat(), r2scalar(value), target.mat());
   }
 
   if (target.onGPU())
-    return cv::absdiff(image.mat(), col2Scalar(value), target.umat());
+    return cv::absdiff(image.mat(), r2scalar(value), target.umat());
 
-  cv::absdiff(image.mat(), col2Scalar(value), target.mat());
+  cv::absdiff(image.mat(), r2scalar(value), target.mat());
 }
 
 void _addWeighted(Image& image1, double alpha, Image& image2, double beta, Image& target) {

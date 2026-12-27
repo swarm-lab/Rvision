@@ -35,15 +35,15 @@ void _andScalar(Image &image, Rcpp::NumericVector value, Image &target)
   if (image.onGPU())
   {
     if (target.onGPU())
-      return cv::bitwise_and(image.umat(), col2Scalar(value), target.umat());
+      return cv::bitwise_and(image.umat(), r2scalar(value), target.umat());
 
-    return cv::bitwise_and(image.umat(), col2Scalar(value), target.mat());
+    return cv::bitwise_and(image.umat(), r2scalar(value), target.mat());
   }
 
   if (target.onGPU())
-    return cv::bitwise_and(image.mat(), col2Scalar(value), target.umat());
+    return cv::bitwise_and(image.mat(), r2scalar(value), target.umat());
 
-  cv::bitwise_and(image.mat(), col2Scalar(value), target.mat());
+  cv::bitwise_and(image.mat(), r2scalar(value), target.mat());
 }
 
 void _or(Image &image1, Image &image2, Image &target)
@@ -83,15 +83,15 @@ void _orScalar(Image &image, Rcpp::NumericVector value, Image &target)
   if (image.onGPU())
   {
     if (target.onGPU())
-      return cv::bitwise_or(image.umat(), col2Scalar(value), target.umat());
+      return cv::bitwise_or(image.umat(), r2scalar(value), target.umat());
 
-    return cv::bitwise_or(image.umat(), col2Scalar(value), target.mat());
+    return cv::bitwise_or(image.umat(), r2scalar(value), target.mat());
   }
 
   if (target.onGPU())
-    return cv::bitwise_or(image.mat(), col2Scalar(value), target.umat());
+    return cv::bitwise_or(image.mat(), r2scalar(value), target.umat());
 
-  cv::bitwise_or(image.mat(), col2Scalar(value), target.mat());
+  cv::bitwise_or(image.mat(), r2scalar(value), target.mat());
 }
 
 void _not(Image &image, Image &target)

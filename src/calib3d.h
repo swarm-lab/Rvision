@@ -192,13 +192,13 @@ void _remap(Image &image, Image &map1, Image &map2, int interpolation,
   if (image.onGPU())
   {
     if (target.onGPU())
-      return cv::remap(image.umat(), target.umat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
+      return cv::remap(image.umat(), target.umat(), map1.mat(), map2.mat(), interpolation, borderMode, r2scalar(borderColor));
 
-    return cv::remap(image.umat(), target.mat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
+    return cv::remap(image.umat(), target.mat(), map1.mat(), map2.mat(), interpolation, borderMode, r2scalar(borderColor));
   }
 
   if (target.onGPU())
-    return cv::remap(image.mat(), target.umat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
+    return cv::remap(image.mat(), target.umat(), map1.mat(), map2.mat(), interpolation, borderMode, r2scalar(borderColor));
 
-  cv::remap(image.mat(), target.mat(), map1.mat(), map2.mat(), interpolation, borderMode, col2Scalar(borderColor));
+  cv::remap(image.mat(), target.mat(), map1.mat(), map2.mat(), interpolation, borderMode, r2scalar(borderColor));
 }

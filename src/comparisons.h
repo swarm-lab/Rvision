@@ -29,29 +29,29 @@ void _compare(Image& image1, Image& image2, int comp, Image& target) {
 void _compareScalar(Image& image, Rcpp::NumericVector value, int comp, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::compare(image.umat(), col2Scalar(value), target.umat(), comp);
+      return cv::compare(image.umat(), r2scalar(value), target.umat(), comp);
 
-    return cv::compare(image.umat(), col2Scalar(value), target.mat(), comp);
+    return cv::compare(image.umat(), r2scalar(value), target.mat(), comp);
   }
 
   if (target.onGPU())
-    return cv::compare(image.mat(), col2Scalar(value), target.umat(), comp);
+    return cv::compare(image.mat(), r2scalar(value), target.umat(), comp);
 
-  cv::compare(image.mat(), col2Scalar(value), target.mat(), comp);
+  cv::compare(image.mat(), r2scalar(value), target.mat(), comp);
 }
 
 void _inRange(Image& image, Rcpp::NumericVector low, Rcpp::NumericVector up, Image& target) {
   if (image.onGPU()) {
     if (target.onGPU())
-      return cv::inRange(image.umat(), col2Scalar(low), col2Scalar(up), target.umat());
+      return cv::inRange(image.umat(), r2scalar(low), r2scalar(up), target.umat());
 
-    return cv::inRange(image.umat(), col2Scalar(low), col2Scalar(up), target.mat());
+    return cv::inRange(image.umat(), r2scalar(low), r2scalar(up), target.mat());
   }
 
   if (target.onGPU())
-    return cv::inRange(image.mat(), col2Scalar(low), col2Scalar(up), target.umat());
+    return cv::inRange(image.mat(), r2scalar(low), r2scalar(up), target.umat());
 
-  cv::inRange(image.mat(), col2Scalar(low), col2Scalar(up), target.mat());
+  cv::inRange(image.mat(), r2scalar(low), r2scalar(up), target.mat());
 }
 
 void _matchTemplate(Image& image, Image& templ, int method, Image& mask, Image& target) {

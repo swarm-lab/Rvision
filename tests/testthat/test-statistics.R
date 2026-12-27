@@ -65,3 +65,19 @@ test_that("mean() of images replaces the content of target", {
   expect_error(mean(list(a, b), target = zeros(2, 2, 1, "32F")), "'target'")
   expect_error(mean(list(a, b), target = zeros(4, 6, 1, "8U")), "'target'")
 })
+
+test_that("sum() and mean() of an image give one value for each channel", {
+  for (nch in 1:4) {
+    a <- array(seq_len(3 * 5 * nch)^2, c(3, 5, nch))
+    img <- image(a)
+
+    mask <- zeros(3, 5, 1) + 255
+    expect_equal(unname(sum(img)), apply(a, 3, sum))
+    expect_equal(unname(mean(img)), apply(a, 3, mean))
+    expect_equal(unname(mean(img, mask = mask)), apply(a, 3, mean))
+  }
+
+  img <- image(array(0, c(3, 5, 3)))
+  expect_named(sum(img), c("B", "G", "R"))
+  expect_named(mean(img), c("B", "G", "R"))
+})

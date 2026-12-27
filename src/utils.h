@@ -185,7 +185,7 @@ int getAPIId(std::string APIId) {
 
 // Intent: copy up to 4 values to a Scalar, one for each channel. Value 1 goes to
 // channel 1 (blue in a color image). Channels without a value get 0.
-cv::Scalar col2Scalar(Rcpp::NumericVector color) {
+cv::Scalar r2scalar(Rcpp::NumericVector color) {
   if (color.size() > 4) {
     Rcpp::stop("A color vector cannot have more than 4 numerical values.");
   }
@@ -199,7 +199,9 @@ cv::Scalar col2Scalar(Rcpp::NumericVector color) {
   return scalar;
 }
 
-Rcpp::NumericVector scalar2Col(cv::Scalar scalar, int n) {
+// Intent: copy the first n values of a Scalar, one for each channel (n <= 4), to
+// an R vector. The reverse of r2scalar.
+Rcpp::NumericVector scalar2r(cv::Scalar scalar, int n) {
   Rcpp::NumericVector color(n);
 
   for (int i = 0; i < n; i++) {

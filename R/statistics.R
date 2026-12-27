@@ -145,6 +145,7 @@ setGeneric("bitMax", function(e1, e2, target) {
 #'
 #' @export
 mean.Rcpp_Image <- function(x, ..., mask = NA) {
+  # To fix: with an empty mask, the mean is 0 for each channel without a message.
   if (!isImage(x)) {
     stop("'x' must be an Image object.")
   }
