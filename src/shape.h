@@ -38,6 +38,8 @@ Rcpp::List _findContours(Image& image, int mode, int method, Rcpp::NumericVector
                             Rcpp::Named("hierarchy") = hierarchy_mat);
 }
 
+// To fix: convert the points with r2points (needs a form for x and y vectors).
+// To fix: fractional coordinates are rounded (cv::Point holds integers).
 double _contourArea(Rcpp::NumericVector x, Rcpp::NumericVector y, bool oriented) {
   std::vector<cv::Point> poly;
 
@@ -222,6 +224,7 @@ void _watershed(Image& image, Image& markers) {
   cv::watershed(image.mat(), markers.mat());
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
 Rcpp::List _fitEllipse(Rcpp::NumericMatrix points) {
   cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
@@ -233,6 +236,7 @@ Rcpp::List _fitEllipse(Rcpp::NumericMatrix points) {
                             Rcpp::Named("center") = Rcpp::NumericVector::create(box.center.x, box.center.y));
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
 Rcpp::List _fitEllipseAMS(Rcpp::NumericMatrix points) {
   cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
@@ -244,6 +248,7 @@ Rcpp::List _fitEllipseAMS(Rcpp::NumericMatrix points) {
                             Rcpp::Named("center") = Rcpp::NumericVector::create(box.center.x, box.center.y));
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
 Rcpp::List _fitEllipseDirect(Rcpp::NumericMatrix points) {
   cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
@@ -255,6 +260,7 @@ Rcpp::List _fitEllipseDirect(Rcpp::NumericMatrix points) {
                             Rcpp::Named("center") = Rcpp::NumericVector::create(box.center.x, box.center.y));
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
 std::vector< int > _convexHull(Rcpp::NumericMatrix points, bool clockwise) {
   cv::Mat_< float > cvpoints = r2cv< float >(points);
   std::vector< int > out;
@@ -262,6 +268,10 @@ std::vector< int > _convexHull(Rcpp::NumericMatrix points, bool clockwise) {
   return out;
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
+// To fix: column "end_index" gets defects[i][2], the farthest point, not [1].
+// To fix: fractional coordinates are truncated. OpenCV needs integers here, so
+// check or round in R.
 Rcpp::IntegerMatrix _convexityDefects(Rcpp::NumericMatrix contour, std::vector< int > convexhull) {
   std::vector< cv::Point > contourpoints(contour.nrow());
   std::vector< cv::Vec4i > defects;
@@ -291,6 +301,8 @@ Rcpp::IntegerMatrix _convexityDefects(Rcpp::NumericMatrix contour, std::vector< 
   return defects_mat;
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
+// To fix: fractional coordinates are truncated. Use float points.
 Rcpp::NumericVector _momentsCT(Rcpp::NumericMatrix contour) {
   std::vector< cv::Point > contourpoints(contour.nrow());
 
@@ -318,6 +330,8 @@ Rcpp::NumericVector _momentsIMG(Image& image, bool binary) {
   return out;
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
+// To fix: fractional coordinates are truncated. Use float points.
 double _matchShapesCT(Rcpp::NumericMatrix contour1, Rcpp::NumericMatrix contour2, int method) {
   std::vector< cv::Point > contourpoints1(contour1.nrow());
   std::vector< cv::Point > contourpoints2(contour2.nrow());
@@ -339,6 +353,7 @@ double _matchShapesIMG(Image& image1, Image& image2, int method) {
   return cv::matchShapes(image1.mat(), image2.mat(), method, 0);
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
 Rcpp::List _minAreaRect(Rcpp::NumericMatrix points) {
   cv::Mat_< float > cvpoints = r2cv< float >(points);
   cv::RotatedRect box;
@@ -350,6 +365,8 @@ Rcpp::List _minAreaRect(Rcpp::NumericMatrix points) {
                             Rcpp::Named("center") = Rcpp::NumericVector::create(box.center.x, box.center.y));
 }
 
+// To fix: convert the points with r2points (needs a form for n x 2 input).
+// To fix: fractional coordinates are truncated. Use float points.
 double _arcLength(Rcpp::NumericMatrix curve, bool closed) {
   std::vector< cv::Point > curvepoints(curve.nrow());
 
@@ -361,6 +378,8 @@ double _arcLength(Rcpp::NumericMatrix curve, bool closed) {
   return cv::arcLength(curvepoints, closed);
 }
 
+// To fix: convert the points with r2points and points2r.
+// To fix: fractional coordinates are truncated. Use float points.
 Rcpp::NumericMatrix _approxPolyDP(Rcpp::NumericMatrix curve, double epsilon, bool closed) {
   std::vector< cv::Point > curvepoints(curve.nrow());
   std::vector< cv::Point > approxpoints;

@@ -118,6 +118,7 @@ void _drawLines(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt1
   }
 }
 
+// To fix: convert the points with r2points instead of rmat2poly.
 void _drawPolyLines(Image& image, Rcpp::List line, bool isClosed,
                     Rcpp::NumericVector color, int thickness) {
   std::vector< std::vector< cv::Point > > lines;
@@ -178,6 +179,7 @@ Rcpp::NumericVector _getTextSize(std::string text, int font_face, double font_sc
   return(Rcpp::NumericVector::create(text_size.height, text_size.width));
 }
 
+// To fix: convert the points with r2points instead of rmat2poly.
 void _fillPoly(Image& image, Rcpp::List polygon, Rcpp::NumericVector color) {
   std::vector< std::vector<cv::Point> > polygons;
 
@@ -191,6 +193,7 @@ void _fillPoly(Image& image, Rcpp::List polygon, Rcpp::NumericVector color) {
   cv::fillPoly(image.mat(), polygons, col2Scalar(color));
 }
 
+// To fix: convert the points with r2points instead of rmat2poly.
 void _fillConvexPoly(Image& image, Rcpp::IntegerMatrix polygon, Rcpp::NumericVector color) {
   if (image.onGPU())
     return cv::fillConvexPoly(image.umat(), rmat2poly(polygon), col2Scalar(color));

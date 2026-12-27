@@ -49,6 +49,7 @@ Rcpp::NumericVector _cornerSubPix(Image &image, Rcpp::NumericVector corners,
   return points2r< float >(cornersCV);
 }
 
+// To fix: convert the points with r2points instead of the loops below.
 Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                               Rcpp::NumericVector imgSize, int iFixedPoint,
                               int flags, int maxit, double eps)

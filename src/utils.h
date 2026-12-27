@@ -228,6 +228,7 @@ Rcpp::NumericVector scalar2Col(cv::Scalar scalar, int n) {
   return color;
 }
 
+// To fix: replace with r2points (needs a form that gives a point vector).
 std::vector< cv::Point > rmat2poly(Rcpp::IntegerMatrix mat) {
   std::vector< cv::Point > poly;
 
