@@ -482,6 +482,8 @@ write.Image <- function(x, file, overwrite = FALSE) {
 }
 
 
+# Intent: dim() of an Image gives rows, columns and channels as integers, CPU or
+# GPU. It stops for anything that is not an Image with a C++ object behind it.
 #' @title Dimensions of an Image
 #'
 #' @description Retrieve the dimensions of an \code{\link{Image}} object.
