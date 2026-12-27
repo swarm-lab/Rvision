@@ -956,8 +956,15 @@ test_that("write.Image() and writeMulti() warn when the depth is lost", {
 test_that("warnDepthLoss() knows the depths that each format keeps", {
   # Called directly: not every OpenCV build can write all of these formats
   silent <- c(
-    a.tiff = "64F", a.TIF = "64F", a.pgm = "16U", a.ppm = "16U",
-    a.pnm = "16U", a.jp2 = "16U", a.jxl = "32F", a.exr = "32F", a.jpg = "8U"
+    a.tiff = "64F",
+    a.TIF = "64F",
+    a.pgm = "16U",
+    a.ppm = "16U",
+    a.pnm = "16U",
+    a.jp2 = "16U",
+    a.jxl = "32F",
+    a.exr = "32F",
+    a.jpg = "8U"
   )
   for (f in names(silent)) {
     expect_no_warning(warnDepthLoss(f, silent[[f]]))
