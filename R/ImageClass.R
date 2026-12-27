@@ -376,7 +376,10 @@ fromGPU <- function(x) {
 }
 
 
+# Intent: after a successful write, warn if the format of 'file' cannot keep the
+# bit depths in 'depths'. The warning does not stop or undo the write.
 # TIFF keeps every depth. Other formats keep only 8U for 2 or more images.
+# HDR and PIC keep none: they change even 32F values.
 warnDepthLoss <- function(file, depths) {
   all_depths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
   ext <- tolower(sub(".*\\.", "", file))
@@ -395,7 +398,7 @@ warnDepthLoss <- function(file, depths) {
       jp2 = c("8U", "16U"),
       jxl = c("8U", "16U", "32F"),
       hdr = ,
-      pic = ,
+      pic = character(0),
       pfm = setdiff(all_depths, c("32S", "64F")),
       exr = "32F",
       "8U"

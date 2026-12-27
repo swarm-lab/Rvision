@@ -927,16 +927,46 @@ test_that("write.Image() and writeMulti() warn when the depth is lost", {
   hdr <- withr::local_tempfile(fileext = ".hdr")
   tif <- withr::local_tempfile(fileext = ".tif")
   multi <- withr::local_tempfile(fileext = ".png")
+  pic <- withr::local_tempfile(fileext = ".pic")
+  pfm <- withr::local_tempfile(fileext = ".pfm")
+
+  for (f in c(hdr, pic)) {
+    for (depth in c("8U", "32F")) {
+      expect_warning(
+        suppressMessages(
+          write.Image(zeros(4, 4, 3, depth), f, overwrite = TRUE)
+        ),
+        "cannot hold"
+      )
+    }
+  }
+  unlink(hdr)
 
   expect_snapshot(write.Image(img, png))
   expect_snapshot(write.Image(img, hdr))
   expect_snapshot(writeMulti(multi, list(img16, img16)))
   expect_no_warning(suppressMessages({
     write.Image(img, tif)
-    write.Image(zeros(4, 4, 3, "32F"), hdr, overwrite = TRUE)
+    write.Image(zeros(4, 4, 3, "32F"), pfm)
     writeMulti(multi, list(img16), overwrite = TRUE)
     writeMulti(tif, list(img, img), overwrite = TRUE)
   }))
+})
+
+test_that("warnDepthLoss() knows the depths that each format keeps", {
+  # Called directly: not every OpenCV build can write all of these formats
+  silent <- c(
+    a.tiff = "64F", a.TIF = "64F", a.pgm = "16U", a.ppm = "16U",
+    a.pnm = "16U", a.jp2 = "16U", a.jxl = "32F", a.exr = "32F", a.jpg = "8U"
+  )
+  for (f in names(silent)) {
+    expect_no_warning(warnDepthLoss(f, silent[[f]]))
+  }
+
+  lost <- c(a.jxl = "32S", a.pfm = "64F", a.exr = "8U", a.jpg = "16U")
+  for (f in names(lost)) {
+    expect_warning(warnDepthLoss(f, lost[[f]]), "cannot hold")
+  }
 })
 
 test_that("write.Image() and writeMulti() write .pam files that can be read back", {
