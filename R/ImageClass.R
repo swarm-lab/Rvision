@@ -524,7 +524,7 @@ onGPU <- function(x) {
 #'
 #' @param x An \code{\link{Image}} object.
 #'
-#' @return A numeric value.
+#' @return An integer.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'

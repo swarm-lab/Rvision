@@ -237,6 +237,7 @@ int Image::nrow() {
   return inArr(*this).rows();
 }
 
+// Intent: the number of channels of the image. CPU or GPU, no copy.
 int Image::nchan() {
   return inArr(*this).channels();
 }

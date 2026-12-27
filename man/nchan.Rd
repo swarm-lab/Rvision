@@ -10,7 +10,7 @@ nchan(x)
 \item{x}{An \code{\link{Image}} object.}
 }
 \value{
-A numeric value.
+An integer.
 }
 \description{
 nchan returns the number of channels present in an
