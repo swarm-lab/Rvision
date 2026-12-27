@@ -53,7 +53,7 @@ RCPP_MODULE(class_Image) {
   Rcpp::function("_readHIS", &_readHIS, List::create(_["filename"]), "");
   Rcpp::function("_dimImage", &_dim<Image>, List::create(_["image"]), "");
   Rcpp::function("_nchan", &_nchan<Image>, List::create(_["image"]), "");
-  Rcpp::function("_depth", &_depth<Image>, List::create(_["image"]), "");
+  Rcpp::function("_depth", &_depth, List::create(_["image"]), "");
   Rcpp::function("_toR", &_toR, List::create(_["image"]), "");
   Rcpp::function("_onGPU", &_onGPU<Image>, List::create(_["image"]), "");
 }

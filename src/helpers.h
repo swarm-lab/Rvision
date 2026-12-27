@@ -1,3 +1,5 @@
+// Intent of the forwarders below: call the method of the same name (_new: the
+// constructor) and return its result unchanged, so that R can bind it.
 template <class T>
 auto _dim(T& x) { return x.dim(); }
 
@@ -9,9 +11,6 @@ Rcpp::object<T> _new(Args... args) { return Rcpp::object<T>(new T(args...)); }
 
 template <class T>
 int _nchan(T& x) { return x.nchan(); }
-
-template <class T>
-std::string _depth(T& x) { return x.depth(); }
 
 template <class T>
 bool _full(T& x) { return x.full(); }

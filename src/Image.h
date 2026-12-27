@@ -31,7 +31,6 @@ public:
   void toGPU(), fromGPU();
   Rcpp::IntegerVector dim();
   int nrow(), nchan();
-  std::string depth();
 
 private:
   std::variant<cv::Mat, cv::UMat> data_;
@@ -253,8 +252,8 @@ int Image::nchan() {
 
 // Intent: the bit depth as a string such as "8U". CPU or GPU, no copy. It stops
 // for a depth that Rvision does not handle.
-std::string Image::depth() {
-  return depth2str(inArr(*this).depth());
+std::string _depth(Image& image) {
+  return depth2str(inArr(image).depth());
 }
 
 // Intent: a copy of the pixels as a rows x columns x channels array of doubles.
