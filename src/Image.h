@@ -110,18 +110,6 @@ Image::Image(SEXP inputArray, std::string bitdepth) {
     this->data_.emplace<cv::Mat>(r2image<REALSXP>(inputArray, depth));
 }
 
-void Image::cloneTo(Image& target) const {
-  if (this->onGPU()) {
-    cv::UMat copy;
-    std::get<cv::UMat>(this->data_).copyTo(copy);
-    target.data_.emplace<cv::UMat>(std::move(copy));
-  } else {
-    cv::Mat copy;
-    std::get<cv::Mat>(this->data_).copyTo(copy);
-    target.data_.emplace<cv::Mat>(std::move(copy));
-  }
-}
-
 // Intent: move the pixels to GPU memory, unchanged. It warns and does nothing
 // for an image that is already there.
 void Image::toGPU() {
@@ -229,6 +217,15 @@ inline cv::_OutputArray outArr(Image &im) {
 // device that holds its pixels. No copy.
 inline cv::_InputOutputArray ioArr(Image &im) {
   return im.onGPU() ? cv::_InputOutputArray(im.umat()) : cv::_InputOutputArray(im.mat());
+}
+
+// Intent: copy the pixels into 'target', which stays on its device. An empty
+// 'target' takes the device of the image. The two share no memory afterward.
+void Image::cloneTo(Image& target) const {
+  if (target.nrow() == 0 && this->onGPU())
+    target.data_.emplace<cv::UMat>();
+
+  std::visit([&](const auto& src) { src.copyTo(outArr(target)); }, this->data_);
 }
 
 // Intent: rows, columns and channels as integers. CPU or GPU, no copy.

@@ -1491,6 +1491,27 @@ test_that("image() names the invalid argument", {
   expect_snapshot(error = TRUE, image(NA_character_))
 })
 
+test_that("cloneImage() keeps the device of an existing target", {
+  for (src_gpu in c(FALSE, TRUE)) {
+    img <- zeros(3, 4, 1)
+    pset(img, 2, 2, matrix(9))
+    pixels <- as.array(img)
+    if (src_gpu) toGPU(img)
+
+    for (target_gpu in c(FALSE, TRUE)) {
+      target <- zeros(3, 4, 1)
+      if (target_gpu) toGPU(target)
+      cloneImage(img, target = target)
+
+      expect_identical(onGPU(target), target_gpu)
+      if (target_gpu) fromGPU(target)
+      expect_identical(as.array(target), pixels)
+    }
+
+    expect_identical(onGPU(cloneImage(img)), src_gpu)
+  }
+})
+
 test_that("toGPU() warns and keeps a GPU image on the GPU", {
   img <- toGPU(zeros(2, 3))
 
