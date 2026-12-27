@@ -2,6 +2,7 @@
 
 ## Breaking changes
 
+* The in-place operators %i+%, %i-%, %i*%, %i/%, %i^%, %i>%, %i<%, %i>=%, %i<=%, %i==%, %i!=%, %i&% and %i|% are removed. Use add(), subtract(), multiply(), divide(), compare(), bitAnd() or bitOr() with target = "self". %i^% had no method, so use pow(x, y, "self") for that operation.
 * as.matrix() on an Image now returns a matrix, and stops for an image with more than 1 channel. Before, it returned a 3-dimensional array. Use as.array() for that.
 * Assigning pixels with x[...] <- value now gives an error if the length of value does not divide the number of values to set, or if value has NA and the image has an integer depth. Before, it recycled or cut value, and wrote NA as 0.
 * pget() and pset() now give an error for coordinates that are not numeric. Before, they read TRUE as 1.

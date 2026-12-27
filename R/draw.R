@@ -1058,7 +1058,7 @@ setTo <- function(image, mask, color = "red", target = "new", scale = FALSE) {
 
   if (missing(mask)) {
     mask <- ones(nrow(image), ncol(image), 1)
-    mask %i*% 255
+    multiply(mask, 255, "self")
   }
 
   if (!isImage(mask)) {

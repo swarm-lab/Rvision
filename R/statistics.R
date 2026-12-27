@@ -289,7 +289,7 @@ minMaxLoc <- function(x, mask = NULL) {
 
   if (missing(mask)) {
     mask <- ones(nrow(x), ncol(x), 1)
-    mask %i*% 255
+    multiply(mask, 255, "self")
   }
 
   if (!isImage(mask)) {

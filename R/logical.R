@@ -58,11 +58,9 @@ setGeneric("bitNot", function(e1, target) {
 })
 
 
-#' @title In Place Logical Operators for Images
+#' @title Bitwise NOT of an Image
 #'
-#' @param e1,e2 Either 2 \code{\link{Image}} objects or 1 \code{\link{Image}}
-#'  object and 1 numeric value/vector. If a vector and its length is less than
-#'  the number of channels of the image, then it is recycled to match it.
+#' @description This function inverts every bit of an \code{\link{Image}} object.
 #'
 #' @param image An \code{\link{Image}} object.
 #'
@@ -80,17 +78,10 @@ setGeneric("bitNot", function(e1, target) {
 #'    depth as \code{image}, or an error is thrown.}
 #'  }
 #'
-#' @return The operators do not return anything. They modify the image in place
-#'  (destructive operation). If 2 images are passed to the operators, only the
-#'  one of the left side of the operator is modified; the other is left untouched.
-#'
-#'  If \code{target="new"}, \code{not} returns an \code{\link{Image}} object. If
+#' @return If \code{target="new"}, \code{not} returns an \code{\link{Image}} object. If
 #'  \code{target="self"}, \code{not} returns nothing and modifies \code{image}
 #'  in place. If \code{target} is an \code{\link{Image}} object, \code{not}
 #'  returns nothing and modifies that \code{\link{Image}} object in place.
-#'
-#' @note R does not support the creation of custom unary operators. This is why
-#'  there is no \code{!}-like operator but the \code{not} function instead.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -98,27 +89,8 @@ setGeneric("bitNot", function(e1, target) {
 #'
 #' @examples
 #' balloon1 <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon2 <- image(system.file("sample_img/balloon2.png", package = "Rvision"))
-#' balloon1 %i|% balloon2
-#' not(balloon2)
+#' not(balloon1)
 #'
-#' @name inPlaceLogical
-NULL
-#> NULL
-
-#' @rdname inPlaceLogical
-#' @export
-setGeneric("%i&%", function(e1, e2) {
-  standardGeneric("%i&%")
-})
-
-#' @rdname inPlaceLogical
-#' @export
-setGeneric("%i|%", function(e1, e2) {
-  standardGeneric("%i|%")
-})
-
-#' @rdname inPlaceLogical
 #' @export
 not <- function(image, target = "new") {
   if (!isImage(image)) {

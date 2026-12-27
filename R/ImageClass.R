@@ -1992,7 +1992,7 @@ ones <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
   )
 
   out <- `_zeros`(nrow, ncol, bitdepth, nchan)
-  out %i+% 1
+  add(out, 1, "self")
   out
 }
 
