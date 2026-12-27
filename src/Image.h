@@ -22,7 +22,9 @@ public:
   Image& operator=(const Image&) = delete;
   cv::Mat& mat();
   cv::UMat& umat();
-  bool onGPU() const { return this->data_.index() == 1; }
+  // Intent: true if the pixels are in GPU memory (cv::UMat), false if they are
+  // in CPU memory (cv::Mat).
+  bool onGPU() const { return std::holds_alternative<cv::UMat>(this->data_); }
   void cloneTo(Image& target) const;
   bool write(std::string outputFile);
   Rcpp::NumericMatrix pget(Rcpp::IntegerVector x, Rcpp::IntegerVector y);
