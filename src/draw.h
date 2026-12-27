@@ -118,13 +118,14 @@ void _drawLines(Image& image, Rcpp::NumericVector pt1_x, Rcpp::NumericVector pt1
   }
 }
 
-// To fix: convert the points with r2points instead of rmat2poly.
+// To fix: an NA coordinate draws a wrong shape without a message. Reject it in R.
+// To fix: the other drawing functions cut off fractions. Round, as here.
 void _drawPolyLines(Image& image, Rcpp::List line, bool isClosed,
                     Rcpp::NumericVector color, int thickness) {
   std::vector< std::vector< cv::Point > > lines;
 
   for (int i = 0; i < line.length(); i++) {
-    lines.push_back(rmat2poly(line[i]));
+    lines.push_back(r2points<cv::Point>(line[i]));
   }
 
   if (image.onGPU())
@@ -179,12 +180,11 @@ Rcpp::NumericVector _getTextSize(std::string text, int font_face, double font_sc
   return(Rcpp::NumericVector::create(text_size.height, text_size.width));
 }
 
-// To fix: convert the points with r2points instead of rmat2poly.
 void _fillPoly(Image& image, Rcpp::List polygon, Rcpp::NumericVector color) {
   std::vector< std::vector<cv::Point> > polygons;
 
   for (int i = 0; i < polygon.length(); i++) {
-    polygons.push_back(rmat2poly(polygon[i]));
+    polygons.push_back(r2points<cv::Point>(polygon[i]));
   }
 
   if (image.onGPU())
@@ -193,12 +193,11 @@ void _fillPoly(Image& image, Rcpp::List polygon, Rcpp::NumericVector color) {
   cv::fillPoly(image.mat(), polygons, r2scalar(color));
 }
 
-// To fix: convert the points with r2points instead of rmat2poly.
-void _fillConvexPoly(Image& image, Rcpp::IntegerMatrix polygon, Rcpp::NumericVector color) {
+void _fillConvexPoly(Image& image, Rcpp::NumericMatrix polygon, Rcpp::NumericVector color) {
   if (image.onGPU())
-    return cv::fillConvexPoly(image.umat(), rmat2poly(polygon), r2scalar(color));
+    return cv::fillConvexPoly(image.umat(), r2points<cv::Point>(polygon), r2scalar(color));
 
-  cv::fillConvexPoly(image.mat(), rmat2poly(polygon), r2scalar(color));
+  cv::fillConvexPoly(image.mat(), r2points<cv::Point>(polygon), r2scalar(color));
 }
 
 void _inpaint(Image& image, Image& mask, double radius, int method, Image& target) {

@@ -96,6 +96,19 @@ cv::Mat r2points(const Rcpp::Vector<RTYPE> &src) {
   return dst;
 }
 
+// Intent: copy an n x 2 R matrix of points to a vector of P, such as cv::Point
+// or cv::Point2f, in the same order. Integer points are rounded.
+template <typename P>
+std::vector<P> r2points(const Rcpp::NumericMatrix &src) {
+  using T = typename P::value_type;
+  std::vector<P> out(src.nrow());
+
+  for (int i = 0; i < src.nrow(); i++)
+    out[i] = P(cv::saturate_cast<T>(src(i, 0)), cv::saturate_cast<T>(src(i, 1)));
+
+  return out;
+}
+
 // Intent: copy a point list (or other vectors, such as camera poses) from an
 // OpenCV matrix of type T to an R array with one slice for each channel. The
 // order of the rows is kept.

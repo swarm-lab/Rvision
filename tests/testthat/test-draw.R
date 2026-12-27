@@ -186,3 +186,23 @@ test_that("a drawn color is opaque on a 4-channel image", {
   drawCircle(img, 10, 10, 5, color = "white", thickness = -1)
   expect_equal(as.vector(pget(img, 10, 10)), c(255, 255, 255))
 })
+
+test_that("polygon drawing puts x and y in place and rounds fractions", {
+  filled <- matrix(0, 7, 9)
+  filled[2:4, 2:6] <- 255
+  outline <- filled
+  outline[3, 3:5] <- 0
+  draw <- function(f, pts, ...) {
+    img <- zeros(7, 9, 1, "8U")
+    f(img, pts, color = "white", ...)
+    unname(as.matrix(img)[,, 1])
+  }
+  pts <- cbind(c(2, 6, 6, 2), c(2, 2, 4, 4))
+
+  # 0.4 rounds down and 0.6 rounds up, to the same rectangle.
+  for (p in list(pts, pts + 0.4, pts - 0.4)) {
+    expect_equal(draw(fillPoly, p), filled)
+    expect_equal(draw(fillConvexPoly, p), filled)
+    expect_equal(draw(drawPolyline, p, closed = TRUE), outline)
+  }
+})

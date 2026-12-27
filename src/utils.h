@@ -211,17 +211,6 @@ Rcpp::NumericVector scalar2r(cv::Scalar scalar, int n) {
   return color;
 }
 
-// To fix: replace with r2points (needs a form that gives a point vector).
-std::vector< cv::Point > rmat2poly(Rcpp::IntegerMatrix mat) {
-  std::vector< cv::Point > poly;
-
-  for (int i = 0; i < mat.nrow(); i++) {
-    poly.push_back(cv::Point(mat(i, 0), mat(i, 1)));
-  }
-
-  return poly;
-}
-
 int string2conv(std::string str) {
   int numConvId = 205;
 
