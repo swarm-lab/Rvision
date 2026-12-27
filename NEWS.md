@@ -43,7 +43,6 @@
 * subImage() now gives an error when x or y is not a finite whole number. Before, it truncated a fraction.
 * write.Image() and writeMulti() now give a warning when the file format cannot hold the bit depth of an image. The file is still written.
 * write.Image() and writeMulti() now write .pam files that can be read back. A missing folder and a failed write now give a clear error.
-* Color .pam files now use the RGB channel order. Before, image() loaded files from other programs with red and blue swapped. Color .pam files that earlier Rvision versions wrote now load with red and blue swapped.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * A failure on the Queue thread now stops the queue, and readNext() gives an R error after the queued frames. Before, such a failure could end the R session.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.

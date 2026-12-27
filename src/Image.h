@@ -9,16 +9,6 @@ bool isPam(const std::string& file) {
   return ext == "pam";
 }
 
-// .pam stores colors as RGB, and OpenCV does not swap them
-cv::Mat swapPam(const std::string& file, const cv::Mat& m) {
-  if (!isPam(file) || (m.channels() != 3 && m.channels() != 4))
-    return m;
-  const int order[] = {0, 2, 1, 1, 2, 0, 3, 3};
-  cv::Mat out(m.size(), m.type());
-  cv::mixChannels(&m, 1, &out, 1, order, m.channels());
-  return out;
-}
-
 class Image {
 public:
   Image();
@@ -69,7 +59,7 @@ Image::Image(std::string filename) {
     Rcpp::stop("'...' must be the path to a readable image file. Could not open '%s'.", filename);
   }
 
-  this->data_.emplace<cv::Mat>(swapPam(filename, tmp));
+  this->data_.emplace<cv::Mat>(tmp);
 }
 
 Image::Image(cv::Mat inputMat) {
@@ -157,7 +147,7 @@ std::vector<int> writeParams(const std::string& file, int channels) {
 bool Image::write(std::string outputFile) {
   try {
     cv::Mat m = this->onGPU() ? this->umat().getMat(cv::ACCESS_READ) : this->mat();
-    return cv::imwrite(outputFile, swapPam(outputFile, m), writeParams(outputFile, m.channels()));
+    return cv::imwrite(outputFile, m, writeParams(outputFile, m.channels()));
   } catch (const cv::Exception&) {
     return false;
   }
@@ -336,7 +326,7 @@ Rcpp::List _readMulti(std::string file) {
   Rcpp::List out(mats.size());
 
   for (unsigned int i = 0; i < mats.size(); i++) {
-    out[i] = Image(swapPam(file, mats[i]));
+    out[i] = Image(mats[i]);
   }
 
   return out;
@@ -345,7 +335,7 @@ Rcpp::List _readMulti(std::string file) {
 bool _writeMulti(std::string file, Rcpp::List imgList) {
   std::vector<cv::Mat> mats;
   for (unsigned int i = 0; i < imgList.size(); i++) {
-    mats.push_back(swapPam(file, Rcpp::as<Image>(imgList[i]).mat()));
+    mats.push_back(Rcpp::as<Image>(imgList[i]).mat());
   }
 
   try {
