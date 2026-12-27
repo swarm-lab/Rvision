@@ -1775,6 +1775,8 @@ subImage <- function(image, x, y, width, height, target = "new") {
 }
 
 
+# Intent: a new CPU Image of zeros. It stops, naming the argument, for an invalid
+# size, channel count or depth, or a size above the memory limit.
 #' @title Create a Zero-Filled Image
 #'
 #' @description \code{zeros} creates an \code{\link{Image}} object filled with
@@ -1843,7 +1845,7 @@ zeros <- function(nrow, ncol, nchan = 3, bitdepth = "8U") {
   }
 
   bitdepths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
-  if (!(length(bitdepth) == 1 && bitdepth %in% bitdepths)) {
+  if (!(isString(bitdepth) && bitdepth %in% bitdepths)) {
     stop("'bitdepth' must be one of: ", toString(bitdepths), ".")
   }
 

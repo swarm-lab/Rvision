@@ -174,6 +174,13 @@ test_that("readMulti() reports a file that is not an image", {
   expect_snapshot(readMulti(file), error = TRUE)
 })
 
+test_that("zeros() rejects a factor for 'bitdepth'", {
+  expect_error(
+    zeros(2, 2, bitdepth = factor("8U")),
+    "'bitdepth' must be one of"
+  )
+})
+
 test_that("image() rejects a factor for 'bitdepth'", {
   expect_error(
     image(matrix(1, 2, 2), bitdepth = factor("8U")),
