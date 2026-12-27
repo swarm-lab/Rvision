@@ -162,6 +162,8 @@ simpleBlobDetector <- function(
   blobs
 }
 
+# Intent: one TRUE or FALSE that says if 'object' has the class blob. It never
+# stops and does not check the columns or values.
 #' @title Test for a Blob Object
 #'
 #' @description Tests whether the object is of class \code{blob}.
