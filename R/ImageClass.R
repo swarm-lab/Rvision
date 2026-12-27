@@ -533,6 +533,8 @@ onGPU <- function(x) {
 }
 
 
+# Intent: the number of channels of an Image as an integer, on CPU or GPU. It
+# stops for anything that isImage() rejects.
 #' @title The Number of Channels of an Image
 #'
 #' @description nchan returns the number of channels present in an
