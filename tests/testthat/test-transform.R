@@ -46,7 +46,7 @@ test_that("warpPolar() default center is the center of a non-square image", {
 test_that("warpPolar() maps a centered disc to constant rows near the center", {
   disc <- make_disc()
 
-  out <- as.matrix(warpPolar(disc))[,, 1]
+  out <- as.matrix(warpPolar(disc))
   deviation <- function(cols) {
     max(abs(sweep(out[, cols], 2, colMeans(out[, cols]))))
   }
@@ -99,7 +99,7 @@ test_that("warpPolar() inverse_map undoes the transformation", {
 
   back <- warpPolar(warpPolar(disc), inverse_map = TRUE)
   diff <- abs(
-    as.matrix(back)[21:41, 36:66, 1] - as.matrix(disc)[21:41, 36:66, 1]
+    as.matrix(back)[21:41, 36:66] - as.matrix(disc)[21:41, 36:66]
   )
   expect_lte(mean(diff) / 255, 0.1)
 })

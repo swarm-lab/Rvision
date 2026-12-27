@@ -804,12 +804,13 @@ for (depth in c("8U", "8S", "16U", "16S", "32S", "32F", "64F")) {
   }
 }
 
-test_that("as.matrix() and as.array() return the array that toR() builds", {
-  img <- zeros(5, 7, 3, "8U")
-  pset(img, c(1, 7), c(1, 5), matrix(c(10, 20, 30, 40, 50, 60), nrow = 3))
+test_that("as.matrix() gives a matrix for 1 channel and rejects more", {
+  img <- zeros(5, 7, 1, "8U")
+  pset(img, c(1, 7), c(1, 5), matrix(c(10, 40), nrow = 1))
 
-  expect_identical(as.matrix(img), `_toR`(img))
-  expect_identical(as.array(img), `_toR`(img))
+  expect_identical(as.matrix(img), as.array(img)[,, 1])
+  expect_identical(dim(as.matrix(zeros(1, 7, 1))), c(1L, 7L))
+  expect_error(as.matrix(zeros(2, 2, 3)), "'x' must have 1 channel")
 })
 
 test_that("[<- sets a pixel counted down the columns for x[5]", {

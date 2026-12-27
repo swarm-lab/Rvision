@@ -606,15 +606,16 @@ bitdepth <- function(x) {
 #'
 #' @aliases as.matrix.Rcpp_Image
 #'
-#' @description Attempts to turn its argument into a matrix or an array.
+#' @description \code{as.array} returns all pixels of an \code{\link{Image}}
+#'  as an array, \code{as.matrix} those of a single-channel image as a matrix.
 #'
 #' @param x An \code{\link{Image}} object.
 #'
 #' @param ... Ignored.
 #'
-#' @return An array with the same dimensions as the \code{\link{Image}} object.
-#'  \code{as.matrix} also returns a 3-dimensional array, even for a
-#'  single-channel image.
+#' @return \code{as.array} returns an array with the same dimensions as the
+#'  \code{\link{Image}} object. \code{as.matrix} returns a rows by columns
+#'  matrix, and stops for an image with more than one channel.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -622,7 +623,8 @@ bitdepth <- function(x) {
 #'
 #' @examples
 #' balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-#' balloon_mat <- as.matrix(balloon)
+#' balloon_arr <- as.array(balloon)
+#' balloon_mat <- as.matrix(extractChannel(balloon, 1))
 #'
 #' @export
 as.array.Rcpp_Image <- function(x, ...) {
@@ -638,10 +640,8 @@ as.array.Rcpp_Image <- function(x, ...) {
 
 #' @export
 as.matrix.Rcpp_Image <- function(x, ...) {
-  if (isNullPointer(x)) {
-    stop("'x' must be an Image object that was not restored from a file.")
-  }
-
+  # Intent: the pixels of a single-channel CPU Image as a rows x columns matrix
+  # of doubles. onGPU() rejects empty objects.
   if (onGPU(x)) {
     stop(
       "'as.matrix' is not available when 'x' is on the GPU. ",
@@ -649,7 +649,13 @@ as.matrix.Rcpp_Image <- function(x, ...) {
     )
   }
 
-  `_toR`(x)
+  if (nchan(x) != 1) {
+    stop("'x' must have 1 channel. Use as.array() for more channels.")
+  }
+
+  out <- `_toR`(x)
+  dim(out) <- dim(out)[1:2]
+  out
 }
 
 

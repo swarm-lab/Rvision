@@ -13,16 +13,18 @@
 \item{...}{Ignored.}
 }
 \value{
-An array with the same dimensions as the \code{\link{Image}} object.
- \code{as.matrix} also returns a 3-dimensional array, even for a
- single-channel image.
+\code{as.array} returns an array with the same dimensions as the
+ \code{\link{Image}} object. \code{as.matrix} returns a rows by columns
+ matrix, and stops for an image with more than one channel.
 }
 \description{
-Attempts to turn its argument into a matrix or an array.
+\code{as.array} returns all pixels of an \code{\link{Image}}
+ as an array, \code{as.matrix} those of a single-channel image as a matrix.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
-balloon_mat <- as.matrix(balloon)
+balloon_arr <- as.array(balloon)
+balloon_mat <- as.matrix(extractChannel(balloon, 1))
 
 }
 \seealso{

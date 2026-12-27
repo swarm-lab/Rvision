@@ -2,6 +2,7 @@
 
 ## Breaking changes
 
+* as.matrix() on an Image now returns a matrix, and stops for an image with more than 1 channel. Before, it returned a 3-dimensional array. Use as.array() for that.
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).
 * cloneImage() now keeps the device of an existing target. Before, it moved target to the device of the source.
 * findChessboardCorners() now returns the corners in the order of OpenCV, which is the reverse of the order before.

@@ -195,7 +195,7 @@ test_that("polygon drawing puts x and y in place and rounds fractions", {
   draw <- function(f, pts, ...) {
     img <- zeros(7, 9, 1, "8U")
     f(img, pts, color = "white", ...)
-    unname(as.matrix(img)[,, 1])
+    unname(as.matrix(img))
   }
   pts <- cbind(c(2, 6, 6, 2), c(2, 2, 4, 4))
 
