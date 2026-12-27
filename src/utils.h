@@ -64,6 +64,37 @@ int getVWPropId(const std::string &propId) {
   return it->second;
 }
 
+// Intent: call f with a value of the C++ type of an OpenCV bit depth, so that one
+// template serves all depths.
+template <typename F>
+void dispatchDepth(int depth, F &&f) {
+  switch (depth) {
+  case CV_8U:
+    f(uchar());
+    break;
+  case CV_8S:
+    f(schar());
+    break;
+  case CV_16U:
+    f(ushort());
+    break;
+  case CV_16S:
+    f(short());
+    break;
+  case CV_32S:
+    f(int());
+    break;
+  case CV_32F:
+    f(float());
+    break;
+  case CV_64F:
+    f(double());
+    break;
+  default:
+    Rcpp::stop("Invalid bit depth.");
+  }
+}
+
 // Intent: name an OpenCV bit depth, "8U" to "64F". It does not name channels.
 std::string depth2str(int depth) {
   switch (depth) {

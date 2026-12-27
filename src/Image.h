@@ -159,35 +159,6 @@ bool Image::write(std::string outputFile) {
   }
 }
 
-template <typename F>
-void dispatchDepth(int depth, F &&f) {
-  switch (depth) {
-  case CV_8U:
-    f(uchar());
-    break;
-  case CV_8S:
-    f(schar());
-    break;
-  case CV_16U:
-    f(ushort());
-    break;
-  case CV_16S:
-    f(short());
-    break;
-  case CV_32S:
-    f(int());
-    break;
-  case CV_32F:
-    f(float());
-    break;
-  case CV_64F:
-    f(double());
-    break;
-  default:
-    Rcpp::stop("Invalid bit depth.");
-  }
-}
-
 template <typename T>
 void getPixels(const cv::Mat &m, const Rcpp::IntegerVector &x,
                const Rcpp::IntegerVector &y, Rcpp::NumericMatrix &out) {

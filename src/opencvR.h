@@ -171,7 +171,6 @@ void fillRByChannels(const cv::Mat &src, double *out) {
 // Intent: copy an image of 1 to 4 channels to an nr x nc x ns R array of
 // doubles. The bottom row of the image becomes row 1 of the array.
 // For images only.
-// To improve: replace the depth switch with dispatchDepth (now in Image.h).
 Rcpp::NumericVector cv2r3(const cv::Mat &src) {
   const int nr = src.rows;
   const int nc = src.cols;
@@ -184,31 +183,9 @@ Rcpp::NumericVector cv2r3(const cv::Mat &src) {
   out.attr("dim") = Rcpp::IntegerVector::create(nr, nc, nch);
   double *ptr = out.begin();
 
-  switch (src.depth()) {
-  case CV_8U:
-    fillRByChannels<uchar>(src, ptr);
-    break;
-  case CV_8S:
-    fillRByChannels<schar>(src, ptr);
-    break;
-  case CV_16U:
-    fillRByChannels<ushort>(src, ptr);
-    break;
-  case CV_16S:
-    fillRByChannels<short>(src, ptr);
-    break;
-  case CV_32S:
-    fillRByChannels<int>(src, ptr);
-    break;
-  case CV_32F:
-    fillRByChannels<float>(src, ptr);
-    break;
-  case CV_64F:
-    fillRByChannels<double>(src, ptr);
-    break;
-  default:
-    Rcpp::stop("Invalid bit depth.");
-  }
+  dispatchDepth(src.depth(), [&](auto t) {
+    fillRByChannels<decltype(t)>(src, ptr);
+  });
 
   return out;
 }
