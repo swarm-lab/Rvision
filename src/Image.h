@@ -221,6 +221,8 @@ inline cv::_OutputArray outArr(Image &im) {
   return im.onGPU() ? cv::_OutputArray(im.umat()) : cv::_OutputArray(im.mat());
 }
 
+// Intent: an image that an OpenCV function reads and changes in place, on the
+// device that holds its pixels. No copy.
 inline cv::_InputOutputArray ioArr(Image &im) {
   return im.onGPU() ? cv::_InputOutputArray(im.umat()) : cv::_InputOutputArray(im.mat());
 }
