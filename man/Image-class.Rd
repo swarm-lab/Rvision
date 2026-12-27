@@ -8,17 +8,25 @@
 \alias{Image}
 \title{An S4 Class Containing an OpenCV Image}
 \usage{
-image(...)
+image(..., bitdepth = NULL)
 }
 \arguments{
 \item{...}{When created from an image file, \code{image} takes one argument
 that is a character string indicating the path to the image file. When
 created from an array (e.g. a matrix), it takes this array as its single
 argument. A numeric array must be a matrix or have 3 dimensions. Its third
-dimension cannot be greater than 4. An integer matrix or array gives a 32S
-image. A numeric (double) matrix gives a 64F image. A numeric (double) array
-with 3 dimensions gives a 32F image, which loses precision. Logical input is
-rejected.}
+dimension cannot be greater than 4. Logical input is rejected.}
+
+\item{bitdepth}{The bit depth of an image created from an array: "8U", "8S",
+"16U", "16S", "32S", "32F" or "64F". With \code{NULL} (the default), an
+integer array gives a 32S image and a numeric (double) array gives a 64F
+image, so that no precision is lost. Other depths round and clip the values
+to their range, without scaling. Some functions, such as
+\code{\link{changeColorSpace}}, do not accept 64F images. Use
+\code{bitdepth = "32F"} for them. It must be \code{NULL} for a file, which
+keeps its own depth. \code{NA} and \code{NaN} values are stored as
+\code{NaN} in a 32F or 64F image. An integer depth cannot store them and
+gives an error.}
 }
 \value{
 An \code{\link{Image}} object.

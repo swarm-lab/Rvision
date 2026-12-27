@@ -25,10 +25,7 @@ public:
   Image(std::string filename);
   Image(cv::Mat inputImage);
   Image(cv::UMat inputImage);
-  Image(Rcpp::IntegerVector inputArray);
-  Image(Rcpp::NumericVector inputArray);
-  Image(Rcpp::IntegerMatrix inputArray);
-  Image(Rcpp::NumericMatrix inputArray);
+  Image(SEXP inputArray, std::string bitdepth);
   Image(const Image& image);
   cv::Mat& mat();
   cv::UMat& umat();
@@ -83,22 +80,29 @@ Image::Image(cv::UMat inputMat) {
   this->data_.emplace<cv::UMat>(inputMat);
 }
 
-Image::Image(Rcpp::IntegerVector inputArray) {
-  this->data_.emplace<cv::Mat>(r2cv3<int, INTSXP>(inputArray));
+// Copy a matrix or a 3-D array to an image of the given depth.
+template <int RTYPE>
+cv::Mat r2image(const Rcpp::Vector<RTYPE> &src, int depth) {
+  Rcpp::IntegerVector dim = src.attr("dim");
+  const int ns = dim.length() == 3 ? dim[2] : 1;
+  cv::Mat out;
+
+  dispatchDepth(depth, [&](auto t) {
+    out = r2cv3<decltype(t), RTYPE>(src, dim[0], dim[1], ns);
+  });
+
+  return out;
 }
 
-Image::Image(Rcpp::NumericVector inputArray) {
-  this->data_.emplace<cv::Mat>(r2cv3<float, REALSXP>(inputArray));
-}
+// Intent: build an image of depth 'bitdepth' from an integer or double matrix or
+// 3-D array. R checks the type and the dimensions.
+Image::Image(SEXP inputArray, std::string bitdepth) {
+  const int depth = str2depth(bitdepth);
 
-Image::Image(Rcpp::IntegerMatrix inputArray) {
-  this->data_.emplace<cv::Mat>(
-      r2cv3<int, INTSXP>(inputArray, inputArray.nrow(), inputArray.ncol(), 1));
-}
-
-Image::Image(Rcpp::NumericMatrix inputArray) {
-  this->data_.emplace<cv::Mat>(
-      r2cv3<double, REALSXP>(inputArray, inputArray.nrow(), inputArray.ncol(), 1));
+  if (TYPEOF(inputArray) == INTSXP)
+    this->data_.emplace<cv::Mat>(r2image<INTSXP>(inputArray, depth));
+  else
+    this->data_.emplace<cv::Mat>(r2image<REALSXP>(inputArray, depth));
 }
 
 // Copy constructor

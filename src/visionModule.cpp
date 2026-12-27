@@ -23,14 +23,8 @@ RCPP_MODULE(class_Image) {
   Rcpp::function("_emptyImage", &_new<Image>, "");
   Rcpp::function("_imageFromFile", &_new<Image, std::string>,
     List::create(_["filename"]), "");
-  Rcpp::function("_imageFromIntArray", &_new<Image, Rcpp::IntegerVector>,
-    List::create(_["inputArray"]), "");
-  Rcpp::function("_imageFromNumArray", &_new<Image, Rcpp::NumericVector>,
-    List::create(_["inputArray"]), "");
-  Rcpp::function("_imageFromIntMatrix", &_new<Image, Rcpp::IntegerMatrix>,
-    List::create(_["inputArray"]), "");
-  Rcpp::function("_imageFromNumMatrix", &_new<Image, Rcpp::NumericMatrix>,
-    List::create(_["inputArray"]), "");
+  Rcpp::function("_imageFromArray", &_new<Image, SEXP, std::string>,
+    List::create(_["inputArray"], _["bitdepth"]), "");
 
   Rcpp::function("_changeBitDepth", &_changeBitDepth, List::create(_["image"], _["depth"],
     _["scale"], _["target"]), "");

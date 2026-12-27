@@ -30,10 +30,18 @@
 #'  that is a character string indicating the path to the image file. When
 #'  created from an array (e.g. a matrix), it takes this array as its single
 #'  argument. A numeric array must be a matrix or have 3 dimensions. Its third
-#'  dimension cannot be greater than 4. An integer matrix or array gives a 32S
-#'  image. A numeric (double) matrix gives a 64F image. A numeric (double) array
-#'  with 3 dimensions gives a 32F image, which loses precision. Logical input is
-#'  rejected.
+#'  dimension cannot be greater than 4. Logical input is rejected.
+#'
+#' @param bitdepth The bit depth of an image created from an array: "8U", "8S",
+#'  "16U", "16S", "32S", "32F" or "64F". With \code{NULL} (the default), an
+#'  integer array gives a 32S image and a numeric (double) array gives a 64F
+#'  image, so that no precision is lost. Other depths round and clip the values
+#'  to their range, without scaling. Some functions, such as
+#'  \code{\link{changeColorSpace}}, do not accept 64F images. Use
+#'  \code{bitdepth = "32F"} for them. It must be \code{NULL} for a file, which
+#'  keeps its own depth. \code{NA} and \code{NaN} values are stored as
+#'  \code{NaN} in a 32F or 64F image. An integer depth cannot store them and
+#'  gives an error.
 #'
 #' @return An \code{\link{Image}} object.
 #'
@@ -50,7 +58,19 @@
 #'                      dim = c(100, 100, 3)))
 #'
 #' @export
-image <- function(...) {
+image <- function(..., bitdepth = NULL) {
+  bitdepths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
+  if (
+    !is.null(bitdepth) &&
+      !(length(bitdepth) == 1 && bitdepth %in% bitdepths)
+  ) {
+    stop("'bitdepth' must be NULL or one of: ", toString(bitdepths), ".")
+  }
+
+  if (!is.null(bitdepth) && (...length() == 0 || is.character(..1))) {
+    stop("'bitdepth' must be NULL unless image() creates an image from data.")
+  }
+
   if (...length() == 0) {
     return(`_emptyImage`())
   }
@@ -88,17 +108,22 @@ image <- function(...) {
     )
   }
 
-  if (is.matrix(..1)) {
-    if (is.integer(..1)) {
-      `_imageFromIntMatrix`(..1)
-    } else {
-      `_imageFromNumMatrix`(..1)
-    }
-  } else if (is.integer(..1)) {
-    `_imageFromIntArray`(..1)
-  } else {
-    `_imageFromNumArray`(..1)
+  if (is.null(bitdepth)) {
+    bitdepth <- if (is.integer(..1)) "32S" else "64F"
   }
+
+  data <- ..1
+  if (anyNA(data)) {
+    if (!(bitdepth %in% c("32F", "64F"))) {
+      stop(
+        "The data of image() must not contain NA or NaN for an integer bit depth. Use bitdepth = \"32F\" or \"64F\" to keep them as NaN."
+      )
+    }
+    # NA_integer_ is an ordinary number to C++. A double NA becomes NaN.
+    storage.mode(data) <- "double"
+  }
+
+  `_imageFromArray`(data, bitdepth)
 }
 
 

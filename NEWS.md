@@ -4,6 +4,8 @@
 
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).
 * findChessboardCorners() now returns the corners in the order of OpenCV, which is the reverse of the order before.
+* image() now gives a 64F image for a numeric array with 3 dimensions, as for a matrix. Before, it gave 32F. changeColorSpace(), threshold(), autothreshold(), medianBlur(), bilateralFilter() and floodFill() do not accept 64F, so use image(x, bitdepth = "32F") for them.
+* image() now gives an error for NA or NaN data when the bit depth is an integer depth, which includes the default for integer data. Before, they became ordinary numbers. Use bitdepth = "32F" or "64F" to keep them as NaN.
 * fillPoly(), fillConvexPoly() and drawPolyline() now round fractional coordinates to the nearest pixel. Before, they cut off the decimals.
 * video(), stream(), videoStack() and videoWriter() no longer accept the APIs "VFW", "QT", "UNICAP", "OPENNI", "OPENNI_ASUS" and "GIGANETIX", which OpenCV removed.
 * While a Video or Stream object is in a queue, readNext(), readFrame(), setProp(), release() and queue() now give an error for it. Before, a read at the same time as the queue could crash R. nframes() gives NA if the frames of the video were not counted before. Call release() on the Queue object to use the source again.
@@ -80,6 +82,7 @@
 
 * Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Explicit colors now warn when a 1- or 2-channel image loses color information. Default colors do not warn.
 * Add createHanningWindow and phaseCorrelate functions.
+* image() has a new argument bitdepth, which sets the depth of an image created from a matrix or an array.
 * changeColorSpace() now accepts 68 more conversions, among them conversions to packed YUV and to and from "Oklab". cc_table lists them.
 * video(), stream(), videoStack() and videoWriter() now accept the APIs "ANDROID", "REALSENSE", "OPENNI2_ASTRA", "XINE", "UEYE" and "OBSENSOR".
 * getProp() and setProp() of Video and Stream objects now accept the properties "PTS", "DTS_DELAY" and "IMAGE_SEQ_START".

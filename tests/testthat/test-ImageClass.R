@@ -1313,12 +1313,38 @@ test_that("image() builds a 32S image from an integer array", {
   expect_equal(as.array(img), a)
 })
 
-test_that("image() builds a 32F image from a double array", {
+test_that("image() keeps the full precision of a double array", {
   a <- array(0.1 * (1:18), c(2, 3, 3))
   img <- image(a)
 
-  expect_equal(bitdepth(img), "32F")
-  expect_equal(as.array(img), a, tolerance = 1e-6)
+  expect_equal(bitdepth(img), "64F")
+  expect_identical(as.array(img), a)
+})
+
+test_that("image() rounds and clips to the requested bit depth", {
+  m <- matrix(c(-1, 2.6, 254.4, 300), 1)
+  img <- image(m, bitdepth = "8U")
+
+  expect_equal(bitdepth(img), "8U")
+  expect_equal(c(as.array(img)), c(0, 3, 254, 255))
+  expect_equal(bitdepth(image(array(1:4, c(2, 2, 1)), bitdepth = "32F")), "32F")
+})
+
+test_that("image() keeps NA as NaN in float images and rejects it otherwise", {
+  for (m in list(matrix(c(NA_integer_, 1L), 1), matrix(c(NA_real_, 1), 1))) {
+    for (depth in c("32F", "64F")) {
+      expect_equal(c(as.array(image(m, bitdepth = depth))), c(NaN, 1))
+    }
+    expect_error(image(m, bitdepth = "8U"), "must not contain NA")
+  }
+  expect_error(image(matrix(NA_integer_)), "must not contain NA")
+  expect_error(image(matrix(NaN), bitdepth = "32S"), "must not contain NA")
+})
+
+test_that("image() rejects an unknown bit depth and a depth for a file", {
+  expect_error(image(diag(2), bitdepth = "9U"), "'bitdepth' must be")
+  expect_error(image("a.png", bitdepth = "8U"), "'bitdepth' must be NULL")
+  expect_error(image(bitdepth = "8U"), "'bitdepth' must be NULL")
 })
 
 test_that("image() puts row 1 of an array at the bottom of the image", {

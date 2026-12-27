@@ -29,7 +29,8 @@ cv::Mat_<T> r2cv(const Rcpp::NumericMatrix &src) {
 }
 
 // Intent: copy an nr x nc x ns R array to an ns-channel OpenCV image, converting
-// values to T. Row 1 of the array becomes the bottom row of the image.
+// values to T with rounding and clipping (cv::saturate_cast). Row 1 of the array
+// becomes the bottom row of the image.
 // For images only.
 // The loops follow R's column-major order, which was the fastest or close to it.
 template <typename T, int RTYPE>
@@ -43,26 +44,12 @@ cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src, int nr, int nc, int ns) {
   for (int k = 0; k < ns; k++) {
     for (int j = 0; j < nc; j++) {
       for (int i = 0; i < nr; i++) {
-        dst.ptr<T>(nr - 1 - i)[(R_xlen_t) j * ns + k] = src[idx++];
+        dst.ptr<T>(nr - 1 - i)[(R_xlen_t) j * ns + k] = cv::saturate_cast<T>(src[idx++]);
       }
     }
   }
 
   return dst;
-}
-
-// Copy an R array with 3 dimensions to an OpenCV matrix with one channel for each slice.
-template <typename T, int RTYPE>
-cv::Mat r2cv3(const Rcpp::Vector<RTYPE> &src) {
-  if (!src.hasAttribute("dim"))
-    Rcpp::stop("An array with 3 dimensions is required.");
-
-  Rcpp::IntegerVector dim = src.attr("dim");
-
-  if (dim.length() != 3)
-    Rcpp::stop("An array with 3 dimensions is required.");
-
-  return r2cv3<T, RTYPE>(src, dim[0], dim[1], dim[2]);
 }
 
 // Intent: copy a point list, an nr x nc x ns R array, to an ns-channel OpenCV
