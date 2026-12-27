@@ -1498,6 +1498,13 @@ test_that("toGPU() warns and keeps a GPU image on the GPU", {
   expect_true(onGPU(img))
 })
 
+test_that("fromGPU() warns and keeps a CPU image on the CPU", {
+  img <- zeros(2, 3)
+
+  expect_warning(fromGPU(img), "already on the CPU")
+  expect_false(onGPU(img))
+})
+
 test_that("dim() returns integers, and size arithmetic does not overflow", {
   img <- zeros(3, 5, 2)
 

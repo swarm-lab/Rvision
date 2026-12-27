@@ -135,6 +135,8 @@ void Image::toGPU() {
   this->data_.emplace<cv::UMat>(std::move(gpu));
 }
 
+// Intent: move the pixels to CPU memory, unchanged. It warns and does nothing
+// for an image that is already there.
 void Image::fromGPU() {
   if (!this->onGPU()) {
     Rcpp::warning("The image is already on the CPU.");
