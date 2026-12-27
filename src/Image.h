@@ -3,6 +3,8 @@
 #include <variant>
 #include <fstream>
 
+// Intent: true if the file name has the extension .pam, in any letter case. It
+// looks only at the name.
 bool isPam(const std::string& file) {
   std::string ext = file.substr(file.find_last_of('.') + 1);
   std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);

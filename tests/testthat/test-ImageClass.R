@@ -1491,6 +1491,14 @@ test_that("image() names the invalid argument", {
   expect_snapshot(error = TRUE, image(NA_character_))
 })
 
+test_that("write.Image() writes a .PAM file that can be read back", {
+  file <- withr::local_tempfile(fileext = ".PAM")
+  img <- zeros(2, 3, 4, "8U")
+
+  write.Image(img, file)
+  expect_identical(as.array(image(file)), as.array(img))
+})
+
 test_that("cloneImage() keeps the device of an existing target", {
   for (src_gpu in c(FALSE, TRUE)) {
     img <- zeros(3, 4, 1)
