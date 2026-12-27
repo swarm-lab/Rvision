@@ -208,6 +208,8 @@ void Image::pset(Rcpp::IntegerVector x, Rcpp::IntegerVector y, Rcpp::NumericMatr
   });
 }
 
+// Intent: an image as a read-only input of an OpenCV function, on the device
+// that holds its pixels. No copy.
 inline cv::_InputArray inArr(Image &im) {
   return im.onGPU() ? cv::_InputArray(im.umat()) : cv::_InputArray(im.mat());
 }
