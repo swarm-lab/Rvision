@@ -99,9 +99,11 @@ readNext <- function(x, target = "new") UseMethod("readNext")
 release <- function(x) UseMethod("release")
 
 
-# A restored object keeps its class but has a null C++ pointer
+# Intent: TRUE if an object of an Rvision class has no C++ object behind it,
+# because it was restored from a file or made with methods::new().
 isNullPointer <- function(x) {
-  is.environment(x$.pointer) || identical(x$.pointer, new("externalptr"))
+  pointer <- x$.pointer
+  is.environment(pointer) || identical(pointer, new("externalptr"))
 }
 
 check_restored <- function(x, arg) {
