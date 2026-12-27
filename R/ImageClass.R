@@ -600,6 +600,8 @@ bitdepth <- function(x) {
 }
 
 
+# Intent: all pixels of a CPU Image as a rows x columns x channels array of
+# doubles. onGPU() rejects empty objects.
 #' @title Convert Image to Array or Matrix
 #'
 #' @aliases as.matrix.Rcpp_Image
@@ -624,10 +626,6 @@ bitdepth <- function(x) {
 #'
 #' @export
 as.array.Rcpp_Image <- function(x, ...) {
-  if (isNullPointer(x)) {
-    stop("'x' must be an Image object that was not restored from a file.")
-  }
-
   if (onGPU(x)) {
     stop(
       "'as.array' is not available when 'x' is on the GPU. ",
