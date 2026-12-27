@@ -62,7 +62,9 @@ checkTarget <- function(target, nrow, ncol, nchan, bitdepth) {
   }
 }
 
-# OpenCV does not check the byte count, which can wrap around and crash R
+# Intent: stop if an image of this size needs more bytes than the memory limit
+# of R, and never allow more than 2^53. It allocates nothing. OpenCV does not
+# check the byte count, which can wrap around and crash R.
 checkImageSize <- function(nrow, ncol, nchan, bitdepth, args) {
   bytes <- as.double(nrow) *
     ncol *

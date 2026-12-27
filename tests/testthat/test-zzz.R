@@ -115,3 +115,20 @@ test_that("a small e1 does not let the operators resize target", {
   add(e1, e2 + 5, target = target)
   expect_equal(range(as.array(target)), c(5, 5))
 })
+
+test_that("checkImageSize() counts the bytes of every channel and depth", {
+  limit <- min(mem.maxVSize() * 2^20, 2^53)
+  n <- floor(limit / 16) # 2 channels of 8 bytes each
+
+  expect_no_error(checkImageSize(n, 1, 2, "64F", "'n'"))
+  expect_error(checkImageSize(n + 1, 1, 2, "64F", "'n'"), "memory limit")
+})
+
+test_that("checkImageSize() allows at most 2^53 bytes without a memory limit", {
+  old <- mem.maxVSize()
+  withr::defer(mem.maxVSize(old))
+  mem.maxVSize(Inf)
+
+  expect_no_error(checkImageSize(2^53, 1, 1, "8U", "'n'"))
+  expect_error(checkImageSize(2^53, 2, 1, "8U", "'n'"), "memory limit")
+})
