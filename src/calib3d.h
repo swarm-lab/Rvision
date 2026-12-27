@@ -1,4 +1,3 @@
-// To fix: cv2r3 reverses the order of the points. Point lists must keep it.
 Rcpp::NumericVector _findChessboardCorners(Image &image, int pprow, int ppcol, int flags)
 {
   cv::Mat_<cv::Vec2f> cornersCV;
@@ -24,16 +23,17 @@ Rcpp::NumericVector _findChessboardCorners(Image &image, int pprow, int ppcol, i
     }
   }
 
-  return cv2r3< float >(cornersCV);
+  return points2r< float >(cornersCV);
 }
 
-// To fix: r2cv3/cv2r3 reverse the order of the points. Point lists must keep it.
+// To fix: 'corners' goes to OpenCV unconverted (1-based, y upward), unlike in
+// _findChessboardCorners, so the refinement searches at the wrong place.
 Rcpp::NumericVector _cornerSubPix(Image &image, Rcpp::NumericVector corners,
                                   Rcpp::NumericVector winSize, Rcpp::NumericVector zeroZone,
                                   int maxit, double eps)
 {
   cv::TermCriteria termcrit(cv::TermCriteria::COUNT + cv::TermCriteria::EPS, maxit, eps);
-  cv::Mat_<cv::Vec2f> cornersCV = r2cv3< float >(corners);
+  cv::Mat_<cv::Vec2f> cornersCV = r2points< float >(corners);
 
   if (image.onGPU())
   {
@@ -46,11 +46,9 @@ Rcpp::NumericVector _cornerSubPix(Image &image, Rcpp::NumericVector corners,
                      cv::Size(zeroZone(0), zeroZone(1)), termcrit);
   }
 
-  return cv2r3< float >(cornersCV);
+  return points2r< float >(cornersCV);
 }
 
-// When cv2r3 stops reversing point lists, remove the two cv::flip calls below.
-// They cancel its reversal.
 Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                               Rcpp::NumericVector imgSize, int iFixedPoint,
                               int flags, int maxit, double eps)
@@ -78,18 +76,14 @@ Rcpp::List _calibrateCameraRO(Rcpp::List refPoints, Rcpp::List imgPoints,
                         iFixedPoint, cameraMatrix, distCoeffs, rvecs, tvecs, newRefPoints,
                         flags, termcrit);
 
-  // cv2r3 puts the last row first. Flip first, so that row i is view i.
-  cv::flip(rvecs, rvecs, 0);
-  cv::flip(tvecs, tvecs, 0);
-
-  Rcpp::NumericVector rvecsOut = cv2r3< double >(rvecs);
+  Rcpp::NumericVector rvecsOut = points2r< double >(rvecs);
   rvecsOut.attr("dim") = Rcpp::Dimension(rvecs.rows, 3);
-  Rcpp::NumericVector tvecsOut = cv2r3< double >(tvecs);
+  Rcpp::NumericVector tvecsOut = points2r< double >(tvecs);
   tvecsOut.attr("dim") = Rcpp::Dimension(tvecs.rows, 3);
 
   if (newRefPoints.rows > 0)
   {
-    Rcpp::NumericVector newRefPointsOut = cv2r3< float >(newRefPoints);
+    Rcpp::NumericVector newRefPointsOut = points2r< float >(newRefPoints);
     newRefPointsOut.attr("dim") = Rcpp::Dimension(newRefPoints.cols, 3);
 
     return Rcpp::List::create(Rcpp::Named("camera_matrix") = cv2r(cameraMatrix),
@@ -154,13 +148,12 @@ void _undistort(Image &image, Rcpp::NumericMatrix cameraMatrix, Rcpp::NumericMat
   cv::undistort(image.mat(), target.mat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
 }
 
-// To fix: r2cv3/cv2r3 reverse the order of the points. Point lists must keep it.
 Rcpp::NumericVector _undistortPoints(Rcpp::NumericVector points,
                                      Rcpp::NumericMatrix cameraMatrix,
                                      Rcpp::NumericMatrix distCoeffs,
                                      Rcpp::NumericMatrix newCameraMatrix)
 {
-  cv::Mat_<cv::Vec2f> pointsCV = r2cv3< float >(points);
+  cv::Mat_<cv::Vec2f> pointsCV = r2points< float >(points);
 
   cv::Mat_<double> cameraMatrixCV = r2cv< double >(cameraMatrix);
   cv::Mat_<double> distCoeffsCV = r2cv< double >(distCoeffs);
@@ -168,7 +161,7 @@ Rcpp::NumericVector _undistortPoints(Rcpp::NumericVector points,
 
   cv::undistortPoints(pointsCV, pointsCV, cameraMatrixCV, distCoeffsCV, cv::noArray(), newCameraMatrixCV);
 
-  return cv2r3< float >(pointsCV);
+  return points2r< float >(pointsCV);
 }
 
 Rcpp::List _initUndistortRectifyMap(Rcpp::NumericMatrix cameraMatrix,

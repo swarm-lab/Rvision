@@ -1,9 +1,8 @@
-// To fix: r2cv3 reverses the order of the points. Point lists must keep it.
 Rcpp::NumericMatrix _findHomography(Rcpp::NumericVector from, Rcpp::NumericVector to,
                                     int method, double ransacReprojThreshold,
                                     const int maxIters, const double confidence) {
-  cv::Mat_<cv::Vec2f> fromCV = r2cv3< float >(from);
-  cv::Mat_<cv::Vec2f> toCV = r2cv3< float >(to);
+  cv::Mat_<cv::Vec2f> fromCV = r2points< float >(from);
+  cv::Mat_<cv::Vec2f> toCV = r2points< float >(to);
   cv::Mat mask;
   cv::Mat_<float> warpMatrix;
 

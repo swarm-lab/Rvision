@@ -11,6 +11,24 @@ test_that("findChessboardCorners() and cornerSubPix() return a double matrix of 
   expect_equal(dim(refined), c(54, 2))
 })
 
+test_that("findChessboardCorners() keeps the corner order of OpenCV", {
+  img <- image(system.file(
+    "sample_img/checkerboard6x9.png",
+    package = "Rvision"
+  ))
+
+  # Inner corners of the drawn board. OpenCV starts at the bottom left and goes
+  # up, then right.
+  expected <- expand.grid(
+    y = seq(251.5, 989.5, length.out = 6),
+    x = seq(286.6, 1467.8, length.out = 9)
+  )
+
+  pts <- findChessboardCorners(img, 6, 9)
+
+  expect_lt(max(abs(pts - cbind(expected$x, expected$y))), 1)
+})
+
 test_that("undistort() returns the input image when there is no distortion", {
   img <- sample_image()
   k <- matrix(c(10, 0, 0, 0, 10, 0, 2, 1.5, 1), 3)
