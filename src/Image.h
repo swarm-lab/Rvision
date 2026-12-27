@@ -232,6 +232,7 @@ Rcpp::NumericVector Image::dim() {
   return Rcpp::NumericVector::create(a.rows(), a.cols(), a.channels());
 }
 
+// Intent: the height of the image in pixels, 0 for an empty image. CPU or GPU.
 int Image::nrow() {
   return inArr(*this).rows();
 }
