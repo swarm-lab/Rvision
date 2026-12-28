@@ -327,6 +327,43 @@ calibrateCamera <- function(
 }
 
 
+# Intent: stop, naming 'arg' and the calling function, if x cannot be a camera
+# matrix.
+checkCameraMatrix <- function(x, arg) {
+  if (
+    !is.numeric(x) ||
+      !identical(dim(x), c(3L, 3L)) ||
+      !all(is.finite(x)) ||
+      !all(diag(x) > 0)
+  ) {
+    message <- paste0(
+      "'",
+      arg,
+      "' must be a 3x3 numeric matrix with only finite values and a positive ",
+      "diagonal."
+    )
+    stop(simpleError(message, sys.call(-1)))
+  }
+}
+
+# Intent: stop, naming the calling function, if x cannot be the distortion
+# coefficients.
+checkDistCoefs <- function(x) {
+  if (
+    !is.matrix(x) ||
+      !is.numeric(x) ||
+      nrow(x) != 1 ||
+      !ncol(x) %in% c(4, 5, 8, 12, 14) ||
+      !all(is.finite(x))
+  ) {
+    message <- paste0(
+      "'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 ",
+      "columns and only finite values."
+    )
+    stop(simpleError(message, sys.call(-1)))
+  }
+}
+
 # Intent: compute a new camera matrix for undistort(), undistortPoints() and
 # initUndistortRectifyMap(). 'alpha' goes from 0 (keep only valid pixels) to 1
 # (keep all source pixels). 'roi' is the rectangle of valid pixels, with x and y
@@ -390,30 +427,8 @@ getOptimalNewCameraMatrix <- function(
   alpha = 0,
   center_principal_point = FALSE
 ) {
-  if (
-    !is.numeric(camera_matrix) ||
-      !identical(dim(camera_matrix), c(3L, 3L)) ||
-      !all(is.finite(camera_matrix)) ||
-      !all(diag(camera_matrix) > 0)
-  ) {
-    stop(
-      "'camera_matrix' must be a 3x3 numeric matrix with only finite values ",
-      "and a positive diagonal."
-    )
-  }
-
-  if (
-    !is.matrix(dist_coefs) ||
-      !is.numeric(dist_coefs) ||
-      base::nrow(dist_coefs) != 1 ||
-      !base::ncol(dist_coefs) %in% c(4, 5, 8, 12, 14) ||
-      !all(is.finite(dist_coefs))
-  ) {
-    stop(
-      "'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 ",
-      "columns and only finite values."
-    )
-  }
+  checkCameraMatrix(camera_matrix, "camera_matrix")
+  checkDistCoefs(dist_coefs)
 
   if (!isWhole(nrow) || !isWhole(ncol) || nrow <= 0 || ncol <= 0) {
     stop("'nrow' and 'ncol' must each be one positive whole number.")
@@ -605,6 +620,10 @@ undistortPoints <- function(
 }
 
 
+# Intent: compute 2 maps for remap() that remove the lens distortion, as
+# undistort() does, so that you compute them once for many images. It is for one
+# camera: the rectification rotation of OpenCV is always the identity, so it
+# cannot rectify a stereo pair.
 #' @title Compute an Undistortion and Rectification Transformation Map
 #'
 #' @description \code{initUndistortRectifyMap} computes the joint undistortion
@@ -650,17 +669,15 @@ initUndistortRectifyMap <- function(
   nrow,
   ncol
 ) {
-  if (!all(dim(camera_matrix) == 3)) {
-    stop("'camera_matrix' should have exactly 3 rows and 3 columns.")
-  }
+  checkCameraMatrix(camera_matrix, "camera_matrix")
+  checkCameraMatrix(new_camera_matrix, "new_camera_matrix")
+  checkDistCoefs(dist_coefs)
 
-  if (!all(dim(new_camera_matrix) == 3)) {
-    stop("'new_camera_matrix' should have exactly 3 rows and 3 columns.")
+  if (!isWhole(nrow) || !isWhole(ncol) || nrow <= 0 || ncol <= 0) {
+    stop("'nrow' and 'ncol' must each be one positive whole number.")
   }
-
-  if (nrow(dist_coefs) != 1) {
-    stop("'dist_coefs' should have exactly 1 row.")
-  }
+  # 2 maps
+  checkImageSize(nrow, ncol, 2, "32F", "'nrow' and 'ncol'")
 
   `_initUndistortRectifyMap`(
     camera_matrix,

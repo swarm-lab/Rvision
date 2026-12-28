@@ -139,6 +139,47 @@ test_that("getOptimalNewCameraMatrix() gives the valid region of undistort()", {
   expect_gt(sum(is_black(1:320, rep(roi$y + roi$height, 320))), 0)
 })
 
+test_that("initUndistortRectifyMap() gives maps that correct as undistort() does", {
+  k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 72, 1), 3)
+  nk <- matrix(c(250, 0, 0, 0, 260, 0, 150, 100, 1), 3)
+  dist <- matrix(c(-0.3, 0.1, 0.01, -0.01, 0), 1, 5)
+  img <- zeros(240, 320, 3, "8U")
+  drawCircle(img, 90, 70, 30, "white", -1)
+
+  maps <- initUndistortRectifyMap(k, dist, nk, 240, 320)
+  out <- remap(img, maps$map1, maps$map2, "linear")
+  diff <- as.integer(as.array(out)) -
+    as.integer(as.array(undistort(img, k, dist, nk)))
+
+  # The 2 functions round the map positions differently
+  expect_lte(max(abs(diff)), 10)
+
+  small <- initUndistortRectifyMap(k, dist, nrow = 100, ncol = 150)
+  expect_equal(dim(small$map1)[1:2], c(100, 150))
+  expect_equal(dim(small$map2)[1:2], c(100, 150))
+})
+
+test_that("initUndistortRectifyMap() rejects input that it cannot use", {
+  # A stand-in, so that a failed check cannot allocate a huge map
+  local_mocked_bindings(
+    `_initUndistortRectifyMap` = function(...) stop("reached C++")
+  )
+  k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 120, 1), 3)
+  d <- matrix(0, 1, 5)
+  f <- initUndistortRectifyMap
+
+  expect_snapshot(error = TRUE, {
+    f(k * NA, d, k, 240, 320)
+    f(k, d, k * 0, 240, 320)
+    f(k, d * NA, k, 240, 320)
+    f(k, d, k, 0, 320)
+    f(k, d, k, 240, -1)
+    f(k, d, k, 240.7, 320)
+    f(k, d, k, 240, 320.7)
+    f(k, d, k, 1e9, 1e9)
+  })
+})
+
 test_that("calibrateCamera() returns the intrinsics and one pose for each view", {
   grid <- expand.grid(x = 0:5, y = 0:8)
   ref <- cbind(grid$x * 25, grid$y * 25, 0)

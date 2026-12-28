@@ -144,6 +144,49 @@
       Error in `f()`:
       ! 'center_principal_point' must be TRUE or FALSE.
 
+# initUndistortRectifyMap() rejects input that it cannot use
+
+    Code
+      f(k * NA, d, k, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(k, d, k * 0, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'new_camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(k, d * NA, k, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, d, k, 0, 320)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, k, 240, -1)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, k, 240.7, 320)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, k, 240, 320.7)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, k, 1e+09, 1e+09)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' set an image size above the memory limit, see mem.maxVSize().
+
 # calibrateCamera() rejects input that it cannot use
 
     Code
