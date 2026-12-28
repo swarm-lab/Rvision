@@ -52,6 +52,58 @@ test_that("flip() names the valid values of target", {
   expect_snapshot(error = TRUE, flip(img, target = "x"))
 })
 
+test_that("resize() and pyrDown() keep a new image on the device of the source", {
+  cpu <- zeros(6, 8, 3, "8U")
+  cpu[] <- seq_len(144)
+  gpu <- cloneImage(cpu)
+  toGPU(gpu)
+
+  calls <- list(
+    resize = function(x) resize(x, 3, 5),
+    pyrDown = function(x) pyrDown(x)
+  )
+  for (name in names(calls)) {
+    expected <- calls[[name]](cpu)
+    out <- calls[[name]](gpu)
+    expect_true(onGPU(out), info = name)
+    expect_false(onGPU(expected), info = name)
+    fromGPU(out)
+    # an absolute limit of 1 grey level: a tolerance would be relative
+    expect_lte(max(abs(as.array(out) - as.array(expected))), 1)
+  }
+})
+
+test_that("resize() rejects an interpolation, integer64 or target it cannot use", {
+  img <- zeros(4, 6, 1, "8U")
+  # an integer64 without the bit64 package: only its class matters here
+  big <- structure(2, class = "integer64")
+
+  expect_snapshot(error = TRUE, {
+    resize(img, 2, 2, interpolation = 2)
+    resize(img, 2, 2, interpolation = "x")
+    resize(img, 2, 2, interpolation = c("linear", "cubic"))
+    resize(img, big, 2)
+    resize(img, fx = big, fy = 1)
+    resize(img, 2, 2, target = NULL)
+  })
+})
+
+test_that("resize() passes each interpolation name to OpenCV in its order", {
+  img <- zeros(4, 4, 1, "8U")
+  img[] <- seq_len(16) * 10
+
+  # nearest copies source pixels, linear averages them. OpenCV samples from the
+  # top row, which is the last row of the R matrix.
+  expect_equal(
+    c(as.array(resize(img, 2, 2, interpolation = "nearest"))),
+    c(20, 40, 100, 120)
+  )
+  expect_equal(
+    c(as.array(resize(img, 2, 2, interpolation = "linear"))),
+    c(35, 55, 115, 135)
+  )
+})
+
 test_that("resize() requires a target of the requested size", {
   img <- zeros(4, 6, 3, "8U")
 

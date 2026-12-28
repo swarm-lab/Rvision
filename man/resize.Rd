@@ -17,11 +17,11 @@ resize(
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
 
-\item{height}{A positive integer representing the new height in pixels of the
-image (default: NULL).}
+\item{height}{A positive number for the new height in pixels of the image
+(default: NULL). A fraction is cut off.}
 
-\item{width}{A positive integer representing the new width in pixels of the
-image (default: NULL).}
+\item{width}{A positive number for the new width in pixels of the image
+(default: NULL). A fraction is cut off.}
 
 \item{fx}{A positive numeric representing the ratio by which the width of
 the image must be resized (default: NULL). Ignored if \code{width} is set.}

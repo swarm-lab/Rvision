@@ -1,3 +1,7 @@
+# Intent: return a resized copy of an Image. The size comes from height and
+# width, from the factors fx (width) and fy (height), or from one of each on
+# different axes. A fraction of a size is cut off. Channels, bit depth and
+# device stay the same. target is "new" or an Image of the resulting size.
 #' @title Resize an \code{\link{Image}}
 #'
 #' @description \code{resize} returns a resized version of an \code{\link{Image}}.
@@ -6,11 +10,11 @@
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param height A positive integer representing the new height in pixels of the
-#'  image (default: NULL).
+#' @param height A positive number for the new height in pixels of the image
+#'  (default: NULL). A fraction is cut off.
 #'
-#' @param width A positive integer representing the new width in pixels of the
-#'  image (default: NULL).
+#' @param width A positive number for the new width in pixels of the image
+#'  (default: NULL). A fraction is cut off.
 #'
 #' @param fx A positive numeric representing the ratio by which the width of
 #'  the image must be resized (default: NULL). Ignored if \code{width} is set.
@@ -72,7 +76,12 @@ resize <- function(
     x <- args[[name]]
     if (
       !is.null(x) &&
-        !(is.numeric(x) && length(x) == 1 && is.finite(x) && x > 0)
+        # C++ reads the bits of an integer64 as a double
+        !(!inherits(x, "integer64") &&
+          is.numeric(x) &&
+          length(x) == 1 &&
+          is.finite(x) &&
+          x > 0)
     ) {
       stop("'", name, "' must be a single finite number above 0.")
     }
@@ -120,16 +129,12 @@ resize <- function(
     stop("At least two of 'height', 'width', 'fx' and 'fy' must be set.")
   }
 
-  interp <- switch(
-    interpolation,
-    nearest = 0,
-    linear = 1,
-    cubic = 2,
-    area = 3,
-    Lanczos = 4,
-    exact = 5,
-    stop("This is not a valid interpolation method.")
-  )
+  # in the order of OpenCV's codes, from 0
+  interpolations <- c("nearest", "linear", "cubic", "area", "Lanczos", "exact")
+  if (!isString(interpolation) || !interpolation %in% interpolations) {
+    stop("'interpolation' must be one of: ", toString(interpolations))
+  }
+  interp <- match(interpolation, interpolations) - 1L
 
   # OpenCV rounds a size from 'fx' and 'fy', and Rcpp truncates the others
   size <- if (height == 0) {
@@ -154,8 +159,12 @@ resize <- function(
   if (isImage(target)) {
     checkTarget(target, size[1], size[2], nchan(image), bitdepth(image))
     `_resize`(image, height, width, fx, fy, interp, target)
-  } else if (target == "new") {
-    out <- zeros(1, 1, bitdepth = bitdepth(image), nchan = nchan(image))
+  } else if (identical(target, "new")) {
+    # OpenCV allocates the result, but it must already be on the right device
+    out <- `_emptyImage`()
+    if (onGPU(image)) {
+      `_toGPU`(out)
+    }
     `_resize`(image, height, width, fx, fy, interp, out)
     out
   } else {

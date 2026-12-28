@@ -86,3 +86,36 @@
       Error in `flip()`:
       ! 'target' must be an Image object, "self" or "new".
 
+# resize() rejects an interpolation, integer64 or target it cannot use
+
+    Code
+      resize(img, 2, 2, interpolation = 2)
+    Condition
+      Error in `resize()`:
+      ! 'interpolation' must be one of: nearest, linear, cubic, area, Lanczos, exact
+    Code
+      resize(img, 2, 2, interpolation = "x")
+    Condition
+      Error in `resize()`:
+      ! 'interpolation' must be one of: nearest, linear, cubic, area, Lanczos, exact
+    Code
+      resize(img, 2, 2, interpolation = c("linear", "cubic"))
+    Condition
+      Error in `resize()`:
+      ! 'interpolation' must be one of: nearest, linear, cubic, area, Lanczos, exact
+    Code
+      resize(img, big, 2)
+    Condition
+      Error in `resize()`:
+      ! 'height' must be a single finite number above 0.
+    Code
+      resize(img, fx = big, fy = 1)
+    Condition
+      Error in `resize()`:
+      ! 'fx' must be a single finite number above 0.
+    Code
+      resize(img, 2, 2, target = NULL)
+    Condition
+      Error in `resize()`:
+      ! 'target' must be an Image object or "new".
+
