@@ -49,7 +49,54 @@ test_that("undistortPoints() returns the input points when there is no distortio
   k <- matrix(c(10, 0, 0, 0, 10, 0, 2, 1.5, 1), 3)
   pts <- cbind(c(1, 2, 3), c(1.5, 2.5, 0.5))
 
-  expect_equal(undistortPoints(pts, k, matrix(0, 1, 5)), pts, tolerance = 1e-6)
+  expect_equal(
+    undistortPoints(pts, k, matrix(0, 1, 5), nrow = 3),
+    pts,
+    tolerance = 1e-6
+  )
+})
+
+test_that("undistortPoints() moves points as undistort() moves pixels", {
+  k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 72, 1), 3)
+  nk <- matrix(c(250, 0, 0, 0, 260, 0, 150, 100, 1), 3)
+  dist <- matrix(c(-0.3, 0.1, 0.01, -0.01, 0), 1, 5)
+  pts <- rbind(c(60, 40), c(60, 200), c(260, 180))
+
+  moved <- undistortPoints(pts, k, dist, nk, nrow = 240)
+
+  for (i in seq_len(nrow(pts))) {
+    img <- zeros(240, 320, 3, "8U")
+    drawCircle(img, pts[i, 1], pts[i, 2], 3, "white", -1)
+    out <- undistort(img, k, dist, nk)
+    # In as.array(), the row index is y
+    dot <- colMeans(which(as.array(out)[,, 1] > 127, arr.ind = TRUE))
+    expect_lt(max(abs(moved[i, ] - rev(dot))), 0.5)
+  }
+
+  expect_equal(
+    undistortPoints(pts[1, , drop = FALSE], k, dist, nk, nrow = 240),
+    moved[1, , drop = FALSE]
+  )
+})
+
+test_that("undistortPoints() rejects input that it cannot use", {
+  k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 120, 1), 3)
+  d <- matrix(0, 1, 5)
+  p <- cbind(c(1, 2), c(3, 4))
+  f <- undistortPoints
+
+  expect_snapshot(error = TRUE, {
+    f(p, k * NA, d, k, 240)
+    f(p, k, d, k * 0, 240)
+    f(p, k, d * NA, k, 240)
+    f(c(1, 2), k, d, k, 240)
+    f(p == 1, k, d, k, 240)
+    f(cbind(p, 1), k, d, k, 240)
+    f(p[0, ], k, d, k, 240)
+    f(replace(p, 1, NA), k, d, k, 240)
+    f(p, k, d, k, 0)
+    f(p, k, d, k, 240.5)
+  })
 })
 
 test_that("getOptimalNewCameraMatrix() returns a camera matrix and a region", {

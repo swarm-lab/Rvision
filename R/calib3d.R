@@ -553,13 +553,18 @@ undistort <- function(
 }
 
 
+# Intent: return where the points of an image are after undistort() with the
+# same matrices. Input and output are Rvision coordinates (1-based, y upward).
+# 'nrow' is the image height, needed to flip y for OpenCV.
 #' @title Transform Coordinates to Compensate for Lens Distortion
 #'
 #' @description \code{undistortPoints} transforms a set of coordinates
 #'  representing points in an image to compensate for radial and tangential lens
 #'  distortion.
 #'
-#' @param points An Nx2 matrix of X/Y coordinates (one row for each point).
+#' @param points An Nx2 matrix of X/Y coordinates (one row for each point). As
+#'  elsewhere in Rvision, x increases to the right, y increases upward and the
+#'  first pixel is at (1, 1).
 #'
 #' @param camera_matrix A 3x3 camera intrinsic matrix as returned by
 #'  \code{\link{calibrateCamera}}.
@@ -571,8 +576,11 @@ undistort <- function(
 #'  \code{\link{getOptimalNewCameraMatrix}} if you chose to execute this
 #'  optional step (default: \code{camera_matrix}).
 #'
+#' @param nrow The number of rows (the height) of the image that the points
+#'  come from.
+#'
 #' @return An Nx2 matrix of transformed X/Y coordinates (one row for each
-#'  point).
+#'  point), in the same coordinate system as \code{points}.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -590,30 +598,42 @@ undistortPoints <- function(
   points,
   camera_matrix,
   dist_coefs,
-  new_camera_matrix = camera_matrix
+  new_camera_matrix = camera_matrix,
+  nrow
 ) {
-  if (!all(dim(camera_matrix) == 3)) {
-    stop("'camera_matrix' should have exactly 3 rows and 3 columns.")
+  checkCameraMatrix(camera_matrix, "camera_matrix")
+  checkCameraMatrix(new_camera_matrix, "new_camera_matrix")
+  checkDistCoefs(dist_coefs)
+
+  if (
+    !is.matrix(points) ||
+      !is.numeric(points) ||
+      base::ncol(points) != 2 ||
+      base::nrow(points) == 0 ||
+      !all(is.finite(points))
+  ) {
+    stop(
+      "'points' must be a numeric matrix with 2 columns, at least 1 row and ",
+      "only finite values."
+    )
   }
 
-  if (!all(dim(new_camera_matrix) == 3)) {
-    stop("'new_camera_matrix' should have exactly 3 rows and 3 columns.")
+  if (!isWhole(nrow) || nrow <= 0) {
+    stop("'nrow' must be one positive whole number.")
   }
 
-  if (nrow(dist_coefs) != 1) {
-    stop("'dist_coefs' should have exactly 1 row.")
-  }
-
-  if (!(ncol(dist_coefs) %in% c(4, 5, 8, 12, 14))) {
-    stop("'dist_coefs' should have either 4, 5, 8, 12, or 14 columns.")
-  }
-
-  if (ncol(points) != 2) {
-    stop("'points' should have exactly 2 columns.")
-  }
-
-  dim(points) <- c(nrow(points), 1, 2)
-  `_undistortPoints`(points, camera_matrix, dist_coefs, new_camera_matrix)[,,]
+  # Rvision to OpenCV coordinates, and back
+  cv_points <- array(
+    c(points[, 1] - 1, nrow - points[, 2]),
+    c(base::nrow(points), 1, 2)
+  )
+  out <- `_undistortPoints`(
+    cv_points,
+    camera_matrix,
+    dist_coefs,
+    new_camera_matrix
+  )
+  cbind(out[, 1, 1] + 1, nrow - out[, 1, 2])
 }
 
 

@@ -6,6 +6,59 @@
       Error in `undistort()`:
       ! 'target' must be an Image object or "new".
 
+# undistortPoints() rejects input that it cannot use
+
+    Code
+      f(p, k * NA, d, k, 240)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(p, k, d, k * 0, 240)
+    Condition
+      Error in `f()`:
+      ! 'new_camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(p, k, d * NA, k, 240)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(c(1, 2), k, d, k, 240)
+    Condition
+      Error in `f()`:
+      ! 'points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      f(p == 1, k, d, k, 240)
+    Condition
+      Error in `f()`:
+      ! 'points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      f(cbind(p, 1), k, d, k, 240)
+    Condition
+      Error in `f()`:
+      ! 'points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      f(p[0, ], k, d, k, 240)
+    Condition
+      Error in `f()`:
+      ! 'points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      f(replace(p, 1, NA), k, d, k, 240)
+    Condition
+      Error in `f()`:
+      ! 'points' must be a numeric matrix with 2 columns, at least 1 row and only finite values.
+    Code
+      f(p, k, d, k, 0)
+    Condition
+      Error in `f()`:
+      ! 'nrow' must be one positive whole number.
+    Code
+      f(p, k, d, k, 240.5)
+    Condition
+      Error in `f()`:
+      ! 'nrow' must be one positive whole number.
+
 # getOptimalNewCameraMatrix() rejects input that it cannot use
 
     Code

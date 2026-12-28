@@ -8,11 +8,14 @@ undistortPoints(
   points,
   camera_matrix,
   dist_coefs,
-  new_camera_matrix = camera_matrix
+  new_camera_matrix = camera_matrix,
+  nrow
 )
 }
 \arguments{
-\item{points}{An Nx2 matrix of X/Y coordinates (one row for each point).}
+\item{points}{An Nx2 matrix of X/Y coordinates (one row for each point). As
+elsewhere in Rvision, x increases to the right, y increases upward and the
+first pixel is at (1, 1).}
 
 \item{camera_matrix}{A 3x3 camera intrinsic matrix as returned by
 \code{\link{calibrateCamera}}.}
@@ -23,10 +26,13 @@ returned by \code{\link{calibrateCamera}}.}
 \item{new_camera_matrix}{A 3x3 camera intrinsic matrix as returned by
 \code{\link{getOptimalNewCameraMatrix}} if you chose to execute this
 optional step (default: \code{camera_matrix}).}
+
+\item{nrow}{The number of rows (the height) of the image that the points
+come from.}
 }
 \value{
 An Nx2 matrix of transformed X/Y coordinates (one row for each
- point).
+ point), in the same coordinate system as \code{points}.
 }
 \description{
 \code{undistortPoints} transforms a set of coordinates
