@@ -48,6 +48,9 @@ checkFileDepth <- function(image, arg) {
 }
 
 
+# Intent: stop if the Image 'target' does not have exactly this number of rows,
+# columns and channels, and this bit depth. The error names the function that
+# called the check. The caller makes sure that 'target' is an Image.
 checkTarget <- function(target, nrow, ncol, nchan, bitdepth) {
   if (
     !identical(as.double(dim(target)), as.double(c(nrow, ncol, nchan))) ||
@@ -1205,6 +1208,8 @@ methods::evalqOnLoad({
     }
   })
 
+  # To fix: sum(a, b) with 2 images returns the pixel sums of 'a' only, and
+  # ignores 'b' and 'target' without a message.
   setMethod("sum", "Rcpp_Image", function(x, ...) {
     checkRestored(x, "x")
     sum <- `_sumPx`(x)
