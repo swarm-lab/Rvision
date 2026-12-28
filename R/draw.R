@@ -547,6 +547,8 @@ drawArrow <- function(
 #' drawText(balloon, "I'm a balloon", 50, 50, thickness = 3)
 #'
 #' @export
+# To fix: the help of font_face, thickness and italic does not match what
+# OpenCV 5 draws (see the description of getTextSize()).
 drawText <- function(
   image,
   text,
@@ -622,10 +624,20 @@ drawText <- function(
 }
 
 
+# Intent: the height and width, in pixels, of the box above the text line for a
+# text that drawText() draws with the same font arguments. It does not return
+# the baseline, so the box does not cover letters below the line.
 #' @title Calculate the Height and Width of a Text String
 #'
-#' @description \code{getTextSize} calculates the size of a box that contains
-#'  the specified text string, the tight box surrounding it, and the baseline.
+#' @description \code{getTextSize} calculates the height and width of a text
+#'  string drawn with \code{\link{drawText}}. The box starts at the text line
+#'  and goes up. Letters such as "g" extend below it, and the function does not
+#'  return by how much (the baseline).
+#'
+#'  OpenCV 5 draws these font names with its newer fonts. Some names can look
+#'  the same (for example, "simplex" and "complex"), a larger
+#'  \code{thickness} stops making the text heavier beyond a limit, and
+#'  \code{italic} can have no effect.
 #'
 #' @param text A character string representing the text to be drawn.
 #'
@@ -635,11 +647,11 @@ drawText <- function(
 #' @param font_scale A numeric value representing the scale factor by which the
 #'  font-specific base size is multiplied (default: 1).
 #'
-#' @param italic A logical specifying whether the text should italicized
-#'  (default: FALSE).
+#' @param italic A logical that asks for italic text (default: FALSE). It can
+#'  have no effect.
 #'
-#' @param thickness A numeric value representing the thickness in pixels of the
-#'  line (default: 1).
+#' @param thickness A numeric value that controls how heavy the text is
+#'  (default: 1). It is not a line width in pixels.
 #'
 #' @return A two-element vector corresponding to the height and width of the
 #'  text string.

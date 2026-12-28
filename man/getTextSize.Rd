@@ -21,19 +21,26 @@ getTextSize(
 \item{font_scale}{A numeric value representing the scale factor by which the
 font-specific base size is multiplied (default: 1).}
 
-\item{italic}{A logical specifying whether the text should italicized
-(default: FALSE).}
+\item{italic}{A logical that asks for italic text (default: FALSE). It can
+have no effect.}
 
-\item{thickness}{A numeric value representing the thickness in pixels of the
-line (default: 1).}
+\item{thickness}{A numeric value that controls how heavy the text is
+(default: 1). It is not a line width in pixels.}
 }
 \value{
 A two-element vector corresponding to the height and width of the
  text string.
 }
 \description{
-\code{getTextSize} calculates the size of a box that contains
- the specified text string, the tight box surrounding it, and the baseline.
+\code{getTextSize} calculates the height and width of a text
+ string drawn with \code{\link{drawText}}. The box starts at the text line
+ and goes up. Letters such as "g" extend below it, and the function does not
+ return by how much (the baseline).
+
+ OpenCV 5 draws these font names with its newer fonts. Some names can look
+ the same (for example, "simplex" and "complex"), a larger
+ \code{thickness} stops making the text heavier beyond a limit, and
+ \code{italic} can have no effect.
 }
 \examples{
 getTextSize("I'm a balloon")
