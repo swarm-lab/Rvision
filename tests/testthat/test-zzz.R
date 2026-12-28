@@ -132,3 +132,31 @@ test_that("checkImageSize() allows at most 2^53 bytes without a memory limit", {
   expect_no_error(checkImageSize(2^53, 1, 1, "8U", "'n'"))
   expect_error(checkImageSize(2^53, 2, 1, "8U", "'n'"), "memory limit")
 })
+
+test_that("isWhole() is TRUE only for one whole number that fits in an integer", {
+  yes <- list(1L, 0, -3, .Machine$integer.max, -.Machine$integer.max)
+  no <- list(
+    2^31,
+    -2^31,
+    1.5,
+    1 + 1e-10,
+    NA_real_,
+    NA_integer_,
+    NaN,
+    Inf,
+    TRUE,
+    "1",
+    NULL,
+    numeric(0),
+    c(1, 2),
+    factor(1),
+    structure(1, class = "integer64")
+  )
+
+  for (x in yes) {
+    expect_true(!!isWhole(x))
+  }
+  for (x in no) {
+    expect_false(!!isWhole(x))
+  }
+})

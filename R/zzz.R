@@ -12,8 +12,13 @@ isString <- function(x) {
   is.character(x) && length(x) == 1 && !is.na(x)
 }
 
+# Intent: TRUE only if x is exactly one finite, whole number that fits in an R
+# integer. It never stops. It is FALSE for TRUE, strings, NA and integer64. The
+# caller checks the range.
 isWhole <- function(x) {
-  is.numeric(x) &&
+  # C++ reads the bits of an integer64 as a double
+  !inherits(x, "integer64") &&
+    is.numeric(x) &&
     length(x) == 1 &&
     is.finite(x) &&
     x == round(x) &&

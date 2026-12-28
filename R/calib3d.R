@@ -298,16 +298,13 @@ calibrateCamera <- function(
   }
 
   is_number <- function(x) is.numeric(x) && length(x) == 1 && is.finite(x)
-  is_whole <- function(x) {
-    is_number(x) && x %% 1 == 0 && abs(x) <= .Machine$integer.max
-  }
-  is_count <- function(x) is_whole(x) && x > 0
+  is_count <- function(x) isWhole(x) && x > 0
 
   if (!is_count(nrow) || !is_count(ncol) || !is_count(maxit)) {
     stop("'nrow', 'ncol' and 'maxit' must each be one positive whole number.")
   }
 
-  if (!is_whole(fixed_point)) {
+  if (!isWhole(fixed_point)) {
     stop("'fixed_point' must be one whole number.")
   }
 
