@@ -192,6 +192,24 @@ test_that("a drawn color is opaque on a 4-channel image", {
   expect_equal(as.vector(pget(img, 10, 10)), c(255, 255, 255))
 })
 
+test_that("getTextSize() stops on input that it cannot measure", {
+  expect_snapshot(error = TRUE, {
+    getTextSize(NA_character_)
+    getTextSize(c("a", "b"))
+    getTextSize("a", font_face = "arial")
+    getTextSize("a", font_face = c("plain", "simplex"))
+    getTextSize("a", font_scale = 0)
+    getTextSize("a", font_scale = NA_real_)
+    getTextSize("a", font_scale = Inf)
+    getTextSize("a", font_scale = c(1, 2))
+    getTextSize("a", font_scale = TRUE)
+    getTextSize("a", italic = NA)
+    getTextSize("a", thickness = 0)
+    getTextSize("a", thickness = 1.9)
+  })
+  expect_equal(getTextSize(""), c(0, 0))
+})
+
 test_that("polygon drawing puts x and y in place and rounds fractions", {
   filled <- matrix(0, 7, 9)
   filled[2:4, 2:6] <- 255

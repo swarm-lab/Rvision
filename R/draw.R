@@ -634,6 +634,9 @@ drawText <- function(
 #'  and goes up. Letters such as "g" extend below it, and the function does not
 #'  return by how much (the baseline).
 #'
+#'  The size is for a single line of text. \code{\link{drawText}} starts a new
+#'  line at a line break, so measure each line separately.
+#'
 #'  OpenCV 5 draws these font names with its newer fonts. Some names can look
 #'  the same (for example, "simplex" and "complex"), a larger
 #'  \code{thickness} stops making the text heavier beyond a limit, and
@@ -671,23 +674,40 @@ getTextSize <- function(
   italic = FALSE,
   thickness = 1
 ) {
+  font_faces <- c(
+    "simplex",
+    "plain",
+    "duplex",
+    "complex",
+    "triplex",
+    "complex_small",
+    "script_simplex",
+    "script_complex"
+  )
+  if (!isString(text)) {
+    stop("'text' must be a single character string.")
+  }
+  if (!isString(font_face) || !font_face %in% font_faces) {
+    stop("'font_face' must be one of: ", toString(font_faces))
+  }
+  if (
+    !is.numeric(font_scale) ||
+      length(font_scale) != 1 ||
+      !is.finite(font_scale) ||
+      font_scale <= 0
+  ) {
+    stop("'font_scale' must be a positive number.")
+  }
+  if (!isTRUE(italic) && !isFALSE(italic)) {
+    stop("'italic' must be TRUE or FALSE.")
+  }
+  if (!isWhole(thickness) || thickness <= 0) {
+    stop("'thickness' must be a positive whole number.")
+  }
+
   `_getTextSize`(
     text,
-    match(
-      font_face,
-      c(
-        "simplex",
-        "plain",
-        "duplex",
-        "complex",
-        "triplex",
-        "complex_small",
-        "script_simplex",
-        "script_complex"
-      )
-    ) -
-      1 +
-      italic * 16,
+    match(font_face, font_faces) - 1 + italic * 16,
     font_scale,
     thickness
   )

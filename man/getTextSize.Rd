@@ -37,6 +37,9 @@ A two-element vector corresponding to the height and width of the
  and goes up. Letters such as "g" extend below it, and the function does not
  return by how much (the baseline).
 
+ The size is for a single line of text. \code{\link{drawText}} starts a new
+ line at a line break, so measure each line separately.
+
  OpenCV 5 draws these font names with its newer fonts. Some names can look
  the same (for example, "simplex" and "complex"), a larger
  \code{thickness} stops making the text heavier beyond a limit, and

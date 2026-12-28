@@ -182,3 +182,66 @@
       Error in `inpaint()`:
       ! 'target' must be an Image object, "self" or "new".
 
+# getTextSize() stops on input that it cannot measure
+
+    Code
+      getTextSize(NA_character_)
+    Condition
+      Error in `getTextSize()`:
+      ! 'text' must be a single character string.
+    Code
+      getTextSize(c("a", "b"))
+    Condition
+      Error in `getTextSize()`:
+      ! 'text' must be a single character string.
+    Code
+      getTextSize("a", font_face = "arial")
+    Condition
+      Error in `getTextSize()`:
+      ! 'font_face' must be one of: simplex, plain, duplex, complex, triplex, complex_small, script_simplex, script_complex
+    Code
+      getTextSize("a", font_face = c("plain", "simplex"))
+    Condition
+      Error in `getTextSize()`:
+      ! 'font_face' must be one of: simplex, plain, duplex, complex, triplex, complex_small, script_simplex, script_complex
+    Code
+      getTextSize("a", font_scale = 0)
+    Condition
+      Error in `getTextSize()`:
+      ! 'font_scale' must be a positive number.
+    Code
+      getTextSize("a", font_scale = NA_real_)
+    Condition
+      Error in `getTextSize()`:
+      ! 'font_scale' must be a positive number.
+    Code
+      getTextSize("a", font_scale = Inf)
+    Condition
+      Error in `getTextSize()`:
+      ! 'font_scale' must be a positive number.
+    Code
+      getTextSize("a", font_scale = c(1, 2))
+    Condition
+      Error in `getTextSize()`:
+      ! 'font_scale' must be a positive number.
+    Code
+      getTextSize("a", font_scale = TRUE)
+    Condition
+      Error in `getTextSize()`:
+      ! 'font_scale' must be a positive number.
+    Code
+      getTextSize("a", italic = NA)
+    Condition
+      Error in `getTextSize()`:
+      ! 'italic' must be TRUE or FALSE.
+    Code
+      getTextSize("a", thickness = 0)
+    Condition
+      Error in `getTextSize()`:
+      ! 'thickness' must be a positive whole number.
+    Code
+      getTextSize("a", thickness = 1.9)
+    Condition
+      Error in `getTextSize()`:
+      ! 'thickness' must be a positive whole number.
+
