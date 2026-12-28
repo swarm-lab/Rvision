@@ -14,7 +14,9 @@ be converted to. Options are "8U", "8S", "16U", "16S", "32S", "32F", and
 "64F". Converting from a higher bit depth to a lower one (e.g., "16U" to
 "8U" may result in data loss).}
 
-\item{scale}{A scaling factor (default: 1).}
+\item{scale}{A finite number that multiplies each value (default: 1). For
+integer depths, the result is rounded, with halves going to the even number,
+and a value outside the range of the depth becomes the nearest limit.}
 
 \item{target}{The location where the results should be stored. It can take 3
 values:

@@ -86,6 +86,37 @@ test_that("changeBitDepth() names the argument that is not valid", {
   expect_snapshot(changeBitDepth(img, "8U", target = "bad"), error = TRUE)
 })
 
+test_that("changeBitDepth() rejects a bitdepth, scale or target it cannot use", {
+  img <- new_blue()
+
+  expect_snapshot(error = TRUE, {
+    changeBitDepth(img)
+    changeBitDepth(img, 2)
+    changeBitDepth(img, "8u")
+    changeBitDepth(img, c("8U", "16U"))
+    changeBitDepth(img, "8U", scale = NA_real_)
+    changeBitDepth(img, "8U", scale = Inf)
+    changeBitDepth(img, "8U", scale = TRUE)
+    changeBitDepth(img, "8U", scale = c(1, 2))
+    changeBitDepth(img, "8U", target = NULL)
+  })
+})
+
+test_that("changeBitDepth() keeps a new image on the device of the source", {
+  gpu <- new_blue()
+  toGPU(gpu)
+  expect_true(onGPU(changeBitDepth(gpu, "16U")))
+  expect_false(onGPU(changeBitDepth(new_blue(), "16U")))
+})
+
+test_that("changeBitDepth() scales, rounds halves to even and stops at limits", {
+  img <- zeros(1, 5, 1, "32F")
+  img[] <- c(-300, 0.5, 1.5, 2.5, 70000)
+
+  expect_equal(c(as.array(changeBitDepth(img, "8U"))), c(0, 0, 2, 2, 255))
+  expect_equal(c(as.array(changeBitDepth(img, "8U", 2))), c(0, 1, 3, 5, 255))
+})
+
 test_that("changeColorSpace() and changeBitDepth() require a target of the result", {
   img <- zeros(4, 6, 3, "8U")
 

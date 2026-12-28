@@ -111,6 +111,10 @@ changeColorSpace <- function(image, from, to, target = "new") {
 }
 
 
+# Intent: convert an Image to another bit depth, after multiplying each value by
+# 'scale'. Integer depths round halves to even and stop at their limits. Size,
+# channels and device stay the same. 'target' can be "new", "self" or an Image
+# of the same shape with the new depth.
 #' @title Convert Image to New Bit Depth
 #'
 #' @description This function takes an \code{\link{Image}} object and modifies
@@ -123,7 +127,9 @@ changeColorSpace <- function(image, from, to, target = "new") {
 #'  "64F". Converting from a higher bit depth to a lower one (e.g., "16U" to
 #'  "8U" may result in data loss).
 #'
-#' @param scale A scaling factor (default: 1).
+#' @param scale A finite number that multiplies each value (default: 1). For
+#'  integer depths, the result is rounded, with halves going to the even number,
+#'  and a value outside the range of the depth becomes the nearest limit.
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -164,32 +170,27 @@ changeBitDepth <- function(
     stop("'image' must be an Image object.")
   }
 
-  bitdepth <- switch(
-    bitdepth,
-    "8U" = 0L,
-    "8S" = 1L,
-    "16U" = 2L,
-    "16S" = 3L,
-    "32S" = 4L,
-    "32F" = 5L,
-    "64F" = 6L,
-    stop("Invalid bit depth.")
-  )
+  depths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
+  if (missing(bitdepth) || !isString(bitdepth) || !bitdepth %in% depths) {
+    stop("'bitdepth' must be one of: ", toString(depths))
+  }
+  if (!is.numeric(scale) || length(scale) != 1 || !is.finite(scale)) {
+    stop("'scale' must be a finite number.")
+  }
+  code <- match(bitdepth, depths) - 1L
 
   if (isImage(target)) {
-    checkTarget(
-      target,
-      nrow(image),
-      ncol(image),
-      nchan(image),
-      c("8U", "8S", "16U", "16S", "32S", "32F", "64F")[bitdepth + 1L]
-    )
-    `_changeBitDepth`(image, bitdepth, scale, target)
-  } else if (target == "self") {
-    `_changeBitDepth`(image, bitdepth, scale, image)
-  } else if (target == "new") {
-    out <- cloneImage(image)
-    `_changeBitDepth`(image, bitdepth, scale, out)
+    checkTarget(target, nrow(image), ncol(image), nchan(image), bitdepth)
+    `_changeBitDepth`(image, code, scale, target)
+  } else if (identical(target, "self")) {
+    `_changeBitDepth`(image, code, scale, image)
+  } else if (identical(target, "new")) {
+    # OpenCV allocates the result, but it must already be on the right device
+    out <- `_emptyImage`()
+    if (onGPU(image)) {
+      `_toGPU`(out)
+    }
+    `_changeBitDepth`(image, code, scale, out)
     out
   } else {
     stop("'target' must be an Image object, \"self\" or \"new\".")

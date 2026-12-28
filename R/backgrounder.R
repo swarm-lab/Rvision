@@ -37,6 +37,8 @@ backgrounder <- function(video, n = 10, method = "mean") {
     if (bitdepth(l1[[1]]) == "8U") {
       mat <- mat * 256
       out <- image(mat)
+      # To fix: 8 is not a bit depth name, so this call always stops. Also check
+      # the factor 256 above.
       changeBitDepth(out, 8, target = "self")
     } else {
       out <- image(mat)
