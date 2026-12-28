@@ -57,6 +57,28 @@ test_that("changeColorSpace() reports a conversion that does not exist", {
   expect_snapshot(changeColorSpace(img, "BGR", "BGR"), error = TRUE)
 })
 
+test_that("changeColorSpace() keeps a new image on the device of the source", {
+  img <- new_blue()
+  expect_false(onGPU(changeColorSpace(img, "BGR", "GRAY")))
+
+  gpu <- new_blue()
+  toGPU(gpu)
+  out <- changeColorSpace(gpu, "BGR", "GRAY")
+  expect_true(onGPU(out))
+  fromGPU(out)
+  expect_identical(
+    as.array(out),
+    as.array(changeColorSpace(img, "BGR", "GRAY"))
+  )
+})
+
+test_that("changeColorSpace() rejects a NULL target", {
+  expect_snapshot(
+    changeColorSpace(new_blue(), "BGR", "GRAY", target = NULL),
+    error = TRUE
+  )
+})
+
 test_that("changeBitDepth() names the argument that is not valid", {
   img <- new_blue()
 

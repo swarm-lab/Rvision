@@ -271,7 +271,8 @@ int string2conv(const std::string &str) {
   const auto it = ids.find(str);
 
   if (it == ids.end())
-    Rcpp::stop("Unknown conversion.");
+    Rcpp::stop("'from' and 'to' do not name a conversion (%s). See cc_table.",
+               str);
 
   return it->second;
 }

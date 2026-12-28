@@ -20,6 +20,10 @@
 "cc_table"
 
 
+# Intent: convert an Image from color space 'from' to color space 'to' with
+# OpenCV. An Image does not store its color space, so the caller gives both. A
+# new result has the shape that OpenCV produces and stays on the device of the
+# source. 'target' can be "new", "self" or an Image of the shape of the result.
 #' @title Convert Image to New Color Space
 #'
 #' @description This function takes an \code{\link{Image}} object and converts
@@ -91,10 +95,14 @@ changeColorSpace <- function(image, from, to, target = "new") {
     }
     checkTarget(target, rows, cols, nchan(out), bitdepth(out))
     `_changeColorSpace`(image, from, to, target)
-  } else if (target == "self") {
+  } else if (identical(target, "self")) {
     `_changeColorSpace`(image, from, to, image)
-  } else if (target == "new") {
-    out <- cloneImage(image)
+  } else if (identical(target, "new")) {
+    # OpenCV allocates the result, but it must already be on the right device
+    out <- `_emptyImage`()
+    if (onGPU(image)) {
+      `_toGPU`(out)
+    }
     `_changeColorSpace`(image, from, to, out)
     out
   } else {

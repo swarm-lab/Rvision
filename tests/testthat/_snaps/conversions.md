@@ -44,7 +44,15 @@
       changeColorSpace(img, "BGR", "BGR")
     Condition
       Error:
-      ! Unknown conversion.
+      ! 'from' and 'to' do not name a conversion (BGR2BGR). See cc_table.
+
+# changeColorSpace() rejects a NULL target
+
+    Code
+      changeColorSpace(new_blue(), "BGR", "GRAY", target = NULL)
+    Condition
+      Error in `changeColorSpace()`:
+      ! 'target' must be an Image object, "self" or "new".
 
 # changeBitDepth() names the argument that is not valid
 
