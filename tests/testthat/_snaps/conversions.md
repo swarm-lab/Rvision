@@ -70,6 +70,54 @@
       Error in `changeBitDepth()`:
       ! 'target' must be an Image object, "self" or "new".
 
+# changeBitDepth() rejects a bitdepth, scale or target it cannot use
+
+    Code
+      changeBitDepth(img)
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'bitdepth' must be one of: 8U, 8S, 16U, 16S, 32S, 32F, 64F
+    Code
+      changeBitDepth(img, 2)
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'bitdepth' must be one of: 8U, 8S, 16U, 16S, 32S, 32F, 64F
+    Code
+      changeBitDepth(img, "8u")
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'bitdepth' must be one of: 8U, 8S, 16U, 16S, 32S, 32F, 64F
+    Code
+      changeBitDepth(img, c("8U", "16U"))
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'bitdepth' must be one of: 8U, 8S, 16U, 16S, 32S, 32F, 64F
+    Code
+      changeBitDepth(img, "8U", scale = NA_real_)
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'scale' must be a finite number.
+    Code
+      changeBitDepth(img, "8U", scale = Inf)
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'scale' must be a finite number.
+    Code
+      changeBitDepth(img, "8U", scale = TRUE)
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'scale' must be a finite number.
+    Code
+      changeBitDepth(img, "8U", scale = c(1, 2))
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'scale' must be a finite number.
+    Code
+      changeBitDepth(img, "8U", target = NULL)
+    Condition
+      Error in `changeBitDepth()`:
+      ! 'target' must be an Image object, "self" or "new".
+
 # changeColorSpace() and changeBitDepth() require a target of the result
 
     Code
