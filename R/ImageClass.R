@@ -670,6 +670,9 @@ as.matrix.Rcpp_Image <- function(x, ...) {
 }
 
 
+# Intent: copy the pixels of an Image, so that a change to the copy does not
+# change the original. "new" stays on the device of x. An existing target of the
+# same shape keeps its own device, and nothing is returned.
 #' @title Make a copy of an Image object
 #'
 #' @description \code{\link{Image}} objects are pointers toward C++ objects

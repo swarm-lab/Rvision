@@ -1884,3 +1884,7 @@ test_that("a CPU-only operation on a GPU image says to call fromGPU()", {
 
   expect_error(moments(img), "needs the image on the CPU. Call fromGPU")
 })
+
+test_that("cloneImage() returns nothing when it writes to a target", {
+  expect_null(expect_invisible(cloneImage(zeros(2, 3), zeros(2, 3))))
+})
