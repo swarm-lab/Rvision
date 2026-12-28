@@ -10,7 +10,10 @@ splitChannels(x)
 \item{x}{An \code{\link{Image}} object.}
 }
 \value{
-A list of single channel (grayscale) \code{\link{Image}} objects.
+A list of single channel (grayscale) \code{\link{Image}} objects, on
+ the same device (CPU or GPU) as \code{x}. The names are \code{I} for 1
+ channel, \code{I1} and \code{I2} for 2, \code{B}, \code{G} and \code{R} for
+ 3, and \code{B}, \code{G}, \code{R} and \code{A} for 4.
 }
 \description{
 \code{splitChannels} returns a list of grayscale images

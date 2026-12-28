@@ -740,6 +740,42 @@ test_that("splitChannels() returns named single-channel images", {
   expect_equal(unname(vapply(channels, nchan, numeric(1))), c(1, 1, 1))
 })
 
+test_that("splitChannels() copies each channel in order and keeps the device", {
+  names_by_nchan <- list(
+    "I",
+    c("I1", "I2"),
+    c("B", "G", "R"),
+    c("B", "G", "R", "A")
+  )
+
+  for (gpu in c(FALSE, TRUE)) {
+    for (n in 1:4) {
+      values <- array(seq_len(6 * n), c(2, 3, n))
+      img <- image(values, bitdepth = "8U")
+      if (gpu) {
+        toGPU(img)
+      }
+
+      channels <- splitChannels(img)
+
+      expect_named(channels, names_by_nchan[[n]])
+      for (i in seq_len(n)) {
+        expect_identical(onGPU(channels[[i]]), gpu)
+        if (gpu) {
+          fromGPU(channels[[i]])
+        }
+        expect_equal(as.array(channels[[i]])[,, 1], values[,, i])
+        channels[[i]][] <- 0
+      }
+
+      if (gpu) {
+        fromGPU(img)
+      }
+      expect_equal(as.array(img), values)
+    }
+  }
+})
+
 test_that("mergeChannels() undoes splitChannels()", {
   img <- zeros(2, 2, 3, "8U")
   pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))

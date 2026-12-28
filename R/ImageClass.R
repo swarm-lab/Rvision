@@ -765,6 +765,9 @@ cloneImage <- function(x, target = "new") {
 }
 
 
+# Intent: return each channel of an Image (CPU or GPU) as an independent
+# 1-channel image of the same size, depth and device, in stored order and named
+# by channel count. The source does not change.
 #' @title Split an Image into Separate Channels
 #'
 #' @description \code{splitChannels} returns a list of grayscale images
@@ -773,7 +776,10 @@ cloneImage <- function(x, target = "new") {
 #'
 #' @param x An \code{\link{Image}} object.
 #'
-#' @return A list of single channel (grayscale) \code{\link{Image}} objects.
+#' @return A list of single channel (grayscale) \code{\link{Image}} objects, on
+#'  the same device (CPU or GPU) as \code{x}. The names are \code{I} for 1
+#'  channel, \code{I1} and \code{I2} for 2, \code{B}, \code{G} and \code{R} for
+#'  3, and \code{B}, \code{G}, \code{R} and \code{A} for 4.
 #'
 #' @note Color images are usually represented by 3 channels (possibly 4) in the
 #'  following order: blue (1), green (2), red (3), and possibly alpha (4).
