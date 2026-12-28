@@ -787,6 +787,43 @@ test_that("mergeChannels() undoes splitChannels()", {
   )
 })
 
+test_that("mergeChannels() writes multi-channel inputs into 'target'", {
+  values <- array(1:24, c(2, 3, 4))
+
+  for (gpu in c(FALSE, TRUE)) {
+    first <- image(values[,, 1:2], bitdepth = "8U")
+    second <- image(values[,, 3:4], bitdepth = "8U")
+    target <- zeros(2, 3, 4)
+    if (gpu) {
+      toGPU(first)
+      toGPU(second)
+      toGPU(target)
+    }
+
+    expect_invisible(mergeChannels(list(first, second), target))
+
+    expect_identical(onGPU(target), gpu)
+    if (gpu) {
+      fromGPU(target)
+    }
+    expect_equal(as.array(target), values)
+  }
+})
+
+test_that("mergeChannels() rejects images on different devices", {
+  cpu <- zeros(2, 2, 1)
+  gpu <- zeros(2, 2, 1)
+  toGPU(gpu)
+  cpu_target <- zeros(2, 2, 2)
+  gpu_target <- zeros(2, 2, 2)
+  toGPU(gpu_target)
+
+  expect_snapshot(mergeChannels(list(cpu, gpu)), error = TRUE)
+  expect_snapshot(mergeChannels(list(gpu, cpu)), error = TRUE)
+  expect_snapshot(mergeChannels(list(cpu, cpu), gpu_target), error = TRUE)
+  expect_snapshot(mergeChannels(list(gpu, gpu), cpu_target), error = TRUE)
+})
+
 test_that("mergeChannels() accepts a plain list of images", {
   img <- zeros(2, 2, 3, "8U")
   pset(img, 1, 1, matrix(c(10, 20, 30), nrow = 3))

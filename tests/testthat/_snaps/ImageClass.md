@@ -1021,6 +1021,38 @@
       Error in `readHIS()`:
       ! 'x' must be the path to an existing file.
 
+# mergeChannels() rejects images on different devices
+
+    Code
+      mergeChannels(list(cpu, gpu))
+    Condition
+      Error in `mergeChannels()`:
+      ! The images in 'x' and 'target' must all be on the same device (CPU or GPU).
+
+---
+
+    Code
+      mergeChannels(list(gpu, cpu))
+    Condition
+      Error in `mergeChannels()`:
+      ! The images in 'x' and 'target' must all be on the same device (CPU or GPU).
+
+---
+
+    Code
+      mergeChannels(list(cpu, cpu), gpu_target)
+    Condition
+      Error in `mergeChannels()`:
+      ! The images in 'x' and 'target' must all be on the same device (CPU or GPU).
+
+---
+
+    Code
+      mergeChannels(list(gpu, gpu), cpu_target)
+    Condition
+      Error in `mergeChannels()`:
+      ! The images in 'x' and 'target' must all be on the same device (CPU or GPU).
+
 # write.Image() and writeMulti() refuse to overwrite a file
 
     Code

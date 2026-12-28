@@ -811,6 +811,9 @@ splitChannels <- function(x) {
 }
 
 
+# Intent: combine a list of Images of equal size, channel count, depth and device
+# into one image of at most 4 channels, in list order, on that device, without
+# changing the inputs. 'target' is "new" or a matching Image on the same device.
 #' @title Merge Separate Channels into an Image
 #'
 #' @description \code{mergeChannels} returns an image from the combination of
@@ -821,7 +824,8 @@ splitChannels <- function(x) {
 #'  (grayscale) images such as the output of \code{\link{splitChannels}}, after
 #'  each channel has been processed. All images must have the same dimensions
 #'  (including the number of channels) and the same bit depth, and they must
-#'  have 4 channels or fewer in total.
+#'  have 4 channels or fewer in total. All images, including \code{target}, must
+#'  be on the same device (CPU or GPU).
 #'
 #' @param target The location where the results should be stored. It can take 2
 #'  values:
@@ -866,11 +870,7 @@ mergeChannels <- function(x, target = "new") {
     stop("All elements of 'x' must be Image objects.")
   }
 
-  if (
-    !all(apply(sapply(x, dim), 1, function(x) {
-      diff(range(x)) < .Machine$double.eps^0.5
-    }))
-  ) {
+  if (length(unique(lapply(x, dim))) != 1) {
     stop("All images in 'x' must have the same dimensions.")
   }
 
@@ -880,6 +880,14 @@ mergeChannels <- function(x, target = "new") {
 
   if (length(unique(sapply(x, bitdepth))) > 1) {
     stop("All images in 'x' must have the same bit depth.")
+  }
+
+  devices <- c(sapply(x, onGPU), if (isImage(target)) onGPU(target))
+  if (length(unique(devices)) > 1) {
+    stop(
+      "The images in 'x' and 'target' must all be on the same device ",
+      "(CPU or GPU)."
+    )
   }
 
   if (isImage(target)) {

@@ -11,7 +11,8 @@ mergeChannels(x, target = "new")
 (grayscale) images such as the output of \code{\link{splitChannels}}, after
 each channel has been processed. All images must have the same dimensions
 (including the number of channels) and the same bit depth, and they must
-have 4 channels or fewer in total.}
+have 4 channels or fewer in total. All images, including \code{target}, must
+be on the same device (CPU or GPU).}
 
 \item{target}{The location where the results should be stored. It can take 2
 values:
