@@ -151,6 +151,8 @@ void _undistort(Image &image, Rcpp::NumericMatrix cameraMatrix, Rcpp::NumericMat
   cv::undistort(image.mat(), target.mat(), cameraMatrixCV, distCoeffsCV, newCameraMatrixCV);
 }
 
+// To fix: 'points' goes to OpenCV unconverted (1-based, y upward), and the
+// result is not converted back, so the coordinates are wrong.
 Rcpp::NumericVector _undistortPoints(Rcpp::NumericVector points,
                                      Rcpp::NumericMatrix cameraMatrix,
                                      Rcpp::NumericMatrix distCoeffs,

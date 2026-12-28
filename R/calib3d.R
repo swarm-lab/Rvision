@@ -327,6 +327,11 @@ calibrateCamera <- function(
 }
 
 
+# Intent: compute a new camera matrix for undistort(), undistortPoints() and
+# initUndistortRectifyMap(). 'alpha' goes from 0 (keep only valid pixels) to 1
+# (keep all source pixels). 'roi' is the rectangle of valid pixels, with x and y
+# at its bottom-left corner, counted from 1. OpenCV estimates it, so it is not
+# exact. The caller gives the coefficients in the order of OpenCV.
 #' @title Camera Matrix Correction Using the Free Scaling Parameter
 #'
 #' @description \code{getOptimalNewCameraMatrix} computes and returns an optimal
@@ -385,12 +390,45 @@ getOptimalNewCameraMatrix <- function(
   alpha = 0,
   center_principal_point = FALSE
 ) {
-  if (!all(dim(camera_matrix) == 3)) {
-    stop("'camera_matrix' should have exactly 3 rows and 3 columns.")
+  if (
+    !is.numeric(camera_matrix) ||
+      !identical(dim(camera_matrix), c(3L, 3L)) ||
+      !all(is.finite(camera_matrix)) ||
+      !all(diag(camera_matrix) > 0)
+  ) {
+    stop(
+      "'camera_matrix' must be a 3x3 numeric matrix with only finite values ",
+      "and a positive diagonal."
+    )
   }
 
-  if (!all(dim(dist_coefs) == c(1, 5))) {
-    stop("'dist_coefs' should have exactly 1 row and 5 columns.")
+  if (
+    !is.matrix(dist_coefs) ||
+      !is.numeric(dist_coefs) ||
+      base::nrow(dist_coefs) != 1 ||
+      !base::ncol(dist_coefs) %in% c(4, 5, 8, 12, 14) ||
+      !all(is.finite(dist_coefs))
+  ) {
+    stop(
+      "'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 ",
+      "columns and only finite values."
+    )
+  }
+
+  if (!isWhole(nrow) || !isWhole(ncol) || nrow <= 0 || ncol <= 0) {
+    stop("'nrow' and 'ncol' must each be one positive whole number.")
+  }
+
+  if (
+    !is.numeric(alpha) ||
+      length(alpha) != 1 ||
+      !isTRUE(alpha >= 0 && alpha <= 1)
+  ) {
+    stop("'alpha' must be one number from 0 to 1.")
+  }
+
+  if (!isTRUE(center_principal_point) && !isFALSE(center_principal_point)) {
+    stop("'center_principal_point' must be TRUE or FALSE.")
   }
 
   `_getOptimalNewCameraMatrix`(

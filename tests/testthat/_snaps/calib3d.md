@@ -6,6 +6,144 @@
       Error in `undistort()`:
       ! 'target' must be an Image object or "new".
 
+# getOptimalNewCameraMatrix() rejects input that it cannot use
+
+    Code
+      f(NULL, d, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(k * NA, d, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(k * 0, d, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(matrix(1, 2, 3), d, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(matrix(as.character(k), 3), d, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(k > 0, d, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'camera_matrix' must be a 3x3 numeric matrix with only finite values and a positive diagonal.
+    Code
+      f(k, NULL, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, rep(0, 5), 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, matrix("0", 1, 5), 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, matrix(FALSE, 1, 5), 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, matrix(0, 1, 6), 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, t(d), 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, matrix(0, 5, 5), 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, d * NA, 240, 320)
+    Condition
+      Error in `f()`:
+      ! 'dist_coefs' must be a numeric matrix with 1 row, 4, 5, 8, 12 or 14 columns and only finite values.
+    Code
+      f(k, d, 0, 320)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, 240, -320)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, NA, 320)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, 240, c(320, 1))
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, 240.7, 320)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, c(240, 1), 320)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, 240, 320.7)
+    Condition
+      Error in `f()`:
+      ! 'nrow' and 'ncol' must each be one positive whole number.
+    Code
+      f(k, d, 240, 320, alpha = "0.5")
+    Condition
+      Error in `f()`:
+      ! 'alpha' must be one number from 0 to 1.
+    Code
+      f(k, d, 240, 320, alpha = -1)
+    Condition
+      Error in `f()`:
+      ! 'alpha' must be one number from 0 to 1.
+    Code
+      f(k, d, 240, 320, alpha = 2)
+    Condition
+      Error in `f()`:
+      ! 'alpha' must be one number from 0 to 1.
+    Code
+      f(k, d, 240, 320, alpha = NA_real_)
+    Condition
+      Error in `f()`:
+      ! 'alpha' must be one number from 0 to 1.
+    Code
+      f(k, d, 240, 320, alpha = c(0, 1))
+    Condition
+      Error in `f()`:
+      ! 'alpha' must be one number from 0 to 1.
+    Code
+      f(k, d, 240, 320, center_principal_point = NA)
+    Condition
+      Error in `f()`:
+      ! 'center_principal_point' must be TRUE or FALSE.
+
 # calibrateCamera() rejects input that it cannot use
 
     Code

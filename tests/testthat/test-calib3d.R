@@ -71,6 +71,55 @@ test_that("getOptimalNewCameraMatrix() gives a region with the shape of the imag
   expect_equal(out$roi$y, 2)
 })
 
+test_that("getOptimalNewCameraMatrix() rejects input that it cannot use", {
+  k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 120, 1), 3)
+  d <- matrix(0, 1, 5)
+  f <- getOptimalNewCameraMatrix
+
+  expect_snapshot(error = TRUE, {
+    f(NULL, d, 240, 320)
+    f(k * NA, d, 240, 320)
+    f(k * 0, d, 240, 320)
+    f(matrix(1, 2, 3), d, 240, 320)
+    f(matrix(as.character(k), 3), d, 240, 320)
+    f(k > 0, d, 240, 320)
+    f(k, NULL, 240, 320)
+    f(k, rep(0, 5), 240, 320)
+    f(k, matrix("0", 1, 5), 240, 320)
+    f(k, matrix(FALSE, 1, 5), 240, 320)
+    f(k, matrix(0, 1, 6), 240, 320)
+    f(k, t(d), 240, 320)
+    f(k, matrix(0, 5, 5), 240, 320)
+    f(k, d * NA, 240, 320)
+    f(k, d, 0, 320)
+    f(k, d, 240, -320)
+    f(k, d, NA, 320)
+    f(k, d, 240, c(320, 1))
+    f(k, d, 240.7, 320)
+    f(k, d, c(240, 1), 320)
+    f(k, d, 240, 320.7)
+    f(k, d, 240, 320, alpha = "0.5")
+    f(k, d, 240, 320, alpha = -1)
+    f(k, d, 240, 320, alpha = 2)
+    f(k, d, 240, 320, alpha = NA_real_)
+    f(k, d, 240, 320, alpha = c(0, 1))
+    f(k, d, 240, 320, center_principal_point = NA)
+  })
+})
+
+test_that("getOptimalNewCameraMatrix() accepts 4, 5, 8, 12 or 14 coefficients", {
+  k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 72, 1), 3)
+  dist <- c(-0.3, 0.1, 0, 0)
+  run <- function(n) {
+    d <- matrix(c(dist, numeric(n - 4)), 1)
+    getOptimalNewCameraMatrix(k, d, 240, 320, center_principal_point = TRUE)
+  }
+
+  for (n in c(4, 8, 12, 14)) {
+    expect_equal(run(n), run(5))
+  }
+})
+
 test_that("getOptimalNewCameraMatrix() gives the valid region of undistort()", {
   k <- matrix(c(300, 0, 0, 0, 300, 0, 160, 72, 1), 3)
   dist <- matrix(c(-0.3, 0.1, 0, 0, 0), 1, 5)
@@ -128,6 +177,11 @@ test_that("calibrateCamera() returns the intrinsics and one pose for each view",
   expect_equal(dim(out$r_vecs), c(4, 3))
   expect_equal(dim(out$t_vecs), c(4, 3))
   expect_equal(dim(out$new_ref_points), c(54, 3))
+
+  new <- getOptimalNewCameraMatrix(out$camera_matrix, out$dist_coeffs, 480, 640)
+  expect_equal(dim(new$new_camera_matrix), c(3, 3))
+  expect_gt(new$roi$width, 0)
+  expect_gt(new$roi$height, 0)
 })
 
 test_that("calibrateCamera() rejects input that it cannot use", {
