@@ -498,7 +498,7 @@
       subImage(img, NA, 1, 2, 2)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must not contain NA.
+      ! 'x' and 'y' must be finite whole numbers.
 
 ---
 
@@ -506,7 +506,7 @@
       subImage(img, 1, NA, 2, 2)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must not contain NA.
+      ! 'x' and 'y' must be finite whole numbers.
 
 ---
 
@@ -514,7 +514,7 @@
       subImage(img, 1, 1, NA, 2)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must not contain NA.
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
 
 ---
 
@@ -522,7 +522,7 @@
       subImage(img, 1, 1, 2, NA)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must not contain NA.
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
 
 ---
 
@@ -530,7 +530,7 @@
       subImage(img, 1, 1, -1, 2)
     Condition
       Error in `subImage()`:
-      ! 'width' and 'height' must not be negative.
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
 
 ---
 
@@ -538,7 +538,7 @@
       subImage(img, 1, 1, 2, -1)
     Condition
       Error in `subImage()`:
-      ! 'width' and 'height' must not be negative.
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
 
 # subImage() rejects coordinates that are not finite whole numbers
 
@@ -666,7 +666,7 @@
       subImage(img, c(1, 2), 1, 2, 2)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must have length 1.
+      ! 'x' and 'y' must be finite whole numbers.
 
 ---
 
@@ -674,7 +674,7 @@
       subImage(img, 1, c(1, 2), 2, 2)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must have length 1.
+      ! 'x' and 'y' must be finite whole numbers.
 
 ---
 
@@ -682,7 +682,7 @@
       subImage(img, 1, 1, c(1, 2), 2)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must have length 1.
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
 
 ---
 
@@ -690,7 +690,7 @@
       subImage(img, 1, 1, 2, c(1, 2))
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must have length 1.
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
 
 ---
 
@@ -698,7 +698,7 @@
       subImage(img, numeric(0), 1, 2, 2)
     Condition
       Error in `subImage()`:
-      ! 'x', 'y', 'width' and 'height' must have length 1.
+      ! 'x' and 'y' must be finite whole numbers.
 
 # subImage() requires positive whole dimensions
 
@@ -2014,4 +2014,27 @@
     Condition
       Error in `mergeChannels()`:
       ! 'target' must have the same bit depth as the images in 'x'.
+
+# subImage() rejects integer64, logical and overflowing arguments
+
+    Code
+      subImage(img, big, 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x' and 'y' must be finite whole numbers.
+    Code
+      subImage(img, 1, 1, big, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'width' and 'height' must be finite whole numbers between 1 and 2147483647.
+    Code
+      subImage(img, TRUE, 1, 2, 2)
+    Condition
+      Error in `subImage()`:
+      ! 'x' and 'y' must be finite whole numbers.
+    Code
+      subImage(img, .Machine$integer.max, 1L, 2L, 2L)
+    Condition
+      Error in `subImage()`:
+      ! The region set by 'x', 'y', 'width' and 'height' must be inside 'image'.
 

@@ -1700,6 +1700,10 @@ border <- function(
 }
 
 
+# Intent: copy a rectangle of an Image into a new image or into target. x and y
+# name its bottom-left corner, counted from 1 with y upward. The rectangle must
+# be inside the image. The copy is independent, and a new image stays on the
+# device of the source.
 #' @title Extract Subimage
 #'
 #' @description \code{subImage} extracts a portion of an \code{\link{Image}} and
@@ -1758,48 +1762,23 @@ subImage <- function(image, x, y, width, height, target = "new") {
     }
   }
 
-  if (
-    length(x) != 1 ||
-      length(y) != 1 ||
-      length(width) != 1 ||
-      length(height) != 1
-  ) {
-    stop("'x', 'y', 'width' and 'height' must have length 1.")
-  }
-
-  if (anyNA(c(x, y, width, height))) {
-    stop("'x', 'y', 'width' and 'height' must not contain NA.")
-  }
-
-  if (any(c(width, height) < 0)) {
-    stop("'width' and 'height' must not be negative.")
-  }
-
-  sizes <- c(width, height)
-  if (
-    any(
-      !is.finite(sizes) |
-        sizes %% 1 != 0 |
-        sizes < 1 |
-        sizes > .Machine$integer.max
-    )
-  ) {
+  if (!isWhole(width) || width < 1 || !isWhole(height) || height < 1) {
     stop(
       "'width' and 'height' must be finite whole numbers ",
       "between 1 and 2147483647."
     )
   }
 
-  coords <- c(x, y)
-  if (any(!is.finite(coords) | coords %% 1 != 0)) {
+  if (!isWhole(x) || !isWhole(y)) {
     stop("'x' and 'y' must be finite whole numbers.")
   }
 
+  # written so that integer arguments cannot overflow
   if (
-    (y < 1) ||
-      (x < 1) ||
-      (y + height - 1 > nrow(image)) ||
-      (x + width - 1 > ncol(image))
+    y < 1 ||
+      x < 1 ||
+      y - 1 > nrow(image) - height ||
+      x - 1 > ncol(image) - width
   ) {
     stop(
       "The region set by 'x', 'y', 'width' and 'height' must be inside ",
@@ -1811,14 +1790,10 @@ subImage <- function(image, x, y, width, height, target = "new") {
     checkTarget(target, height, width, nchan(image), bitdepth(image))
     `_subimage`(image, x, y, width, height, target)
   } else if (identical(target, "new")) {
-    out <- `_zeros`(
-      height,
-      width,
-      bitdepth(image),
-      nchan(image)
-    )
+    # OpenCV allocates the result, but it must already be on the right device
+    out <- `_emptyImage`()
     if (onGPU(image)) {
-      toGPU(out)
+      `_toGPU`(out)
     }
     `_subimage`(image, x, y, width, height, out)
     out

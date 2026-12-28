@@ -1888,3 +1888,16 @@ test_that("a CPU-only operation on a GPU image says to call fromGPU()", {
 test_that("cloneImage() returns nothing when it writes to a target", {
   expect_null(expect_invisible(cloneImage(zeros(2, 3), zeros(2, 3))))
 })
+
+test_that("subImage() rejects integer64, logical and overflowing arguments", {
+  img <- zeros(3, 3, 1, "8U")
+  # an integer64 without the bit64 package: only its class matters here
+  big <- structure(1, class = "integer64")
+
+  expect_snapshot(error = TRUE, {
+    subImage(img, big, 1, 2, 2)
+    subImage(img, 1, 1, big, 2)
+    subImage(img, TRUE, 1, 2, 2)
+    subImage(img, .Machine$integer.max, 1L, 2L, 2L)
+  })
+})
