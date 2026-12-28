@@ -918,6 +918,9 @@ mergeChannels <- function(x, target = "new") {
 }
 
 
+# Intent: copy one channel of an Image (CPU or GPU), numbered from 1 in stored
+# order, into a 1-channel image of the same size, depth and device, or into a
+# matching 'target'. The source does not change.
 #' @title Extract Single Channel from Image
 #'
 #' @description \code{extractChannel} extracts a single color channel from the
@@ -959,11 +962,7 @@ extractChannel <- function(image, channel, target = "new") {
     stop("'image' must be an Image object.")
   }
 
-  if (
-    length(channel) != 1 ||
-      !is.numeric(channel) ||
-      !(channel %in% 1:nchan(image))
-  ) {
+  if (!isWhole(channel) || !(channel %in% 1:nchan(image))) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )

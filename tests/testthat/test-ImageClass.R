@@ -1641,6 +1641,14 @@ test_that("border() and `[<-` name the argument that is not valid", {
   expect_snapshot(error = TRUE, img[1, NA_integer_] <- 1L)
 })
 
+test_that("extractChannel() rejects an integer64 channel", {
+  img <- zeros(2, 2, 3)
+  # an integer64 without the bit64 package: only its class matters here
+  big <- structure(2, class = "integer64")
+
+  expect_error(extractChannel(img, big), "'channel' must be an integer")
+})
+
 test_that("extractChannel(), zeros() and ones() require a number", {
   img <- zeros(2, 2, 3, "8U")
 
