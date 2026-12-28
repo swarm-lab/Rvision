@@ -1037,6 +1037,22 @@
       Error in `writeMulti()`:
       ! 'x' already exists. Set 'overwrite = TRUE' to replace it.
 
+# write.Image() keeps links and permissions, and warns on lost alpha
+
+    Code
+      write.Image(img, jpg, overwrite = NA)
+    Condition
+      Error in `write.Image()`:
+      ! 'overwrite' must be TRUE or FALSE.
+
+---
+
+    Code
+      write.Image(img, jpg, overwrite = 1)
+    Condition
+      Error in `write.Image()`:
+      ! 'overwrite' must be TRUE or FALSE.
+
 # write.Image() and writeMulti() warn when the depth is lost
 
     Code

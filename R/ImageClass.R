@@ -415,6 +415,23 @@ warnDepthLoss <- function(file, depths) {
 }
 
 
+# Intent: after a successful write of a 4-channel image, warn if the format of
+# 'file' cannot hold the 4th channel.
+warnChannelLoss <- function(file, nchan) {
+  if (nchan == 4 && grepl("\\.(jpg|jpeg|jpe|sr|ras|gif)$", tolower(file))) {
+    warning(
+      "The file format cannot hold the 4th channel of the image. ",
+      "The saved image can differ from the image.",
+      call. = FALSE
+    )
+  }
+}
+
+
+# Intent: write an Image (CPU or GPU) to the format that the extension of 'file'
+# names, without changing the image. Replace an existing file only if asked and
+# only if writing succeeds, keeping its permissions and a symbolic link to it.
+# Warn when the format loses the bit depth or the 4th channel.
 #' @title Image Output
 #'
 #' @description Writes the content of an \code{\link{Image}} object to a file.
@@ -426,12 +443,16 @@ warnDepthLoss <- function(file, depths) {
 #' @param overwrite Should the file be overwritten if it already exists?
 #'  (default: FALSE)
 #'
-#' @return A message indicating whether writing was successful or not.
+#' @return Nothing useful. The function prints a message on success and stops
+#'  with an error on failure.
 #'
 #' @note The function will guess the format of the output file using the file
 #'  extension provided by the user. A warning is given if the file format cannot
-#'  hold the bit depth of the image. The file is still written. An existing file
-#'  is replaced only if writing succeeds.
+#'  hold the bit depth or the 4th channel of the image. The file is still
+#'  written. GIF keeps only fully transparent and fully opaque values. An
+#'  existing file is replaced only if writing succeeds, and it keeps its
+#'  permissions. If \code{file} is a symbolic link to an existing file, that
+#'  file is replaced and the link stays.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -451,6 +472,10 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("'file' must be one string that is not NA.")
   }
 
+  if (!(isTRUE(overwrite) || isFALSE(overwrite))) {
+    stop("'overwrite' must be TRUE or FALSE.")
+  }
+
   file <- path.expand(file)
 
   if (file.exists(file) && !overwrite) {
@@ -461,16 +486,25 @@ write.Image <- function(x, file, overwrite = FALSE) {
     stop("The folder of 'file' does not exist.")
   }
 
-  # OpenCV deletes its file when some writes fail: write next to 'file', with the
-  # same extension, and replace 'file' only on success
+  # Replace the file that a symbolic link points to, not the link
+  target <- if (file.exists(file)) normalizePath(file) else file
+
+  # OpenCV deletes its file when some writes fail: write next to 'target', with
+  # the extension of 'file', and replace 'target' only on success
   tmp <- tempfile(
     "rvision",
-    dirname(file),
+    dirname(target),
     sub("^.*(?=\\.)", "", basename(file), perl = TRUE)
   )
   on.exit(unlink(tmp))
 
-  if (!`_write`(x, tmp) || !file.rename(tmp, file)) {
+  written <- `_write`(x, tmp)
+
+  if (written && file.exists(target)) {
+    Sys.chmod(tmp, file.mode(target), use_umask = FALSE)
+  }
+
+  if (!written || !file.rename(tmp, target)) {
     stop(
       "The image could not be saved. Check that OpenCV can write the format of ",
       "'file' with bit depth ",
@@ -482,6 +516,7 @@ write.Image <- function(x, file, overwrite = FALSE) {
   }
 
   warnDepthLoss(file, bitdepth(x))
+  warnChannelLoss(file, nchan(x))
   message("Image saved successfully.")
 }
 

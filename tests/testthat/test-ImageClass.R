@@ -920,6 +920,34 @@ test_that("write.Image() and writeMulti() refuse to overwrite a file", {
   expect_snapshot(writeMulti(tif, list(img)), error = TRUE)
 })
 
+test_that("write.Image() keeps links and permissions, and warns on lost alpha", {
+  skip_on_os("windows")
+  img <- zeros(4, 4, 4)
+  target <- withr::local_tempfile(fileext = ".png", lines = "existing")
+  link <- withr::local_tempfile(fileext = ".png")
+  jpg <- withr::local_tempfile(fileext = ".jpg")
+  Sys.chmod(target, "600", use_umask = FALSE)
+  file.symlink(target, link)
+
+  suppressMessages(write.Image(img, link, overwrite = TRUE))
+  expect_true(nzchar(Sys.readlink(link)))
+  expect_identical(dim(image(target)), c(4L, 4L, 4L))
+  expect_identical(as.character(file.mode(target)), "600")
+
+  expect_warning(suppressMessages(write.Image(img, jpg)), "4th channel")
+  expect_snapshot(write.Image(img, jpg, overwrite = NA), error = TRUE)
+  expect_snapshot(write.Image(img, jpg, overwrite = 1), error = TRUE)
+
+  # Called directly: not every OpenCV build can write all of these formats
+  for (f in c("a.jpg", "a.JPEG", "a.jpe", "a.sr", "a.ras", "a.gif")) {
+    expect_warning(warnChannelLoss(f, 4), "4th channel")
+    expect_no_warning(warnChannelLoss(f, 3))
+  }
+  for (f in c("a.png", "a.tif", "a.webp")) {
+    expect_no_warning(warnChannelLoss(f, 4))
+  }
+})
+
 test_that("write.Image() and writeMulti() warn when the depth is lost", {
   img <- zeros(4, 4, 3, "64F")
   img16 <- zeros(4, 4, 3, "16U")

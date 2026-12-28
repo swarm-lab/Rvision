@@ -68,6 +68,7 @@
 * write.Image() and writeMulti() now give a warning when the file format cannot hold the bit depth of an image. The file is still written.
 * write.Image() and writeMulti() now write .pam files that can be read back. A missing folder and a failed write now give a clear error.
 * write.Image() now keeps an existing file when writing fails. Before, some failed writes deleted it.
+* write.Image() now writes through a symbolic link, keeps the permissions of a replaced file, warns when the format drops the 4th channel, and requires 'overwrite' to be TRUE or FALSE.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * A failure on the Queue thread now stops the queue, and readNext() gives an R error after the queued frames. Before, such a failure could end the R session.
 * Deleting a Queue object now stops its background thread, which could otherwise use freed memory.

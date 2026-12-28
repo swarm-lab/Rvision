@@ -15,7 +15,8 @@ write.Image(x, file, overwrite = FALSE)
 (default: FALSE)}
 }
 \value{
-A message indicating whether writing was successful or not.
+Nothing useful. The function prints a message on success and stops
+ with an error on failure.
 }
 \description{
 Writes the content of an \code{\link{Image}} object to a file.
@@ -23,8 +24,11 @@ Writes the content of an \code{\link{Image}} object to a file.
 \note{
 The function will guess the format of the output file using the file
  extension provided by the user. A warning is given if the file format cannot
- hold the bit depth of the image. The file is still written. An existing file
- is replaced only if writing succeeds.
+ hold the bit depth or the 4th channel of the image. The file is still
+ written. GIF keeps only fully transparent and fully opaque values. An
+ existing file is replaced only if writing succeeds, and it keeps its
+ permissions. If \code{file} is a symbolic link to an existing file, that
+ file is replaced and the link stays.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
