@@ -43,6 +43,32 @@ test_that("resize() rejects invalid sizes", {
   )
 })
 
+test_that("flip() mirrors on both devices and leaves the source unchanged", {
+  img <- sample_image()
+  a <- as.array(img)
+  expected <- list(a[3:1, , ], a[, 4:1, ], a[3:1, 4:1, ])
+  for (gpu in c(FALSE, TRUE)) {
+    x <- on_device(sample_image(), gpu)
+    for (i in 1:3) {
+      out <- flip(x, c(0, 1, -1)[i])
+      expect_identical(onGPU(out), gpu)
+      expect_equal(device_array(out), expected[[i]])
+    }
+    expect_equal(device_array(x), a)
+  }
+})
+
+test_that("flip() rejects a type or target it cannot use", {
+  img <- sample_image()
+  int64 <- structure(0, class = "integer64")
+  for (type in list(int64, NA, NULL, 0.5, "1", TRUE, c(0, 1), 1e10)) {
+    expect_error(flip(img, type), "'type' must be a finite whole number")
+  }
+  for (target in list(NULL, NA, c("new", "self"))) {
+    expect_error(flip(img, target = target), "'target' must be an Image object")
+  }
+})
+
 test_that("flip() names the Image object it needs", {
   expect_snapshot(error = TRUE, flip("x"))
 })

@@ -25,6 +25,7 @@
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).
 * Functions that draw or fill with a color now scale it to the bit depth of the image. Before, they wrote values from 0 to 255 on every bit depth, so on an image that is not 8U the same call now gives other values: "white" is 65535 on a 16U image and 1 on a 32F image, not 255. Use scale = FALSE for the old values.
 * border() now stops with one clear error for a size that is not a whole number of 0 or more, such as an integer64 value from the bit64 package. Before, an integer64 value could add no border, and TRUE counted as 1.
+* flip() now stops with a clear error for a type that is not a finite whole number, and for a NULL or NA target. Before, an integer64 value could flip the image around the wrong axis, and NA flipped it around both axes.
 * cloneImage() now keeps the device of an existing target. Before, it moved target to the device of the source.
 * findChessboardCorners() now returns the corners in the order of OpenCV, which is the reverse of the order before.
 * image() now gives a 64F image for a numeric array with 3 dimensions, as for a matrix. Before, it gave 32F. changeColorSpace(), threshold(), autothreshold(), medianBlur(), bilateralFilter() and floodFill() do not accept 64F, so use image(x, bitdepth = "32F") for them.

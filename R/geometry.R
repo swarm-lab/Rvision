@@ -173,6 +173,9 @@ resize <- function(
 }
 
 
+# Intent: mirror an Image. type = 0 flips it top to bottom, a positive type left
+# to right, and a negative type both. The result keeps the size, channels, bit
+# depth and device of the source.
 #' @title Flip an \code{\link{Image}}
 #'
 #' @description \code{flip} returns a flipped version of an \code{\link{Image}}
@@ -220,6 +223,10 @@ flip <- function(image, type = 0, target = "new") {
     stop("'image' must be an Image object.")
   }
 
+  if (!isWhole(type)) {
+    stop("'type' must be a finite whole number.")
+  }
+
   if (isImage(target)) {
     checkTarget(
       target,
@@ -229,10 +236,13 @@ flip <- function(image, type = 0, target = "new") {
       bitdepth(image)
     )
     `_flip`(image, type, target)
-  } else if (target == "self") {
+  } else if (identical(target, "self")) {
     `_flip`(image, type, image)
-  } else if (target == "new") {
-    out <- cloneImage(image)
+  } else if (identical(target, "new")) {
+    out <- `_emptyImage`()
+    if (onGPU(image)) {
+      `_toGPU`(out)
+    }
     `_flip`(image, type, out)
     out
   } else {
