@@ -179,6 +179,8 @@
 * plot: a color image with one row or one column no longer loses its dimensions. A NaN pixel or a constant negative image no longer stops plot(). A float image with the same value in every pixel is drawn in black.
 * plot: a 2-channel image is now drawn with channel 1 in blue and channel 2 in green. Channel 1 used to be drawn in red as well as in blue.
 * plot: a fractional xlim or ylim no longer stretches or shifts the pixels.
+* plot: an xlim or ylim whose view shows part of the image is now accepted. An integer64 range, xlim or ylim is now rejected. A large color image needs less memory.
+* plot: range no longer applies to the alpha channel. The automatic range of a float image now comes from the color channels of the whole image, not from the alpha channel or the cropped pixels only.
 * polarToCart: now returns the x and y coordinates. It used to run the reverse conversion and return wrong values.
 * pset: pixel values are now rounded and saturated to the range of the bit depth of the image (they used to wrap around or be truncated). This also applies to `[<-` on an Image.
 * pset: R converts a color given by name or hex string once for each distinct color, not once for each pixel. A call with 1,000 pixels and one color name is about 2 ms faster.

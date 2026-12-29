@@ -13,15 +13,18 @@
 \item{range}{Either \code{"auto"} (the default) or a numeric vector of 2
 increasing values. With \code{"auto"}, an integer image uses the range of
 its bit depth (for example 0 to 65535 for 16U), and a float image uses the
-lowest and highest finite pixel values of the image. A message reports the
-range. A float image with no variation is drawn in black. With
-\code{c(low, high)}, \code{low} is shown in black, \code{high} in white, and
-the pixels outside the range are clipped. \code{NaN} pixels are shown in
-black.}
+lowest and highest finite values of the color channels of the whole image,
+whatever \code{xlim} and \code{ylim} are. A message reports the range. A
+float image with no variation is drawn in black. With \code{c(low, high)},
+\code{low} is shown in black, \code{high} in white, and the pixels outside
+the range are clipped. \code{NaN} pixels are shown in black. \code{range}
+does not apply to the alpha channel of a 4-channel image: alpha uses the
+range of an integer bit depth, or 0 to 1 for a float image.}
 
 \item{...}{Additional arguments to be passed to \code{\link{rasterImage}}.
 \code{xlim} and \code{ylim} select the columns and rows to show. Each is 2
-numbers, the first not above the second, that overlap the image.}
+numbers, the first not above the second. The view extends half a pixel
+beyond each of them and must show part of the image.}
 }
 \description{
 Plotting method for objects inheriting from class

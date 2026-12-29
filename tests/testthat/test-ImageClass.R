@@ -92,6 +92,86 @@ test_that("plot() scales an integer image by the range of its type", {
   expect_equal(plot_values(img)[1, , 1], c(1000, 2000, 3000) / 65535)
 })
 
+test_that("plot() does not apply 'range' to alpha", {
+  img <- image(
+    array(rep(c(100, 150, 200, 255), each = 2), c(1, 2, 4)),
+    bitdepth = "8U"
+  )
+  shown <- plot_values(img, range = c(0, 1000))
+  expect_equal(shown[1, 1, ], c(0.2, 0.15, 0.1, 1))
+
+  img <- image(
+    array(rep(c(0, 0.2, 0.2, 0.5), each = 2), c(1, 2, 4)),
+    bitdepth = "64F"
+  )
+  expect_equal(plot_values(img)[1, 1, ], c(1, 1, 0, 0.5))
+})
+
+test_that("plot() takes the float range from the whole image", {
+  img <- image(array(c(0, 0.25, 0.5, 10), c(1, 4, 1)), bitdepth = "64F")
+
+  expect_equal(plot_values(img, xlim = c(1, 3))[1, , 1], c(0, 0.025, 0.05))
+})
+
+test_that("plot() accepts every view that shows part of the image", {
+  img <- zeros(4, 4, 1, "8U")
+
+  expect_equal(dim(plot_values(img, xlim = c(4.6, 9))), c(4, 1, 3))
+  expect_equal(dim(plot_values(img, ylim = c(-3, 0.4))), c(1, 4, 3))
+  expect_equal(dim(plot_values(img, ylim = c(4.6, 9))), c(1, 4, 3))
+  expect_error(plot_values(img, xlim = c(5, 9)), "overlap the columns")
+  expect_error(plot_values(img, ylim = c(-3, 0)), "overlap the rows")
+})
+
+test_that("plot() rejects integer64 'range', 'xlim' and 'ylim'", {
+  img <- zeros(4, 4, 1, "8U")
+  x <- structure(c(1, 2), class = "integer64")
+
+  expect_error(plot_values(img, range = x), "'range' must be")
+  expect_error(plot_values(img, xlim = x), "'xlim' must be")
+  expect_error(plot_values(img, ylim = x), "'ylim' must be")
+})
+
+test_that("plot() draws y = 1 at the bottom", {
+  img <- zeros(2, 1, 1, "8U")
+  pset(img, 1, 1, matrix(255))
+
+  expect_equal(plot_values(img)[, 1, 1], c(0, 1))
+})
+
+test_that("plot() scales signed images by the range of their type", {
+  expect_equal(plot_values(zeros(1, 1, 1, "8S"))[1, 1, 1], 128 / 255)
+  expect_equal(
+    plot_values(zeros(1, 1, 1, "32S"))[1, 1, 1],
+    2147483648 / 4294967295
+  )
+})
+
+test_that("plot() ignores Inf in the float range", {
+  img <- image(matrix(c(0, 1, Inf), 1), bitdepth = "64F")
+
+  expect_equal(plot_values(img)[1, , 1], c(0, 1, 1))
+})
+
+test_that("plot() draws a GPU image", {
+  img <- zeros(2, 2, 3, "8U")
+  toGPU(img)
+
+  expect_equal(dim(plot_values(img)), c(2, 2, 3))
+  expect_true(onGPU(img))
+})
+
+test_that("plot() rejects bad 'xlim' and 'ylim' values", {
+  img <- zeros(4, 4, 1, "8U")
+
+  expect_error(plot_values(img, xlim = c(-3, 0)), "overlap the columns")
+  expect_error(plot_values(img, xlim = c(TRUE, TRUE)), "'xlim' must be")
+  expect_error(plot_values(img, ylim = c(TRUE, TRUE)), "'ylim' must be")
+  expect_error(plot_values(img, ylim = c(NA, 1)), "'ylim' must be")
+  expect_error(plot_values(img, ylim = c(1, 2, 3)), "'ylim' must be")
+  expect_error(plot_values(img, ylim = c(5, 9)), "overlap the rows")
+})
+
 test_that("plot() draws a constant integer image without an error", {
   img <- zeros(1, 3, 1, "16S")
   pset(img, 1:3, c(1, 1, 1), matrix(-5, nrow = 1, ncol = 3))

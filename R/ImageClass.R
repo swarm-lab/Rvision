@@ -122,6 +122,12 @@ image <- function(..., bitdepth = NULL) {
 }
 
 
+# Intent: draw a CPU or GPU image in the current graphics device, to inspect it,
+# without a change to it. Pixels are square, pixel centers have whole-number
+# coordinates, and (1, 1) is at the bottom left. 1 channel is gray, 2 are blue
+# and green, 3 are BGR, and 4 are BGR with alpha. "auto" uses the range of an
+# integer bit depth, or the finite range of a float image. 'xlim' and 'ylim'
+# select the pixels to show.
 #' @title Plot \pkg{Rvision} Images
 #'
 #' @name plot.Image
@@ -137,15 +143,18 @@ image <- function(..., bitdepth = NULL) {
 #' @param range Either \code{"auto"} (the default) or a numeric vector of 2
 #'  increasing values. With \code{"auto"}, an integer image uses the range of
 #'  its bit depth (for example 0 to 65535 for 16U), and a float image uses the
-#'  lowest and highest finite pixel values of the image. A message reports the
-#'  range. A float image with no variation is drawn in black. With
-#'  \code{c(low, high)}, \code{low} is shown in black, \code{high} in white, and
-#'  the pixels outside the range are clipped. \code{NaN} pixels are shown in
-#'  black.
+#'  lowest and highest finite values of the color channels of the whole image,
+#'  whatever \code{xlim} and \code{ylim} are. A message reports the range. A
+#'  float image with no variation is drawn in black. With \code{c(low, high)},
+#'  \code{low} is shown in black, \code{high} in white, and the pixels outside
+#'  the range are clipped. \code{NaN} pixels are shown in black. \code{range}
+#'  does not apply to the alpha channel of a 4-channel image: alpha uses the
+#'  range of an integer bit depth, or 0 to 1 for a float image.
 #'
 #' @param ... Additional arguments to be passed to \code{\link{rasterImage}}.
 #'  \code{xlim} and \code{ylim} select the columns and rows to show. Each is 2
-#'  numbers, the first not above the second, that overlap the image.
+#'  numbers, the first not above the second. The view extends half a pixel
+#'  beyond each of them and must show part of the image.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -164,6 +173,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
   if (
     !identical(range, "auto") &&
       !(is.numeric(range) &&
+        !is.object(range) &&
         length(range) == 2 &&
         all(is.finite(range)) &&
         range[1] < range[2])
@@ -186,6 +196,7 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
 
   if (
     !(is.numeric(xlim) &&
+      !is.object(xlim) &&
       length(xlim) == 2 &&
       all(is.finite(xlim)) &&
       xlim[1] <= xlim[2])
@@ -193,12 +204,14 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
     stop("'xlim' must be 2 finite numbers, the first not above the second.")
   }
 
-  if (xlim[1] > ncol(x) || xlim[2] < 1) {
+  # The view is half a pixel wider than 'xlim' on each side.
+  if (xlim[1] >= ncol(x) + 1 || xlim[2] <= 0) {
     stop("'xlim' must overlap the columns of the image.")
   }
 
   if (
     !(is.numeric(ylim) &&
+      !is.object(ylim) &&
       length(ylim) == 2 &&
       all(is.finite(ylim)) &&
       ylim[1] <= ylim[2])
@@ -206,39 +219,45 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
     stop("'ylim' must be 2 finite numbers, the first not above the second.")
   }
 
-  if (ylim[1] > nrow(x) || ylim[2] < 1) {
+  if (ylim[1] >= nrow(x) + 1 || ylim[2] <= 0) {
     stop("'ylim' must overlap the rows of the image.")
   }
 
   cols <- c(max(1, floor(xlim[1])), min(ncol(x), ceiling(xlim[2])))
   rows <- c(max(1, floor(ylim[1])), min(nrow(x), ceiling(ylim[2])))
 
+  src <- x
   if (onGPU(x)) {
-    y <- cloneImage(x)
-    fromGPU(y)
-    img <- y[rows[2]:rows[1], cols[1]:cols[2], , drop = FALSE]
-  } else {
-    img <- x[rows[2]:rows[1], cols[1]:cols[2], , drop = FALSE]
+    src <- cloneImage(x)
+    fromGPU(src)
   }
 
-  if (dim(img)[3] == 3) {
-    img <- img[,, 3:1, drop = FALSE]
-  } else if (dim(img)[3] == 4) {
-    img <- img[,, c(3:1, 4), drop = FALSE]
-  } else if (dim(img)[3] == 1) {
-    img <- array(img, dim = c(nrow(img), ncol(img), 3))
-  }
+  # Reorder BGR to RGB during the read, to avoid a second copy.
+  channels <- nchan(src)
+  color <- switch(channels, 1, 1:2, 3:1, 3:1)
+  img <- src[rows[2]:rows[1], cols[1]:cols[2], color, drop = FALSE]
+
+  depth <- bitdepth(src)
+  float <- depth %in% c("32F", "64F")
+  full <- switch(
+    depth,
+    "8U" = c(0, 255),
+    "8S" = c(-128, 127),
+    "16U" = c(0, 65535),
+    "16S" = c(-32768, 32767),
+    "32S" = c(-2147483648, 2147483647),
+    c(0, 1)
+  )
 
   if (identical(range, "auto")) {
-    range <- switch(
-      bitdepth(x),
-      "8U" = c(0, 255),
-      "8S" = c(-128, 127),
-      "16U" = c(0, 65535),
-      "16S" = c(-32768, 32767),
-      "32S" = c(-2147483648, 2147483647),
-      if (any(is.finite(img))) base::range(img[is.finite(img)]) else c(0, 0)
-    )
+    range <- full
+    if (float) {
+      cropped <- nrow(img) < nrow(src) || ncol(img) < ncol(src)
+      whole <- if (cropped) src[,, color, drop = FALSE] else img
+      finite <- is.finite(whole)
+      range <- if (any(finite)) base::range(whole[finite]) else c(0, 0)
+      whole <- finite <- NULL
+    }
 
     if (range[1] == range[2]) {
       message(
@@ -255,18 +274,37 @@ plot.Rcpp_Image <- function(x, range = "auto", ...) {
     }
   }
 
+  # Map 'limits' to 0 and 1, clip, and draw NaN as 0.
+  scale01 <- function(v, limits) {
+    v <- (v - limits[1]) / (limits[2] - limits[1])
+    if (anyNA(v)) {
+      v[is.na(v)] <- 0
+    }
+    if (min(v) < 0) {
+      v[v < 0] <- 0
+    }
+    if (max(v) > 1) {
+      v[v > 1] <- 1
+    }
+    v
+  }
+
   if (range[1] == range[2]) {
     img[] <- 0
   } else {
-    img <- pmin(pmax((img - range[1]) / (range[2] - range[1]), 0), 1)
-    img[is.na(img)] <- 0
+    img <- scale01(img, range)
   }
 
-  if (dim(img)[3] == 2) {
+  if (channels == 1) {
+    img <- array(img, dim = c(dim(img)[1:2], 3))
+  } else if (channels == 2) {
     img <- array(
       c(numeric(length(img) / 2), img[,, 2:1]),
       dim = c(dim(img)[1:2], 3)
     )
+  } else if (channels == 4) {
+    alpha <- src[rows[2]:rows[1], cols[1]:cols[2], 4, drop = FALSE]
+    img <- array(c(img, scale01(alpha, full)), dim = c(dim(img)[1:2], 4))
   }
 
   op <- par(mar = rep(0, 4))
