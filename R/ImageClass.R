@@ -1543,6 +1543,10 @@ pset <- function(image, x, y, color, scale = TRUE) {
 }
 
 
+# Intent: add a border of whole-number widths around an Image, without changing
+# its pixels, bit depth or channels. border_type says how the new pixels are
+# filled, and border_color applies to "constant" only. A new image stays on the
+# device of the source. A size above the memory limit stops with an error.
 #' @title Add Border to Image
 #'
 #' @description \code{border} adds a border to an image. An error is thrown if
@@ -1637,23 +1641,11 @@ border <- function(
     )
   }
 
-  if (any(lengths(list(top, bottom, left, right)) != 1)) {
-    stop("'top', 'bottom', 'left' and 'right' must be single numbers.")
-  }
-
-  sides <- c(top, bottom, left, right)
-  if (anyNA(sides)) {
-    stop("'top', 'bottom', 'left' and 'right' must not contain NA.")
-  }
-
-  if (any(sides < 0)) {
-    stop("'top', 'bottom', 'left' and 'right' must not be negative.")
-  }
-
-  if (any(!is.finite(sides) | sides %% 1 != 0 | sides > .Machine$integer.max)) {
+  sides <- list(top, bottom, left, right)
+  if (!all(vapply(sides, isWhole, NA)) || any(unlist(sides) < 0)) {
     stop(
       "'top', 'bottom', 'left' and 'right' must be finite whole numbers ",
-      "no greater than 2147483647."
+      "from 0 to 2147483647."
     )
   }
 
@@ -1717,14 +1709,9 @@ border <- function(
       image
     )
   } else if (identical(target, "new")) {
-    out <- `_zeros`(
-      nrow(image) + top + bottom,
-      ncol(image) + left + right,
-      bitdepth(image),
-      nchan(image)
-    )
+    out <- `_emptyImage`()
     if (onGPU(image)) {
-      toGPU(out)
+      `_toGPU`(out)
     }
     `_copyMakeBorder`(
       image,

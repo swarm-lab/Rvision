@@ -530,6 +530,33 @@ test_that("border() rejects NA and negative sizes", {
   expect_snapshot(border(img, 1, 1, 1, -1), error = TRUE)
 })
 
+test_that("border() rejects sizes that are not whole numbers", {
+  img <- zeros(3, 3, 1, "8U")
+  int64 <- structure(0, class = "integer64")
+
+  for (side in list(int64, "1", factor(1), TRUE, NULL, c(1, 2))) {
+    expect_error(border(img, side), "finite whole numbers")
+    expect_error(border(img, 1, right = side), "finite whole numbers")
+  }
+})
+
+test_that("border() fills 'reflect', 'reflect_101' and 'wrap' from the image", {
+  img <- sample_image()
+  a <- as.array(img)
+  expected <- list(
+    reflect = a[c(2, 1, 1:3, 3, 2), c(2, 1, 1:4, 4, 3), ],
+    reflect_101 = a[c(3, 2, 1:3, 2, 1), c(3, 2, 1:4, 3, 2), ],
+    wrap = a[c(2, 3, 1:3, 1, 2), c(3, 4, 1:4, 1, 2), ]
+  )
+  for (type in names(expected)) {
+    expect_equal(
+      as.array(border(img, 2, border_type = type)),
+      expected[[type]],
+      info = type
+    )
+  }
+})
+
 test_that("subImage() rejects NA coordinates and NA or negative sizes", {
   img <- zeros(5, 5, 1, "8U")
 

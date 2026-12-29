@@ -434,7 +434,7 @@
       border(img, NA, 1, 1, 1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -442,7 +442,7 @@
       border(img, 1, NA, 1, 1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -450,7 +450,7 @@
       border(img, 1, 1, NA, 1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -458,7 +458,7 @@
       border(img, 1, 1, 1, NA)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not contain NA.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -466,7 +466,7 @@
       border(img, -1, 1, 1, 1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -474,7 +474,7 @@
       border(img, 1, -1, 1, 1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -482,7 +482,7 @@
       border(img, 1, 1, -1, 1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -490,7 +490,7 @@
       border(img, 1, 1, 1, -1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must not be negative.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 # subImage() rejects NA coordinates and NA or negative sizes
 
@@ -578,7 +578,7 @@
       border(img, 1.5)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers no greater than 2147483647.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -586,7 +586,7 @@
       border(img, Inf)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers no greater than 2147483647.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -594,7 +594,7 @@
       border(img, .Machine$integer.max + 1)
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers no greater than 2147483647.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
@@ -1593,7 +1593,7 @@
       border(img, c(1, 2))
     Condition
       Error in `border()`:
-      ! 'top', 'bottom', 'left' and 'right' must be single numbers.
+      ! 'top', 'bottom', 'left' and 'right' must be finite whole numbers from 0 to 2147483647.
 
 ---
 
