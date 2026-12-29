@@ -122,6 +122,42 @@ test_that("rotateScale() default center is the center of a non-square image", {
   expect_gt(mean(abs(as.matrix(off_center) - as.matrix(disc))) / 255, 0.01)
 })
 
+test_that("rotateScale() turns clockwise and enlarges with scale above 1", {
+  img <- zeros(41, 61, 1)
+  img[21, 36] <- 255 # 5 pixels right of (31, 21)
+  at <- function(out, x, y) as.vector(pget(out, x, y))
+  expect_equal(
+    at(rotateScale(img, c(31, 21), 0, 2, interp_mode = "nearest"), 41, 21),
+    255
+  )
+  expect_equal(
+    at(rotateScale(img, c(31, 21), 90, 2, interp_mode = "nearest"), 31, 11),
+    255
+  )
+})
+
+test_that("rotateScale() rejects a center, angle or scale it cannot use", {
+  img <- zeros(3, 4, 1)
+  # classed values in the valid range, as bit64 presents them
+  int64 <- function(x) structure(x, class = "integer64")
+  for (value in list(
+    NULL,
+    1,
+    c(NA, 1),
+    c("1", "1"),
+    list(1, 1),
+    int64(c(2, 2))
+  )) {
+    expect_error(rotateScale(img, value), "'center' must be")
+  }
+  for (value in list(NULL, NA, Inf, c(1, 2), "90", TRUE, int64(2))) {
+    expect_error(rotateScale(img, angle = value), "'angle' must be")
+  }
+  for (value in list(NULL, NA_real_, 0, -1, c(1, 2), "2", TRUE, int64(2))) {
+    expect_error(rotateScale(img, scale = value), "'scale' must be")
+  }
+})
+
 test_that("getAffineTransform() and getPerspectiveTransform() give the known matrices", {
   from <- matrix(c(1, 1, 2, 5, 6, 5, 5, 1), nrow = 4, byrow = TRUE)
   to <- matrix(c(1, 1, 1, 5, 5, 5, 5, 1), nrow = 4, byrow = TRUE)
