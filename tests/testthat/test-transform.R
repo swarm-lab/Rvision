@@ -327,6 +327,51 @@ test_that("rotate() rejects a rotation or target it cannot use", {
   }
 })
 
+test_that("warpAffine() keeps the device and uses y-down coordinates", {
+  img <- zeros(5, 6, 1)
+  img[4, 3] <- 255 # second row from the top of 5
+  shift <- matrix(c(1, 0, 0, 1, 2, 1), 2, 3)
+  for (gpu in c(FALSE, TRUE)) {
+    x <- img + 0
+    if (gpu) {
+      toGPU(x)
+    }
+    out <- warpAffine(x, shift, "nearest", inverse_map = FALSE)
+    expect_identical(onGPU(out), gpu)
+    expect_equal(
+      which(device_array(out)[,, 1] == 255, arr.ind = TRUE)[1, ],
+      c(row = 3, col = 5)
+    )
+  }
+})
+
+test_that("warpAffine() rejects arguments it cannot use", {
+  img <- zeros(3, 4, 1)
+  m <- matrix(c(1, 0, 0, 1, 0, 0), 2, 3)
+  bad <- list(c(m), NULL, diag(3), m == 1, m * NA, as.data.frame(m))
+  for (value in bad) {
+    expect_error(warpAffine(img, value), "'warp_matrix' must be")
+  }
+  for (value in list(NA, NULL, c("linear", "cubic"), "fill_outliers")) {
+    expect_error(warpAffine(img, m, interp_mode = value), "'interp_mode' must")
+    expect_error(warpAffine(img, m, border_type = value), "'border_type' must")
+  }
+  for (value in list(NA, 1, c(TRUE, FALSE))) {
+    expect_error(warpAffine(img, m, inverse_map = value), "'inverse_map' must")
+  }
+  for (value in list(NULL, c("red", "blue"))) {
+    expect_error(warpAffine(img, m, border_color = value), "'border_color'")
+  }
+  # classed values in the valid range, as bit64 presents them
+  int64 <- structure(c(3, 3), class = "integer64")
+  for (value in list(int64, c(2.5, 3), c(0, 3), 3)) {
+    expect_error(warpAffine(img, m, output_size = value), "'output_size' must")
+  }
+  for (value in list(NULL, NA, c("new", "self"))) {
+    expect_error(warpAffine(img, m, target = value), "'target' must be")
+  }
+})
+
 test_that("concatenate() names the valid values of target", {
   a <- zeros(5, 5, 1, "8U")
   expect_snapshot(error = TRUE, concatenate(a, a, "vertical", target = "x"))

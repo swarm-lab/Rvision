@@ -460,6 +460,8 @@ rotateScale <- function(
   center[2] <- -center[2] + nrow(image)
 
   m <- `_getRotationMatrix2D`(center, angle, scale)
+  # To fix: m maps source to output, so it needs inverse_map = FALSE. angle turns
+  # clockwise and scale is inverted.
   warpAffine(image, m, ...)
 }
 
@@ -540,13 +542,19 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 }
 
 
+# Intent: apply a 2 x 3 affine matrix to an Image. The matrix uses OpenCV
+# coordinates (y down, from 0) and, by default, maps output pixels to source
+# pixels. The result keeps the channels, bit depth and device of the source.
 #' @title Affine Transformation
 #'
 #' @description \code{warpAffine} applies an affine transformation to an image.
 #'
 #' @param image An \code{\link{Image}} object.
 #'
-#' @param warp_matrix A 2x3 numeric matrix.
+#' @param warp_matrix A numeric matrix with 2 rows, 3 columns and finite values.
+#'  It uses OpenCV coordinates: x increases to the right and y increases
+#'  \strong{downward}, both counted from 0 at the top-left pixel. This differs
+#'  from the other Rvision coordinates, where y increases upward.
 #'
 #' @param interp_mode A character string indicating the interpolation method to
 #'  be used. It can be
@@ -559,23 +567,17 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #'    method for image decimation, as it gives moiré-free results, but when the
 #'    image is zoomed, it is similar to the nearest neighbor method.}
 #'   \item{"lanczos4":}{Lanczos interpolation over 8x8 neighborhood.}
-#'   \item{"linear_exact":}{bit exact bilinear interpolation.}
-#'   \item{"nearest_exact":}{Bit exact nearest neighbor interpolation. This will
-#'    produce same results as the nearest neighbor method in PIL, scikit-image
-#'    or Matlab.}
-#'   \item{"fill_outliers":}{fills all of the destination image pixels. If some
-#'    of them correspond to outliers in the source image, they are set to zero.}
 #'  }
 #'
-#' @param inverse_map A logical. TRUE if \code{warp_matrix} represents an inverse
-#'  transformation. If FALSE, \code{warp_matrix} will be inverted.
+#' @param inverse_map TRUE (the default) if \code{warp_matrix} maps each output
+#'  pixel to its source position. FALSE if it maps source to output.
 #'
 #' @param border_type A character string indicating the extrapolation method to
 #'  use when filling empty pixels created during the transformation. It can be
 #'  any of the following:
 #'  \describe{
 #'   \item{"constant" (the default):}{\code{iiiiii|abcdefgh|iiiiii} with \code{i}
-#'    specified by \code{border_value}.}
+#'    specified by \code{border_color}.}
 #'   \item{"replicate":}{\code{aaaaaa|abcdefgh|hhhhhh}.}
 #'   \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}
 #'   \item{"wrap":}{\code{cdefgh|abcdefgh|abcdef}.}
@@ -586,9 +588,11 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #' @inheritParams col2bgr scale
 #' @inheritSection col2bgr Image colors
 #'
-#' @param border_color A value or vector of any kind of R color specification
-#'  compatible with \code{\link{col2bgr}} representing the color of the border
+#' @param border_color A single R color specification compatible with
+#'  \code{\link{col2bgr}} representing the color of the border
 #'  (default: "#00000000", black that is transparent on 4-channel images).
+#'  With \code{border_type = "transparent"}, this color is not used: pixels
+#'  with no source pixel keep the values that \code{target} already has.
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -610,10 +614,10 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
 #'  dimensions of \code{image}. Ignored if \code{target="self"}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
-#'  object. If \code{target="self"}, the function returns nothing and modifies
-#'  \code{image} in place. If \code{target} is an \code{\link{Image}} object,
-#'  the function returns nothing and modifies that \code{\link{Image}} object in
-#'  place.
+#'  object, on the GPU if \code{image} is on the GPU. If \code{target="self"},
+#'  the function returns nothing and modifies \code{image} in place. If
+#'  \code{target} is an \code{\link{Image}} object, the function returns nothing
+#'  and modifies that \code{\link{Image}} object in place.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -643,27 +647,22 @@ warpAffine <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (!all(dim(warp_matrix) == c(2, 3))) {
-    stop("'warp_matrix' should have exactly 2 rows and 3 columns.")
+  if (
+    !is.matrix(warp_matrix) ||
+      !is.numeric(warp_matrix) ||
+      !identical(dim(warp_matrix), c(2L, 3L)) ||
+      !all(is.finite(warp_matrix))
+  ) {
+    stop(
+      "'warp_matrix' must be a numeric matrix with 2 rows, 3 columns and ",
+      "finite values."
+    )
   }
 
-  if (length(output_size) != 2 | !is.numeric(output_size)) {
-    stop("'output_size' should be a numeric vector of length 2.")
-  }
-
-  interp_modes <- c(
-    "nearest",
-    "linear",
-    "cubic",
-    "area",
-    "lanczos4",
-    "linear_exact",
-    "nearest_exact",
-    "fill_outliers"
-  )
-  interp_vals <- c(0:6, 8)
-  if (!all(interp_mode %in% interp_modes)) {
-    stop("This is not a valid combination of interpolation modes.")
+  interp_modes <- c("nearest", "linear", "cubic", "area", "lanczos4")
+  interp_vals <- 0:4
+  if (!isString(interp_mode) || !(interp_mode %in% interp_modes)) {
+    stop("'interp_mode' must be one of: ", toString(interp_modes), ".")
   }
 
   border_types <- c(
@@ -675,7 +674,7 @@ warpAffine <- function(
     "transparent"
   )
   border_vals <- 0:5
-  if (!(border_type %in% border_types)) {
+  if (!isString(border_type) || !(border_type %in% border_types)) {
     stop(
       "'border_type' must be one of: ",
       toString(border_types),
@@ -683,18 +682,26 @@ warpAffine <- function(
     )
   }
 
-  if (!is.logical(inverse_map)) {
-    stop("inverse_map must be a logical.")
+  if (!isTRUE(inverse_map) && !isFALSE(inverse_map)) {
+    stop("'inverse_map' must be TRUE or FALSE.")
   }
 
+  if (length(border_color) != 1) {
+    stop("'border_color' must be a single color.")
+  }
+
+  # is.object() rejects classed numbers such as integer64
   if (
     !identical(target, "self") &&
-      any(
-        !is.finite(output_size) |
-          output_size %% 1 != 0 |
-          output_size < 1 |
-          output_size > .Machine$integer.max
-      )
+      (!is.numeric(output_size) ||
+        is.object(output_size) ||
+        length(output_size) != 2 ||
+        any(
+          !is.finite(output_size) |
+            output_size %% 1 != 0 |
+            output_size < 1 |
+            output_size > .Machine$integer.max
+        ))
   ) {
     stop(
       "'output_size' must contain two finite whole numbers ",
@@ -723,7 +730,7 @@ warpAffine <- function(
       ),
       target
     )
-  } else if (target == "self") {
+  } else if (identical(target, "self")) {
     `_warpAffine`(
       image,
       warp_matrix,
@@ -737,13 +744,16 @@ warpAffine <- function(
       ),
       image
     )
-  } else if (target == "new") {
+  } else if (identical(target, "new")) {
     out <- zeros(
       output_size[1],
       output_size[2],
       nchan(image),
       bitdepth(image)
     )
+    if (onGPU(image)) {
+      toGPU(out)
+    }
     `_warpAffine`(
       image,
       warp_matrix,

@@ -19,7 +19,10 @@ warpAffine(
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
 
-\item{warp_matrix}{A 2x3 numeric matrix.}
+\item{warp_matrix}{A numeric matrix with 2 rows, 3 columns and finite values.
+It uses OpenCV coordinates: x increases to the right and y increases
+\strong{downward}, both counted from 0 at the top-left pixel. This differs
+from the other Rvision coordinates, where y increases upward.}
 
 \item{interp_mode}{A character string indicating the interpolation method to
 be used. It can be
@@ -32,23 +35,17 @@ any of the following:
   method for image decimation, as it gives moiré-free results, but when the
   image is zoomed, it is similar to the nearest neighbor method.}
  \item{"lanczos4":}{Lanczos interpolation over 8x8 neighborhood.}
- \item{"linear_exact":}{bit exact bilinear interpolation.}
- \item{"nearest_exact":}{Bit exact nearest neighbor interpolation. This will
-  produce same results as the nearest neighbor method in PIL, scikit-image
-  or Matlab.}
- \item{"fill_outliers":}{fills all of the destination image pixels. If some
-  of them correspond to outliers in the source image, they are set to zero.}
 }}
 
-\item{inverse_map}{A logical. TRUE if \code{warp_matrix} represents an inverse
-transformation. If FALSE, \code{warp_matrix} will be inverted.}
+\item{inverse_map}{TRUE (the default) if \code{warp_matrix} maps each output
+pixel to its source position. FALSE if it maps source to output.}
 
 \item{border_type}{A character string indicating the extrapolation method to
 use when filling empty pixels created during the transformation. It can be
 any of the following:
 \describe{
  \item{"constant" (the default):}{\code{iiiiii|abcdefgh|iiiiii} with \code{i}
-  specified by \code{border_value}.}
+  specified by \code{border_color}.}
  \item{"replicate":}{\code{aaaaaa|abcdefgh|hhhhhh}.}
  \item{"reflect":}{\code{fedcba|abcdefgh|hgfedc}.}
  \item{"wrap":}{\code{cdefgh|abcdefgh|abcdef}.}
@@ -56,9 +53,11 @@ any of the following:
  \item{"transparent":}{\code{uvwxyz|abcdefgh|ijklmn}.}
 }}
 
-\item{border_color}{A value or vector of any kind of R color specification
-compatible with \code{\link{col2bgr}} representing the color of the border
-(default: "#00000000", black that is transparent on 4-channel images).}
+\item{border_color}{A single R color specification compatible with
+\code{\link{col2bgr}} representing the color of the border
+(default: "#00000000", black that is transparent on 4-channel images).
+With \code{border_type = "transparent"}, this color is not used: pixels
+with no source pixel keep the values that \code{target} already has.}
 
 \item{target}{The location where the results should be stored. It can take 3
 values:
@@ -85,10 +84,10 @@ when there is an image.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}
- object. If \code{target="self"}, the function returns nothing and modifies
- \code{image} in place. If \code{target} is an \code{\link{Image}} object,
- the function returns nothing and modifies that \code{\link{Image}} object in
- place.
+ object, on the GPU if \code{image} is on the GPU. If \code{target="self"},
+ the function returns nothing and modifies \code{image} in place. If
+ \code{target} is an \code{\link{Image}} object, the function returns nothing
+ and modifies that \code{\link{Image}} object in place.
 }
 \description{
 \code{warpAffine} applies an affine transformation to an image.
