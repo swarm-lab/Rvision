@@ -13,7 +13,8 @@ insertChannel(image, channel, insert)
 replaced by \code{insert}}
 
 \item{insert}{A single-channel \code{\link{Image}} object with the same bit
-depth as \code{image}.}
+depth as \code{image}. It can be on a different device (CPU or GPU) than
+\code{image}.}
 }
 \value{
 The function returns nothing and modifies \code{image} in place.

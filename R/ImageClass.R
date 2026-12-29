@@ -984,6 +984,9 @@ extractChannel <- function(image, channel, target = "new") {
 }
 
 
+# Intent: replace one channel of an Image, numbered from 1, with a 1-channel
+# image of the same size and depth, in place. The two can be on different
+# devices. The other channels and 'insert' do not change. Return nothing.
 #' @title Insert Single Channel into Image
 #'
 #' @description \code{insertChannel} replaces one channel of \code{image} with a
@@ -995,7 +998,8 @@ extractChannel <- function(image, channel, target = "new") {
 #'  replaced by \code{insert}
 #'
 #' @param insert A single-channel \code{\link{Image}} object with the same bit
-#'  depth as \code{image}.
+#'  depth as \code{image}. It can be on a different device (CPU or GPU) than
+#'  \code{image}.
 #'
 #' @return The function returns nothing and modifies \code{image} in place.
 #'
@@ -1015,11 +1019,7 @@ insertChannel <- function(image, channel, insert) {
     stop("'image' must be an Image object.")
   }
 
-  if (
-    length(channel) != 1 ||
-      !is.numeric(channel) ||
-      !(channel %in% 1:nchan(image))
-  ) {
+  if (!isWhole(channel) || !(channel %in% 1:nchan(image))) {
     stop(
       "'channel' must be an integer between 1 and the number of channels of 'image'."
     )

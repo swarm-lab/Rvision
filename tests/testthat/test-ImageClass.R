@@ -1658,6 +1658,17 @@ test_that("extractChannel(), zeros() and ones() require a number", {
   expect_snapshot(error = TRUE, ones(2, 2, "3"))
 })
 
+test_that("insertChannel() rejects an integer64 channel", {
+  img <- zeros(2, 2, 3)
+  # an integer64 without the bit64 package: only its class matters here
+  big <- structure(2, class = "integer64")
+
+  expect_error(
+    insertChannel(img, big, zeros(2, 2, 1)),
+    "'channel' must be an integer"
+  )
+})
+
 test_that("insertChannel() requires a numeric channel", {
   img <- zeros(2, 2, 3, "8U")
   insert <- zeros(2, 2, 1, "8U")
