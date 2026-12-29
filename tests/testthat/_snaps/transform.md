@@ -278,6 +278,62 @@
       Error in `histEq()`:
       ! 'target' must be an Image object, "self" or "new".
 
+# concatenate() rejects bad arguments and mixed devices
+
+    Code
+      concatenate(a, a, NA_character_)
+    Condition
+      Error in `concatenate()`:
+      ! 'direction' must be "vertical" or "horizontal".
+
+---
+
+    Code
+      concatenate(a, a, NULL)
+    Condition
+      Error in `concatenate()`:
+      ! 'direction' must be "vertical" or "horizontal".
+
+---
+
+    Code
+      concatenate(a, a, c("vertical", "horizontal"))
+    Condition
+      Error in `concatenate()`:
+      ! 'direction' must be "vertical" or "horizontal".
+
+---
+
+    Code
+      concatenate(a, a, target = NULL)
+    Condition
+      Error in `concatenate()`:
+      ! 'target' must be an Image object or "new".
+
+---
+
+    Code
+      concatenate(a, gpu)
+    Condition
+      Error in `concatenate()`:
+      ! 'image1', 'image2' and 'target' must all be on the same device (CPU or GPU).
+
+---
+
+    Code
+      concatenate(a, a, target = gpu_target)
+    Condition
+      Error in `concatenate()`:
+      ! 'image1', 'image2' and 'target' must all be on the same device (CPU or GPU).
+
+---
+
+    Code
+      concatenate(a, a, target = zeros(5, 3, 1))
+    Condition
+      Error in `concatenate()`:
+      ! 'target' must be an Image object with 4 rows, 3 columns, 1 channel(s) and bit depth 8U.
+
 # concatenate() names the valid values of target
 
     Code

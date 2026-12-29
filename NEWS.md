@@ -70,6 +70,7 @@
 * write.Image() now keeps an existing file when writing fails. Before, some failed writes deleted it.
 * extractChannel() now gives an error for an integer64 channel. Before, it returned the first channel without a message.
 * insertChannel() now gives an error for an integer64 channel. Before, it replaced the first channel without a message.
+* concatenate() now accepts GPU images and keeps the result on the GPU. A bad 'direction' or 'target' gives an error that names the argument.
 * write.Image() now writes through a symbolic link, keeps the permissions of a replaced file, warns when the format drops the 4th channel, and requires 'overwrite' to be TRUE or FALSE.
 * frame() on a Queue with no unread frame now gives an error instead of crashing R.
 * A failure on the Queue thread now stops the queue, and readNext() gives an R error after the queued frames. Before, such a failure could end the R session.

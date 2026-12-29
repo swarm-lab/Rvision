@@ -394,11 +394,11 @@ void _grabCut(Image &image, Image &mask, Rcpp::NumericVector rect,
 }
 
 void _vconcat(Image &image1, Image &image2, Image &target) {
-  cv::vconcat(image1.mat(), image2.mat(), target.mat());
+  cv::vconcat(inArr(image1), inArr(image2), outArr(target));
 }
 
 void _hconcat(Image &image1, Image &image2, Image &target) {
-  cv::hconcat(image1.mat(), image2.mat(), target.mat());
+  cv::hconcat(inArr(image1), inArr(image2), outArr(target));
 }
 
 void _reduce(Image &image, int dim, int rtype, Image &target) {

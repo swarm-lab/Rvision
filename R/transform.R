@@ -1862,10 +1862,16 @@ grabCut <- function(
 }
 
 
+# Intent: join 2 images of equal depth and channel count on the same device,
+# 'image1' on top or on the left, into a new image or a matching 'target' on
+# that device. The inputs do not change.
 #' @title Concatenate Images
 #'
 #' @description \code{concatenate} concatenates two images into one, either
-#'  vertically or horizontally.
+#'  vertically (\code{image1} on top) or horizontally (\code{image1} on the
+#'  left). GPU images are accepted. \code{image1}, \code{image2} and
+#'  \code{target} must be on the same device (CPU or GPU), and the result stays
+#'  on it.
 #'
 #' @param image1,image2 \code{\link{Image}} objects with the same bitdepth and
 #'  number of channels, and either the same width (if \code{direction = "vertical"})
@@ -1924,86 +1930,52 @@ concatenate <- function(
     stop("'image1' and 'image2' must have the same number of channels.")
   }
 
-  if (direction == "vertical") {
-    if (ncol(image1) != ncol(image2)) {
-      stop("'image1' and 'image2' must have the same width.")
+  if (!isString(direction) || !(direction %in% c("vertical", "horizontal"))) {
+    stop("'direction' must be \"vertical\" or \"horizontal\".")
+  }
+
+  vertical <- direction == "vertical"
+
+  if (vertical && ncol(image1) != ncol(image2)) {
+    stop("'image1' and 'image2' must have the same width.")
+  }
+
+  if (!vertical && nrow(image1) != nrow(image2)) {
+    stop("'image1' and 'image2' must have the same height.")
+  }
+
+  devices <- c(
+    onGPU(image1),
+    onGPU(image2),
+    if (isImage(target)) onGPU(target)
+  )
+  if (length(unique(devices)) > 1) {
+    stop(
+      "'image1', 'image2' and 'target' must all be on the same device ",
+      "(CPU or GPU)."
+    )
+  }
+
+  join <- if (vertical) `_vconcat` else `_hconcat`
+
+  if (isImage(target)) {
+    checkTarget(
+      target,
+      if (vertical) nrow(image1) + nrow(image2) else nrow(image1),
+      if (vertical) ncol(image1) else ncol(image1) + ncol(image2),
+      nchan(image1),
+      bitdepth(image1)
+    )
+    join(image1, image2, target)
+  } else if (identical(target, "new")) {
+    out <- `_emptyImage`()
+    if (onGPU(image1)) {
+      `_toGPU`(out)
     }
-
-    if (isImage(target)) {
-      if (bitdepth(target) != bitdepth(image1)) {
-        stop("'target' must have the same depth as 'image1' and 'image2'.")
-      }
-
-      if (nchan(target) != nchan(image1)) {
-        stop(
-          "'target' must have the same number of channels as 'image1' and 'image2'."
-        )
-      }
-
-      if (ncol(target) != ncol(image1)) {
-        stop("'target' must have the same width as 'image1' and 'image2'.")
-      }
-
-      if (nrow(target) != (nrow(image1) + nrow(image2))) {
-        stop(
-          "The height of 'target' must be the sum of the heights of 'image1' and 'image2'."
-        )
-      }
-
-      `_vconcat`(image1, image2, target)
-    } else if (target == "new") {
-      out <- zeros(
-        nrow(image1) + nrow(image2),
-        ncol(image1),
-        nchan(image1),
-        bitdepth(image1)
-      )
-      `_vconcat`(image1, image2, out)
-      out
-    } else {
-      stop("'target' must be an Image object or \"new\".")
-    }
-  } else if (direction == "horizontal") {
-    if (nrow(image1) != nrow(image2)) {
-      stop("'image1' and 'image2' must have the same height.")
-    }
-
-    if (isImage(target)) {
-      if (bitdepth(target) != bitdepth(image1)) {
-        stop("'target' must have the same depth as 'image1' and 'image2'.")
-      }
-
-      if (nchan(target) != nchan(image1)) {
-        stop(
-          "'target' must have the same number of channels as 'image1' and 'image2'."
-        )
-      }
-
-      if (nrow(target) != nrow(image1)) {
-        stop("'target' must have the same height as 'image1' and 'image2'.")
-      }
-
-      if (ncol(target) != (ncol(image1) + ncol(image2))) {
-        stop(
-          "The width of 'target' must be the sum of the widths of 'image1' and 'image2'."
-        )
-      }
-
-      `_hconcat`(image1, image2, target)
-    } else if (target == "new") {
-      out <- zeros(
-        nrow(image1),
-        ncol(image1) + ncol(image2),
-        nchan(image1),
-        bitdepth(image1)
-      )
-      `_hconcat`(image1, image2, out)
-      out
-    } else {
-      stop("'target' must be an Image object or \"new\".")
-    }
+    join(image1, image2, out)
+    out
   } else {
-    stop("Invalid direction.")
+    stop("'target' must be an Image object or \"new\".")
   }
 }
 

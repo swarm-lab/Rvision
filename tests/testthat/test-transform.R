@@ -247,6 +247,55 @@ test_that("histEq() names the valid values of target", {
   expect_snapshot(error = TRUE, histEq(color, target = "x"))
 })
 
+test_that("concatenate() puts 'image1' on top or on the left, CPU and GPU", {
+  first <- array(1:6, c(2, 3, 1))
+  tall <- array(101:106, c(2, 3, 1))
+
+  for (gpu in c(FALSE, TRUE)) {
+    a <- image(first, bitdepth = "8U")
+    b <- image(tall, bitdepth = "8U")
+    target <- zeros(2, 6, 1)
+    if (gpu) {
+      toGPU(a)
+      toGPU(b)
+      toGPU(target)
+    }
+
+    v <- concatenate(a, b)
+    h <- concatenate(a, b, "horizontal")
+    expect_invisible(concatenate(a, b, "horizontal", target))
+
+    expect_identical(c(onGPU(v), onGPU(h), onGPU(target)), rep(gpu, 3))
+    if (gpu) {
+      fromGPU(v)
+      fromGPU(h)
+      fromGPU(target)
+    }
+    # row 1 of the array is the bottom row of the image
+    expect_equal(as.array(v)[1:2, , 1], tall[,, 1])
+    expect_equal(as.array(v)[3:4, , 1], first[,, 1])
+    expect_equal(as.array(h)[, 1:3, 1], first[,, 1])
+    expect_equal(as.array(h)[, 4:6, 1], tall[,, 1])
+    expect_equal(as.array(target), as.array(h))
+  }
+})
+
+test_that("concatenate() rejects bad arguments and mixed devices", {
+  a <- zeros(2, 3, 1)
+  gpu <- zeros(2, 3, 1)
+  toGPU(gpu)
+  gpu_target <- zeros(4, 3, 1)
+  toGPU(gpu_target)
+
+  expect_snapshot(error = TRUE, concatenate(a, a, NA_character_))
+  expect_snapshot(error = TRUE, concatenate(a, a, NULL))
+  expect_snapshot(error = TRUE, concatenate(a, a, c("vertical", "horizontal")))
+  expect_snapshot(error = TRUE, concatenate(a, a, target = NULL))
+  expect_snapshot(error = TRUE, concatenate(a, gpu))
+  expect_snapshot(error = TRUE, concatenate(a, a, target = gpu_target))
+  expect_snapshot(error = TRUE, concatenate(a, a, target = zeros(5, 3, 1)))
+})
+
 test_that("concatenate() names the valid values of target", {
   a <- zeros(5, 5, 1, "8U")
   expect_snapshot(error = TRUE, concatenate(a, a, "vertical", target = "x"))

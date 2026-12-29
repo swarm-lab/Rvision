@@ -36,7 +36,10 @@ If \code{target="new"}, the function returns an \code{\link{Image}}
 }
 \description{
 \code{concatenate} concatenates two images into one, either
- vertically or horizontally.
+ vertically (\code{image1} on top) or horizontally (\code{image1} on the
+ left). GPU images are accepted. \code{image1}, \code{image2} and
+ \code{target} must be on the same device (CPU or GPU), and the result stays
+ on it.
 }
 \examples{
 balloon <- image(system.file("sample_img/balloon1.png", package = "Rvision"))
