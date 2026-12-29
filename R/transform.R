@@ -412,6 +412,9 @@ findTransformORB <- function(
 }
 
 
+# Intent: rotate an Image clockwise by angle degrees around center (Rvision
+# coordinates) and zoom it by scale, so 2 makes objects twice as large. The
+# size of the image does not change.
 #' @title Image Rotation and Scaling
 #'
 #' @description \code{rotateScale} rotates (clockwise) and scales an image using
@@ -423,14 +426,17 @@ findTransformORB <- function(
 #'  center of the rotation in the source image, where x is the column and y is
 #'  the row. It defaults to the center of the image.
 #'
-#' @param angle A numeric value indicating the rotation angle in degrees
+#' @param angle A finite number, the clockwise rotation angle in degrees
 #'  (default: 90).
 #'
-#' @param scale A numeric value indicating an isotropic scale factor (default: 1).
+#' @param scale A finite number above 0, the zoom factor (default: 1). With 2,
+#'  objects become twice as large. The size of the image does not change.
 #'
-#' @param ... Additional parameters for the \code{\link{warpAffine}} function.
+#' @param ... Additional parameters for the \code{\link{warpAffine}} function,
+#'  except \code{warp_matrix} and \code{inverse_map}.
 #'
-#' @return An \code{\link{Image}} object.
+#' @return An \code{\link{Image}} object. If \code{target} is \code{"self"} or an
+#'  \code{\link{Image}} object, the function returns nothing and modifies it.
 #'
 #' @author Simon Garnier, \email{garnier@@njit.edu}
 #'
@@ -452,17 +458,40 @@ rotateScale <- function(
     stop("'image' is not an Image object.")
   }
 
-  if (length(center) != 2) {
-    stop("'center' must be a numeric vector of length 2.")
+  if (
+    !is.numeric(center) ||
+      is.object(center) ||
+      length(center) != 2 ||
+      !all(is.finite(center))
+  ) {
+    stop("'center' must be a vector of 2 finite numbers.")
+  }
+
+  if (
+    !is.numeric(angle) ||
+      is.object(angle) ||
+      length(angle) != 1 ||
+      !is.finite(angle)
+  ) {
+    stop("'angle' must be a single finite number.")
+  }
+
+  if (
+    !is.numeric(scale) ||
+      is.object(scale) ||
+      length(scale) != 1 ||
+      !is.finite(scale) ||
+      scale <= 0
+  ) {
+    stop("'scale' must be a single finite number above 0.")
   }
 
   center[1] <- center[1] - 1
   center[2] <- -center[2] + nrow(image)
 
-  m <- `_getRotationMatrix2D`(center, angle, scale)
-  # To fix: m maps source to output, so it needs inverse_map = FALSE. angle turns
-  # clockwise and scale is inverted.
-  warpAffine(image, m, ...)
+  # OpenCV's matrix maps source to output and turns counterclockwise
+  m <- `_getRotationMatrix2D`(center, -angle, scale)
+  warpAffine(image, m, inverse_map = FALSE, ...)
 }
 
 

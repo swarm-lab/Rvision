@@ -19,15 +19,18 @@ rotateScale(
 center of the rotation in the source image, where x is the column and y is
 the row. It defaults to the center of the image.}
 
-\item{angle}{A numeric value indicating the rotation angle in degrees
+\item{angle}{A finite number, the clockwise rotation angle in degrees
 (default: 90).}
 
-\item{scale}{A numeric value indicating an isotropic scale factor (default: 1).}
+\item{scale}{A finite number above 0, the zoom factor (default: 1). With 2,
+objects become twice as large. The size of the image does not change.}
 
-\item{...}{Additional parameters for the \code{\link{warpAffine}} function.}
+\item{...}{Additional parameters for the \code{\link{warpAffine}} function,
+except \code{warp_matrix} and \code{inverse_map}.}
 }
 \value{
-An \code{\link{Image}} object.
+An \code{\link{Image}} object. If \code{target} is \code{"self"} or an
+ \code{\link{Image}} object, the function returns nothing and modifies it.
 }
 \description{
 \code{rotateScale} rotates (clockwise) and scales an image using
