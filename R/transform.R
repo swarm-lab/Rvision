@@ -1957,17 +1957,20 @@ concatenate <- function(
   }
 
   join <- if (vertical) `_vconcat` else `_hconcat`
+  height <- if (vertical) nrow(image1) + nrow(image2) else nrow(image1)
+  width <- if (vertical) ncol(image1) else ncol(image1) + ncol(image2)
 
   if (isImage(target)) {
-    checkTarget(
-      target,
-      if (vertical) nrow(image1) + nrow(image2) else nrow(image1),
-      if (vertical) ncol(image1) else ncol(image1) + ncol(image2),
-      nchan(image1),
-      bitdepth(image1)
-    )
+    checkTarget(target, height, width, nchan(image1), bitdepth(image1))
     join(image1, image2, target)
   } else if (identical(target, "new")) {
+    checkImageSize(
+      height,
+      width,
+      nchan(image1),
+      bitdepth(image1),
+      "'image1' and 'image2'"
+    )
     out <- `_emptyImage`()
     if (onGPU(image1)) {
       `_toGPU`(out)
