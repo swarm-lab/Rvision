@@ -768,7 +768,7 @@ remap <- function(
   border_type = "constant",
   border_color = "#00000000",
   target = "new",
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")

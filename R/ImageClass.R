@@ -1287,7 +1287,7 @@ pget <- function(image, x, y) {
 #' pset(balloon, 1:100, 200:101, "red")
 #'
 #' @export
-pset <- function(image, x, y, color, scale = FALSE) {
+pset <- function(image, x, y, color, scale = TRUE) {
   invisible({
     if (!isImage(image)) {
       stop("'image' must be an Image object.")
@@ -1615,7 +1615,7 @@ border <- function(
   border_type = "constant",
   border_color = "black",
   target = "new",
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("'image' must be an Image object.")

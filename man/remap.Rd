@@ -12,7 +12,7 @@ remap(
   border_type = "constant",
   border_color = "#00000000",
   target = "new",
-  scale = FALSE
+  scale = TRUE
 )
 }
 \arguments{
@@ -62,7 +62,8 @@ values:
 }}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
-from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
+from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+when there is an image.}
 }
 \description{
 \code{remap} transforms the source image using the specified

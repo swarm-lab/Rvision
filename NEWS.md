@@ -23,6 +23,7 @@
 * col2bgr() now gives an error if alpha is not TRUE or FALSE. Before, it accepted values such as 1, 0 or "TRUE".
 * zeros() now gives an error if bitdepth is a factor. Before, it accepted it.
 * calibrateCamera() on corners from findChessboardCorners() now returns different r_vecs and t_vecs, because the order of the corners changed (next item).
+* Functions that draw or fill with a color now scale it to the bit depth of the image. Before, they wrote values from 0 to 255 on every bit depth, so on an image that is not 8U the same call now gives other values: "white" is 65535 on a 16U image and 1 on a 32F image, not 255. Use scale = FALSE for the old values.
 * cloneImage() now keeps the device of an existing target. Before, it moved target to the device of the source.
 * findChessboardCorners() now returns the corners in the order of OpenCV, which is the reverse of the order before.
 * image() now gives a 64F image for a numeric array with 3 dimensions, as for a matrix. Before, it gave 32F. changeColorSpace(), threshold(), autothreshold(), medianBlur(), bilateralFilter() and floodFill() do not accept 64F, so use image(x, bitdepth = "32F") for them.
@@ -109,7 +110,7 @@
 ## New features
 
 * calibrateCamera() now also returns rms, the reprojection error in pixels.
-* Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. The default scale = FALSE keeps values from 0 to 255. Numeric color matrices and [<- keep raw values. Colors now warn when a 1- or 2-channel image loses color information. A function's default color warns too, such as the default "red", which draws black on a 1-channel image.
+* Functions that draw or fill image colors now accept scale = TRUE to map R colors to the image's bit-depth range, including alpha. This is the default, and scale = FALSE keeps values from 0 to 255 on every bit depth. Numeric color matrices and [<- keep raw values. Colors now warn when a 1- or 2-channel image loses color information. A function's default color warns too, such as the default "red", which draws black on a 1-channel image.
 * Add createHanningWindow and phaseCorrelate functions.
 * image() has a new argument bitdepth, which sets the depth of an image created from a matrix or an array.
 * changeColorSpace() now accepts 68 more conversions, among them conversions to packed YUV and to and from "Oklab". cc_table lists them.

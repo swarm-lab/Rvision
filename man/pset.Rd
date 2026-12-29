@@ -4,7 +4,7 @@
 \alias{pset}
 \title{Set Pixel Value at Specified Locations}
 \usage{
-pset(image, x, y, color, scale = FALSE)
+pset(image, x, y, color, scale = TRUE)
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -23,7 +23,8 @@ columns as the number of elements in \code{x} and the same number of rows as
 the number of channels in \code{image}.}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
-from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
+from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+when there is an image.}
 }
 \value{
 This functions returns nothing and changes the values of the pixels

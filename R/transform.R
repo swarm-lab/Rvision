@@ -651,7 +651,7 @@ warpAffine <- function(
   border_color = "#00000000",
   target = "new",
   output_size = dim(image)[1:2],
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
@@ -969,7 +969,7 @@ warpPerspective <- function(
   border_color = "#00000000",
   target = "new",
   output_size = dim(image)[1:2],
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")
@@ -1452,7 +1452,7 @@ floodFill <- function(
   lo_diff = 0,
   up_diff = 0,
   connectivity = 4,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("'image' is not an Image object.")

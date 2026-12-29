@@ -4,7 +4,7 @@
 \alias{setTo}
 \title{Set All or Some of an Image to the Specified Value}
 \usage{
-setTo(image, mask, color = "red", target = "new", scale = FALSE)
+setTo(image, mask, color = "red", target = "new", scale = TRUE)
 }
 \arguments{
 \item{image}{An \code{\link{Image}} object.}
@@ -26,7 +26,8 @@ values:
 }}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
-from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
+from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+when there is an image.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

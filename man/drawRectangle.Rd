@@ -12,7 +12,7 @@ drawRectangle(
   pt2_y,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 )
 }
 \arguments{
@@ -39,7 +39,8 @@ pixels of each rectangle's outline (default: 1). If negative, then a filled
 rectangle is drawn.}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
-from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
+from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+when there is an image.}
 }
 \value{
 This function does not return anything. It modifies \code{image} in

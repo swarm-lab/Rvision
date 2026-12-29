@@ -67,8 +67,10 @@ for (name in names(color_drawers)) {
       }
     }
     img <- zeros(20, 20, 3, "16U")
-    draw(img, color = "white")
+    draw(img, color = "white", scale = FALSE)
     expect_equal(max(as.array(img)), 255)
+    draw(img, color = "white")
+    expect_equal(max(as.array(img)), 65535)
 
     img <- zeros(20, 20, 4, "32F")
     expect_no_warning(draw(img, scale = TRUE))

@@ -49,7 +49,7 @@ drawRectangle <- function(
   pt2_y,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -132,7 +132,7 @@ drawRotatedRectangle <- function(
   angle,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -207,7 +207,7 @@ drawCircle <- function(
   radius,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -297,7 +297,7 @@ drawEllipse <- function(
   end_angle = 360,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -378,7 +378,7 @@ drawLine <- function(
   pt2_y,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -460,7 +460,7 @@ drawArrow <- function(
   tip_length = 0.1,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -560,7 +560,7 @@ drawText <- function(
   color = "red",
   thickness = 1,
   bl_orig = TRUE,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -760,7 +760,7 @@ drawPolyline <- function(
   closed = FALSE,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 ) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
@@ -833,7 +833,7 @@ drawPolyline <- function(
 #' fillPoly(balloon, poly, color = "red")
 #'
 #' @export
-fillPoly <- function(image, polygon, color = "white", scale = FALSE) {
+fillPoly <- function(image, polygon, color = "white", scale = TRUE) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
@@ -906,7 +906,7 @@ fillPoly <- function(image, polygon, color = "white", scale = FALSE) {
 #' fillConvexPoly(balloon, poly, color = "red")
 #'
 #' @export
-fillConvexPoly <- function(image, polygon, color = "white", scale = FALSE) {
+fillConvexPoly <- function(image, polygon, color = "white", scale = TRUE) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }
@@ -1083,7 +1083,7 @@ inpaint <- function(
 #' balloon_painted <- setTo(balloon, mask, "green")
 #'
 #' @export
-setTo <- function(image, mask, color = "red", target = "new", scale = FALSE) {
+setTo <- function(image, mask, color = "red", target = "new", scale = TRUE) {
   if (!isImage(image)) {
     stop("image is not an 'Image' object.")
   }

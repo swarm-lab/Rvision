@@ -21,7 +21,8 @@
 #'  values should be returned.
 #'
 #' @param scale A single logical value. If \code{TRUE}, scale R color values
-#'  from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.
+#'  from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+#'  when there is an image.
 #'
 #' @param image An optional \code{\link{Image}} object. Required when
 #'  \code{scale = TRUE}. Its bit depth determines the scale, and its number
@@ -65,7 +66,7 @@
 col2bgr <- function(
   col,
   alpha = FALSE,
-  scale = FALSE,
+  scale = !is.null(image),
   image = NULL
 ) {
   if (!is.logical(alpha) || length(alpha) != 1 || is.na(alpha)) {

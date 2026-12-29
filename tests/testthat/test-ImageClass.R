@@ -290,9 +290,15 @@ test_that("pset() scales R colors for every depth and keeps raw matrices", {
       info = depth
     )
 
-    pset(img, 1, 1, "white")
+    pset(img, 1, 1, "white", scale = FALSE)
     raw_white <- if (depth %in% c("8S")) 127 else 255
     expect_equal(as.numeric(pget(img, 1, 1)), rep(raw_white, 4), info = depth)
+    pset(img, 1, 1, "white")
+    expect_equal(
+      as.numeric(pget(img, 1, 1)),
+      rep(maxima[[depth]], 4),
+      info = depth
+    )
 
     values <- matrix(rep(c(0, 1, 12), each = 4), 4)
     expect_no_warning(pset(img, 1:3, rep(1, 3), values, scale = TRUE))

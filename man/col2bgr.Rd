@@ -4,7 +4,7 @@
 \alias{col2bgr}
 \title{Color to BGR Conversion}
 \usage{
-col2bgr(col, alpha = FALSE, scale = FALSE, image = NULL)
+col2bgr(col, alpha = FALSE, scale = !is.null(image), image = NULL)
 }
 \arguments{
 \item{col}{Vector of any of the three kinds of R color specifications, i.e.,
@@ -16,7 +16,8 @@ or a positive integer \code{i} meaning \code{\link{palette}()[i]}.}
 values should be returned.}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
-from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
+from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+when there is an image.}
 
 \item{image}{An optional \code{\link{Image}} object. Required when
 \code{scale = TRUE}. Its bit depth determines the scale, and its number

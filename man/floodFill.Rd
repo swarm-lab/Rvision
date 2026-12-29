@@ -11,7 +11,7 @@ floodFill(
   lo_diff = 0,
   up_diff = 0,
   connectivity = 4,
-  scale = FALSE
+  scale = TRUE
 )
 }
 \arguments{
@@ -49,7 +49,8 @@ are contiguous. This parameter can take two values:
 }}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
-from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
+from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+when there is an image.}
 }
 \value{
 This function returns the number of pixels that were filled and

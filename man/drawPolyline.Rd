@@ -10,7 +10,7 @@ drawPolyline(
   closed = FALSE,
   color = "red",
   thickness = 1,
-  scale = FALSE
+  scale = TRUE
 )
 }
 \arguments{
@@ -33,7 +33,8 @@ with \code{\link{col2bgr}} representing the color to fill the polygon with
 line (default: 1).}
 
 \item{scale}{A single logical value. If \code{TRUE}, scale R color values
-from 0 to 255 to the image's bit-depth range. The default is \code{FALSE}.}
+from 0 to 255 to the image's bit-depth range. By default, colors are scaled
+when there is an image.}
 }
 \value{
 This function does not return anything. It modifies \code{image} in

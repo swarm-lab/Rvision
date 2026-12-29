@@ -55,3 +55,27 @@ test_that("col2bgr() rejects invalid scaling arguments", {
   expect_snapshot(error = TRUE, col2bgr("white", scale = TRUE))
   expect_snapshot(error = TRUE, col2bgr("white", image = 1))
 })
+
+test_that("color functions scale to the bit depth by default", {
+  white <- function(img) as.numeric(pget(img, 1, 1))[1]
+  img <- zeros(3, 4, 3, "16U")
+  map <- zeros(3, 4, 1, "32F")
+  map[] <- -100
+  shift <- matrix(c(1, 0, 0, 1, 100, 0), 2, 3)
+  persp <- rbind(c(1, 0, 100), c(0, 1, 0), c(0, 0, 1))
+
+  expect_identical(
+    col2bgr("white", image = img),
+    col2bgr("white", scale = TRUE, image = img)
+  )
+  expect_equal(white(border(img, 1, border_color = "white")), 65535)
+  expect_equal(white(warpAffine(img, shift, border_color = "white")), 65535)
+  expect_equal(
+    white(warpPerspective(img, persp, border_color = "white")),
+    65535
+  )
+  expect_equal(white(remap(img, map, map, border_color = "white")), 65535)
+  float <- zeros(3, 4, 3, "32F")
+  floodFill(float)
+  expect_equal(white(float), 1)
+})
