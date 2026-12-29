@@ -464,6 +464,9 @@ rotateScale <- function(
 }
 
 
+# Intent: turn an Image by 90 or 180 degrees without interpolation, as seen when
+# it is displayed. A 90 degree turn swaps height and width. The result keeps the
+# channels, bit depth and device of the source.
 #' @title Image Rotation In 90-Degree Increments
 #'
 #' @description \code{rotate} rotates an image in multiples of 90 degrees.
@@ -508,16 +511,11 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
     stop("'image' is not an Image object.")
   }
 
-  code <- switch(
-    rotation,
-    "CLOCKWISE" = 0,
-    "COUNTER" = 2,
-    "180" = 1,
-    stop(
-      "This is not a valid rotation. 'rotation' must be one of
-                      'CLOCKWISE', 'COUNTER', or '180'."
-    )
-  )
+  codes <- c("CLOCKWISE" = 0, "COUNTER" = 2, "180" = 1)
+  if (!isString(rotation) || !(rotation %in% names(codes))) {
+    stop("'rotation' must be one of: ", toString(names(codes)), ".")
+  }
+  code <- codes[[rotation]]
 
   if (isImage(target)) {
     checkTarget(
@@ -529,23 +527,11 @@ rotate <- function(image, rotation = "CLOCKWISE", target = "new") {
     )
 
     `_rotate`(image, code, target)
-  } else if (target == "new") {
-    if (code %in% c(0, 2)) {
-      out <- zeros(
-        ncol(image),
-        nrow(image),
-        nchan(image),
-        bitdepth(image)
-      )
-    } else {
-      out <- zeros(
-        nrow(image),
-        ncol(image),
-        nchan(image),
-        bitdepth(image)
-      )
+  } else if (identical(target, "new")) {
+    out <- `_emptyImage`()
+    if (onGPU(image)) {
+      `_toGPU`(out)
     }
-
     `_rotate`(image, code, out)
     out
   } else {

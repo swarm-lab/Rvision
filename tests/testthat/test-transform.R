@@ -296,6 +296,37 @@ test_that("concatenate() rejects bad arguments and mixed devices", {
   expect_snapshot(error = TRUE, concatenate(a, a, target = zeros(5, 3, 1)))
 })
 
+test_that("rotate() turns the pixels on both devices", {
+  a <- as.array(sample_image())
+  expected <- list(
+    CLOCKWISE = aperm(a[, 4:1, ], c(2, 1, 3)),
+    COUNTER = aperm(a[3:1, , ], c(2, 1, 3)),
+    "180" = a[3:1, 4:1, ]
+  )
+  for (gpu in c(FALSE, TRUE)) {
+    x <- on_device(sample_image(), gpu)
+    for (rotation in names(expected)) {
+      out <- rotate(x, rotation)
+      expect_identical(onGPU(out), gpu)
+      expect_equal(device_array(out), expected[[rotation]], info = rotation)
+    }
+    expect_equal(device_array(x), a)
+  }
+})
+
+test_that("rotate() rejects a rotation or target it cannot use", {
+  img <- zeros(3, 4, 1)
+  for (rotation in list(1, factor("180"), NA, NULL, c("180", "180"), "cw")) {
+    expect_error(rotate(img, rotation), "'rotation' must be one of")
+  }
+  for (target in list(NULL, NA, c("new", "new"), "self")) {
+    expect_error(
+      rotate(img, target = target),
+      "'target' must be an Image object"
+    )
+  }
+})
+
 test_that("concatenate() names the valid values of target", {
   a <- zeros(5, 5, 1, "8U")
   expect_snapshot(error = TRUE, concatenate(a, a, "vertical", target = "x"))
