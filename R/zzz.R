@@ -32,6 +32,116 @@ largerImage <- function(e1, e2) {
 }
 
 
+# Depth that can store every value of both depths, or NULL if neither can.
+commonDepth <- function(d1, d2) {
+  holds <- list(
+    "8U" = "8U",
+    "8S" = "8S",
+    "16U" = c("8U", "16U"),
+    "16S" = c("8U", "8S", "16S"),
+    "32S" = c("8U", "8S", "16U", "16S", "32S"),
+    "32F" = c("8U", "8S", "16U", "16S", "32F"),
+    "64F" = c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
+  )
+
+  if (d2 %in% holds[[d1]]) {
+    d1
+  } else if (d1 %in% holds[[d2]]) {
+    d2
+  }
+}
+
+
+# Copy a 1-channel image to 'n' channels.
+expandChannels <- function(x, n) {
+  if (nchan(x) == n) x else mergeChannels(rep(list(x), n))
+}
+
+
+# Apply the C++ function 'f' to 2 images. Errors show the caller's call.
+pairOp <- function(f, e1, e2, target) {
+  call <- sys.call(-1)
+  fail <- function(msg) stop(simpleError(msg, call))
+
+  n <- max(nchan(e1), nchan(e2))
+  if (
+    nrow(e1) != nrow(e2) ||
+      ncol(e1) != ncol(e2) ||
+      !all(c(nchan(e1), nchan(e2)) %in% c(1, n))
+  ) {
+    fail(paste(
+      "'e1' and 'e2' must have the same rows and columns,",
+      "and the same number of channels unless one has 1 channel."
+    ))
+  }
+
+  if (isImage(target)) {
+    checkTarget(target, nrow(e1), ncol(e1), n, bitdepth(target), call)
+    out <- target
+  } else if (identical(target, "self")) {
+    if (nchan(e1) != n) {
+      fail("'target' must not be \"self\" when 'e1' has fewer channels than 'e2'.")
+    }
+    out <- e1
+  } else if (identical(target, "new")) {
+    depth <- commonDepth(bitdepth(e1), bitdepth(e2))
+    if (is.null(depth)) {
+      fail(sprintf(
+        paste(
+          "'target' must be supplied, because neither bit depth (%s, %s) can",
+          "store all values of the other. You can also convert an input with",
+          "changeBitDepth()."
+        ),
+        bitdepth(e1),
+        bitdepth(e2)
+      ))
+    }
+    out <- zeros(nrow(e1), ncol(e1), n, depth)
+    if (onGPU(e1)) {
+      toGPU(out)
+    }
+  } else {
+    fail("'target' must be an Image object, \"self\" or \"new\".")
+  }
+
+  f(expandChannels(e1, n), expandChannels(e2, n), out)
+  if (identical(target, "new")) out else invisible()
+}
+
+
+# Apply the C++ function 'f' to an image and a number. 'arg' names the number.
+numberOp <- function(f, image, value, arg, target) {
+  call <- sys.call(-1)
+  n <- nchan(image)
+
+  if (!length(value) %in% c(1, n) || anyNA(value)) {
+    msg <- sprintf(
+      "'%s' must have length %s, without NA or NaN.",
+      arg,
+      paste(unique(c(1, n)), collapse = " or ")
+    )
+    stop(simpleError(msg, call))
+  }
+
+  if (isImage(target)) {
+    checkTarget(target, nrow(image), ncol(image), n, bitdepth(target), call)
+    out <- target
+  } else if (identical(target, "self")) {
+    out <- image
+  } else if (identical(target, "new")) {
+    out <- cloneImage(image)
+  } else {
+    stop(simpleError(
+      "'target' must be an Image object, \"self\" or \"new\".",
+      call
+    ))
+  }
+
+  f(image, rep(value, length.out = n), out)
+  if (identical(target, "new")) out else invisible()
+}
+
+
 # Intent: return an image read from a file, or stop, naming 'arg', if Rvision
 # does not handle its depth. It relies on _depth() stopping for that depth.
 checkFileDepth <- function(image, arg) {
@@ -51,7 +161,14 @@ checkFileDepth <- function(image, arg) {
 # Intent: stop if the Image 'target' does not have exactly this number of rows,
 # columns and channels, and this bit depth. The error names the function that
 # called the check. The caller makes sure that 'target' is an Image.
-checkTarget <- function(target, nrow, ncol, nchan, bitdepth) {
+checkTarget <- function(
+  target,
+  nrow,
+  ncol,
+  nchan,
+  bitdepth,
+  call = sys.call(-1)
+) {
   if (
     !identical(as.double(dim(target)), as.double(c(nrow, ncol, nchan))) ||
       bitdepth(target) != bitdepth
@@ -68,7 +185,7 @@ checkTarget <- function(target, nrow, ncol, nchan, bitdepth) {
       "."
     )
     # report the function that called the check
-    stop(simpleError(message, call = sys.call(-1)))
+    stop(simpleError(message, call = call))
   }
 }
 
@@ -124,9 +241,7 @@ methods::evalqOnLoad({
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
       checkRestored(target, "target")
-      big <- largerImage(e1, e2)
-      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
-      `_plus`(e1, e2, target)
+      pairOp(`_plus`, e1, e2, target)
     }
   )
 
@@ -136,29 +251,20 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
-      if (target == "self") {
-        `_plus`(e1, e2, e1)
-      } else if (target == "new") {
-        out <- cloneImage(e1)
-        `_plus`(e1, e2, out)
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      pairOp(`_plus`, e1, e2, target)
     }
   )
 
-  # To fix: in the operators with a number, an empty value or NA turns the image
-  # black without a message. Reject them. Decide what other lengths than 1 and
-  # nchan() should do: rep() now recycles or drops values.
+  # To fix: in the other operators with a number, an empty value or NA turns the
+  # image black without a message, and rep() recycles or drops values. Use
+  # numberOp() there too.
   setMethod(
     "add",
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "Rcpp_Image"),
     function(e1, e2, target) {
       checkRestored(e1, "e1")
       checkRestored(target, "target")
-      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(target))
-      `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), target)
+      numberOp(`_plusScalar`, e1, e2, "e2", target)
     }
   )
 
@@ -167,15 +273,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       checkRestored(e1, "e1")
-      if (target == "self") {
-        `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
-      } else if (target == "new") {
-        out <- cloneImage(e1)
-        `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), out)
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      numberOp(`_plusScalar`, e1, e2, "e2", target)
     }
   )
 
@@ -185,8 +283,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       checkRestored(e2, "e2")
       checkRestored(target, "target")
-      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(target))
-      `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), target)
+      numberOp(`_plusScalar`, e2, e1, "e1", target)
     }
   )
 
@@ -195,15 +292,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       checkRestored(e2, "e2")
-      if (target == "self") {
-        `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
-      } else if (target == "new") {
-        out <- cloneImage(e2)
-        `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), out)
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      numberOp(`_plusScalar`, e2, e1, "e1", target)
     }
   )
 
@@ -213,9 +302,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
-      out <- cloneImage(e1)
-      `_plus`(e1, e2, out)
-      out
+      pairOp(`_plus`, e1, e2, "new")
     }
   )
 
@@ -224,9 +311,7 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       checkRestored(e1, "e1")
-      out <- cloneImage(e1)
-      `_plusScalar`(e1, rep(e2, length.out = nchan(e1)), out)
-      out
+      numberOp(`_plusScalar`, e1, e2, "e2", "new")
     }
   )
 
@@ -235,9 +320,7 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       checkRestored(e2, "e2")
-      out <- cloneImage(e2)
-      `_plusScalar`(e2, rep(e1, length.out = nchan(e2)), out)
-      out
+      numberOp(`_plusScalar`, e2, e1, "e1", "new")
     }
   )
 })

@@ -88,3 +88,87 @@ test_that("log() keeps a partial base name and the base of a ts", {
   expect_equal(log(ts(c(2, 4)), 2), base::log(ts(c(2, 4)), 2))
   expect_equal(log(ts(c(2, 4)), base = 2), base::log(ts(c(2, 4)), 2))
 })
+
+test_that("add() requires two images of the same size", {
+  a <- zeros(4, 6, 3)
+
+  expect_error(add(zeros(1, 1, 1), a), "same rows and columns")
+  expect_error(add(a, zeros(4, 5, 3)), "same rows and columns")
+  expect_error(add(a, zeros(3, 6, 3)), "same rows and columns")
+  expect_error(add(a, zeros(4, 6, 2)), "same rows and columns")
+})
+
+test_that("add() applies a 1-channel image to each channel", {
+  color <- zeros(4, 6, 3) + c(1, 2, 3)
+  gray <- zeros(4, 6, 1) + 10
+
+  for (out in list(add(color, gray), add(gray, color))) {
+    expect_equal(out[1, 1, ], c(11, 12, 13))
+  }
+  add(color, gray, "self")
+  expect_equal(color[1, 1, ], c(11, 12, 13))
+  expect_error(add(gray, color, "self"), "fewer channels")
+  expect_error(add(gray, color, zeros(4, 6, 1)), "'target'")
+})
+
+test_that("add() picks a depth that stores both inputs", {
+  a <- zeros(2, 2, 1, "8U") + 200
+  b <- zeros(2, 2, 1, "16U") + 1000
+
+  for (out in list(add(a, b), add(b, a), a + b)) {
+    expect_equal(bitdepth(out), "16U")
+    expect_equal(out[1, 1, ], 1200)
+  }
+  s <- zeros(2, 2, 1, "8S") + 1
+  expect_error(add(s, b), "neither bit depth")
+  target <- zeros(2, 2, 1, "32S")
+  add(s, b, target)
+  expect_equal(target[1, 1, ], 1001)
+})
+
+test_that("add() rejects a number it cannot apply", {
+  img <- zeros(2, 2, 3)
+
+  for (value in list(c(1, 2), 1:4, numeric(0), NA_real_, c(1, NaN, 1))) {
+    expect_error(add(img, value), "'e2' must have length 1 or 3")
+    expect_error(add(value, img), "'e1' must have length 1 or 3")
+  }
+  expect_equal(add(img, Inf)[1, 1, ], c(255, 255, 255))
+})
+
+test_that("add() gives the depth that stores both inputs for every pair", {
+  depths <- c("8U", "8S", "16U", "16S", "32S", "32F", "64F")
+  # rows: depth of 'e1', columns: depth of 'e2', NA: an error
+  expected <- rbind(
+    c("8U", NA, "16U", "16S", "32S", "32F", "64F"),
+    c(NA, "8S", NA, "16S", "32S", "32F", "64F"),
+    c("16U", NA, "16U", NA, "32S", "32F", "64F"),
+    c("16S", "16S", NA, "16S", "32S", "32F", "64F"),
+    c("32S", "32S", "32S", "32S", "32S", NA, "64F"),
+    c("32F", "32F", "32F", "32F", NA, "32F", "64F"),
+    rep("64F", 7)
+  )
+
+  for (i in 1:7) {
+    for (j in 1:7) {
+      a <- zeros(2, 2, 1, depths[i])
+      b <- zeros(2, 2, 1, depths[j])
+      label <- paste(depths[i], "+", depths[j])
+      if (is.na(expected[i, j])) {
+        expect_error(add(a, b), "neither bit depth", label = label)
+      } else {
+        expect_equal(bitdepth(add(a, b)), expected[i, j], label = label)
+      }
+    }
+  }
+})
+
+test_that("add() keeps a GPU result on the GPU", {
+  color <- on_device(zeros(4, 6, 3) + c(1, 2, 3), TRUE)
+  gray <- on_device(zeros(4, 6, 1, "16U") + 10, TRUE)
+
+  for (out in list(add(color, gray), add(gray, color), add(color, 10))) {
+    expect_true(onGPU(out))
+  }
+  expect_equal(device_array(add(color, gray))[1, 1, ], c(11, 12, 13))
+})

@@ -109,11 +109,7 @@ test_that("a small e1 does not let the operators resize target", {
   e1 <- zeros(1, 1, 1, "8U")
   e2 <- zeros(10, 12, 1, "8U")
 
-  expect_error(add(e1, e2, target = zeros(1, 1, 1, "8U")), "'target'")
   expect_error(compare(e1, e2, target = zeros(1, 1, 1, "8U")), "'target'")
-  target <- zeros(10, 12, 1, "8U")
-  add(e1, e2 + 5, target = target)
-  expect_equal(range(as.array(target)), c(5, 5))
 })
 
 test_that("checkImageSize() counts the bytes of every channel and depth", {
