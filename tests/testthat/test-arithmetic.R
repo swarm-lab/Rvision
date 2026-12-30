@@ -297,3 +297,62 @@ test_that("addWeighted() follows the depth and channel rules", {
   expect_error(addWeighted(a, zeros(2, 3, 3)), "same rows and columns")
   expect_error(addWeighted(zeros(2, 2, 1, "8S"), b), "neither bit depth")
 })
+
+test_that("compare() keeps the order when the number is first", {
+  x <- zeros(1, 1, 3) + c(100, 200, 250)
+  expected <- list(
+    ">" = c(255, 0, 0),
+    "<" = c(0, 0, 255),
+    ">=" = c(255, 255, 0),
+    "<=" = c(0, 255, 255),
+    "==" = c(0, 255, 0),
+    "!=" = c(255, 0, 255)
+  )
+
+  for (op in names(expected)) {
+    want <- expected[[op]]
+    expect_equal(compare(200, x, op)[1, 1, ], want, label = op)
+    expect_equal(match.fun(op)(200, x)[1, 1, ], want, label = op)
+    target <- zeros(1, 1, 3)
+    compare(200, x, op, target)
+    expect_equal(target[1, 1, ], want, label = op)
+    y <- cloneImage(x)
+    compare(200, y, op, "self")
+    expect_equal(y[1, 1, ], want, label = op)
+    mirrored <- compare(x, 200, chartr("<>", "><", op))
+    expect_equal(mirrored[1, 1, ], want, label = op)
+  }
+  expect_error(compare(1, x, "=>"), "Invalid comparison")
+})
+
+test_that("compare() compares the true values of 2 images", {
+  low <- zeros(2, 2, 1, "8S") - 100
+  high <- zeros(2, 2, 3, "16U") + 60000
+
+  out <- compare(low, high, "<")
+  expect_equal(bitdepth(out), "8U")
+  expect_equal(out[1, 1, ], c(255, 255, 255))
+  expect_equal(compare(high, low, "<")[1, 1, ], c(0, 0, 0))
+  # 32S and 32F need 64F to differ
+  large <- zeros(2, 2, 1, "32S") + 16777217
+  near <- zeros(2, 2, 1, "32F") + 16777216
+  expect_equal(compare(large, near, ">")[1, 1, 1], 255)
+
+  compare(high, low, ">", "self")
+  expect_equal(bitdepth(high), "8U")
+  expect_equal(high[1, 1, ], c(255, 255, 255))
+
+  expect_error(compare(low, zeros(2, 3, 1), "<"), "same rows and columns")
+  expect_error(compare(low, high, "<", "self"), "'target' must not be")
+  expect_error(compare(low, NA_real_, "<"), "'e2' must have length 1")
+})
+
+test_that("compare() keeps a GPU result on the GPU", {
+  a <- on_device(zeros(2, 2, 3, "8U") + 200, TRUE)
+  b <- on_device(zeros(2, 2, 1, "16U") + 1000, TRUE)
+
+  out <- compare(a, b, "<")
+  expect_true(onGPU(out))
+  expect_equal(device_array(out)[1, 1, ], c(255, 255, 255))
+  expect_true(onGPU(compare(5, a, "<")))
+})

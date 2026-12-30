@@ -105,13 +105,6 @@ test_that("sum() of images keeps a GPU target on the GPU", {
   expect_true(onGPU(target))
 })
 
-test_that("a small e1 does not let the operators resize target", {
-  e1 <- zeros(1, 1, 1, "8U")
-  e2 <- zeros(10, 12, 1, "8U")
-
-  expect_error(compare(e1, e2, target = zeros(1, 1, 1, "8U")), "'target'")
-})
-
 test_that("checkImageSize() counts the bytes of every channel and depth", {
   limit <- min(mem.maxVSize() * 2^20, 2^53)
   n <- floor(limit / 16) # 2 channels of 8 bytes each

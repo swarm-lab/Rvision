@@ -58,22 +58,72 @@ expandChannels <- function(x, n) {
 }
 
 
-# Apply the C++ function 'f' to 2 images. Errors show the caller's call.
-pairOp <- function(f, e1, e2, target) {
-  call <- sys.call(-1)
-  fail <- function(msg) stop(simpleError(msg, call))
-
+# Channel count of the result for 2 images, or stop.
+pairChannels <- function(e1, e2, call) {
   n <- max(nchan(e1), nchan(e2))
   if (
     nrow(e1) != nrow(e2) ||
       ncol(e1) != ncol(e2) ||
       !all(c(nchan(e1), nchan(e2)) %in% c(1, n))
   ) {
-    fail(paste(
+    msg <- paste(
       "'e1' and 'e2' must have the same rows and columns,",
       "and the same number of channels unless one has 1 channel."
-    ))
+    )
+    stop(simpleError(msg, call))
   }
+  n
+}
+
+
+# Compare 2 images of any depths. The result is 8U.
+comparePair <- function(e1, e2, comparison, target) {
+  call <- sys.call(-1)
+  n <- pairChannels(e1, e2, call)
+
+  if (isImage(target)) {
+    checkTarget(target, nrow(e1), ncol(e1), n, "8U", call)
+    out <- target
+  } else if (identical(target, "self")) {
+    if (nchan(e1) != n) {
+      msg <- "'target' must not be \"self\" when 'e1' has fewer channels than 'e2'."
+      stop(simpleError(msg, call))
+    }
+    out <- e1
+  } else if (identical(target, "new")) {
+    out <- zeros(nrow(e1), ncol(e1), n, "8U")
+    if (onGPU(e1)) {
+      toGPU(out)
+    }
+  } else {
+    msg <- "'target' must be an Image object, \"self\" or \"new\"."
+    stop(simpleError(msg, call))
+  }
+
+  if (bitdepth(e1) != bitdepth(e2)) {
+    depth <- commonDepth(bitdepth(e1), bitdepth(e2))
+    if (is.null(depth)) {
+      depth <- "64F"
+    }
+    if (bitdepth(e1) != depth) {
+      e1 <- changeBitDepth(e1, depth)
+    }
+    if (bitdepth(e2) != depth) {
+      e2 <- changeBitDepth(e2, depth)
+    }
+  }
+
+  `_compare`(expandChannels(e1, n), expandChannels(e2, n), comparison, out)
+  if (identical(target, "new")) out else invisible()
+}
+
+
+# Apply the C++ function 'f' to 2 images. Errors show the caller's call.
+pairOp <- function(f, e1, e2, target) {
+  call <- sys.call(-1)
+  fail <- function(msg) stop(simpleError(msg, call))
+
+  n <- pairChannels(e1, e2, call)
 
   if (isImage(target)) {
     checkTarget(target, nrow(e1), ncol(e1), n, bitdepth(target), call)
@@ -1655,9 +1705,7 @@ methods::evalqOnLoad({
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
       checkRestored(target, "target")
-      big <- largerImage(e1, e2)
-      checkTarget(target, nrow(big), ncol(big), nchan(big), "8U")
-      `_compare`(e1, e2, comparison(comparison), target)
+      comparePair(e1, e2, comparison(comparison), target)
     }
   )
 
@@ -1667,15 +1715,7 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
-      if (target == "self") {
-        `_compare`(e1, e2, comparison(comparison), e1)
-      } else if (target == "new") {
-        out <- cloneImage(e1)
-        `_compare`(e1, e2, comparison(comparison), out)
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      comparePair(e1, e2, comparison(comparison), target)
     }
   )
 
@@ -1685,9 +1725,7 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
-      out <- cloneImage(e1)
-      `_compare`(e1, e2, comparison(comparison), out)
-      out
+      comparePair(e1, e2, comparison(comparison), "new")
     }
   )
 
@@ -1697,12 +1735,14 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       checkRestored(e1, "e1")
       checkRestored(target, "target")
-      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), "8U")
-      `_compareScalar`(
+      code <- comparison(comparison)
+      numberOp(
+        function(x, value, out) `_compareScalar`(x, value, code, out),
         e1,
-        rep(e2, length.out = nchan(e1)),
-        comparison(comparison),
-        target
+        e2,
+        "e2",
+        target,
+        "8U"
       )
     }
   )
@@ -1712,25 +1752,15 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, comparison, target) {
       checkRestored(e1, "e1")
-      if (target == "self") {
-        `_compareScalar`(
-          e1,
-          rep(e2, length.out = nchan(e1)),
-          comparison(comparison),
-          e1
-        )
-      } else if (target == "new") {
-        out <- cloneImage(e1)
-        `_compareScalar`(
-          e1,
-          rep(e2, length.out = nchan(e1)),
-          comparison(comparison),
-          out
-        )
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      code <- comparison(comparison)
+      numberOp(
+        function(x, value, out) `_compareScalar`(x, value, code, out),
+        e1,
+        e2,
+        "e2",
+        target,
+        "8U"
+      )
     }
   )
 
@@ -1739,14 +1769,15 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, comparison, target) {
       checkRestored(e1, "e1")
-      out <- cloneImage(e1)
-      `_compareScalar`(
+      code <- comparison(comparison)
+      numberOp(
+        function(x, value, out) `_compareScalar`(x, value, code, out),
         e1,
-        rep(e2, length.out = nchan(e1)),
-        comparison(comparison),
-        out
+        e2,
+        "e2",
+        "new",
+        "8U"
       )
-      out
     }
   )
 
@@ -1756,12 +1787,15 @@ methods::evalqOnLoad({
     function(e1, e2, comparison, target) {
       checkRestored(e2, "e2")
       checkRestored(target, "target")
-      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), "8U")
-      `_compareScalar`(
+      # OpenCV takes the image first, so mirror the comparison
+      code <- comparison(chartr("<>", "><", comparison))
+      numberOp(
+        function(x, value, out) `_compareScalar`(x, value, code, out),
         e2,
-        rep(e1, length.out = nchan(e2)),
-        comparison(comparison),
-        target
+        e1,
+        "e1",
+        target,
+        "8U"
       )
     }
   )
@@ -1771,25 +1805,16 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, comparison, target) {
       checkRestored(e2, "e2")
-      if (target == "self") {
-        `_compareScalar`(
-          e2,
-          rep(e1, length.out = nchan(e2)),
-          comparison(comparison),
-          e2
-        )
-      } else if (target == "new") {
-        out <- cloneImage(e2)
-        `_compareScalar`(
-          e2,
-          rep(e1, length.out = nchan(e2)),
-          comparison(comparison),
-          out
-        )
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      # OpenCV takes the image first, so mirror the comparison
+      code <- comparison(chartr("<>", "><", comparison))
+      numberOp(
+        function(x, value, out) `_compareScalar`(x, value, code, out),
+        e2,
+        e1,
+        "e1",
+        target,
+        "8U"
+      )
     }
   )
 
@@ -1798,14 +1823,16 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, comparison, target) {
       checkRestored(e2, "e2")
-      out <- cloneImage(e2)
-      `_compareScalar`(
+      # OpenCV takes the image first, so mirror the comparison
+      code <- comparison(chartr("<>", "><", comparison))
+      numberOp(
+        function(x, value, out) `_compareScalar`(x, value, code, out),
         e2,
-        rep(e1, length.out = nchan(e2)),
-        comparison(comparison),
-        out
+        e1,
+        "e1",
+        "new",
+        "8U"
       )
-      out
     }
   )
 })

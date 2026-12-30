@@ -2,6 +2,7 @@
 
 ## Breaking changes
 
+* compare() and the comparison operators with a number on the left, such as 100 > x, now compare in the order that you write. Before, they compared the image with the number, so >, <, >= and <= gave wrong results.
 * calibrateCamera(): fixed_point now counts rows from 1, and its default is 2. Calls that use the default give the same result. Add 1 to a value of 1 or more that you passed before.
 * calibrateCamera() now gives an error for input that it cannot use, such as points with NA or with the wrong number of columns, or a fixed_point that is not a whole number. Before, some of these inputs gave a wrong result without a message.
 * getOptimalNewCameraMatrix() now gives an error for input that it cannot use, such as NA values, a size that is not a positive whole number, or an alpha outside 0 to 1. Before, it returned a result without a message. It now also accepts 4, 8, 12 or 14 distortion coefficients, as its help says.
