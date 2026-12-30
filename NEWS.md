@@ -2,6 +2,9 @@
 
 ## Breaking changes
 
+* add(), subtract(), multiply(), divide(), absdiff(), addWeighted(), compare(), bitMin(), bitMax(), bitAnd(), bitOr() and their operators now require 2 images with the same rows and columns, and the same number of channels unless one has 1 channel, which applies to each channel of the other. Before, a very small image could act as a number.
+* With an image and a number, these functions now require a number of length 1 or the number of channels, without NA or NaN. Before, a vector of another length was recycled or cut, and an empty value or NA could give a black image.
+* With 2 images and target = "new", add(), subtract(), multiply(), divide(), absdiff(), addWeighted(), bitMin() and bitMax() now return the bit depth that can store every value of both inputs, and stop if neither input depth can. Before, the first image set the depth or the call failed. compare() accepts any 2 depths. bitAnd() and bitOr() require equal depths.
 * compare() and the comparison operators with a number on the left, such as 100 > x, now compare in the order that you write. Before, they compared the image with the number, so >, <, >= and <= gave wrong results.
 * calibrateCamera(): fixed_point now counts rows from 1, and its default is 2. Calls that use the default give the same result. Add 1 to a value of 1 or more that you passed before.
 * calibrateCamera() now gives an error for input that it cannot use, such as points with NA or with the wrong number of columns, or a fixed_point that is not a whole number. Before, some of these inputs gave a wrong result without a message.

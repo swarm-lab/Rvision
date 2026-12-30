@@ -1,8 +1,11 @@
 #' @title Comparison between Images
 #'
 #' @param e1,e2 Either 2 \code{\link{Image}} objects or 1 \code{\link{Image}}
-#'  object and 1 numeric value/vector. If a vector and its length is less than
-#'  the number of channels of the image, then it is recycled to match it.
+#'  object and 1 numeric value/vector. 2 images must have the same rows and
+#'  columns, and the same number of channels, unless one has 1 channel, which is
+#'  then applied to each channel of the other. Their bit depths can differ: the
+#'  true values are compared. A numeric value/vector must have length 1 or the
+#'  number of channels of the image, without NA or NaN.
 #'
 #' @param comparison A character string indicating the comparison to be
 #'  performed between \code{e1} on the left and \code{e2} on the right. It can
@@ -19,10 +22,14 @@
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{e1} or \code{e2} but will replace that of \code{target}.
-#'    \code{target} must be an 8U \code{\link{Image}} object with the dimensions
-#'    and number of channels of \code{e1} (if \code{e1} is an
-#'    \code{\link{Image}} object, \code{e2} otherwise), or an error is thrown.}
+#'    \code{target} must be an 8U \code{\link{Image}} object with the rows and
+#'    columns of the image(s) and the largest of their numbers of channels, or an
+#'    error is thrown.}
 #'  }
+#'
+#'  The result is 8U, also with \code{target="self"}. With 2 images,
+#'  \code{target="self"} requires that \code{e1} does not have fewer channels
+#'  than \code{e2}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies

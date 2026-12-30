@@ -1,8 +1,10 @@
 #' @title Arithmetic Functions for Images
 #'
 #' @param e1,e2 Either 2 \code{\link{Image}} objects or 1 \code{\link{Image}}
-#'  object and 1 numeric value/vector. If a vector and its length is less than
-#'  the number of channels of the image, then it is recycled to match it.
+#'  object and 1 numeric value/vector. 2 images must have the same rows and
+#'  columns, and the same number of channels, unless one has 1 channel, which is
+#'  then applied to each channel of the other. A numeric value/vector must have
+#'  length 1 or the number of channels of the image, without NA or NaN.
 #'
 #' @param target The location where the results should be stored. It can take 3
 #'  values:
@@ -15,12 +17,21 @@
 #'   \item{An \code{\link{Image}} object:}{the results are stored in another
 #'    existing \code{\link{Image}} object. This is fast and will not replace the
 #'    content of \code{e1} or \code{e2} but will replace that of \code{target}.
-#'    \code{target} must have the dimensions and number of channels of \code{e1}
-#'    (if \code{e1} is an \code{\link{Image}} object, \code{e2} otherwise), or an
-#'    error is thrown. For \code{add}, \code{subtract}, \code{multiply} and
-#'    \code{divide}, the bit depth of \code{target} sets the bit depth of the
-#'    result. For \code{absdiff}, it must be the same as that of the input.}
+#'    \code{target} must have the rows and columns of the image(s), and the
+#'    largest of their numbers of channels, or an error is thrown. For
+#'    \code{add}, \code{subtract}, \code{multiply}, \code{divide} and
+#'    \code{absdiff} of 2 images, the bit depth of \code{target} sets that of the
+#'    result. This is also true for \code{add}, \code{subtract},
+#'    \code{multiply} and \code{divide} with a numeric value/vector. For
+#'    \code{absdiff} with a numeric value/vector, \code{target} must have the
+#'    bit depth of the image.}
 #'  }
+#'
+#'  With 2 images and \code{target="new"}, the result has the bit depth of the
+#'  input that can store every value of the other. If neither can (for instance
+#'  8S and 16U), an error is thrown: supply \code{target} or use
+#'  \code{\link{changeBitDepth}}. With \code{target="self"}, the bit depth of
+#'  \code{e1} is kept, and \code{e1} cannot have fewer channels than \code{e2}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
@@ -99,8 +110,13 @@ setGeneric("absdiff", function(e1, e2, target) {
 #'    content of \code{e1} but will replace that of \code{target}.}
 #'  }
 #'
-#'  An Image \code{target} must have the rows, columns and channels of
-#'  \code{e1}. Its bit depth sets that of the result.
+#'  The 2 images must have the same rows and columns, and the same number of
+#'  channels, unless one has 1 channel, which is then applied to each channel of
+#'  the other. An Image \code{target} must have these rows and columns and the
+#'  largest number of channels. Its bit depth sets that of the result. With
+#'  \code{target="new"}, the result has the bit depth of the input that can store
+#'  every value of the other, or an error is thrown if neither can. With
+#'  \code{target="self"}, \code{e1} cannot have fewer channels than \code{e2}.
 #'
 #' @return If \code{target="new"}, the function returns an \code{\link{Image}}
 #'  object. If \code{target="self"}, the function returns nothing and modifies
