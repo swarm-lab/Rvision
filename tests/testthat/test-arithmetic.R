@@ -172,3 +172,62 @@ test_that("add() keeps a GPU result on the GPU", {
   }
   expect_equal(device_array(add(color, gray))[1, 1, ], c(11, 12, 13))
 })
+
+test_that("the 4 arithmetic functions give the same result for every form", {
+  ops <- list(
+    list(add, `+`),
+    list(subtract, `-`),
+    list(multiply, `*`),
+    list(divide, `/`)
+  )
+  image_of <- function(value, nchan = 3) zeros(2, 2, nchan, "32F") + value
+  values <- c(12, 24, 36)
+
+  for (op in ops) {
+    f <- op[[1]]
+    base <- op[[2]]
+    cases <- list(
+      list(values, c(2, 3, 4)),
+      list(values, 2),
+      list(2, values),
+      list(c(2, 3, 4), values)
+    )
+    for (case in cases) {
+      x <- case[[1]]
+      y <- case[[2]]
+      images <- c(length(x) == 3 && x[1] == 12, length(y) == 3 && y[1] == 12)
+      # the image operand is 'values', the other one stays a number
+      make <- function() {
+        list(
+          if (images[1]) image_of(x) else x,
+          if (images[2]) image_of(y) else y
+        )
+      }
+      expected <- base(x, y)
+
+      a <- make()
+      expect_equal(f(a[[1]], a[[2]])[1, 1, ], expected, tolerance = 1e-6)
+      expect_equal(f(a[[1]], a[[2]], "new")[1, 1, ], expected, tolerance = 1e-6)
+      target <- zeros(2, 2, 3, "32F")
+      f(a[[1]], a[[2]], target)
+      expect_equal(target[1, 1, ], expected, tolerance = 1e-6)
+      f(a[[1]], a[[2]], "self")
+      expect_equal(a[[which(images)]][1, 1, ], expected, tolerance = 1e-6)
+    }
+
+    # 2 images, one with 1 channel, mixed depths
+    color <- image_of(values)
+    gray <- zeros(2, 2, 1, "8U") + 2
+    expect_equal(f(color, gray)[1, 1, ], base(values, 2))
+    expect_equal(f(gray, color)[1, 1, ], base(2, values), tolerance = 1e-6)
+    target <- zeros(2, 2, 3, "32F")
+    f(color, color, target)
+    expect_equal(target[1, 1, ], base(values, values))
+    f(color, gray, "self")
+    expect_equal(color[1, 1, ], base(values, 2))
+
+    expect_error(f(color, zeros(2, 3, 3)), "same rows and columns")
+    expect_error(f(color, c(1, 2)), "'e2' must have length 1 or 3")
+    expect_error(f(NA_real_, color), "'e1' must have length 1 or 3")
+  }
+})
