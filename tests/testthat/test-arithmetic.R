@@ -423,3 +423,52 @@ test_that("absdiff(), bitMin() and bitMax() give the same result in every form",
     }
   }
 })
+
+test_that("bitAnd() and bitOr() give the same result in every form", {
+  ops <- list(list(bitAnd, bitwAnd), list(bitOr, bitwOr))
+  values <- c(12, 10, 6)
+  others <- c(10, 6, 3)
+  image_of <- function(value) zeros(2, 2, 3) + value
+
+  for (op in ops) {
+    f <- op[[1]]
+    want <- op[[2]](values, others)
+    # 2 images, image then number, number then image
+    for (form in list(c(TRUE, TRUE), c(TRUE, FALSE), c(FALSE, TRUE))) {
+      make <- function() {
+        list(
+          if (form[1]) image_of(values) else values,
+          if (form[2]) image_of(others) else others
+        )
+      }
+
+      a <- make()
+      expect_equal(f(a[[1]], a[[2]])[1, 1, ], want)
+      expect_equal(f(a[[1]], a[[2]], "new")[1, 1, ], want)
+      target <- zeros(2, 2, 3)
+      f(a[[1]], a[[2]], target)
+      expect_equal(target[1, 1, ], want)
+      f(a[[1]], a[[2]], "self")
+      expect_equal(a[[which(form)[1]]][1, 1, ], want)
+    }
+
+    color <- image_of(values)
+    gray <- zeros(2, 2, 1) + 10
+    expect_equal(f(color, gray)[1, 1, ], op[[2]](values, 10))
+    expect_equal(f(gray, color)[1, 1, ], op[[2]](10, values))
+    expect_error(f(color, gray + 0, zeros(2, 2, 1)), "'target'")
+    expect_error(f(gray, color, "self"), "'target' must not be")
+
+    deep <- zeros(2, 2, 3, "16U")
+    expect_error(f(color, deep), "same bit depth")
+    expect_error(f(color, deep, zeros(2, 2, 3, "16U")), "same bit depth")
+    expect_error(f(color, color, deep), "'target'")
+    expect_error(f(color, zeros(2, 3, 3)), "same rows and columns")
+    expect_error(f(color, NA_real_), "'e2' must have length 1 or 3")
+    expect_error(f(c(1, 2), color), "'e1' must have length 1 or 3")
+
+    gpu <- f(on_device(color, TRUE), on_device(gray, TRUE))
+    expect_true(onGPU(gpu))
+    expect_equal(device_array(gpu)[1, 1, ], op[[2]](values, 10))
+  }
+})
