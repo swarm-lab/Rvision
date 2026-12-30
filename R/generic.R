@@ -106,6 +106,8 @@ isNullPointer <- function(x) {
   is.environment(pointer) || identical(pointer, new("externalptr"))
 }
 
+# Intent: stop with an error that names 'arg' and shows the caller's call if
+# 'x' has no C++ object behind it. Otherwise do nothing.
 checkRestored <- function(x, arg) {
   if (isNullPointer(x)) {
     msg <- sprintf(

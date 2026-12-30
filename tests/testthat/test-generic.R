@@ -34,6 +34,13 @@ test_that("an invalid window or output argument is not ignored", {
   expect_snapshot(error = TRUE, polarToCart(img, img, y = bad))
 })
 
+test_that("a restored Image error names the argument and the call", {
+  img <- zeros(2, 2)
+  x <- restored(img)
+
+  expect_snapshot(error = TRUE, add(img, x))
+})
+
 test_that("a restored Video does not reach C++", {
   v <- video(system.file("sample_vid/Balloon.mp4", package = "Rvision"))
   x <- restored(v)

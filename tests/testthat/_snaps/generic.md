@@ -94,6 +94,14 @@
       Error in `polarToCart()`:
       ! 'y' must be an Image object or "new".
 
+# a restored Image error names the argument and the call
+
+    Code
+      add(img, x)
+    Condition
+      Error in `add()`:
+      ! 'e2' must be an Image object that was not restored from a file.
+
 # a restored Video does not reach C++
 
     Code
