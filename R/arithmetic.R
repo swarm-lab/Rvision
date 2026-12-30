@@ -127,19 +127,12 @@ addWeighted <- function(e1, e2, weight = c(0.5, 0.5), target = "new") {
     stop("Exactly two weigths must be supplied.")
   }
 
-  if (isImage(target)) {
-    big <- largerImage(e1, e2)
-    checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(target))
-    `_addWeighted`(e1, weight[1], e2, weight[2], target)
-  } else if (target == "self") {
-    `_addWeighted`(e1, weight[1], e2, weight[2], e1)
-  } else if (target == "new") {
-    out <- cloneImage(e1)
-    `_addWeighted`(e1, weight[1], e2, weight[2], out)
-    out
-  } else {
-    stop("'target' must be an Image object, \"self\" or \"new\".")
-  }
+  pairOp(
+    function(a, b, out) `_addWeighted`(a, weight[1], b, weight[2], out),
+    e1,
+    e2,
+    target
+  )
 }
 
 

@@ -231,3 +231,69 @@ test_that("the 4 arithmetic functions give the same result for every form", {
     expect_error(f(NA_real_, color), "'e1' must have length 1 or 3")
   }
 })
+
+test_that("absdiff() follows the depth and channel rules", {
+  a <- zeros(2, 2, 3, "8U") + 200
+  b <- zeros(2, 2, 1, "16U") + 1000
+
+  out <- absdiff(a, b)
+  expect_equal(bitdepth(out), "16U")
+  expect_equal(out[1, 1, ], c(800, 800, 800))
+  expect_equal(absdiff(b, a)[1, 1, ], c(800, 800, 800))
+
+  absdiff(a, b, "self")
+  expect_equal(bitdepth(a), "8U")
+  expect_equal(a[1, 1, ], c(255, 255, 255))
+
+  # the target depth is used for the calculation
+  low <- zeros(2, 2, 1, "16S") - 30000
+  high <- zeros(2, 2, 1, "16S") + 30000
+  wide <- zeros(2, 2, 1, "32S")
+  absdiff(low, high, wide)
+  expect_equal(wide[1, 1, ], 60000)
+
+  signed <- zeros(2, 2, 1, "8S") - 5
+  expect_equal(bitdepth(absdiff(b, a)), "16U")
+
+  # neither 32S nor 32F holds both, so the calculation needs 64F
+  large <- zeros(2, 2, 1, "32S") + 16777217
+  wide <- zeros(2, 2, 1, "64F")
+  absdiff(large, zeros(2, 2, 1, "32F"), wide)
+  expect_equal(wide[1, 1, ], 16777217, tolerance = 0)
+
+  expect_error(absdiff(signed, b), "neither bit depth")
+  wide <- zeros(2, 2, 1, "64F")
+  absdiff(signed, b, wide)
+  expect_equal(wide[1, 1, ], 1005)
+
+  expect_error(absdiff(b, zeros(2, 3, 1, "16U")), "same rows and columns")
+  expect_error(absdiff(b, NA_real_), "'e2' must have length 1")
+  expect_error(absdiff(b, 1, zeros(2, 2, 1, "32F")), "'target'")
+})
+
+test_that("absdiff() works with mixed depths on the GPU", {
+  a <- on_device(zeros(2, 2, 3, "8U") + 200, TRUE)
+  b <- on_device(zeros(2, 2, 1, "16U") + 1000, TRUE)
+
+  out <- absdiff(a, b)
+  expect_true(onGPU(out))
+  expect_equal(device_array(out)[1, 1, ], c(800, 800, 800))
+  absdiff(a, b, "self")
+  expect_true(onGPU(a))
+  expect_equal(device_array(a)[1, 1, ], c(255, 255, 255))
+})
+
+test_that("addWeighted() follows the depth and channel rules", {
+  a <- zeros(2, 2, 3, "8U") + 10
+  b <- zeros(2, 2, 1, "16U") + 30
+
+  out <- addWeighted(a, b)
+  expect_equal(bitdepth(out), "16U")
+  expect_equal(out[1, 1, ], c(20, 20, 20))
+  expect_equal(addWeighted(b, a, c(3, 1))[1, 1, ], c(25, 25, 25))
+  addWeighted(a, b, target = "self")
+  expect_equal(a[1, 1, ], c(20, 20, 20))
+
+  expect_error(addWeighted(a, zeros(2, 3, 3)), "same rows and columns")
+  expect_error(addWeighted(zeros(2, 2, 1, "8S"), b), "neither bit depth")
+})

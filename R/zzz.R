@@ -111,8 +111,46 @@ pairOp <- function(f, e1, e2, target) {
 }
 
 
+# cv::absdiff() has no output depth, so convert to a depth that holds the inputs
+# and 'out'.
+absdiffPair <- function(e1, e2, out) {
+  depth <- commonDepth(bitdepth(e1), bitdepth(e2))
+  if (!is.null(depth)) {
+    depth <- commonDepth(depth, bitdepth(out))
+  }
+  if (is.null(depth)) {
+    depth <- "64F"
+  }
+
+  if (bitdepth(e1) != depth) {
+    e1 <- changeBitDepth(e1, depth)
+  }
+  if (bitdepth(e2) != depth) {
+    e2 <- changeBitDepth(e2, depth)
+  }
+
+  if (bitdepth(out) == depth) {
+    `_absdiff`(e1, e2, out)
+  } else {
+    tmp <- zeros(nrow(out), ncol(out), nchan(out), depth)
+    if (onGPU(out)) {
+      toGPU(tmp)
+    }
+    `_absdiff`(e1, e2, tmp)
+    changeBitDepth(tmp, bitdepth(out), target = out)
+  }
+}
+
+
 # Apply the C++ function 'f' to an image and a number. 'arg' names the number.
-numberOp <- function(f, image, value, arg, target) {
+numberOp <- function(
+  f,
+  image,
+  value,
+  arg,
+  target,
+  depth = bitdepth(target)
+) {
   call <- sys.call(-1)
   n <- nchan(image)
 
@@ -126,7 +164,7 @@ numberOp <- function(f, image, value, arg, target) {
   }
 
   if (isImage(target)) {
-    checkTarget(target, nrow(image), ncol(image), n, bitdepth(target), call)
+    checkTarget(target, nrow(image), ncol(image), n, depth, call)
     out <- target
   } else if (identical(target, "self")) {
     out <- image
@@ -802,9 +840,6 @@ methods::evalqOnLoad({
 })
 
 methods::evalqOnLoad({
-  # To fix: in the other operators with a number, an empty value or NA turns the
-  # image black without a message, and rep() recycles or drops values. Use
-  # numberOp() there too.
   setMethod(
     "absdiff",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),
@@ -812,9 +847,7 @@ methods::evalqOnLoad({
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
       checkRestored(target, "target")
-      big <- largerImage(e1, e2)
-      checkTarget(target, nrow(big), ncol(big), nchan(big), bitdepth(e1))
-      `_absdiff`(e1, e2, target)
+      pairOp(absdiffPair, e1, e2, target)
     }
   )
 
@@ -824,15 +857,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
-      if (target == "self") {
-        `_absdiff`(e1, e2, e1)
-      } else if (target == "new") {
-        out <- cloneImage(e1)
-        `_absdiff`(e1, e2, out)
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      pairOp(absdiffPair, e1, e2, target)
     }
   )
 
@@ -842,8 +867,14 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       checkRestored(e1, "e1")
       checkRestored(target, "target")
-      checkTarget(target, nrow(e1), ncol(e1), nchan(e1), bitdepth(e1))
-      `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), target)
+      numberOp(
+        `_absdiffScalar`,
+        e1,
+        e2,
+        "e2",
+        target,
+        bitdepth(e1)
+      )
     }
   )
 
@@ -852,15 +883,14 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "character"),
     function(e1, e2, target) {
       checkRestored(e1, "e1")
-      if (target == "self") {
-        `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), e1)
-      } else if (target == "new") {
-        out <- cloneImage(e1)
-        `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), out)
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      numberOp(
+        `_absdiffScalar`,
+        e1,
+        e2,
+        "e2",
+        target,
+        bitdepth(e1)
+      )
     }
   )
 
@@ -870,8 +900,14 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       checkRestored(e2, "e2")
       checkRestored(target, "target")
-      checkTarget(target, nrow(e2), ncol(e2), nchan(e2), bitdepth(e2))
-      `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), target)
+      numberOp(
+        `_absdiffScalar`,
+        e2,
+        e1,
+        "e1",
+        target,
+        bitdepth(e2)
+      )
     }
   )
 
@@ -880,15 +916,14 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "character"),
     function(e1, e2, target) {
       checkRestored(e2, "e2")
-      if (target == "self") {
-        `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), e2)
-      } else if (target == "new") {
-        out <- cloneImage(e2)
-        `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), out)
-        out
-      } else {
-        stop("'target' must be an Image object, \"self\" or \"new\".")
-      }
+      numberOp(
+        `_absdiffScalar`,
+        e2,
+        e1,
+        "e1",
+        target,
+        bitdepth(e2)
+      )
     }
   )
 
@@ -898,9 +933,7 @@ methods::evalqOnLoad({
     function(e1, e2, target) {
       checkRestored(e1, "e1")
       checkRestored(e2, "e2")
-      out <- cloneImage(e1)
-      `_absdiff`(e1, e2, out)
-      out
+      pairOp(absdiffPair, e1, e2, "new")
     }
   )
 
@@ -909,9 +942,14 @@ methods::evalqOnLoad({
     signature(e1 = "Rcpp_Image", e2 = "numeric", target = "missing"),
     function(e1, e2, target) {
       checkRestored(e1, "e1")
-      out <- cloneImage(e1)
-      `_absdiffScalar`(e1, rep(e2, length.out = nchan(e1)), out)
-      out
+      numberOp(
+        `_absdiffScalar`,
+        e1,
+        e2,
+        "e2",
+        "new",
+        bitdepth(e1)
+      )
     }
   )
 
@@ -920,9 +958,14 @@ methods::evalqOnLoad({
     signature(e1 = "numeric", e2 = "Rcpp_Image", target = "missing"),
     function(e1, e2, target) {
       checkRestored(e2, "e2")
-      out <- cloneImage(e2)
-      `_absdiffScalar`(e2, rep(e1, length.out = nchan(e2)), out)
-      out
+      numberOp(
+        `_absdiffScalar`,
+        e2,
+        e1,
+        "e1",
+        "new",
+        bitdepth(e2)
+      )
     }
   )
 })
@@ -1305,6 +1348,9 @@ methods::evalqOnLoad({
 })
 
 methods::evalqOnLoad({
+  # To fix: in the other operators with a number, an empty value or NA turns the
+  # image black without a message, and rep() recycles or drops values. Use
+  # numberOp() there too.
   setMethod(
     "bitMin",
     signature(e1 = "Rcpp_Image", e2 = "Rcpp_Image", target = "Rcpp_Image"),

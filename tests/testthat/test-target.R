@@ -66,7 +66,6 @@ cases <- list(
   sqrt = function(t) sqrt(float, target = t),
   exp = function(t) exp(float, target = t),
   log = function(t) log(float, target = t),
-  absdiff = function(t) absdiff(rgb, rgb, target = t),
   bitAnd = function(t) bitAnd(rgb, rgb, target = t),
   bitOr = function(t) bitOr(rgb, rgb, target = t),
   bitNot = function(t) bitNot(rgb, target = t),
@@ -79,6 +78,7 @@ cases <- list(
 
 # the bit depth of 'target' sets that of the result
 free_depth <- list(
+  absdiff = function(t) absdiff(rgb, rgb, target = t),
   add = function(t) add(rgb, rgb, target = t),
   subtract = function(t) subtract(rgb, rgb, target = t),
   multiply = function(t) multiply(rgb, rgb, target = t),
