@@ -69,8 +69,6 @@ cases <- list(
   bitAnd = function(t) bitAnd(rgb, rgb, target = t),
   bitOr = function(t) bitOr(rgb, rgb, target = t),
   bitNot = function(t) bitNot(rgb, target = t),
-  bitMin = function(t) bitMin(rgb, rgb, target = t),
-  bitMax = function(t) bitMax(rgb, rgb, target = t),
   compare = function(t) compare(rgb, rgb, "==", target = t),
   compareScalar = function(t) compare(100, rgb, "==", target = t),
   mean = function(t) mean(list(float, float), target = t)
@@ -78,6 +76,8 @@ cases <- list(
 
 # the bit depth of 'target' sets that of the result
 free_depth <- list(
+  bitMax = function(t) bitMax(rgb, rgb, target = t),
+  bitMin = function(t) bitMin(rgb, rgb, target = t),
   absdiff = function(t) absdiff(rgb, rgb, target = t),
   add = function(t) add(rgb, rgb, target = t),
   subtract = function(t) subtract(rgb, rgb, target = t),

@@ -41,17 +41,6 @@ test_that("a number can come first when 'target' is an Image", {
   }
 })
 
-test_that("bitMin() and bitMax() reject two different bit depths", {
-  a <- zeros(2, 2, 1, "8U")
-  b <- zeros(2, 2, 1, "16U")
-
-  for (op in list(bitMin, bitMax)) {
-    expect_error(op(a, b), "bit depth")
-    expect_error(op(a, b, target = "new"), "bit depth")
-    expect_error(op(a, b, zeros(2, 2, 1, "8U")), "bit depth")
-  }
-})
-
 test_that("the operator functions require a target of the result shape", {
   img <- zeros(4, 6, 3, "8U")
   wrong <- zeros(4, 5, 3, "8U")
