@@ -12,24 +12,32 @@ bitMax(e1, e2, target)
 }
 \arguments{
 \item{e1, e2}{Either 2 \code{\link{Image}} objects or 1 \code{\link{Image}}
-object and 1 numeric value/vector. If a vector and its length is less than
-the number of channels of the image, then it is recycled to match it.}
+object and 1 numeric value/vector. 2 images must have the same rows and
+columns, and the same number of channels, unless one has 1 channel, which is
+then applied to each channel of the other. A numeric value/vector must have
+length 1 or the number of channels of the image, without NA or NaN.}
 
 \item{target}{The location where the results should be stored. It can take 3
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{"self":}{the results are stored back into \code{e1} if it is an
-  \code{\link{Image}} object, otherwise into \code{e2} (faster but
-  destructive).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{e1} or \code{e2} but will replace that of \code{target}.
-  Note that if \code{target} does not have the same dimensions, number of
-  channels, and bit depth as \code{e1} (if \code{e1} is an \code{\link{Image}}
-  object, \code{e2} otherwise), an error will be thrown.}
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{"self":}{the results are stored back into \code{e1} if it is an
+   \code{\link{Image}} object, otherwise into \code{e2} (faster but
+   destructive).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing \code{\link{Image}} object. This is fast and will not replace the
+   content of \code{e1} or \code{e2} but will replace that of \code{target}.
+   \code{target} must have the rows and columns of the image(s) and the
+   largest of their numbers of channels, or an error is thrown. With 2 images,
+   its bit depth sets that of the result. With a numeric value/vector, it must
+   have the bit depth of the image.}
+ }
+
+ With 2 images and \code{target="new"}, the result has the bit depth of the
+ input that can store every value of the other. If neither can, an error is
+ thrown. With \code{target="self"}, \code{e1} cannot have fewer channels than
+ \code{e2}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

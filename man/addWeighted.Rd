@@ -27,8 +27,13 @@ rescaled accordingly.}
    content of \code{e1} but will replace that of \code{target}.}
  }
 
- An Image \code{target} must have the rows, columns and channels of
- \code{e1}. Its bit depth sets that of the result.}
+ The 2 images must have the same rows and columns, and the same number of
+ channels, unless one has 1 channel, which is then applied to each channel of
+ the other. An Image \code{target} must have these rows and columns and the
+ largest number of channels. Its bit depth sets that of the result. With
+ \code{target="new"}, the result has the bit depth of the input that can store
+ every value of the other, or an error is thrown if neither can. With
+ \code{target="self"}, \code{e1} cannot have fewer channels than \code{e2}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}

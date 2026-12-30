@@ -21,26 +21,37 @@ absdiff(e1, e2, target)
 }
 \arguments{
 \item{e1, e2}{Either 2 \code{\link{Image}} objects or 1 \code{\link{Image}}
-object and 1 numeric value/vector. If a vector and its length is less than
-the number of channels of the image, then it is recycled to match it.}
+object and 1 numeric value/vector. 2 images must have the same rows and
+columns, and the same number of channels, unless one has 1 channel, which is
+then applied to each channel of the other. A numeric value/vector must have
+length 1 or the number of channels of the image, without NA or NaN.}
 
 \item{target}{The location where the results should be stored. It can take 3
-values:
-\describe{
- \item{"new":}{a new \code{\link{Image}} object is created and the results
-  are stored inside (the default).}
- \item{"self":}{the results are stored back into \code{e1} if it is an
-  \code{\link{Image}} object, otherwise into \code{e2} (faster but
-  destructive).}
- \item{An \code{\link{Image}} object:}{the results are stored in another
-  existing \code{\link{Image}} object. This is fast and will not replace the
-  content of \code{e1} or \code{e2} but will replace that of \code{target}.
-  \code{target} must have the dimensions and number of channels of \code{e1}
-  (if \code{e1} is an \code{\link{Image}} object, \code{e2} otherwise), or an
-  error is thrown. For \code{add}, \code{subtract}, \code{multiply} and
-  \code{divide}, the bit depth of \code{target} sets the bit depth of the
-  result. For \code{absdiff}, it must be the same as that of the input.}
-}}
+ values:
+ \describe{
+  \item{"new":}{a new \code{\link{Image}} object is created and the results
+   are stored inside (the default).}
+  \item{"self":}{the results are stored back into \code{e1} if it is an
+   \code{\link{Image}} object, otherwise into \code{e2} (faster but
+   destructive).}
+  \item{An \code{\link{Image}} object:}{the results are stored in another
+   existing \code{\link{Image}} object. This is fast and will not replace the
+   content of \code{e1} or \code{e2} but will replace that of \code{target}.
+   \code{target} must have the rows and columns of the image(s), and the
+   largest of their numbers of channels, or an error is thrown. For
+   \code{add}, \code{subtract}, \code{multiply}, \code{divide} and
+   \code{absdiff} of 2 images, the bit depth of \code{target} sets that of the
+   result. This is also true for \code{add}, \code{subtract},
+   \code{multiply} and \code{divide} with a numeric value/vector. For
+   \code{absdiff} with a numeric value/vector, \code{target} must have the
+   bit depth of the image.}
+ }
+
+ With 2 images and \code{target="new"}, the result has the bit depth of the
+ input that can store every value of the other. If neither can (for instance
+ 8S and 16U), an error is thrown: supply \code{target} or use
+ \code{\link{changeBitDepth}}. With \code{target="self"}, the bit depth of
+ \code{e1} is kept, and \code{e1} cannot have fewer channels than \code{e2}.}
 }
 \value{
 If \code{target="new"}, the function returns an \code{\link{Image}}
